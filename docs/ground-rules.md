@@ -13,7 +13,7 @@ keep people safe.
 3. **Play fair with data.** Public or provided data only. Don't overload or abuse city websites.
    No private plans or blueprints without permission, and no personal information.
 
-Live demos and sources are part of how judges score (see [judging](judging.md)): finalists must
+Live demos and sources are part of how judges score: finalists must
 demo live, and every law, dataset and assumption should be shown.
 
 ## More detail

@@ -1,6 +1,6 @@
 # Progress: city permit portal scraper
 
-**Date:** November 10, 2026. **Status:** working for one city (Laguna Beach). Not part of the app yet.
+**Date:** November 10, 2026, updated November 15. **Status:** working for Laguna Beach (Tyler EnerGov); a second fetcher for Accela tested on Yorba Linda. Not part of the app yet.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: the portal can't separate city delay from applicant delay.
@@ -89,7 +89,7 @@ Wait is from the last approved entitlement on the parcel to building permit issu
 | ADU detached | 106 | 24 | 6.4 | 4.8 to 10.5 | 26 | 56 |
 | New single-family residence | 88 | 23 | 12.6 | 10.4 to 15.1 | 26 | 39 |
 
-- **Cross-check with the APR.** New single-family homes show a 12.6-month median here. `plan.md`
+- **Cross-check with the APR.** New single-family homes show a 12.6-month median here. `docs/plan.md`
   has 12.5 months for Laguna Beach from the APR. With 23 permits this could be coincidence, and
   the two samples are not the same projects, but it is our first comparison between the sources.
 - **Projects still waiting.** The 99 entitled permits with no issuance have waited a median of
@@ -154,17 +154,46 @@ All of these are the team's choices, marked `ASSUMPTION` in the code and in
   not use the merged sites yet.
 - **Small samples.** 23 issued new-home permits is not enough to rank a city.
 
+## Second city: Yorba Linda (November 15, 2026)
+
+Yorba Linda runs Accela Citizen Access, not Tyler EnerGov, so it needed a new fetcher, `accela.py`.
+It writes the same columns as `energov.py`, plus a steps file with each record's dated history.
+Results and the comparison with the APR are in `docs/plan.md` under "Yorba Linda, from the city
+portal". The pulled rows are local only and are not committed (`terms_notes` in `cities.json`).
+
+```
+python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --kinds permits --list-types
+python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --build-only
+```
+
+| | Requests | Records | Errors or blocks |
+|---|---:|---:|---:|
+| Planning records (Design Review, Conditional Use) | 332 | 150 | 0 |
+| "Residential New Building" permits, first run | 317 | 150 | 0 |
+
+What went wrong and was fixed: the first history parser split the page into text cells and let
+multi-line staff comments, some with a name or phone number, into the step column of a local,
+uncommitted file. The parser now matches only the step heading and the "Marked as ... on ..." line,
+the cached file was scrubbed, and `tests/test_accela.py` checks that comment text is dropped.
+
 ## Adding another city
 
-For a Tyler EnerGov city:
+Every city follows the same five steps. Only step 3 depends on the portal system.
 
-1. Copy the Laguna Beach entry in `data/portal/cities.json` and change `base_url`.
-2. Pull one month with `--list-types`.
-3. Fill the four type and status lists from what prints, and write down why.
+1. **Find the portal from the city's own website** and record the page that links to it
+   (`portal_linked_from`), the date, and what `robots.txt` and the terms say (`terms_notes`).
+2. **Add an entry to `data/portal/cities.json`** with `platform`, `base_url` and `delay_seconds: 8`.
+3. **Pull a small sample** with the fetcher for that platform and `--list-types`:
+   - `energov` (Tyler): `energov.py`, one month. Tenant settings are discovered automatically.
+   - `accela`: `accela.py`, with the record types from the portal's search form listed in
+     `plans_record_types` and `permits_record_types`, and a low `--max-records`.
+   - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
+4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
+   why. Check that the planning records are kept current before counting on an approval wait.
+5. **Compare with the APR** for that city by parcel hash before trusting either source.
 
-Tenant settings are discovered automatically. Cities on Accela or other portals need a new fetcher
-that writes the same CSV columns; the link and master scripts would then work unchanged. We have only
-run this against Laguna Beach.
+Tested on two cities, one per platform. The link and master scripts have only been run on Laguna
+Beach.
 
 ## Next steps
 

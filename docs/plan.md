@@ -1,7 +1,8 @@
 # Plan: Orange County approval and permit wait rankings
 
 **Status:** plan, partly built. Written November 7, 2026. Rewritten November 10, 2026 to fix the
-goal on two rankings.
+goal on two rankings. Updated November 15, 2026: steps 1 and 2 answered (each with an open item), and
+a second city, Yorba Linda, test-pulled from a different portal system.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
@@ -23,18 +24,67 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 
 | # | Step | Who | Done when |
 |---|---|---|---|
-| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | We have a yes or no on whether we may pull and publish, with a source and date in `cities.json`. If no, the pulled CSVs come out of the repo. |
-| 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | Both rows in [Decisions](#decisions-for-the-team) have an answer. |
-| 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. |
+| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026, with one open item.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). Open: the URL of the terms page is not recorded yet. |
+| 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. Open: whether ADUs are ranked has no team answer yet; the recommendation stands. |
+| 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. **2 of 34 known:** Laguna Beach (Tyler EnerGov) and Yorba Linda (Accela Citizen Access) [7]. |
 | 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | The approval wait table has a non-zero still-waiting column, with a test. |
 | 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | San Juan Capistrano's 0.4 months is flagged automatically, with thresholds written down and tested. |
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | We know how many projects appear in both sources and how far their dates differ. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | The link file and the master file give the same counts. |
-| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. |
+| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Not done:** Yorba Linda was tested on November 15 but is on Accela, and its portal gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
 
 Steps 4 to 7 don't depend on the people steps and can start now. Step 8 should wait for step 1: if
 the terms don't allow it, we should not pull a second city the same way.
+
+## Step 1: may we pull and publish Laguna Beach?
+
+**Answer from the team, November 15, 2026: yes, with a source and date, on three conditions.**
+
+| Condition | How the repo meets it |
+|---|---|
+| Attribution: credit the municipality as the source of public data. | `attribution` in `cities.json`; every portal figure in this file and `docs/progress.md` names the city portal and the date pulled. |
+| Automated access: no server overload or bot-driven traffic spikes. | One request every 8 seconds, every finished month cached, stop on HTTP 403 or 429 (`energov.py`). |
+| Restricted assets: no copyrighted logos, official seals, proprietary GIS mapping software or personal records. | We store no images or map layers. Addresses and parcel numbers are one-way hashes; permit numbers, names and descriptions are never saved. |
+
+**Not independently verified.** The three conditions were reported by a team member. The page they
+come from is not recorded, and we could not read the city's terms ourselves: on November 15, 2026
+`www.lagunabeachcity.net` answered HTTP 403 to our automated requests. Add the terms page URL to
+`terms_url` in `cities.json`.
+
+**Portal link: partly confirmed.** Search-engine copies of the city's
+[Building & Permits page](https://www.lagunabeachcity.net/government/departments/community-development/building-permits)
+describe a "Public Permit Portal" with a "Search Public Records" link (seen November 15, 2026). We have
+not seen the link's target address, for the same HTTP 403 reason. A person should open the page in a
+browser and confirm it points to the portal in source [6].
+
+**Worth a person's judgment:** the city website itself refuses automated requests. The permit portal
+is a separate site on Tyler's servers and has not refused us at 8 seconds per request, but the 403 is a
+signal about how the city feels about bots. We do not work around it.
+
+## Step 2: what "applied" means
+
+**Decision: treat a portal's `applied` date as the day the application was logged (submittal), not the
+day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.**
+
+- **The proposed wording could not be confirmed.** The sentence offered ("an Applied status and date
+  ... means your application, plans, and initial plan check fees have been electronically logged into
+  the Community Development Department's queue") was checked on November 15, 2026 against the two
+  pages given as its source, the Community Development page and `ecode360.com/42894497`. Both
+  refused automated requests (HTTP 403), and no search result for either site contains the sentence
+  or a definition of "Applied". Do not quote it as the city's wording.
+- **What the city does say, indirectly.** Search-engine copies of the
+  [Design Review Process page](https://www.lagunabeachcity.net/government/departments/community-development/planning/design-review-process)
+  say a planner reviews a submitted application "to see if it is complete for processing" and sends a
+  status letter within approximately 30 days saying whether it is complete or incomplete. So
+  completeness is decided after submittal. Not read on the page itself.
+- **What this means for the numbers.** HCD's "application submitted" is a submittal "determined
+  complete by the jurisdiction" [2]. A portal wait measured from submittal starts earlier, so it can
+  run longer than the same project's APR wait. Say so wherever the two are shown together.
+- **A better answer exists for Accela cities.** Yorba Linda's portal records an "Application
+  Submittal" step with its own result and date, so the start of the wait is stated by the city
+  instead of assumed. See [Yorba Linda](#yorba-linda-from-the-city-portal).
+- **ADUs:** no team answer yet. The recommendation in [Decisions](#decisions-for-the-team) stands.
 
 ## The two metrics
 
@@ -53,7 +103,7 @@ have been received, with "no additional action required" (p. 5).
 
 **ASSUMPTION:** the portal mappings are ours, not HCD's or the city's. The plan record's `completed`
 date stands in for approval, and the portal's `applied` date stands in for application. What each
-city means by those dates is unknown. The team will decide how to treat "applied".
+city means by those dates is unknown. We treat "applied" as submittal ([Step 2](#step-2-what-applied-means)).
 
 **Which projects count.** The two sources do not cover the same projects today:
 
@@ -112,7 +162,7 @@ Niguel (8 each) and Garden Grove (7).
 
 ### Laguna Beach, from the city portal
 
-Records applied January 2023 to October 2026, pulled November 10, 2026 [6]. Details in `progress.md`.
+Records applied January 2023 to October 2026, pulled November 10, 2026 [6]. Details in `docs/progress.md`.
 
 | Metric | Portal | APR | Comparable? |
 |---|---|---|---|
@@ -121,6 +171,39 @@ Records applied January 2023 to October 2026, pulled November 10, 2026 [6]. Deta
 
 The two sources land close together on both metrics for the one city we can compare. That is
 encouraging, not a confirmation: it is one city, and the samples differ.
+
+### Yorba Linda, from the city portal
+
+First test of a second city, on a different system (Accela Citizen Access) [7]. Pulled November 15,
+2026 with `accela.py`: 150 planning records opened April 2023 to October 2026, and the 150 newest
+"Residential New Building" permits, opened October 2025 to October 2026. **Interim: the permit pull is
+still being extended back to 2023.** Rows are not committed; see `terms_notes` in `cities.json`.
+
+| Metric | Portal | APR | Do they match? |
+|---|---|---|---|
+| Approval wait | Not measurable. 145 of 150 planning records are "Pending", some since 2023, and 3 of 150 have any dated history. | 2.7 months (22 batches) | Cannot be checked. The city does not appear to keep planning records current in the portal. |
+| Permit wait (approval → permit) | Not measurable from the portal alone, for the same reason: no approval dates. | 5.2 months (24 batches) | Not yet. See below. |
+| Building application → permit issued | 2.6 months median, middle half 0.7 to 3.6, for 30 permits that went through review. 43 more are still in review, 5.6 months so far. | Not in the APR | Nothing to compare: the APR has no building application date. |
+
+What we can say so far:
+
+- **The time windows barely overlap.** The APR sample ends at permits issued in December 2025; the
+  newest 150 portal permits were opened from October 2025 on. No portal permit in this pull was issued
+  in 2025. A real comparison needs the 2023 to 2025 permits.
+- **Joining the two by parcel works.** 8 portal permits match an APR Table A2 row by parcel hash and
+  42 match a Table A application. Every match is an ADU or a parcel with one, so "Residential New
+  Building" includes ADUs.
+- **Five matched permits have an APR approval date and a portal issue date:** 5.4, 6.6, 6.6, 16.6
+  and 16.9 months from approval to issue. All five are ADUs, which the 5.2-month APR figure excludes.
+  Too few and the wrong population to call a match or a mismatch.
+- **One date disagrees, and it matters if it repeats.** For the single permit with an issue date in
+  both sources, the APR's building permit date (December 12, 2025) is the day the portal says the
+  permit was *applied for*; the portal's issue date is March 31, 2026. One record proves nothing, but
+  if the city reports application dates as issue dates, its APR permit wait is too short. Check this
+  on the 2023 to 2025 pull.
+- **Batches distort a simple median.** 36 permits were opened and issued the same day in October
+  2026, at 34 different parcels, with no review rounds. 40 more were all opened in January 2026 and
+  are now "Expired". Both look like batches (cause unknown). With them in, the median wait is 0 days.
 
 ### What this adds up to
 
@@ -178,8 +261,9 @@ not been checked.
    city has both, show both and the difference.
 4. **A portal number is ranked only when** its type lists have been reviewed by a planner, the city's
    terms of use have been checked by a person, and it has 10 or more records.
-5. **Which Orange County cities have a public portal, and on which system, is unknown.** We have
-   used one: Laguna Beach, on Tyler EnerGov. Listing the rest is the first task in Phase 2.
+5. **Which Orange County cities have a public portal, and on which system, is unknown for 32 of 34.**
+   We have used two: Laguna Beach on Tyler EnerGov and Yorba Linda on Accela Citizen Access. Each
+   system needs its own fetcher. Listing the rest is the first task in Phase 2.
 
 ## Ranking rules
 
@@ -241,7 +325,7 @@ Each phase ends with a check, so we don't build more than the evidence supports.
 | **5. Validate with users** | Show it to a nonprofit and a city. | A real user says they would use it, and we know the error rate. |
 
 **Done so far (November 10, 2026):** the APR pipeline produces both tables; the Laguna Beach portal
-scraper, link and master file work (`progress.md`).
+scraper, link and master file work (`docs/progress.md`).
 
 ## Decisions for the team
 
@@ -249,7 +333,7 @@ scraper, link and master file work (`progress.md`).
 |---|---|---|
 | Which projects count? | Owner-occupied, non-ADU, 1-200 units for the ranking; show ADUs separately | It matches the APR pipeline and the tool's purpose. The portal can't tell tenure, so its numbers need that caveat. |
 | One combined score or two rankings? | Two rankings, side by side | A city can be quick to approve and slow to permit. Laguna Beach is 2.3 months on approval and 12.5 on permits. |
-| What counts as "applied" in a portal? | Undecided; the team will set this | The portal doesn't say whether it is submittal or deemed complete. |
+| What counts as "applied" in a portal? | **Decided November 15, 2026:** submittal, marked `ASSUMPTION` | No city definition found. See [Step 2](#step-2-what-applied-means). Where a portal records a submittal-accepted step (Yorba Linda), use that. |
 | First or last entitlement? | Last | It matches HCD's "completed entitlement". In the Laguna Beach portal data the first gives 9.9 months against 8.4. |
 | How is portal data used? | As a cross-check and gap-filler, labeled, never blended | One city so far, with unreviewed type lists. |
 | Is it a "worst cities" list? | Lead with the waits, and also show the fastest cities | Cities are more likely to engage, and it shows what's achievable. |
@@ -272,7 +356,7 @@ readiness. [4]
 
 ## Sources
 
-Sources 1 to 4 checked November 7, 2026. Source 6 checked November 10, 2026.
+Sources 1 to 4 checked November 7, 2026. Source 6 checked November 10, 2026. Source 7 checked November 15, 2026.
 
 1. [APR dataset, data.ca.gov](https://data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year): frequency, last updated date (November 6, 2026), coverage and self-reporting statement. Rights: "No restrictions on public use". License: "not specified".
 2. [HCD APR Instructions](https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/housing-element-annual-progress-report-instructions.pdf) (PDF dated January 30, 2026): definitions on p. 5, Table A fields 4 and 14, and Table A2 fields 5, 8, 10 and 11. Gov. Code § 65400.
@@ -280,3 +364,4 @@ Sources 1 to 4 checked November 7, 2026. Source 6 checked November 10, 2026.
 4. [APR Table A2 data dictionary](https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/354a375a-821d-4d4e-97ab-4d79c2925fce/download/annualprogressreport_tablea2_datadictionary-2.docx) (last updated October 1, 2026): `CO_ISSUE_DT1` and `NO_OTHER_FORMS_OF_READINESS`.
 5. Orange County APR figures: computed from `data/sample/oc_tablea.csv` and `oc_tablea2.csv` with `pipeline.build(1, 200)`, using the data downloaded on November 7, 2026.
 6. [Laguna Beach Citizen Self Service portal](https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice) (Tyler EnerGov), checked November 10, 2026: public permit and plan search, no login. No `robots.txt` or terms of use found. Figures computed from `data/portal/laguna_beach_master.csv` with `portal_master.py`.
+7. [Yorba Linda Accela Citizen Access portal](https://aca-prod.accela.com/YORBALINDA/Cap/CapHome.aspx?module=Building&TabName=Building), checked November 15, 2026: linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building) as the "Accela Citizen Access online portal". Public record search, no login. No `robots.txt` (404). City website [Terms and Conditions](https://www.yorbalindaca.gov/124/Terms-and-Conditions) read the same day: silent on automated access; prohibit re-using, distributing or mirroring the City's web content without written permission. Figures computed from the local, uncommitted `data/portal/yorba_linda_*.csv`.

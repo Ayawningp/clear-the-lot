@@ -1,0 +1,309 @@
+"""Pull permit and planning records from a city's public Accela Citizen Access portal.
+
+Prototype. Read-only: it runs the same public search and opens the same public record pages a
+visitor would, without logging in. It files nothing and contacts no one.
+
+How an Accela portal differs from Tyler EnerGov (energov.py):
+  * the search results list has ONE date per record (the date the record was opened)
+  * every other date lives in the record's "Processing Status" history, so each record costs
+    two more requests (the record page, then its history)
+  * a city can switch the date filter off per tab; then we page newest-first and stop at --start
+
+Polite by design (ground rules: no scraping at volume):
+  * one request every `delay_seconds` (default 8), only the record types listed in cities.json
+  * every finished record is cached, so a re-run never re-requests it (use --refresh to force)
+  * --max-records caps a run; stops on the first block-like response (403/429)
+
+Privacy: the portal shows owner names, staff names and free-text comments. None is read into a
+row. We keep type, status, dates and the history's step and result names only. Addresses and
+parcel numbers are replaced by the same one-way hashes extract.py uses. Record numbers and
+project names (which can be a person's surname) are never written to disk.
+
+Add a city in data/portal/cities.json with "platform": "accela". Run:
+  python accela.py --city yorba_linda --start 2023-01 --end 2026-10
+  python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --list-types
+"""
+import argparse
+import calendar
+import csv
+import datetime as dt
+import hashlib
+import html
+import http.cookiejar
+import json
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from clean import norm_address, norm_apn
+from energov import FIELDS, load_city, read_csv
+from extract import _hash
+
+ROOT = Path(__file__).parent
+PORTAL = ROOT / "data" / "portal"
+UA = "Mozilla/5.0 (research prototype; low-rate)"
+FORM = "ctl00$PlaceHolderMain$generalSearchForm$"
+STEP_FIELDS = ["record_key", "seq", "step", "result", "date"]
+ROW = re.compile(r'<tr[^>]*class="ACA_TabRow_(?:Odd|Even)[^"]*"[^>]*>(.*?)</tr>', re.S)
+
+
+def _text(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def _iso(mdy: str) -> str:
+    try:
+        return dt.datetime.strptime(mdy.strip(), "%m/%d/%Y").date().isoformat()
+    except ValueError:
+        return ""
+
+
+def form_fields(page: str) -> dict:
+    """Every field a browser would post back from an ASP.NET page (hidden state included)."""
+    out = {}
+    for tag in re.findall(r"<input[^>]*>", page):
+        name = re.search(r'name="([^"]*)"', tag)
+        kind = re.search(r'type="([^"]*)"', tag)
+        kind = kind.group(1) if kind else "text"
+        if not name or kind in ("submit", "button", "image"):
+            continue
+        if kind in ("checkbox", "radio") and "checked" not in tag:
+            continue
+        value = re.search(r'value="([^"]*)"', tag)
+        out[html.unescape(name.group(1))] = html.unescape(value.group(1)) if value else ""
+    for name, body in re.findall(r'<select[^>]*name="([^"]*)"[^>]*>(.*?)</select>', page, re.S):
+        sel = re.search(r'<option[^>]*selected[^>]*value="([^"]*)"', body)
+        out[html.unescape(name)] = html.unescape(sel.group(1)) if sel else ""
+    return out
+
+
+def parse_list(page: str) -> list[dict]:
+    """Rows of a search results page. `detail` is used for the next request and never saved."""
+    rows = []
+    for tr in ROW.findall(page):
+        def span(suffix):
+            m = re.search(r'id="[^"]*_%s"[^>]*>(.*?)</span>' % suffix, tr, re.S)
+            return _text(m.group(1)) if m else ""
+        link = re.search(r'href="([^"]*CapDetail\.aspx[^"]*)"', tr)
+        rec = re.search(r'ID="RecordId" value="([^"]*)"', tr)
+        if not link or not rec:
+            continue  # a record with no public detail page: nothing to date it with
+        rows.append({"id": rec.group(1), "detail": html.unescape(link.group(1)),
+                     "opened": _iso(span("lblUpdatedTime")), "type": span("lblType"),
+                     "status": span("lblStatus"), "address": span("lblAddress")})
+    return rows
+
+
+# A step heading is its own table cell; each entry under it reads "Marked as <result> on <date>".
+STEP_OR_ENTRY = re.compile(
+    r"<td class='ACA_ALeft' width='770px'\s*>(?P<step>[^<]*)</td>"
+    r"|Marked as\s*<span[^>]*>(?P<result>[^<]*)</span>\s*on\s*<span[^>]*>(?P<date>[^<]*)</span>")
+
+
+def parse_steps(fragment: str) -> list[dict]:
+    """The Processing Status history as (step, result, date). Staff names and free-text
+    comments sit in the same HTML and can hold names and phone numbers, so we match the two
+    structures we want and never read anything else."""
+    steps, step = [], ""
+    for m in STEP_OR_ENTRY.finditer(fragment):
+        if m.group("step") is not None:
+            step = _text(m.group("step"))
+        elif step:
+            steps.append({"step": step, "result": _text(m.group("result")),
+                          "date": _iso(m.group("date"))})
+    return [s for s in steps if s["date"]]  # "TBD" rows are steps that have not happened
+
+
+class Accela:
+    def __init__(self, city: dict):
+        self.base = city["base_url"].rstrip("/")  # e.g. https://aca-prod.accela.com/YORBALINDA
+        self.origin = "/".join(self.base.split("/")[:3])
+        self.agency = self.base.rsplit("/", 1)[1]
+        self.delay = city.get("delay_seconds", 8)
+        self.requests = 0
+        self.opener = urllib.request.build_opener(
+            urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+    def _call(self, url: str, data: bytes | None = None, headers: dict | None = None) -> str:
+        # The portal rejects a form post with no Origin and Referer ("potential cross-site
+        # request forgery"), so we send what a browser sends.
+        h = {"User-Agent": UA, "Origin": self.origin, "Referer": url, **(headers or {})}
+        req = urllib.request.Request(url, data=data, headers=h)
+        for attempt in (1, 2, 3):
+            try:
+                with self.opener.open(req, timeout=90) as resp:
+                    out = resp.read().decode("utf-8", "replace")
+                break
+            except urllib.error.HTTPError as e:
+                if e.code in (403, 429):
+                    sys.exit(f"HTTP {e.code}: the portal may be blocking us. Stopping; do not retry soon.")
+                if attempt == 3:
+                    sys.exit(f"HTTP {e.code} three times on {url.split('?')[0]}. Stopping.")
+                time.sleep(30)
+            except OSError as e:
+                if attempt == 3:
+                    sys.exit(f"Network error three times: {e}. Stopping.")
+                print(f"  connection problem ({e}); waiting {90 * attempt}s", flush=True)
+                time.sleep(90 * attempt)
+        self.requests += 1
+        time.sleep(self.delay)
+        return out
+
+    def search(self, module: str, record_type: str, start: dt.date, end: dt.date):
+        """Yield result rows for one record type, newest first, a page (10 rows) at a time."""
+        url = f"{self.base}/Cap/CapHome.aspx?module={module}&TabName={module}"
+        page = self._call(url)
+        if f'value="{html.escape(record_type)}"' not in page:
+            sys.exit(f"Record type '{record_type}' is not offered on the {module} tab.")
+        fields = form_fields(page)
+        fields[FORM + "ddlGSPermitType"] = record_type
+        if FORM + "txtGSStartDate" in fields:  # some tabs have no date filter
+            fields[FORM + "txtGSStartDate"] = start.strftime("%m/%d/%Y")
+            fields[FORM + "txtGSEndDate"] = end.strftime("%m/%d/%Y")
+        target, n = "ctl00$PlaceHolderMain$btnNewSearch", 1
+        while True:
+            fields.update({"__EVENTTARGET": target, "__EVENTARGUMENT": ""})
+            page = self._call(url, urllib.parse.urlencode(fields).encode())
+            if "Potential cross-site request forgery" in page:
+                sys.exit(f"The portal refused the {module} search. Stopping.")
+            rows = parse_list(page)
+            print(f"  {module} / {record_type.split('/', 1)[1]} page {n}: {len(rows)} rows", flush=True)
+            yield rows
+            nxt = re.search(r"__doPostBack\(&#39;([^&]*)&#39;,&#39;&#39;\)\"[^>]*>Next", page)
+            if not rows or not nxt:
+                return
+            fields, target, n = form_fields(page), html.unescape(nxt.group(1)), n + 1
+
+    def record(self, module: str, detail: str) -> tuple[str, list[dict]]:
+        """One record: its parcel number and its dated history. Two requests."""
+        url = self.origin + detail
+        page = self._call(url)
+        parcel = re.search(r"Parcel Number:\s*([0-9][0-9\- ]*)", page)
+        body = json.dumps({"agencyCode": self.agency, "moduleName": module}).encode()
+        raw = self._call(url.split("?")[0] + "/GetProcessingData", body,
+                         {"Content-Type": "application/json; charset=utf-8", "Referer": url})
+        return (parcel.group(1) if parcel else ""), parse_steps(json.loads(raw).get("d") or "")
+
+
+def first_date(steps: list[dict], wanted: list[list[str]], last: bool = False) -> str:
+    """Date of the first (or last) history entry matching any [step, result] pair.
+    An empty step matches any step."""
+    hits = [s["date"] for s in steps
+            if any((not w[0] or w[0] == s["step"]) and w[1] == s["result"] for w in wanted)]
+    return (max(hits) if last else min(hits)) if hits else ""
+
+
+def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
+        kinds=("plans", "permits")) -> None:
+    city = load_city(city_key)
+    if city.get("platform") != "accela":
+        sys.exit(f"{city_key} is not an Accela portal.")
+    cache = PORTAL / "cache" / city_key
+    cache.mkdir(parents=True, exist_ok=True)
+    rec_f, step_f = cache / "records.csv", cache / "steps.csv"
+    records = {r["record_key"]: r for r in read_csv(rec_f)} if rec_f.exists() and not refresh else {}
+    steps = read_csv(step_f) if step_f.exists() and not refresh else []
+    y, m = map(int, start.split("-"))
+    ey, em = map(int, end.split("-"))
+    d_from, d_to = dt.date(y, m, 1), dt.date(ey, em, calendar.monthrange(ey, em)[1])
+    client, fetched = Accela(city), 0
+    # The list shows "<street> <CITY> CA <zip>"; keep the street so it can match APR addresses.
+    tail = re.compile(r"\s+%s\s+CA\b.*$" % re.escape(city["name"]), re.I)
+
+    for kind in kinds:
+        for module, record_type in city.get(f"{kind}_record_types", []):
+            for rows in client.search(module, record_type, d_from, d_to):
+                for r in rows:
+                    key = hashlib.sha256(r["id"].encode()).hexdigest()[:16]
+                    if key in records or not (d_from.isoformat() <= r["opened"] <= d_to.isoformat()):
+                        continue
+                    if fetched >= max_records:
+                        break
+                    parcel, hist = client.record(module, r["detail"])
+                    fetched += 1
+                    records[key] = {
+                        "record_key": key, "module": kind, "apply_month": r["opened"][:7],
+                        "case_type": r["type"], "work_class": "", "status": r["status"],
+                        "applied": r["opened"],
+                        "apn_key": _hash(norm_apn(parcel), digits_only=True),
+                        "addr_key": _hash(norm_address(tail.sub("", r["address"])), digits_only=False)}
+                    steps += [{"record_key": key, "seq": i, **s} for i, s in enumerate(hist)]
+                    write_csv(rec_f, list(records.values()), FIELDS)  # save after every record
+                    write_csv(step_f, steps, STEP_FIELDS)
+                # Newest first: once a whole page is older than --start, the rest is too.
+                # ASSUMPTION: the default sort is by opened date, newest first (seen on
+                # Yorba Linda's Building and Planning tabs, 2026-11-15).
+                if fetched >= max_records or (rows and all(r["opened"] < d_from.isoformat() for r in rows)):
+                    break
+    build(city_key, city)
+    print(f"{client.requests} requests sent to {city['name']}'s portal; {fetched} new records.")
+    if fetched >= max_records:
+        print(f"Stopped at --max-records {max_records}. Run again to continue from the cache.")
+
+
+def build(city_key: str, city: dict) -> None:
+    """Turn the cached history into the same columns energov.py writes."""
+    cache = PORTAL / "cache" / city_key
+    records, by_rec = read_csv(cache / "records.csv"), {}
+    for s in read_csv(cache / "steps.csv"):
+        by_rec.setdefault(s["record_key"], []).append(s)
+    for r in records:
+        hist = by_rec.get(r["record_key"], [])
+        if r["module"] == "permits":
+            r["issued"] = first_date(hist, city.get("permit_issued_steps", []))
+            r["finaled"] = first_date(hist, city.get("permit_finaled_steps", []))
+        else:
+            r["completed"] = first_date(hist, city.get("plan_approved_steps", []), last=True)
+    records.sort(key=lambda r: (r["applied"], r["record_key"]))
+    for kind in ("plans", "permits"):
+        rows = [r for r in records if r["module"] == kind]
+        write_csv(PORTAL / f"{city_key}_{kind}.csv", rows, FIELDS)
+        print(f"{kind}: {len(rows)} rows -> data/portal/{city_key}_{kind}.csv", flush=True)
+    keep = {r["record_key"] for r in records}
+    write_csv(PORTAL / f"{city_key}_steps.csv",
+              [s for rk in sorted(keep) for s in by_rec.get(rk, [])], STEP_FIELDS)
+
+
+def list_types(city_key: str) -> None:
+    from collections import Counter
+    cache = PORTAL / "cache" / city_key
+    kind = {r["record_key"]: (r["module"], r["case_type"]) for r in read_csv(cache / "records.csv")}
+    print("\nrecord type (count) / status (count)")
+    for (k, t), n in Counter(kind.values()).most_common():
+        print(f"  {n:5d}  {k}: {t}")
+    print("\nhistory: record type / step / result (records with it)")
+    seen = Counter()
+    for s in read_csv(cache / "steps.csv"):
+        seen[(kind[s["record_key"]][1], s["step"], s["result"], s["record_key"])] = 1
+    for (t, step, result), n in sorted(Counter(k[:3] for k in seen).items()):
+        print(f"  {n:5d}  {t}  /  {step}  /  {result}")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("--city", required=True)
+    p.add_argument("--start", required=True, help="first opened month, YYYY-MM")
+    p.add_argument("--end", required=True, help="last opened month, YYYY-MM")
+    p.add_argument("--refresh", action="store_true", help="ignore the cache and re-request")
+    p.add_argument("--max-records", type=int, default=150, help="most new records to open in one run")
+    p.add_argument("--kinds", nargs="+", default=["plans", "permits"], choices=["plans", "permits"])
+    p.add_argument("--build-only", action="store_true", help="rebuild the CSVs from the cache; no requests")
+    p.add_argument("--list-types", action="store_true", help="print the types, steps and results found")
+    a = p.parse_args()
+    if a.build_only:
+        build(a.city, load_city(a.city))
+    else:
+        run(a.city, a.start, a.end, a.refresh, a.max_records, a.kinds)
+    if a.list_types:
+        list_types(a.city)

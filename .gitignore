@@ -28,3 +28,6 @@ data/raw/
 
 # permit-portal month cache (rebuilt by energov.py)
 data/portal/cache/
+
+# portal pulls not yet cleared for publishing (see terms_notes in data/portal/cities.json)
+data/portal/yorba_linda_*.csv

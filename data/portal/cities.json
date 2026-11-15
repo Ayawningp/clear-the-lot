@@ -1,11 +1,16 @@
 {
-  "_readme": "One entry per city permit portal. To add a Tyler EnerGov city: copy an entry, change base_url, pull one month with --list-types, then fill the type lists. Every type list here is an ASSUMPTION made by the team, not a city or HCD definition; have a planner review it.",
+  "_readme": "One entry per city permit portal. platform 'energov' is pulled by energov.py, 'accela' by accela.py. To add a Tyler EnerGov city: copy an entry, change base_url, pull one month with --list-types, then fill the type lists. To add an Accela city: copy the yorba_linda entry, change base_url, list the record types its search form offers, pull, then fill the *_steps lists from --list-types. Every type list here is an ASSUMPTION made by the team, not a city or HCD definition; have a planner review it.",
   "laguna_beach": {
     "name": "Laguna Beach",
     "platform": "energov",
     "base_url": "https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice",
     "source_checked": "2026-11-10",
-    "source_notes": "Public Citizen Self Service search, no login. No robots.txt (404) and no terms of use found on 2026-11-10. The link from the city's own website has NOT yet been confirmed by a person.",
+    "source_notes": "Public Citizen Self Service search, no login. No robots.txt (404) and no terms of use found on the portal on 2026-11-10. Portal link from the city's own website: PARTLY CONFIRMED 2026-11-15. Search-engine copies of the city's Building & Permits page (https://www.lagunabeachcity.net/government/departments/community-development/building-permits) describe a 'Public Permit Portal' with a 'Search Public Records' link, but the city website answers HTTP 403 to automated requests, so we have not read the page itself or seen the link's target address. A person should open it in a browser.",
+    "terms_checked": "2026-11-15",
+    "terms_url": "unknown",
+    "terms_notes": "Reported by a team member on 2026-11-15, source page not yet recorded: we may pull and publish with a source and date provided we (1) credit the municipality as the source of public data, (2) do not overload the server or cause bot-driven traffic spikes, and (3) do not reuse restricted assets such as copyrighted logos, official seals, proprietary GIS mapping software or personal records. NOT independently verified: the city website refused our automated requests (HTTP 403) on 2026-11-15, so we could not read its terms. Add the terms page URL here.",
+    "attribution": "Source: City of Laguna Beach, Public Permit Portal (Tyler EnerGov Citizen Self Service).",
+    "applied_definition": "ASSUMPTION (team, 2026-11-15): 'applied' is the date the application was logged in the portal (submittal), not the date the city deemed it complete. No city definition found. A proposed wording ('application, plans, and initial plan check fees have been electronically logged into the Community Development Department's queue') could NOT be confirmed: both pages offered as its source refused automated requests (HTTP 403) and no search result contains it. Supporting but indirect: search-engine copies of the city's Design Review Process page (https://www.lagunabeachcity.net/government/departments/community-development/planning/design-review-process) say a planner reviews a submitted application for completeness and sends a complete/incomplete status letter within approximately 30 days, i.e. completeness is decided after submittal. Not read on the page itself.",
     "delay_seconds": 8,
     "entitlement_plan_type_prefixes": [
       "Design Review - ",
@@ -54,6 +59,80 @@
       "Withdrawn",
       "Reference Only",
       "Revoked"
+    ]
+  },
+  "yorba_linda": {
+    "name": "Yorba Linda",
+    "platform": "accela",
+    "base_url": "https://aca-prod.accela.com/YORBALINDA",
+    "source_checked": "2026-11-15",
+    "portal_linked_from": "https://www.yorbalindaca.gov/186/Building",
+    "source_notes": "The city's Building page links to this portal as the 'Accela Citizen Access online portal' (read 2026-11-15). Public record search, no login. No robots.txt on aca-prod.accela.com (404) and no terms on the portal page, 2026-11-15.",
+    "terms_checked": "2026-11-15",
+    "terms_url": "https://www.yorbalindaca.gov/124/Terms-and-Conditions",
+    "terms_notes": "NOT CLEARED TO PUBLISH. The city website's Terms and Conditions say nothing about automated access, but prohibit, without the City's prior written permission, 'modifying and/or re-using text, images or other web content from the City's server', 'distributing the City's web content' and 'mirroring' it. Whether that reaches permit records on Accela's server is unknown and is a person's call. Until then the pulled Yorba Linda rows stay out of git (see .gitignore); only aggregate medians are reported.",
+    "delay_seconds": 8,
+    "plans_record_types": [
+      [
+        "Planning",
+        "Planning/Application/Design Review/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Conditional Use/Planning Commission"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Conditional Use/Zoning Administrator"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Variance/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Admin Adjustment/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/2nd Unit Request/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Parcel Map/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Tract Map/NA"
+      ]
+    ],
+    "permits_record_types": [
+      [
+        "Building",
+        "Building/Residential/New/NA"
+      ]
+    ],
+    "plan_approved_steps": [],
+    "permit_issued_steps": [
+      [
+        "Permit Issuance",
+        "Issued"
+      ],
+      [
+        "Permit Issuance",
+        "Permit Issued"
+      ]
+    ],
+    "permit_finaled_steps": [
+      [
+        "Inspections",
+        "Final Inspection Complete"
+      ]
+    ],
+    "assumption_note": "ASSUMPTION (team, 2026-11-15, not reviewed by a planner): the record types above were chosen from the names on the portal's search form. 'Residential New Building' is taken as the housing permit; whether it includes ADUs is unknown. The *_steps lists name the Processing Status entries we read as approval and issuance.",
+    "permit_dead_statuses": [
+      "Void",
+      "Expired"
     ]
   }
 }

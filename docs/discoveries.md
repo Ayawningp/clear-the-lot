@@ -1,0 +1,60 @@
+# Discoveries
+
+Things we learned that change how we work. One entry per finding, newest first, each with the date
+and how we know. If it is not confirmed, say so. Plans go in `docs/plan.md`, what was built and what
+it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-ideas.md`.
+
+> Prototype, not legal or financial advice.
+
+## November 15, 2026
+
+- **Orange County cities do not share one permit system.** Laguna Beach runs Tyler EnerGov.
+  Yorba Linda runs Accela Citizen Access, linked from the city's own
+  [Building page](https://www.yorbalindaca.gov/186/Building) (read November 15, 2026). The EnerGov
+  scraper does not carry over; each system needs its own fetcher (`energov.py`, `accela.py`) that
+  writes the same CSV columns. The other 32 jurisdictions are unknown.
+- **An Accela search list has one date per record.** Every other date sits in the record's
+  "Processing Status" history, which costs two more requests per record. So an Accela pull is sized
+  by records opened, not by months, and we pull only the record types we need.
+- **That history is richer than anything EnerGov gave us.** It names each step with a result and a
+  date: submittal accepted, each review marked "Revision Required" or "Approved", revisions
+  submitted, permit issued. Seen on one Yorba Linda permit; how consistently staff fill it in is
+  unknown. If it holds up, it could split a wait into time with the city and time with the
+  applicant, which neither the APR nor Laguna Beach's portal can do.
+- **A portal can be public and still not be kept current.** 145 of 150 Yorba Linda planning records
+  are "Pending", some since 2023, and only 3 have any dated history. Its building permits are well
+  kept (147 of 150 have a history). Check each record family before counting on it.
+- **The APR's "permit issued" date may not be the issue date.** For the one Yorba Linda permit dated
+  in both sources, the APR date equals the portal's applied date, 3.6 months before the portal's issue
+  date. One record only; to be checked on older permits.
+- **Batches hide in permit lists.** 36 Yorba Linda permits at 34 parcels were opened and issued on
+  the same day, and 40 opened in one month all expired. A plain median over them is meaningless.
+- **Free-text fields leak personal information in unexpected places.** Staff comments run over
+  several lines and can name people. Parse by page structure and take only named fields; never split
+  a page into text and filter afterwards.
+- **A city can switch the date filter off per tab.** Yorba Linda's Planning tab filters by date;
+  its Building tab does not. `accela.py` pages newest-first and stops at the start date.
+- **Accela rejects a search with no `Origin` and `Referer` headers** ("potential cross-site request
+  forgery"). A browser sends both. This is a form check, not a block.
+- **Portal pages carry personal information we must not keep.** Yorba Linda's project name column
+  can be a surname, record pages show the owner, and the history shows staff names and free-text
+  comments. `accela.py` never reads these into a row, and a test checks it.
+- **City websites and permit portals have different rules.** `www.lagunabeachcity.net` answered
+  HTTP 403 to automated requests on November 10 and 15, 2026. Yorba Linda's
+  [Terms and Conditions](https://www.yorbalindaca.gov/124/Terms-and-Conditions) do not mention
+  automated access but prohibit re-using, distributing or mirroring the City's web content without
+  written permission. Whether that covers permit records on Accela's servers is unknown, so Yorba
+  Linda rows are not committed.
+- **The meaning of "applied" has no published city definition we could find** for Laguna Beach. A
+  proposed sentence could not be traced to either page given as its source. See Step 2 in
+  `docs/plan.md`.
+
+## November 10, 2026
+
+From the Laguna Beach pull; details and numbers are in `docs/progress.md`.
+
+- **Go slower than the advice suggests.** At one request every 4 seconds the portal reset the
+  connection after about 50 requests. At 8 seconds it did not.
+- **EnerGov searches need an exact request shape:** type and status filters sent as `"none"`.
+- **Cache every finished unit of work.** The first long pull failed partway and resumed from cache.
+- **Each city names its own record types,** so each needs its own reviewed type lists.

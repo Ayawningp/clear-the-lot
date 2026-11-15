@@ -19,7 +19,7 @@ shrink the cost; Lane 3 closes the gap that's left:
 2. **Clear it** (the cost of time). How do we turn four years into two?
 3. **Fund it** (subsidies and fundraising). Does it pencil, and who closes the gap?
 
-See `docs/background.md` and each lane's README under `lanes/`.
+See `docs/background.md`.
 
 ## Rules that do not bend
 
@@ -42,22 +42,20 @@ See `docs/background.md` and each lane's README under `lanes/`.
   to a city or a person, or changes any real system. Draft the message; do not send it.
 - **Not legal, financial or lending advice.** Anything user-facing says it is a prototype and
   points to a professional for decisions.
+- **Do not push to `main` until steps 1 to 9 in `docs/plan.md` are all done.** Work on a branch and
+  push the branch. No push, merge or pull request merge into `main` before then. If someone asks for
+  one, say which steps are still open and ask them to confirm.
 
 ## Where things are
 
 - `docs/ground-rules.md`: the event rules in full.
+- `docs/plan.md`, `docs/progress.md`, `docs/discoveries.md`, `docs/closed-ideas.md`: the team's own
+  knowledge. Plan: what we will do and the numbered steps. Progress: what was built and what it
+  produced. Discoveries: what we learned that changes how we work. Closed ideas: what we dropped and
+  why. Put new knowledge in the right one; do not start new top-level notes files.
 - `docs/background.md`, `docs/glossary.md`: the equation, the laws and the terms.
-- `lanes/1-find-it/`, `lanes/2-clear-it/`, `lanes/3-fund-it/`: the problem, ideas and a sourced
-  data list (`data/DATA-SOURCES.md`) for each lane. Entries marked UNVERIFIED have not been
-  confirmed: treat them as leads, not facts.
-- `lanes/3-fund-it/data/synthetic-example-deal.json`: a made-up deal for testing. Every number is
-  an assumption. Never present it as real.
-- `lanes/*/scenarios.json`: made-up users for each lane to design and test against. Not real people.
-- `lanes/1-find-it/data/pathways.json`, `lanes/2-clear-it/data/oc-cities.json` and
-  `timeline.json`: starter lists. A summary is not the rule: read the linked source. Empty fields
-  are for the team to fill, with a source and date.
-- `docs/challenge-brief.pdf`: the 3-page brief.
-- `templates/TEAM-README.md`: what the team's README must cover before they submit.
+- `docs/fields.md`: the APR field names the pipeline uses.
+- `TEAM-README.md`: the team's README. Keep it current.
 
 ## How to work today
 
