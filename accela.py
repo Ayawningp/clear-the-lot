@@ -23,6 +23,7 @@ project names (which can be a person's surname) are never written to disk.
 Add a city in data/portal/cities.json with "platform": "accela". Run:
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --list-types
+  python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --parcels-from data/raw/yorba_linda_tablea2.csv
 """
 import argparse
 import calendar
@@ -154,14 +155,18 @@ class Accela:
         time.sleep(self.delay)
         return out
 
-    def search(self, module: str, record_type: str, start: dt.date, end: dt.date):
-        """Yield result rows for one record type, newest first, a page (10 rows) at a time."""
+    def search(self, module: str, record_type: str, start: dt.date, end: dt.date, parcel: str = ""):
+        """Yield result rows for one record type, a page (10 rows) at a time. With `parcel`,
+        only records on that parcel number (the date range then matters only on tabs that
+        have a date filter)."""
         url = f"{self.base}/Cap/CapHome.aspx?module={module}&TabName={module}"
         page = self._call(url)
         if f'value="{html.escape(record_type)}"' not in page:
             sys.exit(f"Record type '{record_type}' is not offered on the {module} tab.")
         fields = form_fields(page)
         fields[FORM + "ddlGSPermitType"] = record_type
+        if parcel:
+            fields[FORM + "txtGSParcelNo"] = parcel
         if FORM + "txtGSStartDate" in fields:  # some tabs have no date filter
             fields[FORM + "txtGSStartDate"] = start.strftime("%m/%d/%Y")
             fields[FORM + "txtGSEndDate"] = end.strftime("%m/%d/%Y")
@@ -172,7 +177,8 @@ class Accela:
             if "Potential cross-site request forgery" in page:
                 sys.exit(f"The portal refused the {module} search. Stopping.")
             rows = parse_list(page)
-            print(f"  {module} / {record_type.split('/', 1)[1]} page {n}: {len(rows)} rows", flush=True)
+            if not parcel:  # parcel numbers are never printed or saved
+                print(f"  {module} / {record_type.split('/', 1)[1]} page {n}: {len(rows)} rows", flush=True)
             yield rows
             nxt = re.search(r"__doPostBack\(&#39;([^&]*)&#39;,&#39;&#39;\)\"[^>]*>Next", page)
             if not rows or not nxt:
@@ -205,22 +211,40 @@ def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
         w.writerows(rows)
 
 
-def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
-        kinds=("plans", "permits")) -> None:
-    city = load_city(city_key)
-    if city.get("platform") != "accela":
-        sys.exit(f"{city_key} is not an Accela portal.")
+def _open_cache(city_key: str, refresh: bool):
     cache = PORTAL / "cache" / city_key
     cache.mkdir(parents=True, exist_ok=True)
     rec_f, step_f = cache / "records.csv", cache / "steps.csv"
     records = {r["record_key"]: r for r in read_csv(rec_f)} if rec_f.exists() and not refresh else {}
     steps = read_csv(step_f) if step_f.exists() and not refresh else []
+    return cache, records, steps
+
+
+def _save_record(client, city, cache, records, steps, kind, module, r, key) -> None:
+    """Open one record, keep type, status, dates and hashed keys, and save straight away."""
+    # The list shows "<street> <CITY> CA <zip>"; keep the street so it can match APR addresses.
+    tail = re.compile(r"\s+%s\s+CA\b.*$" % re.escape(city["name"]), re.I)
+    parcel, hist = client.record(module, r["detail"])
+    records[key] = {
+        "record_key": key, "module": kind, "apply_month": r["opened"][:7],
+        "case_type": r["type"], "work_class": "", "status": r["status"], "applied": r["opened"],
+        "apn_key": _hash(norm_apn(parcel), digits_only=True),
+        "addr_key": _hash(norm_address(tail.sub("", r["address"])), digits_only=False)}
+    steps += [{"record_key": key, "seq": i, **s} for i, s in enumerate(hist)]
+    write_csv(cache / "records.csv", list(records.values()), FIELDS)
+    write_csv(cache / "steps.csv", steps, STEP_FIELDS)
+
+
+def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
+        kinds=("plans", "permits")) -> None:
+    city = load_city(city_key)
+    if city.get("platform") != "accela":
+        sys.exit(f"{city_key} is not an Accela portal.")
+    cache, records, steps = _open_cache(city_key, refresh)
     y, m = map(int, start.split("-"))
     ey, em = map(int, end.split("-"))
     d_from, d_to = dt.date(y, m, 1), dt.date(ey, em, calendar.monthrange(ey, em)[1])
     client, fetched = Accela(city), 0
-    # The list shows "<street> <CITY> CA <zip>"; keep the street so it can match APR addresses.
-    tail = re.compile(r"\s+%s\s+CA\b.*$" % re.escape(city["name"]), re.I)
 
     for kind in kinds:
         for module, record_type in city.get(f"{kind}_record_types", []):
@@ -231,29 +255,55 @@ def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
                         continue
                     if fetched >= max_records:
                         break
-                    parcel, hist = client.record(module, r["detail"])
+                    _save_record(client, city, cache, records, steps, kind, module, r, key)
                     fetched += 1
-                    records[key] = {
-                        "record_key": key, "module": kind, "apply_month": r["opened"][:7],
-                        "case_type": r["type"], "work_class": "", "status": r["status"],
-                        "applied": r["opened"],
-                        "apn_key": _hash(norm_apn(parcel), digits_only=True),
-                        "addr_key": _hash(norm_address(tail.sub("", r["address"])), digits_only=False)}
-                    steps += [{"record_key": key, "seq": i, **s} for i, s in enumerate(hist)]
-                    write_csv(rec_f, list(records.values()), FIELDS)  # save after every record
-                    write_csv(step_f, steps, STEP_FIELDS)
                 # Stop once a whole page is older than --start.
                 # KNOWN LIMIT (Yorba Linda Building tab, 2026-11-15): the list is NOT one
                 # newest-first run. The first 100 results ran from October 2026 back to October
                 # 2025; the next results started at October 2026 again. The real order is
                 # unknown, so this stop can fire early and a run cannot promise full coverage
-                # of a date range on a tab that has no date filter.
+                # of a date range on a tab that has no date filter. Use --parcels-from instead.
                 if fetched >= max_records or (rows and all(r["opened"] < d_from.isoformat() for r in rows)):
                     break
     build(city_key, city)
     print(f"{client.requests} requests sent to {city['name']}'s portal; {fetched} new records.")
     if fetched >= max_records:
         print(f"Stopped at --max-records {max_records}. Run again to continue from the cache.")
+
+
+def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int) -> None:
+    """Look up permits parcel by parcel, for the parcels a public APR Table A2 extract lists
+    with a building permit date. This is the way in when a tab has no date filter.
+
+    `source` is a CSV with APN, YEAR and BP_ISSUE_DT1 columns (the public APR download, kept
+    in the ignored data/raw/ folder). Parcel numbers are used as search terms only: the done
+    list and every saved row hold the one-way hash."""
+    city = load_city(city_key)
+    cache, records, steps = _open_cache(city_key, refresh=False)
+    done_f = cache / "parcels_done.txt"
+    done = set(done_f.read_text().split()) if done_f.exists() else set()
+    parcels = {}
+    for row in read_csv(source):
+        if row.get("BP_ISSUE_DT1") and int(row["YEAR"]) >= min_year and norm_apn(row["APN"]):
+            parcels.setdefault(_hash(norm_apn(row["APN"]), digits_only=True), row["APN"].strip())
+    todo = [(h, apn) for h, apn in sorted(parcels.items()) if h not in done][:max_parcels]
+    print(f"{len(parcels)} parcels with a permit date since {min_year}; {len(todo)} to look up now.")
+    client, fetched, far = Accela(city), 0, dt.date(1970, 1, 1)
+    for n, (h, apn) in enumerate(todo, 1):
+        found = 0
+        for module, record_type in city.get("permits_record_types", []):
+            for rows in client.search(module, record_type, far, dt.date.today(), parcel=apn):
+                for r in rows:
+                    found += 1
+                    key = hashlib.sha256(r["id"].encode()).hexdigest()[:16]
+                    if key not in records:
+                        _save_record(client, city, cache, records, steps, "permits", module, r, key)
+                        fetched += 1
+        done.add(h)
+        done_f.write_text("\n".join(sorted(done)))
+        print(f"  parcel {n}/{len(todo)}: {found} permits listed", flush=True)
+    build(city_key, city)
+    print(f"{client.requests} requests sent to {city['name']}'s portal; {fetched} new records.")
 
 
 def build(city_key: str, city: dict) -> None:
@@ -302,11 +352,16 @@ if __name__ == "__main__":
     p.add_argument("--refresh", action="store_true", help="ignore the cache and re-request")
     p.add_argument("--max-records", type=int, default=150, help="most new records to open in one run")
     p.add_argument("--kinds", nargs="+", default=["plans", "permits"], choices=["plans", "permits"])
+    p.add_argument("--parcels-from", type=Path, help="look up the parcels in this APR Table A2 CSV instead of paging")
+    p.add_argument("--min-year", type=int, default=2023, help="with --parcels-from: earliest APR reporting year")
+    p.add_argument("--max-parcels", type=int, default=100, help="with --parcels-from: most parcels in one run")
     p.add_argument("--build-only", action="store_true", help="rebuild the CSVs from the cache; no requests")
     p.add_argument("--list-types", action="store_true", help="print the types, steps and results found")
     a = p.parse_args()
     if a.build_only:
         build(a.city, load_city(a.city))
+    elif a.parcels_from:
+        run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels)
     else:
         run(a.city, a.start, a.end, a.refresh, a.max_records, a.kinds)
     if a.list_types:
