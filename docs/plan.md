@@ -7,6 +7,38 @@ a second city, Yorba Linda, test-pulled from a different portal system.
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
 
+## Pick up here
+
+State on November 15, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
+committed, not pushed. Tests pass (28).
+
+**Next task, ready to run: step 10, the Yorba Linda address search.** It tests the repo's 5.2-month
+permit wait for Yorba Linda against the city's own records. Details in
+[Step 10](#step-10-yorba-linda-address-search).
+
+**Waiting on a person:**
+
+| Open item | Where it goes |
+|---|---|
+| The URL of the Laguna Beach terms page behind the step 1 answer. | `terms_url` for `laguna_beach` in `data/portal/cities.json` |
+| Open the Laguna Beach Building & Permits page in a browser and confirm its portal link points to source [6]. | `source_notes` in `cities.json` |
+| Are ADUs ranked? (second half of step 2) | [Decisions](#decisions-for-the-team) |
+| May Yorba Linda rows be published? The city website's terms prohibit re-using or distributing its web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
+
+**On this machine only, not in git** (a fresh clone will not have them):
+
+- `data/portal/yorba_linda_permits.csv`, `_plans.csv`, `_steps.csv`: 388 permits, 150 planning
+  records and their dated histories.
+- `data/portal/cache/yorba_linda/`: the per-record cache, so re-runs request nothing twice, and
+  `apr_compare.csv`, the 69 matched permits.
+- `data/raw/yorba_linda_tablea2.csv`: Yorba Linda's public APR Table A2 rows with un-hashed parcel
+  numbers and addresses, from data.ca.gov. Needed for parcel and address lookups.
+
+If they are gone: `python apr_compare.py --city yorba_linda --download` fetches the APR rows again,
+and the parcel lookup (command in `docs/progress.md`) rebuilds the permits in about 560 requests and
+75 minutes. With the files in place, `python apr_compare.py --city yorba_linda` reprints the
+comparison without contacting the portal.
+
 ## Goal
 
 Rank Orange County's 34 jurisdictions on two waits, each with its own ranking:
@@ -33,8 +65,10 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | The link file and the master file give the same counts. |
 | 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Partly done:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
+| 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | We know whether the APR's dates hold for Yorba Linda's owner single-family permits, the group behind the 5.2-month figure. See [Step 10](#step-10-yorba-linda-address-search). |
 
-Steps 4 to 7 don't depend on the people steps and can start now. Step 8 should wait for step 1: if
+Steps 4 to 7 and step 10 don't depend on the people steps and can start now. The rule in `CLAUDE.md`
+against pushing to `main` names steps 1 to 9; step 10 was added later and is not part of it. Step 8 should wait for step 1: if
 the terms don't allow it, we should not pull a second city the same way.
 
 ## Step 1: may we pull and publish Laguna Beach?
@@ -85,6 +119,45 @@ day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.
   Submittal" step with its own result and date, so the start of the wait is stated by the city
   instead of assumed. See [Yorba Linda](#yorba-linda-from-the-city-portal).
 - **ADUs:** no team answer yet. The recommendation in [Decisions](#decisions-for-the-team) stands.
+
+## Step 10: Yorba Linda address search
+
+**Why.** The parcel lookup matched 69 permits, 65 of them ADUs. The APR's owner single-family
+permits, which the repo's 5.2-month permit wait is built on, did not match: 78 permit rows sit on
+8 parcel numbers, so they look like tract homes listed under a parcel from before the lots were
+split. Each row has its own street address.
+
+**Size** (from `data/raw/yorba_linda_tablea2.csv`, reporting years 2023 to 2025):
+
+| | Count |
+|---|---:|
+| APR permit rows | 154 |
+| On a parcel the lookup already matched | 78 |
+| Left to find by address | 76 (73 owner single-family, 3 ADU) |
+| Of those, addresses in "number + street" form | 76 |
+
+**Estimate:** 20 to 30 minutes to build and test, then about 230 requests (45 minutes at one per 8
+seconds). All 110 unmatched addresses, including rows with no permit date yet, would take about an
+hour.
+
+**How.**
+
+1. Add an `--addresses-from` mode to `accela.py` beside `--parcels-from`. The search form already
+   has street number and street name fields; the new code splits an APR address into the two.
+2. Test on 3 or 4 addresses already matched by parcel, where the right answer is known.
+3. **Search with no record type filter** and keep types by name. The filter hid most permits in the
+   parcel lookup, and three passing tests did not catch it.
+4. Run the 76, then compare with `apr_compare.py`. It joins on the parcel hash today, so it needs an
+   address-hash join added for these rows.
+5. Addresses are search terms only. Save hashes, as everywhere else.
+
+**Unknown until tested:** how the portal matches street names (prefixes like "Via", suffixes like
+"Dr"), and whether new tract addresses exist in the portal under the APR's wording. Report the miss
+rate; do not chase every miss.
+
+**What it settles.** Whether the 63-of-69 agreement on permit dates also holds for single-family
+homes, and what the approval-to-permit wait is for them when the end date comes from the city's
+records. It still cannot check the approval date itself.
 
 ## The two metrics
 

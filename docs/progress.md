@@ -184,6 +184,17 @@ The parcel lookup needs the public APR rows with un-hashed parcel numbers, kept 
 python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --parcels-from data/raw/yorba_linda_tablea2.csv --all-rows
 ```
 
+`apr_compare.py` downloads those rows through the data.ca.gov API and prints the comparison:
+
+```
+python apr_compare.py --city yorba_linda --download
+```
+
+Result on November 15, 2026: 69 permits matched (65 ADU, 4 single-family); the APR permit date
+equals the portal issue date for 63. For the 63 with an APR approval date: 7.8 months from approval
+to permit, of which 1.4 months is approval to building application and 5.7 months is application
+to issue (medians, so they need not add up).
+
 What went wrong and was fixed: the first history parser split the page into text cells and let
 multi-line staff comments, some with a name or phone number, into the step column of a local,
 uncommitted file. The parser now matches only the step heading and the "Marked as ... on ..." line,
@@ -210,9 +221,15 @@ Beach.
 
 ## Next steps
 
-- A person confirms the portal link on the city's website and checks its terms.
-- A planner reviews the entitlement and housing type lists.
-- Make `portal_link.py` use the merged sites, and limit how far back an entitlement can be linked.
-- Pull records from before 2023 to see how many "no entitlement found" permits it explains.
-- Compare portal timelines with the APR sample. Both use the same parcel hash, so they can be joined.
-- Try a second EnerGov city to test how much carries over.
+The current list, in order, is the Next steps table in `docs/plan.md`; "Pick up here" at the top
+of that file says what is ready to run. Carried over from the Laguna Beach work and still open:
+
+- A planner reviews the entitlement and housing type lists (plan step 9).
+- Make `portal_link.py` use the merged sites, and limit how far back an entitlement can be linked
+  (plan step 7).
+- Pull Laguna Beach records from before 2023 to see how many "no entitlement found" permits it
+  explains.
+- Join Laguna Beach portal records to the APR sample by parcel hash (plan step 6). The same join
+  worked for Yorba Linda: 69 permits matched.
+- Add a second Tyler EnerGov city (plan step 8). Yorba Linda did not count: it is on Accela.
+- Yorba Linda address search (plan step 10).
