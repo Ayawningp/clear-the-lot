@@ -133,6 +133,9 @@
     "permit_dead_statuses": [
       "Void",
       "Expired"
+    ],
+    "housing_permit_types": [
+      "Residential New Building"
     ]
   }
 }

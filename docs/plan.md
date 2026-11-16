@@ -31,7 +31,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | San Juan Capistrano's 0.4 months is flagged automatically, with thresholds written down and tested. |
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | We know how many projects appear in both sources and how far their dates differ. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | The link file and the master file give the same counts. |
-| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Not done:** Yorba Linda was tested on November 15 but is on Accela, and its portal gives no approval dates. |
+| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Partly done:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
 
 Steps 4 to 7 don't depend on the people steps and can start now. Step 8 should wait for step 1: if
@@ -174,37 +174,43 @@ encouraging, not a confirmation: it is one city, and the samples differ.
 
 ### Yorba Linda, from the city portal
 
-First test of a second city, on a different system (Accela Citizen Access) [7]. Pulled November 15,
-2026 with `accela.py`: 150 planning records opened April 2023 to October 2026, and the 150 newest
-"Residential New Building" permits, opened October 2025 to October 2026. A second run added 62
-more permits (212 in all) but none older than October 2025, because the list is not in date order;
-we stopped it. **The figures below are from the first 150.** Rows are not committed; see `terms_notes` in `cities.json`.
+Second city, on a different system (Accela Citizen Access) [7]. Pulled November 15, 2026 with
+`accela.py`. Rows are not committed; see `terms_notes` in `cities.json`.
+
+**Result: where the two sources can be compared, they agree.** For 69 permits found in both, the
+APR's building permit date is the portal's issue date, to the day, for 63 (91%).
 
 | Metric | Portal | APR | Do they match? |
 |---|---|---|---|
 | Approval wait | Not measurable. 145 of 150 planning records are "Pending", some since 2023, and 3 of 150 have any dated history. | 2.7 months (22 batches) | Cannot be checked. The city does not appear to keep planning records current in the portal. |
-| Permit wait (approval → permit) | Not measurable from the portal alone, for the same reason: no approval dates. | 5.2 months (24 batches) | Not yet. See below. |
-| Building application → permit issued | 2.6 months median, middle half 0.7 to 3.6, for 30 permits that went through review. 43 more are still in review, 5.6 months so far. | Not in the APR | Nothing to compare: the APR has no building application date. |
+| Permit issue date | Dated "Permit Issuance" step on 261 of 263 issued or finaled permits. | `BP_ISSUE_DT1` | **Yes: 63 of 69 identical.** Of the other 6, 3 have the APR date between the portal's applied and issued dates, 2 after issue and 1 before application. |
+| Permit wait (approval → permit) | 7.8 months median, middle half 5.4 to 11.2, for 63 matched permits, using the APR approval date and the portal issue date. | 7.8 months for the same 63 permits. The repo's published figure is 5.2 months (24 batches). | Same permits: yes. Against the published 5.2: not comparable, see below. |
 
-What we can say so far:
+How the comparison was made. We looked up, by parcel number, the 162 parcels in Yorba Linda's public
+APR Table A2 rows for reporting years 2023 to 2025, kept "Residential New Building" permits, and
+matched each APR permit date to the portal permit on the same parcel with the nearest issue date
+(within 400 days). 77 of 82 APR permit dates had a portal permit on the parcel; 69 matched.
 
-- **The time windows barely overlap.** The APR sample ends at permits issued in December 2025; the
-  newest 150 portal permits were opened from October 2025 on. No portal permit in this pull was issued
-  in 2025. A real comparison needs the 2023 to 2025 permits.
-- **Joining the two by parcel works.** 8 portal permits match an APR Table A2 row by parcel hash and
-  42 match a Table A application. Every match is an ADU or a parcel with one, so "Residential New
-  Building" includes ADUs.
-- **Five matched permits have an APR approval date and a portal issue date:** 5.4, 6.6, 6.6, 16.6
-  and 16.9 months from approval to issue. All five are ADUs, which the 5.2-month APR figure excludes.
-  Too few and the wrong population to call a match or a mismatch.
-- **One date disagrees, and it matters if it repeats.** For the single permit with an issue date in
-  both sources, the APR's building permit date (December 12, 2025) is the day the portal says the
-  permit was *applied for*; the portal's issue date is March 31, 2026. One record proves nothing, but
-  if the city reports application dates as issue dates, its APR permit wait is too short. Check this
-  on the 2023 to 2025 pull.
-- **Batches distort a simple median.** 36 permits were opened and issued the same day in October
-  2026, at 34 different parcels, with no review rounds. 40 more were all opened in January 2026 and
-  are now "Expired". Both look like batches (cause unknown). With them in, the median wait is 0 days.
+What to keep in mind:
+
+- **The 69 are almost all ADUs** (65 ADU, renter; 4 single-family, owner). The repo's 5.2 months is
+  for owner-occupied, non-ADU homes, so 7.8 against 5.2 is two different groups of projects, not a
+  disagreement. The 4 matched single-family homes are too few to test the 5.2 figure.
+- **Tract homes did not match by parcel.** The APR's 78 owner single-family permit rows sit on 8
+  parcels. Checking them needs a search by address, which is not built.
+- **The portal adds a date the APR lacks.** For the 63: approval to building application took a
+  median of 1.4 months (middle half 0.0 to 3.5; 15 applied the same day, 3 before approval), and
+  building application to issue took 5.7 months (3.7 to 8.6). Most of the permit wait is after the
+  building application is in.
+- **The approval date is still the APR's alone.** The portal confirms the end of the permit wait,
+  not the start.
+- **Paging the permit list does not work here.** The Building tab has no date filter and its list
+  is not in date order: 212 permits paged, none older than October 2025. That pull also has two
+  batches that distort a simple median: 119 permits dated October 2026 at about 112 parcels, 79
+  opened and issued the same day, and 40 opened in January 2026 that all expired. Cause unknown.
+- **A type filter hid most permits.** A parcel search filtered to "Residential New Building" found
+  permits on about 1 parcel in 6; the same search unfiltered found them on 5 in 6, listed under that
+  same type name. Cause unknown. `accela.py` now lists everything on a parcel and keeps types by name.
 
 ### What this adds up to
 

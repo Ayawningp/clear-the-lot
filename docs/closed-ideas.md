@@ -12,3 +12,5 @@ idea, with the date and the reason. An idea can be reopened: say what changed.
 | One combined score per city. | November 10, 2026 | A city can be quick to approve and slow to permit. Two rankings, side by side. See Decisions in `docs/plan.md`. |
 | Blend APR and portal data into one number. | November 10, 2026 | They cover different projects and define dates differently. Each row is labeled with its source. |
 | Rank build time and occupancy, or go statewide, now. | November 10, 2026 | Out of scope until both Orange County rankings hold up. See "Out of scope for now" in `docs/plan.md`. |
+| Page through Yorba Linda's Building permit list to cover a date range. | November 15, 2026 | The tab has no date filter and the list is not in date order: 212 permits and about 790 requests never got past October 2025. Look up parcels instead. See `docs/discoveries.md`. |
+| Filter an Accela parcel search by record type. | November 15, 2026 | The filter hid most matching permits on Yorba Linda. Search unfiltered and keep types by name. |

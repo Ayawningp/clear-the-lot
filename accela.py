@@ -271,7 +271,8 @@ def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
         print(f"Stopped at --max-records {max_records}. Run again to continue from the cache.")
 
 
-def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int) -> None:
+def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
+                all_rows: bool = False) -> None:
     """Look up permits parcel by parcel, for the parcels a public APR Table A2 extract lists
     with a building permit date. This is the way in when a tab has no date filter.
 
@@ -284,16 +285,23 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int) ->
     done = set(done_f.read_text().split()) if done_f.exists() else set()
     parcels = {}
     for row in read_csv(source):
-        if row.get("BP_ISSUE_DT1") and int(row["YEAR"]) >= min_year and norm_apn(row["APN"]):
+        if (all_rows or row.get("BP_ISSUE_DT1")) and int(row["YEAR"]) >= min_year and norm_apn(row["APN"]):
             parcels.setdefault(_hash(norm_apn(row["APN"]), digits_only=True), row["APN"].strip())
     todo = [(h, apn) for h, apn in sorted(parcels.items()) if h not in done][:max_parcels]
-    print(f"{len(parcels)} parcels with a permit date since {min_year}; {len(todo)} to look up now.")
+    print(f"{len(parcels)} parcels since {min_year}; {len(todo)} to look up now.")
     client, fetched, far = Accela(city), 0, dt.date(1970, 1, 1)
+    wanted = set(city.get("housing_permit_types", []))
     for n, (h, apn) in enumerate(todo, 1):
         found = 0
-        for module, record_type in city.get("permits_record_types", []):
-            for rows in client.search(module, record_type, far, dt.date.today(), parcel=apn):
+        # No type filter here. On Yorba Linda (2026-11-15) a parcel search filtered to
+        # "Residential New Building" missed permits that the unfiltered search lists under
+        # that same type name; the cause is unknown. So list everything on the parcel and
+        # keep the housing types by name.
+        for module in sorted({m for m, _ in city.get("permits_record_types", [])}):
+            for rows in client.search(module, "", far, dt.date.today(), parcel=apn):
                 for r in rows:
+                    if r["type"] not in wanted:
+                        continue
                     found += 1
                     key = hashlib.sha256(r["id"].encode()).hexdigest()[:16]
                     if key not in records:
@@ -354,6 +362,7 @@ if __name__ == "__main__":
     p.add_argument("--kinds", nargs="+", default=["plans", "permits"], choices=["plans", "permits"])
     p.add_argument("--parcels-from", type=Path, help="look up the parcels in this APR Table A2 CSV instead of paging")
     p.add_argument("--min-year", type=int, default=2023, help="with --parcels-from: earliest APR reporting year")
+    p.add_argument("--all-rows", action="store_true", help="with --parcels-from: also parcels with no permit date yet")
     p.add_argument("--max-parcels", type=int, default=100, help="with --parcels-from: most parcels in one run")
     p.add_argument("--build-only", action="store_true", help="rebuild the CSVs from the cache; no requests")
     p.add_argument("--list-types", action="store_true", help="print the types, steps and results found")
@@ -361,7 +370,7 @@ if __name__ == "__main__":
     if a.build_only:
         build(a.city, load_city(a.city))
     elif a.parcels_from:
-        run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels)
+        run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels, a.all_rows)
     else:
         run(a.city, a.start, a.end, a.refresh, a.max_records, a.kinds)
     if a.list_types:

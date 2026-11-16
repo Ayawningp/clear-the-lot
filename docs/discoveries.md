@@ -24,9 +24,20 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 - **A portal can be public and still not be kept current.** 145 of 150 Yorba Linda planning records
   are "Pending", some since 2023, and only 3 have any dated history. Its building permits are well
   kept (147 of 150 have a history). Check each record family before counting on it.
-- **The APR's "permit issued" date may not be the issue date.** For the one Yorba Linda permit dated
-  in both sources, the APR date equals the portal's applied date, 3.6 months before the portal's issue
-  date. One record only; to be checked on older permits.
+- **The APR's permit dates check out against a city's own records.** For 69 Yorba Linda permits
+  found in both, the APR's building permit date equals the portal's issue date to the day for 63.
+  An early single mismatch (APR date = portal applied date) turned out to be 1 of 3 such cases, not
+  a pattern. First time we have checked APR dates against an independent record.
+- **A search filter can silently hide records.** On Yorba Linda's portal, a parcel search filtered
+  to "Residential New Building" missed most permits that the unfiltered search lists under that
+  same type name. A passing test on three parcels did not catch it; the low hit rate did. When a
+  result looks thin, re-check a few cases with the filters off before explaining it.
+- **The way in to an Accela city with no date filter is the parcel, not the list.** Look up the
+  parcels the public APR already names: one search per parcel, two requests per permit, and every
+  hit is comparable to the APR. It cannot find projects the APR leaves out.
+- **Most of the permit wait is after the building application.** For 63 matched Yorba Linda
+  permits (nearly all ADUs): 1.4 months from approval to building application, 5.7 from application
+  to issue. Only a portal can show this split.
 - **Batches hide in permit lists.** 36 Yorba Linda permits at 34 parcels were opened and issued on
   the same day, and 40 opened in one month all expired. A plain median over them is meaningless.
 - **Free-text fields leak personal information in unexpected places.** Staff comments run over

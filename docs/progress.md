@@ -170,6 +170,19 @@ python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --build-only
 |---|---:|---:|---:|
 | Planning records (Design Review, Conditional Use) | 332 | 150 | 0 |
 | "Residential New Building" permits, first run | 317 | 150 | 0 |
+| Same, second paging run (stopped: list not in date order) | about 470 | 62 | 0 |
+| Parcel lookup, filtered by type (missed most permits) | 482 | 78 | 0 |
+| Parcel lookup, unfiltered, 162 APR parcels | 558 | 98 | 0 |
+
+About 2,200 requests in all over roughly six hours, at one every 8 seconds. One name-lookup failure
+on our side; no refusals. 388 permits and 150 planning records are in the local files.
+
+The parcel lookup needs the public APR rows with un-hashed parcel numbers, kept in the ignored
+`data/raw/` folder:
+
+```
+python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --parcels-from data/raw/yorba_linda_tablea2.csv --all-rows
+```
 
 What went wrong and was fixed: the first history parser split the page into text cells and let
 multi-line staff comments, some with a name or phone number, into the step column of a local,
