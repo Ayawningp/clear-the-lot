@@ -32,8 +32,12 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 - **Free-text fields leak personal information in unexpected places.** Staff comments run over
   several lines and can name people. Parse by page structure and take only named fields; never split
   a page into text and filter afterwards.
-- **A city can switch the date filter off per tab.** Yorba Linda's Planning tab filters by date;
-  its Building tab does not. `accela.py` pages newest-first and stops at the start date.
+- **A city can switch the date filter off per tab, and then we cannot pull a date range.** Yorba
+  Linda's Planning tab filters by date; its Building tab does not. The Building list is not one
+  newest-first run: the first 100 results went from October 2026 back to October 2025, and the next
+  results started at October 2026 again. After 212 permits (about 470 requests) the oldest was
+  still October 2025, so we stopped. Reaching 2023 to 2025 needs a different way in, such as
+  looking up specific parcels or record numbers.
 - **Accela rejects a search with no `Origin` and `Referer` headers** ("potential cross-site request
   forgery"). A browser sends both. This is a form check, not a block.
 - **Portal pages carry personal information we must not keep.** Yorba Linda's project name column

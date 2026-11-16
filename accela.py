@@ -7,7 +7,8 @@ How an Accela portal differs from Tyler EnerGov (energov.py):
   * the search results list has ONE date per record (the date the record was opened)
   * every other date lives in the record's "Processing Status" history, so each record costs
     two more requests (the record page, then its history)
-  * a city can switch the date filter off per tab; then we page newest-first and stop at --start
+  * a city can switch the date filter off per tab; then coverage of a date range is NOT
+    guaranteed, because the list's order is unknown (see the note in run())
 
 Polite by design (ground rules: no scraping at volume):
   * one request every `delay_seconds` (default 8), only the record types listed in cities.json
@@ -241,9 +242,12 @@ def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
                     steps += [{"record_key": key, "seq": i, **s} for i, s in enumerate(hist)]
                     write_csv(rec_f, list(records.values()), FIELDS)  # save after every record
                     write_csv(step_f, steps, STEP_FIELDS)
-                # Newest first: once a whole page is older than --start, the rest is too.
-                # ASSUMPTION: the default sort is by opened date, newest first (seen on
-                # Yorba Linda's Building and Planning tabs, 2026-11-15).
+                # Stop once a whole page is older than --start.
+                # KNOWN LIMIT (Yorba Linda Building tab, 2026-11-15): the list is NOT one
+                # newest-first run. The first 100 results ran from October 2026 back to October
+                # 2025; the next results started at October 2026 again. The real order is
+                # unknown, so this stop can fire early and a run cannot promise full coverage
+                # of a date range on a tab that has no date filter.
                 if fetched >= max_records or (rows and all(r["opened"] < d_from.isoformat() for r in rows)):
                     break
     build(city_key, city)

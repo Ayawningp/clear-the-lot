@@ -176,8 +176,9 @@ encouraging, not a confirmation: it is one city, and the samples differ.
 
 First test of a second city, on a different system (Accela Citizen Access) [7]. Pulled November 15,
 2026 with `accela.py`: 150 planning records opened April 2023 to October 2026, and the 150 newest
-"Residential New Building" permits, opened October 2025 to October 2026. **Interim: the permit pull is
-still being extended back to 2023.** Rows are not committed; see `terms_notes` in `cities.json`.
+"Residential New Building" permits, opened October 2025 to October 2026. A second run added 62
+more permits (212 in all) but none older than October 2025, because the list is not in date order;
+we stopped it. **The figures below are from the first 150.** Rows are not committed; see `terms_notes` in `cities.json`.
 
 | Metric | Portal | APR | Do they match? |
 |---|---|---|---|
