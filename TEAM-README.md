@@ -133,13 +133,14 @@ receipt.py        delay cost vs a baseline schedule, gap, multiplier, ASSUMPTION
 memo.py           Claude board memo + number guard + backup fallback
 pipeline.py       end to end: sample → projects → per-city summaries
 app.py            Streamlit: Timelines, Receipt, Compare, Limitations
-energov.py        Tyler EnerGov portal fetcher (Laguna Beach)
+lookup.py         one command for any portal city: parcel lookup from APR rows, or recent months
+energov.py        Tyler EnerGov portal fetcher (Laguna Beach): month and parcel modes
 accela.py         Accela Citizen Access fetcher (Yorba Linda): date, parcel and address modes
 portal_link.py    portal approvals linked to housing permits by site, with a look-back limit
 portal_master.py  one file per city: every housing record grouped by site
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
-tests/            43 offline tests with hand-made fixtures
+tests/            46 offline tests with hand-made fixtures
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 docs/fields.md    exact APR field names and how the data is shaped
 docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outliers

@@ -12,10 +12,16 @@ done the same day.
 ## Pick up here
 
 State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
-committed, not pushed. Tests pass (31).
+committed, not pushed.
 
-**Steps 4 to 7 and 10 are done.** Tests pass (43). Results in the steps table below and in
-`docs/progress.md`. Steps 1, 2, 3, 8 and 9 wait on a person.
+**Current goal (team, November 17, 2026): a strong dataset, and a scraper that is easy to reuse
+across Orange County cities.** Steps 11 to 15 below are the plan for it; the reasons are in
+[What the portal checks changed](#what-the-portal-checks-changed). **Step 12 is built:**
+`python lookup.py --city <key>` runs the parcel lookup on either platform. **Next: run it on
+Laguna Beach's ranked parcels** (about 100 parcels, 200 requests, 30 minutes), then step 13.
+
+**Steps 4 to 7 and 10 are done.** Results in the steps table below and in `docs/progress.md`.
+Steps 1, 2, 3, 8 and 9 wait on a person.
 
 **Yorba Linda's 5.2-month permit wait was checked against the portal (November 17, 2026).** Where
 the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
@@ -76,7 +82,15 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
 | 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
 
-Steps 4 to 7 and step 10 don't depend on the people steps and can start now. The rule in `CLAUDE.md`
+| 11 | **Portal inventory.** For each of the 34 jurisdictions: public permit portal or not, platform (EnerGov, Accela, other, none, unknown), link from the city's own website, terms of use, with a source and date. Replaces step 3. Added November 17, 2026. | A person | `cities.json` has an entry for every jurisdiction. A few minutes per city from its building page. |
+| 12 | **One lookup interface for every platform:** a city and a list of APR parcels in; housing permits with applied and issued dates out, in the same columns. `accela.py` has it (`--parcels-from`); add it to `energov.py`. Added November 17, 2026. | Code | **Built November 17, 2026.** `energov.py --parcels-from` and `lookup.py` (one command for both platforms). Tested on 2 known Laguna Beach parcels: all 4 cached permits found on each, plus older ones; 3 more parcels looked up (8 requests), records back to 2010. Parcel numbers must keep their dashes. Not yet run on all 424 parcels since 2018 (about 850 requests, 2 hours). |
+| 13 | **Verify every portal city's ranked numbers** with `apr_compare.py --pipeline`, and record per city: permits found, same-day agreement, the median on confirmed permits, and APR "still waiting" projects that have a permit. Added November 17, 2026. | Code | A verification table in the dataset, one row per portal city, shown next to the ranking. |
+| 14 | **Record what each portal holds** in `cities.json`: record families kept current, earliest year held, whether it has approval dates. Added November 17, 2026. | Code + a person | Filled for every portal city, from the step 13 checks. |
+| 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`timelines.py`) | Yorba Linda's 2020 rows are flagged automatically, with a test. Expected effect: Yorba Linda 8.3 against Laguna Beach 12.6 months, still the fast city. |
+
+Steps 4 to 7 and step 10 don't depend on the people steps and can start now. Order for steps 11 to 15:
+11 (a person, can start now) alongside 12; then 13 and 14 for each new city; 15 any time. Step 8
+becomes "the next city on a platform we support", once step 11 names one. The rule in `CLAUDE.md`
 against pushing to `main` names steps 1 to 9; step 10 was added later and is not part of it. Step 8 should wait for step 1: if
 the terms don't allow it, we should not pull a second city the same way.
 
@@ -371,12 +385,33 @@ not been checked.
   due April 1, 2027.
 - **The data is self-reported and not verified by HCD** [1].
 
+## What the portal checks changed
+
+Written November 17, 2026, after checking both demo cities' ranked numbers against their portals
+(`docs/progress.md`, `docs/eda-yorba-linda-laguna-beach.md`).
+
+- **The APR needs checking, not just filling in.** The checks found what no statistic caught: a
+  report year that looks filled in (Yorba Linda 2020: approval, permit and occupancy on one day),
+  "still waiting" projects that have permits (16 of 47 in Laguna Beach), and APR permit dates that
+  are the portal's application date (39 of 207 in Laguna Beach). So verification is a core output
+  of the dataset (step 13).
+- **Look up by parcel, not by date.** Paging an Accela list by date could not promise coverage; a
+  parcel lookup driven by the APR's own parcels checked Yorba Linda's ranked number in about 100
+  requests. It is cheaper, more polite and the same for every platform (step 12).
+- **Cover the ranked years.** Both portal pulls started in 2023, but ranked permits go back to
+  2018, so Laguna Beach's long outliers could not be checked. A parcel lookup covers whatever years
+  the APR rows do.
+- **Portals hold different things.** Yorba Linda keeps no current planning records and its 2024
+  tract homes are missing; Laguna Beach keeps both. Record it per city (step 14).
+- **Flag rows, not cities.** A whole city flagged for one bad report year drops good data (step 15).
+
 ## How the two sources work together
 
 1. **The APR is the base.** It covers every jurisdiction with one set of definitions, so the county
    ranking is built on it.
-2. **Portals fill gaps and check the APR, city by city.** A portal has an applied date on every
-   record and shows what is still waiting. It can make an unrankable city rankable, starting with the
+2. **Portals check the APR, city by city, and fill gaps.** Each portal city's ranked numbers are
+   verified against its own permits (step 13). A portal has an applied date on every record and
+   shows what is still waiting, so it can also make an unrankable city rankable, starting with the
    approval wait, where the APR is weakest.
 3. **Never blend sources in one number.** Each ranked row is labeled `APR` or `City portal`. Where a
    city has both, show both and the difference.
@@ -425,6 +460,15 @@ Check APR metadata -> Changed? -> Download -> Validate -> Run pipeline -> Compar
      no change: record "checked, no change" and stop
      validation fails: keep last good version and alert the team
 ```
+
+**Finding new permits (team question, November 17, 2026).** A parcel lookup only finds parcels we
+already know, so it checks; it does not discover. Three jobs, all through `lookup.py`:
+
+| Job | What it finds | How often (to decide) | Platforms |
+|---|---|---|---|
+| Recent months (`--start --end`) | Permits applied recently, before any APR reports them | Monthly | EnerGov. Not Yorba Linda's Accela Building tab, which has no date filter: there, unknown whether the city publishes another permit feed. |
+| Parcels (default) | Each parcel's full history, any year; checks the APR | After each APR release (due April 1), and for new parcels the recent pull turns up | All |
+| Open parcels | Permits issued since the last check, on parcels with something still open (permit not issued, APR "still waiting") | Monthly or quarterly | All. Not built yet. |
 
 Portal pulls run separately and re-request only recent months. For Laguna Beach the pace is one
 request every 8 seconds; at 4 seconds the portal reset the connection after about 50 requests. Stop

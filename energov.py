@@ -1,5 +1,5 @@
 """Pull permit and plan (entitlement) records from a city's public Tyler EnerGov
-Citizen Self Service portal, one month at a time.
+Citizen Self Service portal, one month at a time or parcel by parcel.
 
 Prototype. Read-only: it runs the same search the public search page runs. It files nothing
 and contacts no one.
@@ -13,9 +13,18 @@ Privacy: addresses and parcel numbers are replaced by the same one-way hashes ex
 uses, so rows can be stitched (and joined to the APR sample) without storing either. Permit
 numbers, project names and descriptions are never written to disk.
 
+Two ways in (plan step 12):
+  * by month: every record applied in a month. Finds NEW records; use it for recent months.
+  * by parcel (--parcels-from): every record on the parcels a public APR Table A2 extract lists,
+    any year. Checks the APR and reaches back before a monthly pull. Parcel numbers are sent as
+    the APR writes them, with dashes: on Laguna Beach (2026-11-17) "123-456-78" found every
+    record and digits only found none.
+
 Add a city in data/portal/cities.json. Run:
   python energov.py --city laguna_beach --start 2025-01 --end 2025-06
   python energov.py --city laguna_beach --start 2025-01 --end 2025-01 --list-types
+  python energov.py --city laguna_beach --parcels-from data/raw/laguna_beach_tablea2.csv
+Or through lookup.py, which picks the fetcher from the city's platform.
 """
 import argparse
 import calendar
@@ -102,15 +111,20 @@ class EnerGov:
             sys.exit(f"Portal refused {path}: {out.get('ErrorMessage')}")
         return out["Result"]
 
-    def search(self, module: str, d_from: str, d_to: str, page: int) -> dict:
+    def search(self, module: str, d_from: str | None, d_to: str | None, page: int,
+               parcel: str | None = None) -> dict:
+        """One page of results, by applied date range or, with `parcel`, by parcel number
+        (any date). Parcel numbers are search terms only: never printed or saved."""
         m = MODULES[module]
         paging = dict(PageNumber=page, PageSize=PAGE_SIZE, SortAscending=True, SortBy=m["sort"])
         body = copy.deepcopy(self.criteria)
         body.update(SearchModule=m["id"], FilterModule=m["id"], ExactMatch=True, **paging)
         # Type and status must be "none", not null: the portal's own page sends that, and the
         # server answers HTTP 500 without it.
-        body[m["criteria"]].update({m["type"]: "none", m["status"]: "none",
-                                    "ApplyDateFrom": d_from, "ApplyDateTo": d_to}, **paging)
+        crit = {m["type"]: "none", m["status"]: "none", "ApplyDateFrom": d_from, "ApplyDateTo": d_to}
+        if parcel:
+            crit["ParcelNumber"] = parcel
+        body[m["criteria"]].update(crit, **paging)
         return self._call("/energov/search/search", body)
 
 
@@ -158,6 +172,82 @@ def fetch_month(client: EnerGov, module: str, year: int, month: int) -> list[dic
         page += 1
 
 
+def fetch_parcel(client: EnerGov, module: str, parcel: str) -> list[dict]:
+    """Every record of one module on one parcel, all pages."""
+    rows, seen, page = [], set(), 1
+    while True:
+        res = client.search(module, None, None, page, parcel=parcel)
+        for e in res.get("EntityResults") or []:
+            row = to_row(e, module)
+            if row["record_key"] not in seen:
+                seen.add(row["record_key"])
+                rows.append(row)
+        if page >= (res.get("TotalPages") or 0):
+            return rows
+        page += 1
+
+
+def apr_parcels(source: Path, min_year: int, all_rows: bool) -> dict:
+    """{parcel hash: parcel number as the APR writes it} for APR Table A2 rows from `min_year`
+    on with a building permit date (or every row, with `all_rows`). Shared with accela.py."""
+    out = {}
+    for row in read_csv(source):
+        apn = row["APN"].replace("\xa0", " ").strip()
+        if (all_rows or row.get("BP_ISSUE_DT1")) and int(row["YEAR"]) >= min_year and norm_apn(apn):
+            out.setdefault(_hash(norm_apn(apn), digits_only=True), apn)
+    return out
+
+
+def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
+                all_rows: bool = False, modules=("plans", "permits")) -> None:
+    """Look up every plan and permit on the parcels an APR Table A2 extract lists. Each parcel
+    costs one request per module (more if it has over 100 records); the search results carry
+    every date, so no record needs a second request. Results go to cache/<city>/<module>_parcels.csv
+    and are merged with the monthly pulls."""
+    city = load_city(city_key)
+    if city.get("platform") != "energov":
+        sys.exit(f"{city_key} is not an EnerGov portal.")
+    cache = PORTAL / "cache" / city_key
+    cache.mkdir(parents=True, exist_ok=True)
+    done_f = cache / "parcels_done.txt"
+    done = set(done_f.read_text().split()) if done_f.exists() else set()
+    parcels = apr_parcels(source, min_year, all_rows)
+    todo = [(h, apn) for h, apn in sorted(parcels.items()) if h not in done][:max_parcels]
+    print(f"{len(parcels)} parcels since {min_year}; {len(todo)} to look up now.")
+    found = {m: {r["record_key"]: r for r in read_csv(cache / f"{m}_parcels.csv")}
+             if (cache / f"{m}_parcels.csv").exists() else {} for m in modules}
+    client = EnerGov(city) if todo else None
+    for n, (h, apn) in enumerate(todo, 1):
+        counts = []
+        for m in modules:
+            rows = fetch_parcel(client, m, apn)
+            found[m].update({r["record_key"]: r for r in rows})
+            write_csv(cache / f"{m}_parcels.csv", list(found[m].values()))
+            counts.append(f"{len(rows)} {m}")
+        done.add(h)
+        done_f.write_text("\n".join(sorted(done)))
+        print(f"  parcel {n}/{len(todo)}: {', '.join(counts)}", flush=True)
+    for m in modules:
+        rebuild(city_key, m)
+    print(f"{client.requests if client else 0} requests sent to {city['name']}'s portal.")
+
+
+def rebuild(city_key: str, module: str) -> None:
+    """The combined file from every cached month and parcel lookup, de-duplicated."""
+    cache = PORTAL / "cache" / city_key
+    seen, rows = set(), []
+    for f in sorted(cache.glob(f"{module}_*.csv")):  # months, then <module>_parcels.csv
+        for r in read_csv(f):
+            if r["record_key"] not in seen:
+                seen.add(r["record_key"])
+                rows.append(r)
+    rows.sort(key=lambda r: (r["applied"], r["record_key"]))
+    out = PORTAL / f"{city_key}_{module}.csv"
+    write_csv(out, rows)
+    span = f"{rows[0]['apply_month']} to {rows[-1]['apply_month']}" if rows else "no rows"
+    print(f"{module}: {len(rows)} rows ({span}) -> {out.relative_to(ROOT)}", flush=True)
+
+
 def months(start: str, end: str):
     y, m = map(int, start.split("-"))
     ey, em = map(int, end.split("-"))
@@ -192,17 +282,7 @@ def run(city_key: str, modules: list[str], start: str, end: str, refresh: bool) 
                 continue
             client = client or EnerGov(city)  # only connect if something is missing
             write_csv(f, fetch_month(client, module, y, m))
-        # Rebuild the combined file from every cached month, de-duplicated.
-        seen, rows = set(), []
-        for f in sorted(cache.glob(f"{module}_*.csv")):
-            for r in read_csv(f):
-                if r["record_key"] not in seen:
-                    seen.add(r["record_key"])
-                    rows.append(r)
-        out = PORTAL / f"{city_key}_{module}.csv"
-        write_csv(out, rows)
-        span = f"{rows[0]['apply_month']} to {rows[-1]['apply_month']}" if rows else "no rows"
-        print(f"{module}: {len(rows)} rows ({span}) -> {out.relative_to(ROOT)}", flush=True)
+        rebuild(city_key, module)
     print(f"{client.requests if client else 0} requests sent to {city['name']}'s portal.")
 
 
@@ -225,11 +305,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--city", required=True)
     p.add_argument("--modules", nargs="+", default=["plans", "permits"], choices=list(MODULES))
-    p.add_argument("--start", required=True, help="first applied month, YYYY-MM")
-    p.add_argument("--end", required=True, help="last applied month, YYYY-MM")
+    p.add_argument("--start", help="first applied month, YYYY-MM (monthly pull)")
+    p.add_argument("--end", help="last applied month, YYYY-MM (monthly pull)")
     p.add_argument("--refresh", action="store_true", help="re-request months already cached")
+    p.add_argument("--parcels-from", type=Path, help="look up the parcels in this APR Table A2 CSV instead")
+    p.add_argument("--min-year", type=int, default=2018, help="with --parcels-from: earliest APR reporting year")
+    p.add_argument("--all-rows", action="store_true", help="with --parcels-from: also parcels with no permit date yet")
+    p.add_argument("--max-parcels", type=int, default=100, help="with --parcels-from: most parcels in one run")
     p.add_argument("--list-types", action="store_true", help="print types and statuses found")
     a = p.parse_args()
-    run(a.city, a.modules, a.start, a.end, a.refresh)
+    if a.parcels_from:
+        run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels, a.all_rows, a.modules)
+    elif a.start and a.end:
+        run(a.city, a.modules, a.start, a.end, a.refresh)
+    else:
+        p.error("give --start and --end, or --parcels-from")
     if a.list_types:
         list_types(a.city, a.modules)

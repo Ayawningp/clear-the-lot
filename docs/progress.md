@@ -281,6 +281,22 @@ looks for each permit in the portal. The parcel lookup was first extended to tho
 - **All within the interval.** The ranking's 90% interval for Yorba Linda is 1.7 to 8.2 months;
   6.1 is inside it. 8.5 and 10.6 are on a subset and are not a replacement figure.
 
+### Parcel lookup for EnerGov, and one command for both platforms (plan step 12, November 17, 2026)
+
+- `energov.py --parcels-from <APR Table A2 CSV>`: every plan and permit on each APR parcel, any
+  year. One request per module per parcel; the search results carry every date, so no record needs
+  a second request (Accela needs two per record).
+- **Parcel numbers must keep their dashes.** On 2 known Laguna Beach parcels, "123-456-78" found
+  all 4 cached permits on each, plus 4 older ones; digits only found nothing (6 requests).
+- `lookup.py --city <key>` picks the fetcher from `cities.json` ("platform"). Parcels mode by
+  default; `--start --end` for recent months (EnerGov only); `--download` fetches the APR rows.
+- Trial on 3 Laguna Beach parcels: 8 requests; the combined files now reach back to 2010
+  (permits) and 2012 (plans). The full 424 parcels since 2018 are not run yet.
+- Laguna Beach's public APR rows (916, 2018 to 2025) were fetched from data.ca.gov into
+  `data/raw/laguna_beach_tablea2.csv` (ignored: real parcel numbers).
+- `portal_link.py` and `portal_master.py` were not re-run, so their files still reflect the
+  2023-on pull.
+
 ### Yorba Linda vs Laguna Beach, exploratory analysis (November 17, 2026)
 
 Full write-up: [eda-yorba-linda-laguna-beach.md](eda-yorba-linda-laguna-beach.md). Reproduce with

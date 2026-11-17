@@ -43,7 +43,7 @@ import urllib.request
 from pathlib import Path
 
 from clean import norm_address, norm_apn
-from energov import FIELDS, load_city, read_csv
+from energov import FIELDS, apr_parcels, load_city, read_csv
 from extract import _hash
 
 ROOT = Path(__file__).parent
@@ -334,10 +334,7 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
     cache, records, steps = _open_cache(city_key, refresh=False)
     done_f = cache / "parcels_done.txt"
     done = set(done_f.read_text().split()) if done_f.exists() else set()
-    parcels = {}
-    for row in read_csv(source):
-        if (all_rows or row.get("BP_ISSUE_DT1")) and int(row["YEAR"]) >= min_year and norm_apn(row["APN"]):
-            parcels.setdefault(_hash(norm_apn(row["APN"]), digits_only=True), row["APN"].strip())
+    parcels = apr_parcels(source, min_year, all_rows)
     todo = [(h, apn) for h, apn in sorted(parcels.items()) if h not in done][:max_parcels]
     print(f"{len(parcels)} parcels since {min_year}; {len(todo)} to look up now.")
     client, fetched, far = Accela(city), 0, dt.date(1970, 1, 1)
