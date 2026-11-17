@@ -15,6 +15,9 @@ import pandas as pd
 
 RANK = {"single_row": 0, "apn": 1, "prior_apn": 2, "address": 3}
 STAGES = ["ent", "bp", "co"]
+# ASSUMPTION (team, 2026-11-17): an application with no Table A2 row counts as still waiting for
+# approval only when its latest Table A status is this. A blank status is unknown, not waiting.
+WAITING_STATUSES = {"Pending"}
 
 
 def ownership_rows(df: pd.DataFrame) -> pd.DataFrame:
@@ -119,6 +122,10 @@ def stitch(df: pd.DataFrame) -> pd.DataFrame:
         col = f"{s}_date"
         out[col] = g[col].min()
         out[f"conflict_{s}"] = g[col].nunique() > 1
+        # A yearly report should not hold a date after its own year. Earlier dates are normal:
+        # a permit row carries the project's older approval date forward.
+        df[f"_late_{s}"] = (df[col].dt.year > df["year"]).fillna(False).astype(bool)
+        out[f"late_{s}"] = df.groupby("_root", sort=False)[f"_late_{s}"].any()
     out["conflict"] = out[[f"conflict_{s}" for s in STAGES]].any(axis=1)
 
     # order check: a later stage dated before an earlier one
@@ -139,21 +146,75 @@ def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.Dat
     not attempted for Table A."""
     p = projects.copy()
     a = a_clean[a_clean["apn_norm"] != ""]
+    a = a.assign(_late_app=(a["app_date"].dt.year > a["year"]).fillna(False).astype(bool))
     grp = a.groupby(["city", "apn_norm"])
     apps = pd.DataFrame({
         "app_date": grp["app_date"].min(),
         "conflict_app": grp["app_date"].nunique() > 1,
         "sb35_app": grp["sb35"].any(),
+        "late_app": grp["_late_app"].any(),
     }).reset_index()
     p = p.merge(apps, on=["city", "apn_norm"], how="left")
     p["app_match"] = p["app_date"].notna().map({True: "apn", False: ""})
     p["conflict_app"] = p["conflict_app"].astype("boolean").fillna(False).astype(bool)
     p["sb35_app"] = p["sb35_app"].astype("boolean").fillna(False).astype(bool)
+    p["late_app"] = p["late_app"].astype("boolean").fillna(False).astype(bool)
     p["order_issue_app_ent"] = (p["ent_date"] < p["app_date"]).fillna(False)
     p["conflict"] = p["conflict"] | p["conflict_app"]
     p["order_issue"] = p["order_issue"] | p["order_issue_app_ent"]
     p["streamlined"] = p["sb35"] | p["sb35_app"]
     return p
+
+
+def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id: int) -> pd.DataFrame:
+    """Applications with no approval yet, as projects with an app_date and nothing after it,
+    so the approval wait can count who is still waiting (plan step 4).
+
+    attach_applications only adds dates to projects that already have a Table A2 row, so an
+    application never approved was invisible. Here: owner, non-ADU Table A rows (the same
+    filter as ownership_rows), grouped by city and APN, whose APN appears in NO Table A2 row of
+    that city (any tenure, as APN or prior APN) and whose latest status is in WAITING_STATUSES.
+    Rows with no APN are skipped: they can't be told apart across years.
+
+    Limits: an application approved under a different APN than it was filed under shows as
+    waiting here by mistake. The APR has no cancellation data, so "still waiting" means "no
+    further activity reported"."""
+    cols = list(stitch(a2_clean.iloc[0:0]).columns)
+    a = ownership_rows(a_clean)
+    a = a[(a["apn_norm"] != "") & a["app_date"].notna()]
+    if a.empty or "app_status" not in a:
+        return pd.DataFrame(columns=cols)
+    known = set(zip(a2_clean["city"], a2_clean["apn_norm"])) | set(zip(a2_clean["city"], a2_clean["prior_apn_norm"]))
+    a = a[[(c, k) not in known for c, k in zip(a["city"], a["apn_norm"])]]
+    a = a.sort_values("year")
+    g = a.groupby(["city", "apn_norm"], sort=True)
+    out = pd.DataFrame({
+        "unit_cat": g["UNIT_CAT"].agg(lambda s: s.mode().iat[0]),
+        "tenure": g["TENURE"].agg(lambda s: s.mode().iat[0]),
+        "n_rows": g.size(),
+        "n_years": g["year"].nunique(),
+        "first_year": g["year"].min(),
+        "last_year": g["year"].max(),
+        "sb35": g["sb35"].any(),
+        "units": g["proposed_units"].max(),
+        "app_date": g["app_date"].min(),
+        "app_status": g["app_status"].last(),
+    }).reset_index()
+    late = (a["app_date"].dt.year > a["year"]).groupby([a["city"], a["apn_norm"]]).any()
+    out["late_app"] = late.reindex(pd.MultiIndex.from_frame(out[["city", "apn_norm"]])).to_numpy()
+    out = out[out["app_status"].isin(WAITING_STATUSES)].drop(columns="app_status")
+    for s in STAGES:
+        out[f"{s}_date"] = pd.NaT
+        out[f"conflict_{s}"] = False
+        out[f"late_{s}"] = False
+    for c in ("conflict", "order_issue", "order_issue_ent_bp", "order_issue_bp_co",
+              "order_issue_ent_co", "order_issue_app_ent", "conflict_app", "sb35_app"):
+        out[c] = False
+    out["match_method"] = "application_only"
+    out["app_match"] = "pending"
+    out["streamlined"] = out["sb35"]
+    out.insert(0, "project_id", range(first_id, first_id + len(out)))
+    return out.reset_index(drop=True)
 
 
 def match_rate(projects: pd.DataFrame) -> dict:

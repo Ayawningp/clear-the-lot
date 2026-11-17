@@ -32,9 +32,9 @@ Durations (days; blank when a date is missing or the row is the wrong kind):
   * `days_approval_to_permit`: housing permits only (`is_housing_permit`), from
     `approval_date` -> issued. `approval_date` is the LAST approved entitlement completed at
     the same site on or before the permit was issued (or before today if not yet issued).
-ASSUMPTION: the same team-made rules as portal_link.py, except that this file matches by
-site, not by parcel alone, so its counts differ slightly from the ent_to_permit file. An
-unrelated earlier approval at the same site can be picked up by mistake.
+ASSUMPTION: the same team-made rules as portal_link.py, which uses the same sites and the same
+look-back limit (MAX_LOOKBACK_DAYS), so the two files give the same counts. An unrelated earlier
+approval at the same site can be picked up by mistake.
 
 Run:  python portal_master.py --city laguna_beach
 """
@@ -44,7 +44,7 @@ import datetime as dt
 from collections import Counter, defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
-from portal_link import is_entitlement
+from portal_link import is_entitlement, linkable, site_keys
 
 FIELDS = ["site_key", "site_seq", "site_records", "site_addresses", "site_parcels", "addr_key",
           "apn_key", "module", "case_type", "work_class", "status", "applied", "completed",
@@ -77,33 +77,10 @@ def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
         r["approval_date"] = r["days_approval_to_permit"] = ""
         if r["is_housing_permit"] != "yes":
             continue
-        cutoff = r["issued"] or today.isoformat()
-        before = [d for d in approvals.get(r["site_key"], []) if d <= cutoff]
+        before = linkable(approvals.get(r["site_key"], []), r["issued"] or today.isoformat(), r["applied"])
         if before:
             r["approval_date"] = max(before)
             r["days_approval_to_permit"] = _days(r["approval_date"], r["issued"])
-
-
-def site_keys(rows: list[dict]) -> dict:
-    """Map every address key and parcel key to its site (connected group of keys)."""
-    parent = {}
-
-    def find(k):
-        parent.setdefault(k, k)
-        while parent[k] != k:
-            parent[k] = parent[parent[k]]
-            k = parent[k]
-        return k
-
-    for r in rows:
-        keys = [k for k in (r["addr_key"], r["apn_key"]) if k]
-        for k in keys:
-            find(k)
-        if len(keys) == 2:
-            x, y = find(keys[0]), find(keys[1])
-            if x != y:
-                parent[max(x, y)] = min(x, y)  # smallest key is the root: stable across runs
-    return {k: find(k) for k in parent}
 
 
 def housing_only(rows: list[dict], city: dict) -> list[dict]:

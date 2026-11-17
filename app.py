@@ -22,7 +22,6 @@ HCD_URL = ("https://www.hcd.ca.gov/sites/default/files/docs/planning-and-communi
 DEAL = "claude-impact-lab-uci/lanes/3-fund-it/data/synthetic-example-deal.json"
 EVENT_REPO = "https://github.com/travcjohnson/claude-impact-lab-uci"
 BACKGROUND_URL = EVENT_REPO + "/blob/main/docs/background.md"
-SAME_DAY_WARN = 0.5
 
 # Plain-language stage names used on screen (the data's own labels stay in STAGE_LABELS).
 FRIENDLY = {
@@ -189,8 +188,8 @@ def stage_months(city):
             continue
         if row["n"] < 10:
             notes[row["stage"]] = "not enough data"
-        elif row["same_day_share"] >= SAME_DAY_WARN:
-            notes[row["stage"]] = "mostly same-day dates, not used"
+        elif row["flagged"]:
+            notes[row["stage"]] = f"reporting flag ({row['flags']}), not used"
         else:
             out[row["stage"]] = float(row["median"])
     return out, notes
@@ -259,8 +258,8 @@ with tab_t:
             med = f"{row['median']:.1f}" if ok else "unknown"
             rng = f"{row['ci_low']:.1f} to {row['ci_high']:.1f}" if ok else "—"
             note = ""
-            if ok and row["same_day_share"] >= SAME_DAY_WARN:
-                note = f' <span class="muted">⚠ {row["same_day_share"]:.0%} same-day dates</span>'
+            if ok and row["flagged"]:
+                note = f' <span class="muted">⚠ {esc(row["flags"])}</span>'
             body += (f'<tr><td>{FRIENDLY.get(row["stage"], esc(row["stage_label"]))}{note}</td>'
                      f'<td class="r"><strong>{med}</strong></td><td>{rng}</td><td class="r">{int(row["n"])}</td>'
                      f'<td class="r">{int(row["still_waiting"])}</td><td>{badge(row["label"])}</td></tr>')

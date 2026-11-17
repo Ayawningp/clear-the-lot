@@ -8,6 +8,15 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 17, 2026
 
+- **The plan searched the wrong homes for Yorba Linda's 5.2 months.** The 2024 tract homes have no
+  APR approval date, so they are not in the approval-to-permit figure. It is built from 31 permits,
+  25 issued 2018 to 2022. Check which rows feed a number before testing it.
+- **Most APR approval dates are in an earlier year than their report.** 65% of owner rows. A
+  permit row carries the project's approval date forward. So "out-of-year" can only mean a date
+  AFTER the report year.
+- **Laguna Beach may report some building permits by application date.** For 39 of 207 permits
+  matched to the city portal, the APR permit date is the portal's application date. Not confirmed.
+
 - **A city's public portal can be missing a whole tract.** 71 Yorba Linda single-family permits
   issued in mid-2024 (APR) have no new-building record in the city's Accela portal, by parcel or
   by street address; the same addresses show later pool and fence permits. So "check the APR

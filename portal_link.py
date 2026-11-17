@@ -9,10 +9,13 @@ Every rule below is an ASSUMPTION made by the team. None is a city or HCD defini
     permit types count as housing: the lists in data/portal/cities.json.
   * "Entitlement date" = the plan record's `completed` date. What the city means by that
     date is unknown.
-  * A permit is linked to every approved entitlement on the same parcel that completed on
-    or before the permit was issued (or before today, if it has not been issued). Nothing
-    in the search results says which entitlement belongs to which permit, so an unrelated
-    earlier approval on the same parcel can be linked by mistake.
+  * A permit is linked to every approved entitlement at the same SITE that completed on or
+    before the permit was issued (or before today, if it has not been issued), and no more
+    than MAX_LOOKBACK_DAYS before the building permit was applied for. A site is every address and parcel key that any record
+    connects (site_keys(), shared with portal_master.py), so a lot before and after a split, or
+    a house and its ADU address, stay together. Nothing in the search results says which
+    entitlement belongs to which permit, so an unrelated earlier approval at the same site can
+    be linked by mistake; the look-back limit keeps that from reaching back years.
   * Headline wait = LAST such entitlement -> permit issued, following HCD's "completed
     entitlement" (all approvals received). The FIRST entitlement date is kept too.
 
@@ -26,7 +29,16 @@ from collections import defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
 
-OUT_FIELDS = ["permit_key", "permit_type", "parcel_key", "outcome", "n_entitlements",
+# ASSUMPTION (team, 2026-11-17): an entitlement links to a permit only if it completed at most
+# this many days before the building permit was APPLIED for. Anchored on the application, not
+# on today, so a permit still waiting does not lose its approval as time passes. Chosen from
+# the data, not from a city rule: in Laguna Beach's pull (applied 2023-01 to 2026-10), with no
+# limit, approval -> permit application was 90 days at the median, 818 at the 99th percentile
+# and 830 at most, so 3 years cuts nothing today and stops links reaching back further. How
+# long a Laguna Beach entitlement stays valid is unknown; a planner should set this (step 9).
+MAX_LOOKBACK_DAYS = 1096
+
+OUT_FIELDS = ["permit_key", "permit_type", "site_key", "outcome", "n_entitlements",
               "entitlement_types", "ent_first", "ent_last", "permit_applied", "permit_issued",
               "days_last_ent_to_issue", "days_first_ent_to_issue", "days_waiting_so_far"]
 
@@ -40,6 +52,42 @@ def parcel(r: dict) -> str:
     return r["apn_key"] or r["addr_key"]
 
 
+def site_keys(rows: list[dict]) -> dict:
+    """Map every address key and parcel key to its site (connected group of keys)."""
+    parent = {}
+
+    def find(k):
+        parent.setdefault(k, k)
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    for r in rows:
+        keys = [k for k in (r["addr_key"], r["apn_key"]) if k]
+        for k in keys:
+            find(k)
+        if len(keys) == 2:
+            x, y = find(keys[0]), find(keys[1])
+            if x != y:
+                parent[max(x, y)] = min(x, y)  # smallest key is the root: stable across runs
+    return {k: find(k) for k in parent}
+
+
+def site_of(r: dict, root: dict) -> str:
+    k = r["addr_key"] or r["apn_key"]
+    return "S" + root[k] if k else ""
+
+
+def linkable(completed: list[str], cutoff: str, applied: str) -> list[str]:
+    """Approval dates that may link to a permit: on or before `cutoff` (its issued date, or
+    today) and no more than MAX_LOOKBACK_DAYS before `applied` (its application date; the
+    cutoff when that is blank). Sorted, oldest first."""
+    anchor = dt.date.fromisoformat(applied or cutoff)
+    earliest = (anchor - dt.timedelta(days=MAX_LOOKBACK_DAYS)).isoformat()
+    return sorted(d for d in completed if earliest <= d <= cutoff)
+
+
 def is_entitlement(r: dict, city: dict) -> bool:
     return (r["case_type"].startswith(tuple(city["entitlement_plan_type_prefixes"]))
             and r["work_class"] not in city["entitlement_exclude_work_classes"]
@@ -48,28 +96,30 @@ def is_entitlement(r: dict, city: dict) -> bool:
 
 
 def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> list[dict]:
+    root = site_keys(plans + permits)
     ents = defaultdict(list)
     for r in plans:
-        if is_entitlement(r, city) and parcel(r):
-            ents[parcel(r)].append(r)
+        if is_entitlement(r, city) and site_of(r, root):
+            ents[site_of(r, root)].append(r["completed"])
     dead = set(city.get("permit_dead_statuses", []))
     out = []
     for p in permits:
         if p["case_type"] not in city["housing_permit_types"] or p["status"] in dead:
             continue
         issued = _d(p["issued"])
-        cutoff = issued or today
-        found = sorted((e for e in ents.get(parcel(p), []) if _d(e["completed"]) <= cutoff),
-                       key=lambda e: e["completed"])
+        site = site_of(p, root)
+        found = linkable(ents.get(site, []), p["issued"] or today.isoformat(), p["applied"])
         row = dict.fromkeys(OUT_FIELDS, "")
-        row.update(permit_key=p["record_key"], permit_type=p["case_type"], parcel_key=parcel(p),
+        row.update(permit_key=p["record_key"], permit_type=p["case_type"], site_key=site,
                    permit_applied=p["applied"], permit_issued=p["issued"], n_entitlements=len(found))
         if not found:
             row["outcome"] = "no entitlement found"
         else:
-            first, last = _d(found[0]["completed"]), _d(found[-1]["completed"])
+            first, last = _d(found[0]), _d(found[-1])
+            types = {e["case_type"] for e in plans if is_entitlement(e, city)
+                     and site_of(e, root) == site and e["completed"] in found}
             row.update(ent_first=first.isoformat(), ent_last=last.isoformat(),
-                       entitlement_types="; ".join(sorted({e["case_type"] for e in found})))
+                       entitlement_types="; ".join(sorted(types)))
             if issued:
                 row.update(outcome="issued", days_last_ent_to_issue=(issued - last).days,
                            days_first_ent_to_issue=(issued - first).days)

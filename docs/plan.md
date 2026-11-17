@@ -3,7 +3,8 @@
 **Status:** plan, partly built. Written November 7, 2026. Rewritten November 10, 2026 to fix the
 goal on two rankings. Updated November 15, 2026: steps 1 and 2 answered (each with an open item), and
 a second city, Yorba Linda, test-pulled from a different portal system. Updated November 17, 2026:
-step 10 run on a sample; the Yorba Linda tract homes are not in the public portal.
+step 10 run on a sample; the Yorba Linda tract homes are not in the public portal. Steps 4 to 7
+done the same day.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
@@ -13,10 +14,14 @@ step 10 run on a sample; the Yorba Linda tract homes are not in the public porta
 State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
 committed, not pushed. Tests pass (31).
 
-**Step 10 is answered: the portal cannot check Yorba Linda's single-family permit dates.** The 71
-tract homes behind most of them have no new-building record in the public portal, by parcel or by
-address. Details in [Step 10](#step-10-yorba-linda-address-search). Steps 4 to 7 are code and can
-start now.
+**Steps 4 to 7 and 10 are done.** Tests pass (43). Results in the steps table below and in
+`docs/progress.md`. Steps 1, 2, 3, 8 and 9 wait on a person.
+
+**Next task, ready to run: check Yorba Linda's 5.2-month permit wait by parcel.** It is built from 31
+permits in 24 batches, 25 of them issued 2018 to 2022. The portal lookups so far covered APR rows
+from 2023 only, so these were never looked up. `accela.py --parcels-from ... --min-year 2018` on
+their parcels, about 100 requests. (Step 10 searched the 2024 tract homes, which turned out not to
+be part of the 5.2: the APR gives them no approval date.)
 
 **Waiting on a person:**
 
@@ -61,10 +66,10 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026, with one open item.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). Open: the URL of the terms page is not recorded yet. |
 | 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. Open: whether ADUs are ranked has no team answer yet; the recommendation stands. |
 | 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. **2 of 34 known:** Laguna Beach (Tyler EnerGov) and Yorba Linda (Accela Citizen Access) [7]. |
-| 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | The approval wait table has a non-zero still-waiting column, with a test. |
-| 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | San Juan Capistrano's 0.4 months is flagged automatically, with thresholds written down and tested. |
-| 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | We know how many projects appear in both sources and how far their dates differ. |
-| 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | The link file and the master file give the same counts. |
+| 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | **Done November 17, 2026.** `pending_applications()` adds owner, non-ADU Table A applications whose APN has no Table A2 row and whose latest status is "Pending" (`ASSUMPTION`; blank status is not counted). 514 added; 414 still-waiting batches on the approval wait. Medians unchanged. Tests in `tests/test_flags_pending.py`. |
+| 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | **Done November 17, 2026.** San Juan Capistrano's 0.4 months is flagged. Thresholds, all `ASSUMPTION`: same-day share 50% or more, median under 1 month, 5% or more of a stage's projects with a date after its report year or after the data pull. Future-dated durations are dropped. Placentia's permit wait is newly flagged. |
+| 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | **Done November 17, 2026** (`apr_compare.py --source sample`). Permits: 207 in both, 149 same date, 39 where the APR date is the portal's application date. Approvals: 129 in both, 40 same date, 66 within 30 days. See `docs/progress.md`. |
+| 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | **Done November 17, 2026.** Both files: 452 permits, 118 issued (8.3 months), 102 waiting, 232 with no entitlement, identical permit by permit. Look-back 3 years before the permit application (`ASSUMPTION`; cuts nothing today). |
 | 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Partly done:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
 | 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
@@ -142,11 +147,10 @@ day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.
   (about 150 requests) were not searched. `accela.py --addresses-from` can finish them if anyone
   needs the full count.
 - **Elsewhere the agreement holds.** Matched permits go from 69 to 71, with dates identical for 65.
-- **What it means for the 5.2 months.** The repo's Yorba Linda permit wait (approval → permit, owner
-  single-family) is the README demo's headline. The city's portal cannot confirm or contradict it.
-  It rests on the APR alone, and that should be said wherever it is shown. Whether the 71 tract rows,
-  which have no APR approval date, feed that figure through stitching is **unknown**; check
-  `stitch.py` before relying on it.
+- **What it means for the 5.2 months: nothing yet.** Checked the same day: the 71 tract rows have
+  no APR approval date and are not in the 5.2. That figure comes from 31 permits in 24 batches, 25
+  of them issued 2018 to 2022, which no portal lookup has covered. It is unchecked, not
+  uncheckable; see "Pick up here".
 - **Count differs from the plan.** A recount on November 17 found 80 rows left (73 SFD, 7 ADU) on
   10 parcels, not 76 on 8. The plan's count method is not recorded.
 - **How the search works.** House number in both ends of the number range, the street name without
@@ -326,10 +330,13 @@ What to keep in mind:
 | Jurisdictions in the filtered APR sample | 33 | 33 |
 | With 10+ batches | 10 | 12 |
 | Of those, flagged for same-day or near-zero dates | 2 (Anaheim, Laguna Niguel) | 3 (Anaheim, Fullerton, San Juan Capistrano) |
-| **Rankable today** | **8** | **9** |
+| **Rankable today** | **8** | **8** |
 
-Seven cities are rankable on both: Costa Mesa, Dana Point, Laguna Beach, Orange, Placentia,
-Westminster and Yorba Linda. Neither ranking can order its slowest cities with confidence, because
+Updated November 17, 2026 with the step 5 flags: Placentia's permit wait is now flagged (dates after
+the report year that listed them), so the permit wait has 8, and six cities are rankable on both:
+Costa Mesa, Dana Point, Laguna Beach, Orange, Westminster and Yorba Linda. The approval wait table
+now has a still-waiting column: Costa Mesa 9, Westminster 10, Dana Point 19, Garden Grove 7, Yorba
+Linda 8, Orange 0, Placentia 1, Laguna Beach 2 batches. Neither ranking can order its slowest cities with confidence, because
 their intervals overlap. One of the 34 jurisdictions has no rows in the filtered sample; which one has
 not been checked.
 

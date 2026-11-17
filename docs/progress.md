@@ -200,6 +200,55 @@ multi-line staff comments, some with a name or phone number, into the step colum
 uncommitted file. The parser now matches only the step heading and the "Marked as ... on ..." line,
 the cached file was scrubbed, and `tests/test_accela.py` checks that comment text is dropped.
 
+## Plan steps 4 to 7 (November 17, 2026)
+
+**Step 4, still waiting for approval.** `stitch.pending_applications()` turns Table A applications
+with no approval yet into projects with only an application date. Rule: owner, non-ADU, has an APN,
+the APN appears in no Table A2 row of that city (any tenure, as APN or prior APN), latest status
+"Pending" (`ASSUMPTION`). 514 such applications; 507 within 1 to 200 units. The approval wait now
+shows 414 still-waiting batches countywide. Limit: an application approved under a different APN
+shows as waiting by mistake.
+
+**Step 5, reporting flags** (`timelines.flags_for`, all thresholds `ASSUMPTION`):
+
+| Flag | Threshold | Catches (10+ batches) |
+|---|---|---|
+| High same-day share | 50% or more of finished batches at 0 months (the app's old cut-off) | Anaheim (both), Fullerton (permit), Laguna Niguel (approval) |
+| Near-zero median | under 1 month | San Juan Capistrano 0.4 (permit), Anaheim, Fullerton |
+| Dates after the report year, or after the data pull | 5% or more of the stage's projects | Placentia (permit; also occupancy), Fullerton, La Habra (occupancy) |
+
+Measured before choosing: 65% of approval dates sit in an EARLIER year than the report that lists
+them. That is normal (a permit row carries the project's approval date forward), so only dates
+AFTER the report year count. Those are rare: 17 permit dates and about 75 occupancy dates in owner
+rows. One approval date is in 2028; future-dated durations are dropped. `app.py` now uses the same
+`flagged` column instead of its own same-day check.
+
+**Step 6, Laguna Beach APR against the portal.** `apr_compare.py --city laguna_beach --source sample`
+reads the committed hashed sample, so nothing needs downloading. Portal side: housing permit types
+only, dead statuses dropped (the first run without that filter paired APR permits with reroofs).
+
+| | APR dates since 2023 | Portal record on the parcel | Matched | Same day | Within 30 days |
+|---|---:|---:|---:|---:|---:|
+| Building permit | 360 | 250 | 207 (178 ADU, 27 SFD) | 149 | 157 |
+| Approval | 159 | 133 | 129 (81 ADU, 38 SFD) | 40 | 66 |
+
+- For 39 permits the APR's permit date is the portal's **application** date. In Yorba Linda that was
+  6 of 71. If Laguna Beach reports some permits by application date, its APR permit wait runs
+  short; for the 82 with an APR approval date, approval to permit is 8.6 months on APR dates and
+  11.3 with the portal's issue date. Unconfirmed: it could also be a wrong pairing.
+- Approvals agree less well (median difference 0 days, middle half 71 days earlier to 13 later).
+  A Laguna Beach home often has two approvals (a Coastal Development Permit and a Design Review),
+  and the nearest-date pairing cannot tell which one the city reported.
+
+**Step 7, one linking rule.** `portal_link.py` now groups records into sites with
+`portal_master.py`'s rule (moved into `portal_link.site_keys`), and both use `linkable()`: an
+approval links if it completed on or before the permit was issued (or today) and no more than
+`MAX_LOOKBACK_DAYS` (1,096, `ASSUMPTION`) before the permit was applied for. Measured with no limit:
+approval to permit application is 90 days at the median, 830 at most, so the limit cuts nothing
+today. Result: both files give 452 permits, 118 issued at a median of 8.3 months, 102 waiting and
+232 with no entitlement, identical permit by permit (before: 117, 99 and 236 in the link file).
+The link file's `parcel_key` column is now `site_key`.
+
 ### Address search (plan step 10, November 17, 2026)
 
 `accela.py --addresses-from data/raw/yorba_linda_tablea2.csv` searches the portal by street

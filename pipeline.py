@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from clean import clean_a, clean_a2
-from stitch import attach_applications, match_rate, ownership_rows, stitch
+from stitch import attach_applications, match_rate, ownership_rows, pending_applications, stitch
 from timelines import pooled_baseline, summarize
 
 ROOT = Path(__file__).parent
@@ -27,17 +27,22 @@ def build(min_units: int = 1, max_units: int = 10_000):
 
     owned = ownership_rows(a2)
     projects = attach_applications(stitch(owned), a)
+    # Applications with no approval yet (plan step 4), so the approval wait counts who waits.
+    pending = pending_applications(a, a2, first_id=int(projects["project_id"].max()) + 1)
+    projects = pd.concat([projects, pending], ignore_index=True)
     projects = projects[(projects["units"] >= min_units) & (projects["units"] <= max_units)]
-    summary = summarize(projects, data_end=data_end)
+    pull = pd.Timestamp(DATA_PULLED)
+    summary = summarize(projects, data_end=data_end, pull_date=pull)
     # countywide pool: every OC approval batch, used as the "typical" baseline in receipts
     county = pooled_baseline(projects)
-    summary_split = summarize(projects, data_end=data_end, by=("city", "streamlined"))
+    summary_split = summarize(projects, data_end=data_end, by=("city", "streamlined"), pull_date=pull)
     return {
         "projects": projects,
         "summary": summary,
         "county": county,
         "summary_split": summary_split,
-        "match": match_rate(projects),
+        "match": match_rate(projects[projects["match_method"] != "application_only"]),
+        "pending_applications": len(pending),
         "data_end": data_end,
         "latest_year": latest_year,
         "rows_a2": len(a2), "rows_owned": len(owned), "rows_a": len(a),

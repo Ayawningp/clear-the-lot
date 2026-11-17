@@ -15,6 +15,13 @@ N_DRAWS = 2000
 SEED = 20261107
 CI_LEVEL = 90
 
+# Reporting flags (plan step 5). A flagged city-stage sits outside the ranking.
+# Every threshold is an ASSUMPTION chosen by the team on 2026-11-17, not an HCD rule.
+SAME_DAY_FLAG = 0.5        # share of finished batches with 0 months; same cut-off app.py used
+NEAR_ZERO_MONTHS = 1.0     # median below this: catches San Juan Capistrano's 0.4 (permit wait)
+SUSPECT_DATE_SHARE = 0.05  # share of the stage's parcels with a date after its report year or
+                           # after the data pull; below this a few typos do not flag a city
+
 
 def sample_label(n: int) -> str:
     if n < 10:
@@ -29,11 +36,13 @@ def sample_label(n: int) -> str:
 STAGE_ORDER = ["app_date", "ent_date", "bp_date", "co_date"]
 
 
-def durations(projects: pd.DataFrame) -> pd.DataFrame:
+def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> pd.DataFrame:
     """Long table: one row per project (parcel) per stage it entered.
     months is NaN when the project is still waiting or the dates are out of order;
     durations are never negative. A project counts as still waiting only if it has no
-    end date AND no later-stage date (a project with a CO is not waiting for a permit)."""
+    end date AND no later-stage date (a project with a CO is not waiting for a permit).
+    suspect_date: the start or end date sits after the report year that listed it, or after
+    `pull_date`. A date after `pull_date` cannot be real, so that duration is dropped."""
     rows = []
     for key, start, end, _ in STAGE_DEFS:
         if start not in projects or end not in projects:
@@ -47,7 +56,15 @@ def durations(projects: pd.DataFrame) -> pd.DataFrame:
         has_later = p[later].notna().any(axis=1) if later else pd.Series(False, index=p.index)
         missing_end = p[end].isna()
         waiting = missing_end & ~has_later
-        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end)
+        future = pd.Series(False, index=p.index)
+        if pull_date is not None:
+            future = ((p[start] > pull_date) | (p[end] > pull_date)).fillna(False)
+        suspect = future.copy()
+        for c in (start, end):
+            late = c.replace("_date", "")
+            if f"late_{late}" in p:
+                suspect |= p[f"late_{late}"].fillna(False).astype(bool)
+        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end & ~future)
         rows.append(pd.DataFrame({
             "project_id": p["project_id"].values,
             "city": p["city"].values,
@@ -57,10 +74,13 @@ def durations(projects: pd.DataFrame) -> pd.DataFrame:
             "months": months.values,
             "still_waiting": waiting.values,
             "order_excluded": out_of_order.values,
+            "suspect_date": suspect.values,
+            "future_date": future.values,
         }))
     if not rows:
         return pd.DataFrame(columns=["project_id", "city", "streamlined", "stage", "start_date",
-                                     "months", "still_waiting", "order_excluded"])
+                                     "months", "still_waiting", "order_excluded", "suspect_date",
+                                     "future_date"])
     d = pd.concat(rows, ignore_index=True)
     assert (d["months"].dropna() >= 0).all()
     return d
@@ -106,12 +126,28 @@ def pooled_baseline(projects: pd.DataFrame) -> dict:
     return out
 
 
-def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",)) -> pd.DataFrame:
+def flags_for(median: float, same_day_share: float, suspect_share: float, n: int) -> list[str]:
+    """Reporting flags for one city-stage. Empty list = rankable on data quality."""
+    out = []
+    if n and same_day_share >= SAME_DAY_FLAG:
+        out.append("high same-day share")
+    if n >= 10 and median < NEAR_ZERO_MONTHS:
+        out.append("near-zero median")
+    if suspect_share >= SUSPECT_DATE_SHARE:
+        out.append("dates after report year or in the future")
+    return out
+
+
+def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
+              pull_date: pd.Timestamp | None = None) -> pd.DataFrame:
     """Per group and stage, counted in approval batches (see batches()):
     n finished batches, median (hidden when n < 10), 90% CI, label, still-waiting batches
     (no further activity reported by data_end), order-excluded parcels, parcel count."""
-    d = durations(projects)
+    d = durations(projects, pull_date)
     by = list(by)
+    suspect_by = d.groupby(by + ["stage"])["suspect_date"].sum()
+    future_by = d.groupby(by + ["stage"])["future_date"].sum()
+    entered_by = d.groupby(by + ["stage"]).size()
     b = batches(d, by=by)
     order_by = d.groupby(by + ["stage"])["order_excluded"].sum()
     parcels_by = d.groupby(by + ["stage"])["months"].count()
@@ -128,8 +164,17 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",)) -> p
         else:
             med = lo = hi = np.nan
         rec = dict(zip(by + ["stage"], keys))
+        same_day = float((done == 0).mean()) if n else np.nan
+        suspect = int(suspect_by.get(keys, 0))
+        suspect_share = suspect / int(entered_by.get(keys, 1))
+        flags = flags_for(med, same_day, suspect_share, n)
         rec.update({
-            "same_day_share": float((done == 0).mean()) if n else np.nan,
+            "same_day_share": same_day,
+            "suspect_dates": suspect,
+            "future_dates": int(future_by.get(keys, 0)),
+            "suspect_share": suspect_share,
+            "flags": "; ".join(flags),
+            "flagged": bool(flags),
             "stage_label": STAGE_LABELS[rec["stage"]],
             "n": n, "median": med, "ci_low": lo, "ci_high": hi, "label": label,
             "still_waiting": int(grp["still_waiting"].sum()),
