@@ -21,7 +21,7 @@ committed, not pushed. Tests pass (31).
 the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
 is 8.5 months (APR) or 10.6 (portal issue dates). The 5.2 comes from adding 13 permits, mostly 2020,
 that the portal does not have and whose APR approval and permit are days apart (median 0.3 months).
-**For the team:** keep Yorba Linda as the demo's fast city or not. Details in `docs/progress.md`
+**Decided by the team the same day: Yorba Linda stays the demo's fast city,** with the caution shown. Details in `docs/progress.md`
 and the full comparison in `docs/eda-yorba-linda-laguna-beach.md`. Not built yet: a per-report
 flag for rows giving several stages on the same day, which would catch Yorba Linda's 2020 report.
 
@@ -458,6 +458,7 @@ scraper, link and master file work (`docs/progress.md`).
 | First or last entitlement? | Last | It matches HCD's "completed entitlement". In the Laguna Beach portal data the first gives 9.9 months against 8.4. |
 | How is portal data used? | As a cross-check and gap-filler, labeled, never blended | One city so far, with unreviewed type lists. |
 | Is it a "worst cities" list? | Lead with the waits, and also show the fastest cities | Cities are more likely to engage, and it shows what's achievable. |
+| Keep Yorba Linda as the demo's fast city? | **Decided November 17, 2026: yes.** | The team's call after the portal check and `docs/eda-yorba-linda-laguna-beach.md`. The caution on the 5.2 months stays next to the demo. |
 | Who owns the definitions? | Name one person, and have a planner review | Someone has to keep these judgment calls current. |
 
 ## Out of scope for now
