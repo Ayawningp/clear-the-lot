@@ -21,7 +21,9 @@ committed, not pushed. Tests pass (31).
 the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
 is 8.5 months (APR) or 10.6 (portal issue dates). The 5.2 comes from adding 13 permits, mostly 2020,
 that the portal does not have and whose APR approval and permit are days apart (median 0.3 months).
-**For the team:** keep Yorba Linda as the demo's fast city or not. Details in `docs/progress.md`.
+**For the team:** keep Yorba Linda as the demo's fast city or not. Details in `docs/progress.md`
+and the full comparison in `docs/eda-yorba-linda-laguna-beach.md`. Not built yet: a per-report
+flag for rows giving several stages on the same day, which would catch Yorba Linda's 2020 report.
 
 **Waiting on a person:**
 

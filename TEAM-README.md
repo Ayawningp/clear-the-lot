@@ -18,7 +18,7 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 
 **The demo:** from entitlement to building permit, the median Yorba Linda ownership approval took **5.2 months** and the median Laguna Beach one took **12.5 months** (APR data through 2025). At the assumed carrying cost, choosing Yorba Linda saves about **$56k per home** in waiting, about 4 times the whole $13.6k gap the project started with. Dollar figures are **ASSUMPTION**; the months are real.
 
-> **Caution on Yorba Linda's 5.2 months (checked November 17, 2026 against the city's permit portal).** Of the 31 permits behind it, the portal has 18, and for 15 of those the APR's permit date is exactly the city's issue date. On those 18 the wait is **8.5 months** (APR dates) or **10.6** (city issue dates). The 5.2 is pulled down by 13 permits, mostly from 2020, that are not in the public portal and whose APR approval and permit dates are days apart (median 0.3 months). Why they are so short is unknown. The demo numbers are unchanged; the team should decide whether to keep Yorba Linda as the demo's fast city.
+> **Caution on Yorba Linda's 5.2 months (checked November 17, 2026 against the city's permit portal).** Of the 31 permits behind it, the portal has 18, and for 15 of those the APR's permit date is exactly the city's issue date. On those 18 the wait is **8.5 months** (APR dates) or **10.6** (city issue dates). The 5.2 is pulled down by 13 permits, mostly from 2020, that are not in the public portal and whose APR approval and permit dates are days apart (median 0.3 months). Why they are so short is unknown. The demo numbers are unchanged; the team should decide whether to keep Yorba Linda as the demo's fast city. Full comparison of the two cities, with outliers: [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md) (`python eda.py`).
 
 Why it matters: in the event's worked example, a 10-month slip raised total cost about 18% ($454k → $535k) but grew the gap about **7x** (about $13.6k → about $95k). Figures from the event's synthetic example deal. **ASSUMPTION.**
 
@@ -125,15 +125,24 @@ The tests cover cross-year and prior-APN linking, cities not linking to each oth
 ```
 extract.py        statewide APR downloads → OC sample, with addresses and APNs hashed
 clean.py          normalize APNs, addresses, dates
-stitch.py         one row per project with stage dates, match_method, conflict and order flags
-timelines.py      approval batches, medians, 90% bootstrap CIs, labels, still-waiting, baseline
+stitch.py         one row per project with stage dates, match_method, conflict and order flags;
+                  pending applications with no approval yet
+timelines.py      approval batches, medians, 90% bootstrap CIs, labels, still-waiting,
+                  reporting flags, baseline
 receipt.py        delay cost vs a baseline schedule, gap, multiplier, ASSUMPTION tags
 memo.py           Claude board memo + number guard + backup fallback
 pipeline.py       end to end: sample → projects → per-city summaries
 app.py            Streamlit: Timelines, Receipt, Compare, Limitations
-tests/            25 offline tests with hand-made fixtures
+energov.py        Tyler EnerGov portal fetcher (Laguna Beach)
+accela.py         Accela Citizen Access fetcher (Yorba Linda): date, parcel and address modes
+portal_link.py    portal approvals linked to housing permits by site, with a look-back limit
+portal_master.py  one file per city: every housing record grouped by site
+apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
+eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
+tests/            43 offline tests with hand-made fixtures
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 docs/fields.md    exact APR field names and how the data is shaped
+docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outliers
 .env.example      ANTHROPIC_API_KEY= (name only)
 ```
 

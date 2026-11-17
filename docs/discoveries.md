@@ -8,6 +8,13 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 17, 2026
 
+- **A city's whole report year can be filled in rather than measured.** Yorba Linda's 2020 APR gives
+  approval, permit and occupancy on the same day for 8 rows, and approval and permit on the same day
+  for 11. Our flags (same-day share, near-zero median) and a standard IQR outlier rule all miss it,
+  because it is one year among several. A per-report check would catch it. Details in
+  [eda-yorba-linda-laguna-beach.md](eda-yorba-linda-laguna-beach.md).
+- **The APR's "still waiting" can be badly overstated.** 16 of 47 Laguna Beach projects the APR shows
+  as waiting for a permit have one issued in the city's portal.
 - **Yorba Linda's 5.2 months is held down by permits the city's portal does not have.** Of 31, the
   portal has 18 and confirms 15 dates exactly; those 18 wait 8.5 to 10.6 months. The other 13,
   mostly 2020, show approval and permit days apart in the APR (median 0.3 months). A low median can

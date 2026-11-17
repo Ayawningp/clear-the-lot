@@ -281,6 +281,21 @@ looks for each permit in the portal. The parcel lookup was first extended to tho
 - **All within the interval.** The ranking's 90% interval for Yorba Linda is 1.7 to 8.2 months;
   6.1 is inside it. 8.5 and 10.6 are on a subset and are not a replacement figure.
 
+### Yorba Linda vs Laguna Beach, exploratory analysis (November 17, 2026)
+
+Full write-up: [eda-yorba-linda-laguna-beach.md](eda-yorba-linda-laguna-beach.md). Reproduce with
+`python eda.py`. Headlines:
+
+- Approval → permit is 5.2 vs 12.5 months as ranked (2.4×). Without Yorba Linda's 2020 approvals
+  it is 8.3 vs 12.6 (1.5×); for approvals from 2021 on, 10.6 vs 9.9 (thin: 7 Yorba Linda batches).
+- Yorba Linda's 2020 report has 11 rows with approval and permit on the same day and 8 with
+  approval, permit and occupancy on the same day. No other report from either city does this.
+- Laguna Beach's five 54 to 82 month outliers (approvals 2015 to 2018) are in the APR as reported;
+  removing them moves its median from 12.5 to 12.1.
+- On permits each portal confirms: Yorba Linda 8.5 to 10.6 months, Laguna Beach 10.5 to 11.6.
+- 16 of Laguna Beach's 47 APR "still waiting" projects have a permit issued in the portal.
+- `apr_compare.py --pipeline` now works for Laguna Beach too (committed data).
+
 ### Address search (plan step 10, November 17, 2026)
 
 `accela.py --addresses-from data/raw/yorba_linda_tablea2.csv` searches the portal by street
