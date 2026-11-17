@@ -24,6 +24,7 @@ Add a city in data/portal/cities.json with "platform": "accela". Run:
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --list-types
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --parcels-from data/raw/yorba_linda_tablea2.csv
+  python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --addresses-from data/raw/yorba_linda_tablea2.csv
 """
 import argparse
 import calendar
@@ -50,6 +51,14 @@ PORTAL = ROOT / "data" / "portal"
 UA = "Mozilla/5.0 (research prototype; low-rate)"
 FORM = "ctl00$PlaceHolderMain$generalSearchForm$"
 STEP_FIELDS = ["record_key", "seq", "step", "result", "date"]
+HIT_FIELDS = ["search_addr_key", "record_key"]
+# Street-type words the APR writes out and the portal keeps in a separate drop-down. We search
+# on the name without them, so "1 Example Road" and "1 Example Rd" find the same street.
+STREET_TYPES = {"ST", "STREET", "AVE", "AVENUE", "BLVD", "BOULEVARD", "DR", "DRIVE", "RD", "ROAD",
+                "LN", "LANE", "CT", "COURT", "PL", "PLACE", "CIR", "CIRCLE", "PKWY", "PARKWAY",
+                "TER", "TERRACE", "WY", "WAY", "HWY", "HIGHWAY", "PLZ", "PLAZA", "CV", "COVE"}
+DIRECTIONS = {"N": "N", "S": "S", "E": "E", "W": "W", "NE": "NE", "NW": "NW", "SE": "SE",
+              "SW": "SW", "NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W"}
 ROW = re.compile(r'<tr[^>]*class="ACA_TabRow_(?:Odd|Even)[^"]*"[^>]*>(.*?)</tr>', re.S)
 
 
@@ -62,6 +71,20 @@ def _iso(mdy: str) -> str:
         return dt.datetime.strptime(mdy.strip(), "%m/%d/%Y").date().isoformat()
     except ValueError:
         return ""
+
+
+def split_address(addr: str) -> tuple[str, str, str]:
+    """An APR street address as the portal's search fields: (house number, direction, street
+    name without its type word). ("", "", "") when it is not "number + street"."""
+    words = re.sub(r"[.,#]", " ", str(addr or "").upper()).split()
+    if len(words) < 2 or not words[0].isdigit():
+        return "", "", ""
+    num, rest, direction = words[0], words[1:], ""
+    if len(rest) > 1 and rest[0] in DIRECTIONS:
+        direction, rest = DIRECTIONS[rest[0]], rest[1:]
+    if len(rest) > 1 and rest[-1] in STREET_TYPES:
+        rest = rest[:-1]
+    return num, direction, " ".join(rest)
 
 
 def form_fields(page: str) -> dict:
@@ -127,6 +150,7 @@ class Accela:
         self.agency = self.base.rsplit("/", 1)[1]
         self.delay = city.get("delay_seconds", 8)
         self.requests = 0
+        self.last_url = ""
         self.opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
@@ -139,6 +163,7 @@ class Accela:
             try:
                 with self.opener.open(req, timeout=90) as resp:
                     out = resp.read().decode("utf-8", "replace")
+                    self.last_url = resp.geturl()
                 break
             except urllib.error.HTTPError as e:
                 if e.code in (403, 429):
@@ -155,10 +180,12 @@ class Accela:
         time.sleep(self.delay)
         return out
 
-    def search(self, module: str, record_type: str, start: dt.date, end: dt.date, parcel: str = ""):
+    def search(self, module: str, record_type: str, start: dt.date, end: dt.date, parcel: str = "",
+               address: tuple[str, str, str] | None = None):
         """Yield result rows for one record type, a page (10 rows) at a time. With `parcel`,
-        only records on that parcel number (the date range then matters only on tabs that
-        have a date filter)."""
+        only records on that parcel number; with `address` (number, direction, street name),
+        only records at that address. The date range then matters only on tabs that have a
+        date filter. Parcel numbers and addresses are search terms only: never printed."""
         url = f"{self.base}/Cap/CapHome.aspx?module={module}&TabName={module}"
         page = self._call(url)
         if f'value="{html.escape(record_type)}"' not in page:
@@ -167,6 +194,12 @@ class Accela:
         fields[FORM + "ddlGSPermitType"] = record_type
         if parcel:
             fields[FORM + "txtGSParcelNo"] = parcel
+        if address:
+            num, direction, street = address
+            fields[FORM + "txtGSNumber$ChildControl0"] = num  # number range: from ...
+            fields[FORM + "txtGSNumber$ChildControl1"] = num  # ... to the same number
+            fields[FORM + "ddlGSDirection"] = direction
+            fields[FORM + "txtGSStreetName"] = street
         if FORM + "txtGSStartDate" in fields:  # some tabs have no date filter
             fields[FORM + "txtGSStartDate"] = start.strftime("%m/%d/%Y")
             fields[FORM + "txtGSEndDate"] = end.strftime("%m/%d/%Y")
@@ -176,8 +209,12 @@ class Accela:
             page = self._call(url, urllib.parse.urlencode(fields).encode())
             if "Potential cross-site request forgery" in page:
                 sys.exit(f"The portal refused the {module} search. Stopping.")
+            if "CapDetail.aspx" in self.last_url:
+                # One match: the portal skips the list and opens the record itself.
+                yield [single_result(page, self.last_url)]
+                return
             rows = parse_list(page)
-            if not parcel:  # parcel numbers are never printed or saved
+            if not parcel and not address:  # parcel numbers are never printed or saved
                 print(f"  {module} / {record_type.split('/', 1)[1]} page {n}: {len(rows)} rows", flush=True)
             yield rows
             nxt = re.search(r"__doPostBack\(&#39;([^&]*)&#39;,&#39;&#39;\)\"[^>]*>Next", page)
@@ -194,6 +231,20 @@ class Accela:
         raw = self._call(url.split("?")[0] + "/GetProcessingData", body,
                          {"Content-Type": "application/json; charset=utf-8", "Referer": url})
         return (parcel.group(1) if parcel else ""), parse_steps(json.loads(raw).get("d") or "")
+
+
+def single_result(page: str, url: str) -> dict:
+    """The list-row fields for a search that jumped straight to one record's page."""
+    def label(name):
+        m = re.search(r'id="[^"]*_%s"[^>]*>(.*?)</span>' % name, page, re.S)
+        return _text(m.group(1)) if m else ""
+    path = "/" + url.split("/", 3)[3]
+    rec = re.search(r"capID1=([^&]*)&capID2=([^&]*)&capID3=([^&]*)", url, re.I)
+    return {"id": "-".join(rec.groups()) if rec else path, "detail": path,
+            # The record page shows no opened date (checked on Yorba Linda, 2026-11-17), so
+            # `applied` stays blank for these rather than borrowing a history date.
+            "opened": "", "type": label("lblPermitType"), "status": label("lblRecordStatus"),
+            "address": "", "single": True}
 
 
 def first_date(steps: list[dict], wanted: list[list[str]], last: bool = False) -> str:
@@ -314,6 +365,74 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
     print(f"{client.requests} requests sent to {city['name']}'s portal; {fetched} new records.")
 
 
+def addr_search_key(addr: str) -> str:
+    """One-way key for an APR street address, the same in accela.py and apr_compare.py."""
+    return _hash(norm_address(addr), digits_only=False)
+
+
+def run_addresses(city_key: str, source: Path, min_year: int, max_addresses: int,
+                  include_matched: bool = False, all_rows: bool = False) -> None:
+    """Look up permits by street address, for the APR Table A2 rows the parcel lookup did not
+    match (plan step 10). On Yorba Linda, new tract homes sit in the APR under a parcel number
+    from before the lots were split, so the parcel search cannot find them.
+
+    Rows whose parcel already has a match in cache/<city>/apr_compare.csv are skipped unless
+    `include_matched`. No record type filter (see run_parcels); housing types are kept by name.
+    Addresses are search terms only: the done list and the hit list hold one-way hashes."""
+    city = load_city(city_key)
+    cache, records, steps = _open_cache(city_key, refresh=False)
+    done_f, hits_f = cache / "addresses_done.txt", cache / "address_hits.csv"
+    done = set(done_f.read_text().split()) if done_f.exists() else set()
+    hits = read_csv(hits_f) if hits_f.exists() else []
+    matched = set()
+    if not include_matched and (cache / "apr_compare.csv").exists():
+        by_key = {r["record_key"]: r["apn_key"] for r in records.values()}
+        matched = {by_key.get(r["record_key"], "") for r in read_csv(cache / "apr_compare.csv")}
+    todo, skipped, bad = {}, 0, 0
+    for row in read_csv(source):
+        if not (all_rows or row.get("BP_ISSUE_DT1")) or int(row["YEAR"]) < min_year:
+            continue
+        if _hash(norm_apn(row["APN"]), digits_only=True) in matched:
+            skipped += 1
+            continue
+        parts = split_address(row.get("STREET_ADDRESS", ""))
+        if not parts[0]:
+            bad += 1
+            continue
+        todo.setdefault(addr_search_key(row["STREET_ADDRESS"]), parts)
+    found_total = len(todo)
+    todo = [(k, v) for k, v in sorted(todo.items()) if k not in done][:max_addresses]
+    print(f"{found_total} addresses since {min_year} ({skipped} rows skipped: parcel already matched; "
+          f"{bad} not in 'number + street' form); {len(todo)} to look up now.")
+    client, fetched, far = Accela(city), 0, dt.date(1970, 1, 1)
+    wanted = set(city.get("housing_permit_types", []))
+    misses = singles = 0
+    for n, (k, parts) in enumerate(todo, 1):
+        found = 0
+        for module in sorted({m for m, _ in city.get("permits_record_types", [])}):
+            for rows in client.search(module, "", far, dt.date.today(), address=parts):
+                for r in rows:
+                    if r["type"] not in wanted:
+                        continue
+                    found += 1
+                    singles += bool(r.get("single"))
+                    key = hashlib.sha256(r["id"].encode()).hexdigest()[:16]
+                    if key not in records:
+                        _save_record(client, city, cache, records, steps, "permits", module, r, key)
+                        fetched += 1
+                    if {"search_addr_key": k, "record_key": key} not in hits:
+                        hits.append({"search_addr_key": k, "record_key": key})
+        misses += found == 0
+        done.add(k)
+        write_csv(hits_f, hits, HIT_FIELDS)
+        done_f.write_text("\n".join(sorted(done)))
+        print(f"  address {n}/{len(todo)}: {found} housing permits listed", flush=True)
+    build(city_key, city)
+    print(f"{client.requests} requests sent to {city['name']}'s portal; {fetched} new records; "
+          f"{misses} of {len(todo)} addresses had no housing permit; {singles} single-result "
+          f"pages (no applied date).")
+
+
 def build(city_key: str, city: dict) -> None:
     """Turn the cached history into the same columns energov.py writes."""
     cache = PORTAL / "cache" / city_key
@@ -361,14 +480,19 @@ if __name__ == "__main__":
     p.add_argument("--max-records", type=int, default=150, help="most new records to open in one run")
     p.add_argument("--kinds", nargs="+", default=["plans", "permits"], choices=["plans", "permits"])
     p.add_argument("--parcels-from", type=Path, help="look up the parcels in this APR Table A2 CSV instead of paging")
-    p.add_argument("--min-year", type=int, default=2023, help="with --parcels-from: earliest APR reporting year")
-    p.add_argument("--all-rows", action="store_true", help="with --parcels-from: also parcels with no permit date yet")
+    p.add_argument("--min-year", type=int, default=2023, help="with --parcels-from/--addresses-from: earliest APR reporting year")
+    p.add_argument("--all-rows", action="store_true", help="with --parcels-from/--addresses-from: also rows with no permit date yet")
     p.add_argument("--max-parcels", type=int, default=100, help="with --parcels-from: most parcels in one run")
+    p.add_argument("--addresses-from", type=Path, help="look up the street addresses in this APR Table A2 CSV (plan step 10)")
+    p.add_argument("--max-addresses", type=int, default=100, help="with --addresses-from: most addresses in one run")
+    p.add_argument("--include-matched", action="store_true", help="with --addresses-from: also rows whose parcel is already matched")
     p.add_argument("--build-only", action="store_true", help="rebuild the CSVs from the cache; no requests")
     p.add_argument("--list-types", action="store_true", help="print the types, steps and results found")
     a = p.parse_args()
     if a.build_only:
         build(a.city, load_city(a.city))
+    elif a.addresses_from:
+        run_addresses(a.city, a.addresses_from, a.min_year, a.max_addresses, a.include_matched, a.all_rows)
     elif a.parcels_from:
         run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels, a.all_rows)
     else:

@@ -2,19 +2,21 @@
 
 **Status:** plan, partly built. Written November 7, 2026. Rewritten November 10, 2026 to fix the
 goal on two rankings. Updated November 15, 2026: steps 1 and 2 answered (each with an open item), and
-a second city, Yorba Linda, test-pulled from a different portal system.
+a second city, Yorba Linda, test-pulled from a different portal system. Updated November 17, 2026:
+step 10 run on a sample; the Yorba Linda tract homes are not in the public portal.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
 
 ## Pick up here
 
-State on November 15, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
-committed, not pushed. Tests pass (28).
+State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
+committed, not pushed. Tests pass (31).
 
-**Next task, ready to run: step 10, the Yorba Linda address search.** It tests the repo's 5.2-month
-permit wait for Yorba Linda against the city's own records. Details in
-[Step 10](#step-10-yorba-linda-address-search).
+**Step 10 is answered: the portal cannot check Yorba Linda's single-family permit dates.** The 71
+tract homes behind most of them have no new-building record in the public portal, by parcel or by
+address. Details in [Step 10](#step-10-yorba-linda-address-search). Steps 4 to 7 are code and can
+start now.
 
 **Waiting on a person:**
 
@@ -65,7 +67,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | The link file and the master file give the same counts. |
 | 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Partly done:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
-| 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | We know whether the APR's dates hold for Yorba Linda's owner single-family permits, the group behind the 5.2-month figure. See [Step 10](#step-10-yorba-linda-address-search). |
+| 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
 
 Steps 4 to 7 and step 10 don't depend on the people steps and can start now. The rule in `CLAUDE.md`
 against pushing to `main` names steps 1 to 9; step 10 was added later and is not part of it. Step 8 should wait for step 1: if
@@ -121,6 +123,38 @@ day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.
 - **ADUs:** no team answer yet. The recommendation in [Decisions](#decisions-for-the-team) stands.
 
 ## Step 10: Yorba Linda address search
+
+**Result, November 17, 2026: the portal cannot check Yorba Linda's single-family permit dates.**
+
+| | Addresses searched | With a "Residential New Building" record | New APR matches |
+|---|---:|---:|---:|
+| Tract (one parent parcel, 4 streets) | 6, at least 1 on each street | 0 | 0 |
+| Everything else left over | 9 (7 ADU-row, 3 SFD-row; one address has both) | 7 | 2 ADUs, both dates identical |
+
+- **The tract.** 71 of the 80 rows left over are single-family homes on one parent parcel, across
+  4 streets, with APR permit dates on 7 days from June to July 2024 and certificates of occupancy
+  for 61 of them in 2025. The APR gives none of them an approval date. At all 6 addresses we
+  searched, the portal lists only later work (pool, fence, electrical); there is no new-building
+  record. The 41 new-building records on the parent parcel are a different batch: opened January
+  2026, 40 of them expired, at none of the 71 addresses. Why the 2024 permits are missing is
+  unknown (issued in another system, filed under the developer, or not made public).
+- **We stopped at 6.** 6 of 6 on every street pointed the same way, so the other 65 tract addresses
+  (about 150 requests) were not searched. `accela.py --addresses-from` can finish them if anyone
+  needs the full count.
+- **Elsewhere the agreement holds.** Matched permits go from 69 to 71, with dates identical for 65.
+- **What it means for the 5.2 months.** The repo's Yorba Linda permit wait (approval → permit, owner
+  single-family) is the README demo's headline. The city's portal cannot confirm or contradict it.
+  It rests on the APR alone, and that should be said wherever it is shown. Whether the 71 tract rows,
+  which have no APR approval date, feed that figure through stitching is **unknown**; check
+  `stitch.py` before relying on it.
+- **Count differs from the plan.** A recount on November 17 found 80 rows left (73 SFD, 7 ADU) on
+  10 parcels, not 76 on 8. The plan's count method is not recorded.
+- **How the search works.** House number in both ends of the number range, the street name without
+  its type word, no record type filter. Tested first on 4 addresses the parcel lookup had already
+  matched: the right permit was found at all 4. When a search finds one record the portal opens it
+  directly and shows no opened date, so `applied` is blank for those (none in this run).
+
+The original plan for this step follows.
 
 **Why.** The parcel lookup matched 69 permits, 65 of them ADUs. The APR's owner single-family
 permits, which the repo's 5.2-month permit wait is built on, did not match: 78 permit rows sit on

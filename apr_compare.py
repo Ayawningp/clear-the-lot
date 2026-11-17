@@ -2,11 +2,13 @@
 
 Prototype. Reads the portal pull (data/portal/<city>_permits.csv) and the city's public APR
 Table A2 rows with un-hashed parcel numbers (data/raw/<city>_tablea2.csv, an ignored folder).
-The two are joined on the one-way parcel hash both pipelines use, so nothing un-hashed is
-written out.
+The two are joined on one-way hashes, so nothing un-hashed is written out: on the street
+address when `accela.py --addresses-from` searched that address (cache/<city>/address_hits.csv),
+otherwise on the parcel hash both pipelines use. Address first, because new tract homes sit in
+the APR under a parcel number from before the lots were split (plan step 10).
 
-For each APR permit date it takes the portal permit on the same parcel with the nearest issue
-date. ASSUMPTION (team, 2026-11-15): nearest within MAX_GAP_DAYS is the same permit. A parcel
+For each APR permit date it takes the portal permit at the same address or on the same parcel
+with the nearest issue date. ASSUMPTION (team, 2026-11-15): nearest within MAX_GAP_DAYS is the same permit. A parcel
 with several permits close together could pair the wrong two.
 
 Run:
@@ -23,6 +25,7 @@ import urllib.request
 
 import pandas as pd
 
+from accela import addr_search_key
 from clean import norm_apn
 from energov import PORTAL, ROOT, load_city
 from extract import _hash
@@ -59,27 +62,40 @@ def download(city_key: str, city: dict) -> None:
 
 def compare(city_key: str) -> pd.DataFrame:
     portal = pd.read_csv(PORTAL / f"{city_key}_permits.csv", dtype=str).fillna("")
-    portal = portal[portal.apn_key != ""]
+    portal = portal[(portal.apn_key != "") | (portal.addr_key != "")]
     for col in ("applied", "issued"):
         portal[col] = pd.to_datetime(portal[col], errors="coerce")
     apr = pd.read_csv(RAW / f"{city_key}_tablea2.csv", dtype=str).fillna("")
     apr["apn_key"] = apr.APN.map(lambda a: _hash(norm_apn(a), digits_only=True))
-    apr = apr[apr.apn_key != ""]
+    apr["addr_key"] = apr.STREET_ADDRESS.map(addr_search_key)
+    hits_f = PORTAL / "cache" / city_key / "address_hits.csv"
+    hits = (pd.read_csv(hits_f, dtype=str) if hits_f.exists()
+            else pd.DataFrame(columns=["search_addr_key", "record_key"]))
+    by_addr = hits.groupby("search_addr_key").record_key.apply(set).to_dict()
+    apr = apr[(apr.apn_key != "") | (apr.addr_key != "")]
     for col in ("BP_ISSUE_DT1", "ENT_APPROVE_DT1"):
         apr[col] = pd.to_datetime(apr[col].str[:10], errors="coerce")
     permits = apr[apr.BP_ISSUE_DT1.notna() & (apr.YEAR.astype(int) >= MIN_YEAR)]
-    permits = permits.drop_duplicates(["apn_key", "BP_ISSUE_DT1"])
+    # Tract homes share a parcel number and a permit date, so the address is part of the key.
+    permits = permits.drop_duplicates(["apn_key", "addr_key", "BP_ISSUE_DT1"])
     out = []
     for _, r in permits.iterrows():
-        c = portal[(portal.apn_key == r.apn_key) & portal.issued.notna()]
-        if c.empty:
+        best = None
+        for joined, c in (("address", portal[portal.record_key.isin(by_addr.get(r.addr_key, set()))]),
+                          ("parcel", portal[portal.apn_key == r.apn_key])):
+            c = c[c.issued.notna()]
+            if c.empty:
+                continue
+            c = c.assign(gap=(c.issued - r.BP_ISSUE_DT1).dt.days.abs()).sort_values("gap").iloc[0]
+            if c.gap <= MAX_GAP_DAYS:
+                best = c
+                break
+        if best is None:
             continue
-        c = c.assign(gap=(c.issued - r.BP_ISSUE_DT1).dt.days.abs()).sort_values("gap").iloc[0]
-        if c.gap > MAX_GAP_DAYS:
-            continue
+        c = best
         # Last approval the APR lists on the parcel on or before its permit date.
         ent = apr[(apr.apn_key == r.apn_key) & (apr.ENT_APPROVE_DT1 <= r.BP_ISSUE_DT1)].ENT_APPROVE_DT1.max()
-        out.append({"record_key": c.record_key, "unit_cat": r.UNIT_CAT, "tenure": r.TENURE,
+        out.append({"record_key": c.record_key, "joined_on": joined, "unit_cat": r.UNIT_CAT, "tenure": r.TENURE,
                     "apr_approved": ent, "apr_permit": r.BP_ISSUE_DT1,
                     "portal_applied": c.applied, "portal_issued": c.issued})
     m = pd.DataFrame(out).drop_duplicates("record_key")
@@ -87,7 +103,8 @@ def compare(city_key: str) -> pd.DataFrame:
     diff = (m.apr_permit - m.portal_issued).dt.days
     print(f"APR permit dates since {MIN_YEAR}: {len(permits)}; with a portal permit on the parcel: "
           f"{permits.apn_key.isin(portal.apn_key).sum()}; matched: {len(m)}")
-    print(f"  by unit type: {m.unit_cat.value_counts().to_dict()}")
+    print(f"  by unit type: {m.unit_cat.value_counts().to_dict()}; "
+          f"joined on: {m.joined_on.value_counts().to_dict()}")
     print(f"  APR permit date = portal issue date: {(diff == 0).sum()} of {len(m)} "
           f"(within 7 days: {(diff.abs() <= 7).sum()})")
     print(f"  APR permit date = portal applied date: {((m.apr_permit - m.portal_applied).dt.days == 0).sum()}")

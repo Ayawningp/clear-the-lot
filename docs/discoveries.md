@@ -6,6 +6,16 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## November 17, 2026
+
+- **A city's public portal can be missing a whole tract.** 71 Yorba Linda single-family permits
+  issued in mid-2024 (APR) have no new-building record in the city's Accela portal, by parcel or
+  by street address; the same addresses show later pool and fence permits. So "check the APR
+  against the portal" only works for the kinds of permit the portal actually holds. Here that is
+  mostly ADUs. Found by searching 6 addresses on all 4 tract streets (plan step 10).
+- **An Accela search that finds one record skips the list.** It opens the record page directly,
+  and that page has no opened date. `accela.py` handles it; the applied date is left blank.
+
 ## November 15, 2026
 
 - **Orange County cities do not share one permit system.** Laguna Beach runs Tyler EnerGov.

@@ -200,6 +200,19 @@ multi-line staff comments, some with a name or phone number, into the step colum
 uncommitted file. The parser now matches only the step heading and the "Marked as ... on ..." line,
 the cached file was scrubbed, and `tests/test_accela.py` checks that comment text is dropped.
 
+### Address search (plan step 10, November 17, 2026)
+
+`accela.py --addresses-from data/raw/yorba_linda_tablea2.csv` searches the portal by street
+address for APR rows whose parcel has no match yet, and records which permits each address
+returned (`cache/yorba_linda/address_hits.csv`, hashes only). `apr_compare.py` now joins on that
+address first, then on the parcel.
+
+- 4 test addresses with a known answer: 4 found (8 requests).
+- 15 addresses searched in all (6 tract, 9 other), 34 requests at one per 8 seconds.
+- Tract: 0 of 6 have a new-building record in the portal. Other: 7 of 9 have one; 2 new matches.
+- `apr_compare.py`: 71 matched (67 ADU, 4 SFD); 69 on parcel, 2 on address; 65 of 71 identical.
+- Conclusion and caveats in `docs/plan.md`, Step 10.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
@@ -232,4 +245,4 @@ of that file says what is ready to run. Carried over from the Laguna Beach work 
 - Join Laguna Beach portal records to the APR sample by parcel hash (plan step 6). The same join
   worked for Yorba Linda: 69 permits matched.
 - Add a second Tyler EnerGov city (plan step 8). Yorba Linda did not count: it is on Accela.
-- Yorba Linda address search (plan step 10).
+- ~~Yorba Linda address search (plan step 10).~~ Done on a sample, November 17, 2026; see below.

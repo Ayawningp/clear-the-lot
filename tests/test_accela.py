@@ -41,3 +41,33 @@ def test_list_row():
     assert row["status"] == "Issued"
     assert row["detail"].endswith("capID1=A&capID2=B&capID3=C")
     assert "Test Project" not in str(row)  # project names can be a person's surname
+
+
+def test_split_address_for_search_form():
+    # Made-up addresses. The type word goes (the portal keeps it in a drop-down); a name
+    # with no type word is kept whole; a direction goes to its own field.
+    assert accela.split_address("12 Example Road") == ("12", "", "EXAMPLE")
+    assert accela.split_address("345 Test Ridge") == ("345", "", "TEST RIDGE")
+    assert accela.split_address("6 N. Sample Ave") == ("6", "N", "SAMPLE")
+    assert accela.split_address("7 Via Prueba Drive") == ("7", "", "VIA PRUEBA")
+    assert accela.split_address("PO Box 1") == ("", "", "")
+    assert accela.split_address("") == ("", "", "")
+
+
+SINGLE = """<span id="ctl00_PlaceHolderMain_lblPermitNumber">T-2</span>
+<span id="ctl00_PlaceHolderMain_lblPermitType">Residential New Building</span>
+<span id="ctl00_PlaceHolderMain_lblRecordStatus">Finaled</span>"""
+
+
+def test_single_result_page():
+    url = "https://example.test/TEST/Cap/CapDetail.aspx?Module=Building&capID1=A&capID2=B&capID3=C"
+    row = accela.single_result(SINGLE, url)
+    assert row["id"] == "A-B-C"  # same id a list row would give, so the cache key matches
+    assert row["detail"] == "/TEST/Cap/CapDetail.aspx?Module=Building&capID1=A&capID2=B&capID3=C"
+    assert row["type"] == "Residential New Building" and row["status"] == "Finaled"
+    assert row["opened"] == ""  # the record page has no opened date
+    assert "T-2" not in str(row)  # record numbers are never kept
+
+
+def test_address_key_ignores_case_and_type_spelling():
+    assert accela.addr_search_key("12 Example Road") == accela.addr_search_key("12 EXAMPLE RD")
