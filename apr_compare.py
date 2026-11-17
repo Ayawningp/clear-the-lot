@@ -24,6 +24,7 @@ Run:
   python apr_compare.py --city yorba_linda --download     # fetch the APR rows, then compare
   python apr_compare.py --city yorba_linda                # compare only
   python apr_compare.py --city laguna_beach --source sample
+  python apr_compare.py --city yorba_linda --pipeline      # check the ranked permit wait itself
 Source: data.ca.gov APR Table A2, resource fe505d9b-8c36-42ba-ba30-08bc4f34e022 (the same
 resource extract.py documents). Checked 2026-11-15.
 """
@@ -196,13 +197,88 @@ def compare_approvals(city_key: str, apr: pd.DataFrame) -> pd.DataFrame | None:
     return m
 
 
+def check_pipeline(city_key: str) -> pd.DataFrame:
+    """Check the permit wait the ranking actually uses (pipeline.build(1, 200), approval ->
+    building permit) against the portal: for each of the city's projects in that stage, the
+    portal housing permit on the same parcel with the issue date nearest the APR permit date.
+    Recomputes the batch median with the portal's issue date where one matched. Joins on the
+    parcel hash only; the committed sample is already hashed."""
+    import numpy as np
+    from pipeline import build
+    from timelines import DAYS_PER_MONTH, batches, durations
+
+    city = load_city(city_key)
+    portal = pd.read_csv(PORTAL / f"{city_key}_permits.csv", dtype=str).fillna("")
+    portal = portal[portal.case_type.isin(city["housing_permit_types"]) & (portal.apn_key != "")]
+    portal = portal.assign(issued=pd.to_datetime(portal.issued, errors="coerce"),
+                           applied=pd.to_datetime(portal.applied, errors="coerce"))
+    projects = build(1, 200)["projects"]
+    projects = projects[projects.city == city["name"].upper()]
+    d = durations(projects)
+    d = d[d.stage == "ent_bp"].merge(projects[["project_id", "apn_norm", "bp_date", "unit_cat"]],
+                                     on="project_id")
+    rows = []
+    for _, r in d.iterrows():
+        on_parcel = portal[portal.apn_key == r.apn_norm]
+        row = {"project_id": r.project_id, "unit_cat": r.unit_cat, "start_date": r.start_date,
+               "apr_permit": r.bp_date, "apr_months": r.months, "still_waiting": r.still_waiting,
+               "portal_permits_on_parcel": len(on_parcel), "portal_issued": pd.NaT,
+               "portal_applied": pd.NaT}
+        if pd.notna(r.bp_date):
+            c = nearest(on_parcel, "issued", r.bp_date)
+        else:  # APR shows no permit: did the portal issue one after the approval?
+            later = on_parcel[on_parcel.issued >= r.start_date]
+            c = later.sort_values("issued").iloc[0] if len(later) else None
+        if c is not None:
+            row.update(portal_issued=c.issued, portal_applied=c.applied, status=c.status)
+        rows.append(row)
+    m = pd.DataFrame(rows)
+    m["portal_months"] = (m.portal_issued - m.start_date).dt.days / DAYS_PER_MONTH
+    fin = m[m.apr_months.notna()]
+    hit = fin[fin.portal_issued.notna()]
+    diff = (hit.apr_permit - hit.portal_issued).dt.days
+    print(f"{city['name']}, approval -> building permit, as ranked (owner, non-ADU, 1-200 units):")
+    print(f"  finished projects: {len(fin)}; portal housing permit on the parcel: "
+          f"{(fin.portal_permits_on_parcel > 0).sum()}; matched within {MAX_GAP_DAYS} days: {len(hit)}")
+    if len(hit):
+        print(f"  APR permit date = portal issue date: {(diff == 0).sum()} of {len(hit)} "
+              f"(within 7 days: {(diff.abs() <= 7).sum()}); by permit year: "
+              f"{hit.apr_permit.dt.year.value_counts().sort_index().to_dict()}")
+        print(f"  APR permit date = portal applied date: {((hit.apr_permit - hit.portal_applied).dt.days == 0).sum()}")
+    # Same batching as the ranking, with the portal issue date swapped in where it matched.
+    swap = fin.assign(months=fin.portal_months.where(fin.portal_issued.notna(), fin.apr_months),
+                      stage="ent_bp", city=city["name"].upper(), order_excluded=False)
+    for label, frame in (("APR dates", fin.assign(months=fin.apr_months, stage="ent_bp",
+                                                  city=city["name"].upper(), order_excluded=False)),
+                         ("portal issue date where matched", swap)):
+        b = batches(frame)
+        v = b.months.dropna()
+        print(f"  median, {label}: {np.median(v):.1f} months ({len(v)} batches)")
+    if len(hit):
+        hb = batches(hit.assign(months=hit.apr_months, stage="ent_bp", city="x", order_excluded=False)).months
+        pb = batches(hit.assign(months=hit.portal_months, stage="ent_bp", city="x", order_excluded=False)).months
+        print(f"  matched projects only: APR {np.median(hb):.1f} vs portal {np.median(pb):.1f} months "
+              f"({len(hb)} batches)")
+    w = m[m.still_waiting]
+    print(f"  APR 'still waiting' projects: {len(w)}; portal shows a housing permit issued after the "
+          f"approval for {w.portal_issued.notna().sum()}")
+    path = PORTAL / "cache" / city_key / "pipeline_check.csv"
+    m.drop(columns=["project_id"]).to_csv(path, index=False)
+    print(f"-> {path.relative_to(ROOT)} (not committed)")
+    return m
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--city", required=True)
     p.add_argument("--source", choices=["raw", "sample"], default="raw",
                    help="raw: data/raw/<city>_tablea2.csv (un-hashed); sample: the committed hashed sample")
     p.add_argument("--download", action="store_true", help="fetch the city's APR rows first (raw only)")
+    p.add_argument("--pipeline", action="store_true", help="check the ranked permit wait itself")
     a = p.parse_args()
+    if a.pipeline:
+        check_pipeline(a.city)
+        raise SystemExit
     if a.download:
         download(a.city, load_city(a.city))
     compare(a.city, a.source)

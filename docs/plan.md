@@ -17,11 +17,11 @@ committed, not pushed. Tests pass (31).
 **Steps 4 to 7 and 10 are done.** Tests pass (43). Results in the steps table below and in
 `docs/progress.md`. Steps 1, 2, 3, 8 and 9 wait on a person.
 
-**Next task, ready to run: check Yorba Linda's 5.2-month permit wait by parcel.** It is built from 31
-permits in 24 batches, 25 of them issued 2018 to 2022. The portal lookups so far covered APR rows
-from 2023 only, so these were never looked up. `accela.py --parcels-from ... --min-year 2018` on
-their parcels, about 100 requests. (Step 10 searched the 2024 tract homes, which turned out not to
-be part of the 5.2: the APR gives them no approval date.)
+**Yorba Linda's 5.2-month permit wait was checked against the portal (November 17, 2026).** Where
+the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
+is 8.5 months (APR) or 10.6 (portal issue dates). The 5.2 comes from adding 13 permits, mostly 2020,
+that the portal does not have and whose APR approval and permit are days apart (median 0.3 months).
+**For the team:** keep Yorba Linda as the demo's fast city or not. Details in `docs/progress.md`.
 
 **Waiting on a person:**
 
@@ -147,10 +147,8 @@ day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.
   (about 150 requests) were not searched. `accela.py --addresses-from` can finish them if anyone
   needs the full count.
 - **Elsewhere the agreement holds.** Matched permits go from 69 to 71, with dates identical for 65.
-- **What it means for the 5.2 months: nothing yet.** Checked the same day: the 71 tract rows have
-  no APR approval date and are not in the 5.2. That figure comes from 31 permits in 24 batches, 25
-  of them issued 2018 to 2022, which no portal lookup has covered. It is unchecked, not
-  uncheckable; see "Pick up here".
+- **What it means for the 5.2 months: nothing.** The 71 tract rows have no APR approval date and
+  are not in the 5.2. That figure was checked separately the same day; see "Pick up here".
 - **Count differs from the plan.** A recount on November 17 found 80 rows left (73 SFD, 7 ADU) on
   10 parcels, not 76 on 8. The plan's count method is not recorded.
 - **How the search works.** House number in both ends of the number range, the street name without
@@ -295,7 +293,7 @@ APR's building permit date is the portal's issue date, to the day, for 63 (91%).
 |---|---|---|---|
 | Approval wait | Not measurable. 145 of 150 planning records are "Pending", some since 2023, and 3 of 150 have any dated history. | 2.7 months (22 batches) | Cannot be checked. The city does not appear to keep planning records current in the portal. |
 | Permit issue date | Dated "Permit Issuance" step on 261 of 263 issued or finaled permits. | `BP_ISSUE_DT1` | **Yes: 63 of 69 identical.** Of the other 6, 3 have the APR date between the portal's applied and issued dates, 2 after issue and 1 before application. |
-| Permit wait (approval → permit) | 7.8 months median, middle half 5.4 to 11.2, for 63 matched permits, using the APR approval date and the portal issue date. | 7.8 months for the same 63 permits. The repo's published figure is 5.2 months (24 batches). | Same permits: yes. Against the published 5.2: not comparable, see below. |
+| Permit wait (approval → permit) | 7.8 months median, middle half 5.4 to 11.2, for 63 matched permits, using the APR approval date and the portal issue date. | 7.8 months for the same 63 permits. The repo's published figure is 5.2 months (24 batches). | Same permits: yes. Against the published 5.2: not comparable, see below. **Checked directly November 17, 2026:** of the 31 owner permits behind the 5.2, 18 are in the portal (15 dates identical); their wait is 8.5 to 10.6 months. |
 
 How the comparison was made. We looked up, by parcel number, the 162 parcels in Yorba Linda's public
 APR Table A2 rows for reporting years 2023 to 2025, kept "Residential New Building" permits, and

@@ -8,6 +8,11 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 17, 2026
 
+- **Yorba Linda's 5.2 months is held down by permits the city's portal does not have.** Of 31, the
+  portal has 18 and confirms 15 dates exactly; those 18 wait 8.5 to 10.6 months. The other 13,
+  mostly 2020, show approval and permit days apart in the APR (median 0.3 months). A low median can
+  rest on a small group of near-same-day rows that no flag catches (21% same-day share, under the
+  50% flag). Checked with `apr_compare.py --pipeline`.
 - **The plan searched the wrong homes for Yorba Linda's 5.2 months.** The 2024 tract homes have no
   APR approval date, so they are not in the approval-to-permit figure. It is built from 31 permits,
   25 issued 2018 to 2022. Check which rows feed a number before testing it.

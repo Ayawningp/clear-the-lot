@@ -249,6 +249,38 @@ today. Result: both files give 452 permits, 118 issued at a median of 8.3 months
 232 with no entitlement, identical permit by permit (before: 117, 99 and 236 in the link file).
 The link file's `parcel_key` column is now `site_key`.
 
+### The ranked 5.2 months, checked (November 17, 2026)
+
+`apr_compare.py --city yorba_linda --pipeline` takes the exact projects `pipeline.build(1, 200)`
+uses for Yorba Linda's approval → permit wait (31 finished, 11 still waiting, on 42 parcels) and
+looks for each permit in the portal. The parcel lookup was first extended to those parcels:
+`accela.py --parcels-from <their APR rows> --min-year 2018 --all-rows`, 21 new parcels, 68 requests,
+13 new records; 12 parcels had no housing permit in the portal.
+
+| | Count |
+|---|---:|
+| Finished projects in the 5.2 | 31 (24 batches) |
+| With a portal housing permit on the parcel | 19 |
+| Matched within 400 days | 18 |
+| APR permit date = portal issue date | 15 (16 within 7 days) |
+| Off by about a year | 2 (wrong pairing or a different permit; unknown) |
+
+| Median, approval → permit | Months | Batches |
+|---|---:|---:|
+| As ranked, APR dates | 5.2 | 24 |
+| Same 31, portal issue date swapped in where matched | 6.1 | 24 |
+| Only the 18 matched, APR dates | 8.5 | 17 |
+| Only the 18 matched, portal issue dates | 10.6 | 17 |
+
+- **The 13 not in the portal are why the 5.2 is low.** 11 have APR permits from 2020, on 9
+  approval dates; their APR approval-to-permit median is 0.3 months. 12 of their parcels have no
+  housing permit in the portal at all. Why approval and permit are days apart is unknown (possible:
+  an approval reported at plan check, or a pre-approved plan); the APR cannot tell us.
+- **2 of the 11 "still waiting" projects have a permit in the portal,** issued February 2024 and
+  April 2025 and since finaled. The APR did not report them, or reported them on another row.
+- **All within the interval.** The ranking's 90% interval for Yorba Linda is 1.7 to 8.2 months;
+  6.1 is inside it. 8.5 and 10.6 are on a subset and are not a replacement figure.
+
 ### Address search (plan step 10, November 17, 2026)
 
 `accela.py --addresses-from data/raw/yorba_linda_tablea2.csv` searches the portal by street
