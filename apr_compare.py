@@ -265,6 +265,45 @@ def check_pipeline(city_key: str) -> pd.DataFrame:
     path = PORTAL / "cache" / city_key / "pipeline_check.csv"
     m.drop(columns=["project_id"]).to_csv(path, index=False)
     print(f"-> {path.relative_to(ROOT)} (not committed)")
+
+    # Approval dates, where the portal has dated approvals (Laguna Beach yes, Yorba Linda no).
+    ent_same = ent_matched = ent_checked = None
+    plans_f = PORTAL / f"{city_key}_plans.csv"
+    if city.get("entitlement_plan_type_prefixes") and plans_f.exists():
+        plans = pd.read_csv(plans_f, dtype=str).fillna("")
+        ok = pd.Series([is_entitlement(r, city) for r in plans.to_dict("records")], index=plans.index)
+        plans = plans[ok & (plans.apn_key != "")].assign(
+            completed=lambda x: pd.to_datetime(x.completed, errors="coerce"))
+        ents = projects[projects.ent_date.notna() & (projects.apn_norm != "")]
+        diffs = []
+        for _, r in ents.iterrows():
+            c = nearest(plans[plans.apn_key == r.apn_norm], "completed", r.ent_date)
+            if c is not None:
+                diffs.append((r.ent_date - c.completed).days)
+        diffs = pd.Series(diffs, dtype=float)
+        ent_checked, ent_matched, ent_same = len(ents), len(diffs), int((diffs == 0).sum())
+        print(f"  APPROVALS, ranked projects with an APR approval date: {len(ents)}; matched to an approved "
+              f"portal entitlement within {MAX_GAP_DAYS} days: {len(diffs)}; same day: {ent_same}; "
+              f"within 30 days: {int((diffs.abs() <= 30).sum())}")
+    else:
+        print("  APPROVALS: not checked (the portal has no dated approvals for this city).")
+
+    # Step 13: one summary row per city, aggregates only, so it can be published.
+    summary = {"city": city["name"], "checked_on": pd.Timestamp.today().date().isoformat(),
+               "permit_wait_finished": len(fin), "permits_found_in_portal": len(hit),
+               "permit_dates_same_day": int((diff == 0).sum()) if len(hit) else 0,
+               "median_ranked_apr": round(float(np.median(batches(fin.assign(
+                   months=fin.apr_months, stage="s", city="x", order_excluded=False)).months.dropna())), 1),
+               "median_found_apr": round(float(np.median(hb)), 1) if len(hit) else None,
+               "median_found_portal": round(float(np.median(pb)), 1) if len(hit) else None,
+               "apr_still_waiting": len(w), "still_waiting_with_portal_permit": int(w.portal_issued.notna().sum()),
+               "approvals_checked": ent_checked, "approvals_found": ent_matched, "approval_dates_same_day": ent_same}
+    vf = PORTAL / "verification.csv"
+    table = pd.read_csv(vf, dtype=str) if vf.exists() else pd.DataFrame()
+    table = pd.concat([table[table.get("city", pd.Series(dtype=str)) != city["name"]] if len(table) else table,
+                       pd.DataFrame([summary]).astype(str)], ignore_index=True)
+    table.to_csv(vf, index=False)
+    print(f"-> {vf.relative_to(ROOT)} (one row per city; aggregates only)")
     return m
 
 

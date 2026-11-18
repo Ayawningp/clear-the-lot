@@ -17,8 +17,10 @@ committed, not pushed.
 **Current goal (team, November 17, 2026): a strong dataset, and a scraper that is easy to reuse
 across Orange County cities.** Steps 11 to 15 below are the plan for it; the reasons are in
 [What the portal checks changed](#what-the-portal-checks-changed). **Step 12 is built:**
-`python lookup.py --city <key>` runs the parcel lookup on either platform. **Next: run it on
-Laguna Beach's ranked parcels** (about 100 parcels, 200 requests, 30 minutes), then step 13.
+`python lookup.py --city <key>` runs the parcel lookup on either platform. **Step 13 is done for
+both portal cities** (`data/portal/verification.csv`): Laguna Beach's ranked permit wait holds
+against its own records (12.5 months APR, 12.9 portal, 38 of 44 dates identical). **Next:** step 11
+(a person) to find the next city, and step 15 (the same-day flag).
 
 **Steps 4 to 7 and 10 are done.** Results in the steps table below and in `docs/progress.md`.
 Steps 1, 2, 3, 8 and 9 wait on a person.
@@ -84,7 +86,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 
 | 11 | **Portal inventory.** For each of the 34 jurisdictions: public permit portal or not, platform (EnerGov, Accela, other, none, unknown), link from the city's own website, terms of use, with a source and date. Replaces step 3. Added November 17, 2026. | A person | `cities.json` has an entry for every jurisdiction. A few minutes per city from its building page. |
 | 12 | **One lookup interface for every platform:** a city and a list of APR parcels in; housing permits with applied and issued dates out, in the same columns. `accela.py` has it (`--parcels-from`); add it to `energov.py`. Added November 17, 2026. | Code | **Built November 17, 2026.** `energov.py --parcels-from` and `lookup.py` (one command for both platforms). Tested on 2 known Laguna Beach parcels: all 4 cached permits found on each, plus older ones; 3 more parcels looked up (8 requests), records back to 2010. Parcel numbers must keep their dashes. Not yet run on all 424 parcels since 2018 (about 850 requests, 2 hours). |
-| 13 | **Verify every portal city's ranked numbers** with `apr_compare.py --pipeline`, and record per city: permits found, same-day agreement, the median on confirmed permits, and APR "still waiting" projects that have a permit. Added November 17, 2026. | Code | A verification table in the dataset, one row per portal city, shown next to the ranking. |
+| 13 | **Verify every portal city's ranked numbers** with `apr_compare.py --pipeline`, and record per city: permits found, same-day agreement, the median on confirmed permits, and APR "still waiting" projects that have a permit. Added November 17, 2026. | Code | **Done November 17, 2026** for Laguna Beach and Yorba Linda: `data/portal/verification.csv` (aggregates only), written by `apr_compare.py --pipeline`. Not yet shown in the app. |
 | 14 | **Record what each portal holds** in `cities.json`: record families kept current, earliest year held, whether it has approval dates. Added November 17, 2026. | Code + a person | Filled for every portal city, from the step 13 checks. |
 | 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`timelines.py`) | Yorba Linda's 2020 rows are flagged automatically, with a test. Expected effect: Yorba Linda 8.3 against Laguna Beach 12.6 months, still the fast city. |
 

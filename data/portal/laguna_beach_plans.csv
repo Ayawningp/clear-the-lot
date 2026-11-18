@@ -1,26 +1,652 @@
 record_key,module,apply_month,case_type,work_class,status,applied,issued,finaled,completed,expires,apn_key,addr_key
+6a5234f4c17d461d,plans,2000-02,Conditional Use Permit - N/A (DO NOT USE),N/A (DO NOT USE),Import  (DO NOT USE),2000-02-28,,,,2000-08-26,451962190831301952,H00FCF2BBD63355BF
+9880d3010f701d45,plans,2001-03,Conditional Use Permit - N/A (DO NOT USE),N/A (DO NOT USE),Import  (DO NOT USE),2001-03-27,,,,,451962190831301952,H00FCF2BBD63355BF
+f8d13c5d35a6500d,plans,2004-01,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Import  (DO NOT USE),2004-01-12,,,,,305295292045814578,H2D50B46934C8E129
+c8c12d778c285aba,plans,2005-05,Revocable Encroachment Permit,Revocable Encroachment Permit,Import  (DO NOT USE),2005-05-19,,,,,354524974480408834,HCA5EB7D04C98F9C0
+e3c71e216f22e72b,plans,2007-09,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Import  (DO NOT USE),2007-09-26,,,,,1082190841862531555,HD4A566987734CA8A
+3c6d281c0fd38aee,plans,2008-01,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Import  (DO NOT USE),2008-01-29,,,,,1082190841862531555,HD4A566987734CA8A
+dfafcdeca678fcbc,plans,2008-03,Revocable Encroachment Permit,Revocable Encroachment Permit,Import  (DO NOT USE),2008-03-27,,,,,324740405126644593,HB00F59239AF45096
+21b0cb8e3c701abe,plans,2008-08,Design Review - N/A (DO NOT USE),N/A (DO NOT USE),Import  (DO NOT USE),2008-08-08,,,,,743668461980564318,HBD49610074543222
+cd8537f33eb48341,plans,2010-01,Administrative Use Permit - N/A (DO NOT USE),N/A (DO NOT USE),Import  (DO NOT USE),2010-01-07,,,,,431658069646272096,H6D4E9A64650DECBB
+afd0746838c21e66,plans,2010-02,Interpretation,Interpretation,Import  (DO NOT USE),2010-02-10,,,,,10218652467043776,H9F18CF466B54F20E
+64ba4d25cb67cddd,plans,2011-12,Residential Planning Entitlements ,Zoning Plan Check,Completed,2011-12-12,,,2012-01-09,2012-08-28,1018184830133284219,HCE688EAC2FC6EA1F
 03b63d0038d5c2e4,plans,2012-01,Customer Contact - Customer Contact,Customer Contact,Completed,2012-01-17,,,2012-01-17,,1010356058583872929,H521D8C85D4EA0F84
+59660cfb498ff527,plans,2012-01,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2012-01-20,,,2012-02-17,2014-11-19,982122282558146704,H5B68FC6C9595BF4E
 b8c083f6d86248ff,plans,2012-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2012-01-30,,,2012-03-27,2012-10-12,1013568190647532764,H7F1DE6A56473BCE4
+9081bc8b373f6743,plans,2012-02,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2012-02-01,,,2012-02-14,2012-10-16,421274069470038166,H74F346A3C13728C3
+ba1238d04270d563,plans,2012-02,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2012-02-27,,,2012-02-27,2012-11-08,982122282558146704,H5B68FC6C9595BF4E
+70f41a279eeaa97c,plans,2012-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2012-04-24,,,2012-08-14,2013-01-10,982122282558146704,H5B68FC6C9595BF4E
+e05ccfbf8d4bfb3c,plans,2012-06,Customer Contact - Customer Contact,Customer Contact,Completed,2012-06-14,,,2012-06-14,,358166406600463441,HE452FC37F0578945
+91349f0cde9ecc19,plans,2012-07,Abandonment - Street / Easement / ROW Abandonment,Street / Easement / ROW Abandonment,Withdrawn,2012-07-05,,,,,823607150445817952,H70DDE9281B7EA9BF
+cd9d1b65ac5c2930,plans,2012-07,Road Extension,Road Extension,Approved,2012-07-19,,,2015-10-20,,743668461980564318,HBD49610074543222
+a9fe760b9a4badce,plans,2012-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2012-07-23,,,2012-11-09,2013-01-21,451962190831301952,HD833E419D727A3BF
+4880cc0009a6c464,plans,2012-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2012-08-07,,,2012-09-10,2013-02-04,700319451342553143,HF72943851EFA8B17
+34a3ce6c6e838ff1,plans,2012-08,Residential Planning Entitlements ,Zoning Plan Check,Completed,2012-08-08,,,2012-09-04,2013-02-04,65981907741304087,H44179A0387446DF7
+6f57ce9af2f34d2d,plans,2012-08,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2012-08-24,,,2012-10-05,2013-02-05,982122282558146704,H5B68FC6C9595BF4E
+bb87258bd1033bf2,plans,2012-09,Concept Review - Design Review,Design Review,In Process,2012-09-10,,,,,700319451342553143,HF72943851EFA8B17
 e8f66a7e0fae3a58,plans,2012-09,Real Property Report,Real Property Report,Completed,2012-09-10,,,2012-09-14,2013-03-11,1010356058583872929,H521D8C85D4EA0F84
+b5f48f7ee9091008,plans,2012-09,Design Review - Administrative,Administrative,Completed,2012-09-11,,,2012-09-27,2013-03-11,429061020728843060,H0E3AAF0417743718
+b9db3a70ccdb098e,plans,2012-09,Real Property Report,Real Property Report,Completed,2012-09-12,,,2012-09-17,2013-03-11,855298279866199924,H5F6295A90816FFCB
+98b1a487ee291992,plans,2012-09,Real Property Report,Real Property Report,Completed,2012-09-18,,,2012-09-20,2013-03-18,113072132772032093,H9428EC415C0F0CF1
+57caab92c56ec301,plans,2012-09,Real Property Report,Real Property Report,In Process,2012-09-25,,,,2013-03-25,474891102615200014,HE7B49A67EFA133CD
+f3c9acf4acb1002e,plans,2012-10,Customer Contact - Customer Contact,Customer Contact,Completed,2012-10-08,,,,,358166406600463441,HE452FC37F0578945
+0f54221b99224d13,plans,2012-10,Hedge Height Claim,Hedge Height Claim,Completed,2012-10-10,,,2012-11-27,,422858600582652365,HABBEFAC068F172A9
+222637a3aa17523a,plans,2012-10,Residential Planning Entitlements ,Zoning Plan Check,Withdrawn,2012-10-26,,,,2013-01-02,421274069470038166,H74F346A3C13728C3
+447ec279933a8957,plans,2012-10,Residential Planning Entitlements ,Zoning Plan Check,Completed,2012-10-29,,,2012-11-26,2013-04-29,358302353869643102,H73129CBA473F6387
+395edef32cc48d0a,plans,2012-11,Residential Planning Entitlements ,Zoning Plan Check,Zoning Pre-Site (DO NOT USE),2012-11-02,,,,2013-05-01,899416572168079908,HB85A03A3A29E0BF1
+4fa478edd5ec0987,plans,2012-11,Design Review - DRB Design Review,DRB Design Review,Completed,2012-11-09,,,2013-01-10,2013-05-08,451962190831301952,HD833E419D727A3BF
+51d0e337c3011472,plans,2012-12,Residential Planning Entitlements ,Zoning Plan Check,Completed,2012-12-13,,,,2013-06-11,855298279866199924,H5F6295A90816FFCB
+eaa99449bc7b674b,plans,2012-12,Real Property Report,Real Property Report,VOID,2012-12-13,,,2012-09-17,2013-06-11,855298279866199924,H5F6295A90816FFCB
+5e7dd75f99ed1976,plans,2013-01,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2013-01-11,,,2014-06-26,2013-07-10,421274069470038166,H74F346A3C13728C3
+e67079b58cfbc9a0,plans,2013-01,Coastal Development Permit - Design Review,Design Review,Completed,2013-01-11,,,2014-06-26,2015-01-12,421274069470038166,H74F346A3C13728C3
+387c70cd13595296,plans,2013-01,Home Occupation - Director,Director,Cleared,2013-01-28,,,2015-07-21,,369980134464303304,H111FA3AA3FF907A9
+6d631c14e5cb50cf,plans,2013-01,Real Property Report,Real Property Report,Completed,2013-01-28,,,,2013-07-29,452834263552915852,H02DC484C23DFE426
+a377a6bdb28c8875,plans,2013-03,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2013-03-06,,,,2013-04-05,452834263552915852,H02DC484C23DFE426
+f32397e60ff1f0b4,plans,2013-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2013-03-06,,,2013-04-01,2012-09-11,1018184830133284219,HCE688EAC2FC6EA1F
+5e2d5f1f2bd3ff93,plans,2013-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2013-03-20,,,2013-04-17,,146195368835031245,H5D6B448FC89F4E55
+33203e3c37687467,plans,2013-04,Coastal Development Permit - Design Review,Design Review,Completed,2013-04-01,,,2014-07-10,2015-04-01,801805553410407435,H967914783AFCD1E7
+5e7c362009b56449,plans,2013-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2013-04-01,,,2014-06-26,2013-09-30,801805553410407435,HCE688EAC2FC6EA1F
+ca5d153e33099a80,plans,2013-04,Coastal Development Permit - Design Review,Design Review,Completed,2013-04-01,,,2014-06-26,2015-04-01,801805553410407435,HCE688EAC2FC6EA1F
+d6b15b8afcb357ac,plans,2013-04,Variance - Design Review,Design Review,Completed,2013-04-01,,,2014-06-26,2013-09-30,801805553410407435,HCE688EAC2FC6EA1F
+30245987db9b82d7,plans,2013-04,Coastal Development Permit - Design Review,Design Review,Completed,2013-04-17,,,2013-10-24,2015-04-17,146195368835031245,H5D6B448FC89F4E55
+d42edcd72f423a2b,plans,2013-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2013-04-17,,,2013-10-24,2013-10-14,146195368835031245,H5D6B448FC89F4E55
 797188fbbe3e7dab,plans,2013-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2013-05-02,,,2013-05-07,2013-09-23,1013568190647532764,H7F1DE6A56473BCE4
 cd512a114529cd96,plans,2013-05,Design Review - Administrative,Administrative,Completed,2013-05-07,,,2013-06-06,2013-11-04,1013568190647532764,H7F1DE6A56473BCE4
+4af2cbba781efe38,plans,2013-06,Real Property Report,Real Property Report,Completed,2013-06-11,,,,2013-12-09,902098072940043633,HEF3147137E4C88CA
 49c572f0480df81a,plans,2013-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2013-06-20,,,2013-06-20,2013-12-17,1013568190647532764,H7F1DE6A56473BCE4
+1ba4c416259a8459,plans,2013-07,Variance - Design Review,Design Review,Completed,2013-07-02,,,2016-07-14,2013-12-30,358302353869643102,H73129CBA473F6387
+a1ae04c494638025,plans,2013-07,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2013-07-02,,,2018-07-12,2013-12-30,358302353869643102,H73129CBA473F6387
+b716ab151efe21f5,plans,2013-07,Coastal Development Permit - Design Review,Design Review,Completed,2013-07-02,,,2016-07-14,2015-07-02,358302353869643102,H73129CBA473F6387
+79908911ebf836f7,plans,2013-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2013-08-06,,,,2014-02-03,573248511266440591,H06FCE3F7542C671D
+d7d89b1ae482c4cd,plans,2013-08,Real Property Report,Real Property Report,Completed,2013-08-06,,,,2014-02-03,700319451342553143,HF72943851EFA8B17
+f52e251b3ec122ca,plans,2013-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2013-09-27,,,2013-10-10,2014-01-15,451962190831301952,HD833E419D727A3BF
+5fe7dfdf94083905,plans,2013-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2013-10-17,,,,2013-11-18,902098072940043633,HEF3147137E4C88CA
+5eed2c4804e0dd60,plans,2013-10,Historic - Alteration to Historic Register Structure,Alteration to Historic Register Structure,In Process,2013-10-18,,,,,801805553410407435,H967914783AFCD1E7
+08ed1bbd429186ac,plans,2013-11,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2013-11-18,,,2014-04-03,2013-12-18,700319451342553143,HF72943851EFA8B17
+2c86aa0541fa431f,plans,2013-11,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2013-11-22,,,2014-01-29,2013-12-23,828240804325484801,H52F6F7CA2459BD94
+8bc28aab5330e61c,plans,2014-01,Real Property Report,Real Property Report,Completed,2014-01-10,,,,2014-07-09,828240804325484801,H52F6F7CA2459BD94
+f4224211fcefc8b7,plans,2014-02,Real Property Report,Real Property Report,Completed,2014-02-04,,,,2014-08-04,199632442160133153,H21E5140EEF71CC14
+26815dc0ab7c22f4,plans,2014-02,Concept Review - Design Review,Design Review,Completed,2014-02-19,,,2014-09-11,,855298279866199924,H5F6295A90816FFCB
+e836510c5ae553b7,plans,2014-02,Residential Planning Entitlements ,Zoning Plan Check,Expired,2014-02-27,,,,2014-08-26,397673971758059061,HD68BF0684EAA5775
+0189281369ef4949,plans,2014-03,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2014-03-04,,,,2014-04-03,199632442160133153,H21E5140EEF71CC14
+74d7fdf20c4eaab6,plans,2014-03,Real Property Report,Real Property Report,Completed,2014-03-04,,,,2014-09-01,199632442160133153,H21E5140EEF71CC14
+bff5994a801adece,plans,2014-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2014-03-17,,,2014-03-28,2013-01-28,421274069470038166,H74F346A3C13728C3
+2d976002225e39c5,plans,2014-03,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,Approved,2014-03-19,,,,,1018184830133284219,HCE688EAC2FC6EA1F
+9871060318a10bed,plans,2014-04,Real Property Report,Real Property Report,Completed,2014-04-02,,,,2014-09-29,561015459198463638,HB9FFC306AECD555E
+da8cbf872cf92448,plans,2014-05,Real Property Report,Real Property Report,Completed,2014-05-08,,,,2014-11-04,871442862458909935,H6A764ADD8CE78CAA
+3062306bb1590c72,plans,2014-06,Real Property Report,Real Property Report,Completed,2014-06-16,,,,2014-12-15,333043154874214506,H6F74DE97331F9EEB
+9a599170c573d724,plans,2014-07,Residential Planning Entitlements ,Zoning Plan Check,Withdrawn,2014-07-23,,,,2015-01-19,700319451342553143,HF72943851EFA8B17
+ce3c3352099640b8,plans,2014-07,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Cleared,2014-07-24,,,2014-09-08,2014-08-25,561015459198463638,HB9FFC306AECD555E
+70a56ebc5f65a306,plans,2014-07,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2014-07-30,,,2015-04-09,2015-01-26,452834263552915852,H02DC484C23DFE426
+a07e7e48d2b56956,plans,2014-07,Coastal Development Permit - Design Review,Design Review,Completed,2014-07-30,,,2015-04-09,2016-07-29,452834263552915852,H02DC484C23DFE426
+c31f73332348eba9,plans,2014-07,Real Property Report,Real Property Report,Completed,2014-07-30,,,,2015-01-26,422858600582652365,HABBEFAC068F172A9
+08aa4b5da10f78ab,plans,2014-08,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2014-08-11,,,,2014-09-10,113072132772032093,H9428EC415C0F0CF1
+f43e4b81dc92c68e,plans,2014-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2014-09-23,,,,2014-10-23,354524974480408834,H12DE96208436BAF4
+28550529692b8533,plans,2014-10,Abandonment - Street / Easement / ROW Abandonment,Street / Easement / ROW Abandonment,In Process,2014-10-02,,,,2015-03-31,509672617969836134,H90A43F0F40A8E58C
+62c1ec9beb221d66,plans,2014-10,Coastal Development Permit - City Council,City Council,In Process,2014-10-02,,,,2016-10-03,509672617969836134,HCBBED89B78D10676
+da342acf9a732bf2,plans,2014-10,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,In Process,2014-10-02,,,,2015-03-31,509672617969836134,HCBBED89B78D10676
+4419e1cc5c437f81,plans,2014-10,General Plan Amendment - GPA / LCP Amendment,GPA / LCP Amendment,In Process,2014-10-06,,,,,509672617969836134,HCBBED89B78D10676
+8aa025d04179a1f5,plans,2014-10,Real Property Report,Real Property Report,Completed,2014-10-10,,,,2015-04-08,290367011135348678,H0BC4D830B803EDAE
 1709e102119f8075,plans,2014-11,Design Review - Administrative,Administrative,Completed,2014-11-14,,,2014-12-11,2015-05-13,1010356058583872929,H521D8C85D4EA0F84
+31ecd5854645f42d,plans,2014-11,Hedge Height Claim,Hedge Height Claim,Withdrawn,2014-11-18,,,2015-02-17,,1027460306530326857,H82696A19DA253410
+e75068245d55d173,plans,2014-11,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2014-11-20,,,,2014-12-22,290367011135348678,H0BC4D830B803EDAE
+76607e3b7a52ce5d,plans,2014-11,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2014-11-21,,,,2014-12-22,333043154874214506,H6F74DE97331F9EEB
+ce779f3fefa322d8,plans,2014-12,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2014-12-22,,,,2014-08-04,452834263552915852,H02DC484C23DFE426
+b84f89c57efe7404,plans,2015-01,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Approved,2015-01-30,,,2015-03-17,,79514950603326308,H764F42029B063A8C
+d4d42747a41931f8,plans,2015-02,Coastal Development Permit - City Council,City Council,Approved,2015-02-27,,,2015-03-17,,79514950603326308,H764F42029B063A8C
+51b19dbe521e5c2f,plans,2015-03,Real Property Report,Real Property Report,Completed,2015-03-03,,,,2015-08-31,150290093850898771,H5FBCE0FAC0D03D03
+3a6a88ce53f228ea,plans,2015-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-03-17,,,,2015-07-13,290367011135348678,H0BC4D830B803EDAE
+56919b299e07b6ae,plans,2015-03,Variance - Design Review,Design Review,Completed,2015-03-19,,,2015-05-07,2015-09-15,290367011135348678,H0BC4D830B803EDAE
+bc3471bb0da242ad,plans,2015-03,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2015-03-19,,,2015-05-07,2015-09-15,290367011135348678,H0BC4D830B803EDAE
+aa5a9dc76b1d8b16,plans,2015-03,Coastal Development Permit - Design Review,Design Review,Completed,2015-03-20,,,2015-05-07,2017-03-20,290367011135348678,H0BC4D830B803EDAE
+14d80a14f9e5fe5e,plans,2015-03,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2015-03-31,,,2016-07-14,2015-09-28,358302353869643102,H73129CBA473F6387
+7cd2c275f5204e74,plans,2015-04,Real Property Report,Real Property Report,Completed,2015-04-01,,,,2015-09-28,369980134464303304,HA5C60A0316C4C730
+f560f64f13914977,plans,2015-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2015-04-03,,,,2015-05-04,509672617969836134,HCBBED89B78D10676
+dd4e234c5a2907ff,plans,2015-05,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Cleared,2015-05-08,,,2015-10-16,2015-06-08,150290093850898771,H5FBCE0FAC0D03D03
+9d87641abd4edc03,plans,2015-06,Design Review - DRB Design Review,DRB Design Review,Completed,2015-06-02,,,2016-01-28,2015-11-30,940396956841622943,H1D912B1A7AB0FB75
+f97e4d4d82a84e43,plans,2015-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-06-02,,,2015-06-04,2015-08-11,940396956841622943,H1D912B1A7AB0FB75
+53c52f65ca1ea807,plans,2015-06,Residential Planning Entitlements ,Zoning Plan Check,VOID,2015-06-11,,,,2015-12-08,944222656276251788,H6AE2AA1457615290
+ef69e5a9382ecde0,plans,2015-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Cleared,2015-06-11,,,2015-09-02,2015-07-13,944222656276251788,H6AE2AA1457615290
+a3aa16c9971dd5b7,plans,2015-06,Coastal Development Permit - City Council,City Council,Approved,2015-06-17,,,2015-10-06,,823607150445817952,H70DDE9281B7EA9BF
+c0214fa2600809d5,plans,2015-06,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Approved,2015-06-17,,,2015-10-06,,131743123981376834,H70DDE9281B7EA9BF
+497ee7dc127a4078,plans,2015-06,Revocable Encroachment Permit,Revocable Encroachment Permit,Denied,2015-06-26,,,2016-07-14,2015-12-23,146195368835031245,H5D6B448FC89F4E55
+89b0cf91ab94c596,plans,2015-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Denied,2015-06-26,,,2016-07-14,2015-12-23,146195368835031245,H5D6B448FC89F4E55
+8d826ba1e88a19e8,plans,2015-06,Coastal Development Permit - Design Review,Design Review,Denied,2015-06-26,,,2016-07-14,2017-06-26,146195368835031245,H5D6B448FC89F4E55
+d67edb2bad7f2b3f,plans,2015-06,Variance - Design Review,Design Review,Denied,2015-06-26,,,2016-07-14,2015-12-23,146195368835031245,H5D6B448FC89F4E55
+4a06b9b657772349,plans,2015-06,Second Residential Unit,Second Residential Unit,In Process,2015-06-27,,,,,146195368835031245,H5D6B448FC89F4E55
+3e9d625483d26e55,plans,2015-07,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2015-07-16,,,2015-08-07,2015-11-23,290367011135348678,H0BC4D830B803EDAE
+48190f748fc012e3,plans,2015-07,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2015-07-28,,,2016-02-25,2016-01-25,561015459198463638,HB9FFC306AECD555E
+61d06faf1c5c6190,plans,2015-07,Coastal Development Permit - Design Review,Design Review,Completed,2015-07-28,,,2016-02-25,2017-07-27,561015459198463638,HB9FFC306AECD555E
+62f3e55c8ef4d476,plans,2015-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-07-28,,,2015-07-28,2015-05-12,561015459198463638,HB9FFC306AECD555E
+ea96e48d77c6c778,plans,2015-07,Revocable Encroachment Permit,Revocable Encroachment Permit,Completed,2015-07-28,,,2016-03-21,2016-01-25,561015459198463638,HB9FFC306AECD555E
+851b964801a76836,plans,2015-07,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Completed,2015-07-31,,,2015-11-02,2015-06-29,421274069470038166,H74F346A3C13728C3
+a3944c2164c3ab00,plans,2015-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-08-20,,,,2016-02-16,290367011135348678,H0BC4D830B803EDAE
+2a429c48e7c2bad9,plans,2015-08,Residential Planning Entitlements ,Zoning Plan Check,VOID,2015-08-24,,,,2015-07-22,333043154874214506,H6F74DE97331F9EEB
+cfa0ff7dec19e714,plans,2015-08,Concept Review - Design Review,Design Review,Completed,2015-08-24,,,2015-12-10,,666747898831826282,H64BB4E5739A45C8A
+a3d319212573b890,plans,2015-09,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,In Process,2015-09-10,,,,2016-03-08,290367011135348678,H0BC4D830B803EDAE
+04ef42dc78087674,plans,2015-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-10-07,,,2015-10-13,2014-09-15,902098072940043633,HEF3147137E4C88CA
+fb856ca965892e4f,plans,2015-10,Concept Review - Design Review,Design Review,Completed,2015-10-07,,,2016-01-28,,354524974480408834,H12DE96208436BAF4
+4ebb66d7f840e235,plans,2015-10,Coastal Development Permit - Design Review,Design Review,Completed,2015-10-13,,,2016-07-28,2017-10-12,902098072940043633,HEF3147137E4C88CA
+ced45ef4c8891c72,plans,2015-10,Variance - Design Review,Design Review,Completed,2015-10-13,,,2016-07-28,2016-04-11,902098072940043633,HEF3147137E4C88CA
+ddbdf75bb7a34e7d,plans,2015-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2015-10-13,,,2018-10-11,2016-04-11,902098072940043633,HEF3147137E4C88CA
+03fd47dfba056660,plans,2015-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-10-17,,,2016-11-15,2016-04-14,451962190831301952,HD833E419D727A3BF
+6319aaa42717e8ce,plans,2015-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-11-10,,,2015-12-04,2016-02-01,944222656276251788,H6AE2AA1457615290
+6d98d2953676c0cf,plans,2015-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2015-11-13,,,,2014-07-15,828240804325484801,H52F6F7CA2459BD94
+ca3a53885c09bfa5,plans,2015-11,Design Review - Administrative,Administrative,In Process,2015-11-15,,,,2016-05-13,451962190831301952,HD833E419D727A3BF
+216ac913aa2df859,plans,2015-11,Real Property Report,Real Property Report,Completed,2015-11-18,,,,2016-05-16,775146669732730161,H02E1D52F78F43C26
+1be8284278e7fd92,plans,2015-11,Variance - Design Review,Design Review,Completed,2015-11-19,,,2016-06-23,2016-05-17,855298279866199924,H5F6295A90816FFCB
+1bf151f289e424e1,plans,2015-11,Coastal Development Permit - Design Review,Design Review,Completed,2015-11-19,,,2016-06-23,2017-11-20,855298279866199924,H5F6295A90816FFCB
+4394a015aa7fec57,plans,2015-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2015-11-19,,,2016-06-23,2016-05-17,855298279866199924,H5F6295A90816FFCB
+e97cd23815f3719d,plans,2015-11,Design Review - Administrative,Administrative,Completed,2015-11-30,,,2015-12-17,2016-05-30,982122282558146704,H5B68FC6C9595BF4E
+85f59e1f7578ed18,plans,2015-12,Coastal Development Permit - Design Review,Design Review,Completed,2015-12-04,,,2016-03-10,2017-12-04,944222656276251788,H6AE2AA1457615290
+e9e78dd7b9f13b0e,plans,2015-12,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2015-12-04,,,2016-03-10,2016-06-01,944222656276251788,H6AE2AA1457615290
+651df2fd55c4bfed,plans,2015-12,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Completed,2015-12-15,,,2016-06-23,2016-06-13,828240804325484801,H52F6F7CA2459BD94
+6d9ed54b88fc386a,plans,2015-12,Revocable Encroachment Permit,Revocable Encroachment Permit,VOID,2015-12-15,,,,2016-06-13,828240804325484801,H52F6F7CA2459BD94
+a70178ca3eeaacbb,plans,2015-12,Coastal Development Permit - Design Review,Design Review,Completed,2015-12-15,,,2016-06-23,2017-12-14,828240804325484801,H52F6F7CA2459BD94
+43ebe9811af206a7,plans,2016-01,Real Property Report,Real Property Report,Completed,2016-01-08,,,,2016-07-06,878824161559103901,HB7CB69317940711F
+aa30e66eadebc280,plans,2016-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2016-01-21,,,2016-02-17,2016-02-22,422858600582652365,HABBEFAC068F172A9
+b6eebda2671ac860,plans,2016-02,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-02-16,,,,2015-07-13,199632442160133153,H21E5140EEF71CC14
+2b52482c04c9ebaa,plans,2016-02,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,Approved,2016-02-26,,,2016-09-01,,637610110819639124,HDBD7539CAB8486CD
+7b710ffd664ca820,plans,2016-02,Real Property Report,Real Property Report,Completed,2016-02-29,,,,2016-08-29,756459699811203964,HF3824F588BD443E9
+391221a97497b728,plans,2016-03,Real Property Report,Real Property Report,Completed,2016-03-03,,,,2016-08-30,290367011135348678,H0BC4D830B803EDAE
+1352637516b4d61b,plans,2016-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-03-17,,,,2016-09-13,460219004332965417,H4BF799009DE81AAA
+aeb8916ca925a9d4,plans,2016-03,Coastal Development Permit - Design Review,Design Review,Expired,2016-03-28,,,2016-12-23,2018-03-28,199632442160133153,H21E5140EEF71CC14
+c9040fd546f1935b,plans,2016-03,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Expired,2016-03-28,,,2016-12-23,2016-09-26,199632442160133153,H21E5140EEF71CC14
+b06b6be9dc22e8e2,plans,2016-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2016-04-05,,,,2016-05-05,756459699811203964,HF3824F588BD443E9
+966c36c85eb921d6,plans,2016-05,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2016-05-20,,,2016-05-31,2016-10-25,451962190831301952,HD833E419D727A3BF
+95a45b258b9bcdb0,plans,2016-05,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Cleared,2016-05-23,,,2016-07-12,2016-06-22,775146669732730161,H02E1D52F78F43C26
 303d9956862e9641,plans,2016-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-05-25,,,2016-06-20,2016-07-11,1010356058583872929,H521D8C85D4EA0F84
+c9e69dbf605416ba,plans,2016-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-05-25,,,2016-06-16,2015-09-07,237503082386868254,H27EA668B8D1065F7
+7a0e87e818cd3ebd,plans,2016-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-06-03,,,2016-06-23,2015-03-10,637610110819639124,HDBD7539CAB8486CD
+cee21b12c96cd2ff,plans,2016-06,Real Property Report,Real Property Report,In Process,2016-06-07,,,,2016-12-05,1148566272354134651,H2273EE0D01A266E5
+dc1467d99174394b,plans,2016-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2016-06-08,,,2016-08-22,2016-07-08,369980134464303304,HA5C60A0316C4C730
+f9917aea9fb11819,plans,2016-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-06-09,,,2016-06-13,2013-09-30,358302353869643102,H73129CBA473F6387
+43c52194185afab3,plans,2016-06,Coastal Development Permit - Design Review,Design Review,Completed,2016-06-16,,,2021-04-27,2018-06-18,237503082386868254,H27EA668B8D1065F7
+557506fdad8b4942,plans,2016-06,Design Review - DRB Design Review,DRB Design Review,Completed,2016-06-16,,,2020-10-28,2016-12-13,237503082386868254,H27EA668B8D1065F7
 50cf33433b5ce31f,plans,2016-06,Revocable Encroachment Permit,Revocable Encroachment Permit,Completed,2016-06-21,,,2016-10-13,2016-12-19,1010356058583872929,H521D8C85D4EA0F84
 8b890514dc90ea11,plans,2016-06,Design Review - DRB Design Review,DRB Design Review,Completed,2016-06-21,,,2016-10-13,2016-12-19,1010356058583872929,H521D8C85D4EA0F84
+6c81a52c592c3782,plans,2016-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2016-06-23,,,2018-09-13,,637610110819639124,HDBD7539CAB8486CD
+86c39ced6bf266cc,plans,2016-06,Coastal Development Permit - Design Review,Design Review,Completed,2016-06-23,,,2016-09-01,,637610110819639124,HDBD7539CAB8486CD
+064c8c805c7a921c,plans,2016-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2016-06-30,,,2017-05-22,2016-12-27,561015459198463638,HB9FFC306AECD555E
+3b607d28b646e12d,plans,2016-08,Customer Contact - Customer Contact,Customer Contact,Completed,2016-08-03,,,2016-08-03,,224212487514349153,H8E7FAA6FF15C88B5
+a0cba813af2ec7c5,plans,2016-08,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2016-08-03,,,,2016-09-02,1148566272354134651,H2273EE0D01A266E5
+5e0cdd6fcdbadecc,plans,2016-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-08-18,,,2015-10-07,2015-02-03,354524974480408834,H12DE96208436BAF4
+a9320bdaca900bc4,plans,2016-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2016-08-18,,,2017-06-19,2016-08-10,743668461980564318,H52D0860A74E29460
+0693c99a5347d446,plans,2016-09,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,Completed,2016-09-15,,,2018-01-30,,743668461980564318,H52D0860A74E29460
+0841118d5c94a18e,plans,2016-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Denied,2016-10-03,,,2017-01-12,2017-04-03,756459699811203964,HF3824F588BD443E9
+ada2f46e7ecc2346,plans,2016-10,Historic - Alteration to Historic Register Structure,Alteration to Historic Register Structure,In Process,2016-10-03,,,,,756459699811203964,HF3824F588BD443E9
+d31f09a3f96ffd9a,plans,2016-10,Variance - Design Review,Design Review,Denied,2016-10-03,,,2017-01-12,2017-04-03,756459699811203964,HF3824F588BD443E9
+d4d282fbf7802938,plans,2016-10,Coastal Development Permit - Design Review,Design Review,Approved,2016-10-03,,,2017-05-23,2018-10-03,756459699811203964,HF3824F588BD443E9
+2afb1ed6c6acf2c6,plans,2016-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2016-10-07,,,2017-11-09,2017-04-05,743668461980564318,H52D0860A74E29460
+504e9db4bc24b39a,plans,2016-10,WELO - Full compliance required,Full compliance required,In Process,2016-10-07,,,,,756459699811203964,HF3824F588BD443E9
+67c00d6c4cc7ead2,plans,2016-10,Coastal Development Permit - Design Review,Design Review,Approved,2016-10-07,,,2017-11-09,2018-10-08,743668461980564318,H52D0860A74E29460
+6b97021ac0a71311,plans,2016-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Expired,2016-10-07,,,2017-02-09,2017-04-05,354524974480408834,H12DE96208436BAF4
+729edbe8338c44ea,plans,2016-10,Coastal Development Permit - Design Review,Design Review,Expired,2016-10-07,,,2017-02-09,2018-10-08,354524974480408834,H12DE96208436BAF4
+a538968a8f5bc3ce,plans,2016-10,Revocable Encroachment Permit,Revocable Encroachment Permit,Expired,2016-10-07,,,2017-02-09,2017-04-05,354524974480408834,H12DE96208436BAF4
+acd2b975580748a8,plans,2016-10,Variance - Design Review,Design Review,Expired,2016-10-07,,,2017-02-09,2017-04-05,354524974480408834,H12DE96208436BAF4
+6fec7da072892c04,plans,2016-10,Historic - Alteration to Historic Register Structure,Alteration to Historic Register Structure,Cleared,2016-10-18,,,2023-06-22,,369980134464303304,HA5C60A0316C4C730
+141effc0f3f0f032,plans,2016-11,Historic - N/A (DO NOT USE),N/A (DO NOT USE),In Process,2016-11-18,,,,,666747898831826282,H64BB4E5739A45C8A
+26925b344e6c4456,plans,2016-11,Real Property Report,Real Property Report,Completed,2016-11-22,,,,2017-05-22,199632442160133153,H21E5140EEF71CC14
+93c4a2ea7e47b1f3,plans,2016-12,Residential Planning Entitlements ,Zoning Plan Check,Withdrawn,2016-12-01,,,,2016-02-15,274403211064481129,H5F2946CE469576B5
+b6b350100abf5497,plans,2016-12,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2016-12-19,,,,2017-01-18,324740405126644593,H5C524D410E374645
+3ef752d1f3c674d7,plans,2016-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Expired,2016-12-20,,,2017-05-31,2018-08-13,902098072940043633,HEF3147137E4C88CA
+7ef489e1943c023f,plans,2016-12,Home Occupation - Director,Director,Completed,2016-12-28,,,2016-12-28,,374289071916206272,H140B8430D5C6AA8D
+d51cc6ce986acc71,plans,2016-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2016-12-28,,,2020-11-10,2017-06-26,358302353869643102,H73129CBA473F6387
+7d89e2e62eb4589c,plans,2017-01,Coastal Development Permit - Design Review,Design Review,Approved,2017-01-18,,,2018-11-08,2019-01-18,775146669732730161,H02E1D52F78F43C26
+c5a0c24f265d7a83,plans,2017-01,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2017-01-18,,,2018-11-08,2017-07-17,775146669732730161,H02E1D52F78F43C26
+abcde9590304230b,plans,2017-01,WELO - Full compliance required,Full compliance required,In Process,2017-01-25,,,,,775146669732730161,H02E1D52F78F43C26
+56751bda22cc0327,plans,2017-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2017-01-26,,,,2017-02-27,642716325900228383,HA15888A603EB0B55
+84259f23be0e6b5b,plans,2017-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,VOID,2017-01-26,,,,2017-02-27,642716325900228383,HA15888A603EB0B55
+69818e63d56565cd,plans,2017-02,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2017-02-02,,,,2017-03-06,871442862458909935,H6A764ADD8CE78CAA
+08cd4cfd91c8e175,plans,2017-02,Coastal Development Permit - Design Review,Design Review,Approved,2017-02-19,,,2018-10-25,2019-02-19,113072132772032093,H9428EC415C0F0CF1
+566eff8a90fd357d,plans,2017-02,Variance - Design Review,Design Review,Approved,2017-02-19,,,2018-09-27,2017-08-18,113072132772032093,H9428EC415C0F0CF1
+eaa5e913224f186f,plans,2017-02,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2017-02-19,,,2018-10-25,2017-08-18,113072132772032093,H9428EC415C0F0CF1
+d3bd9527d546ce98,plans,2017-03,Concept Review - Design Review,Design Review,In Process,2017-03-16,,,,,474891102615200014,HE7B49A67EFA133CD
+acf4d3253c98d7a2,plans,2017-03,Residential Planning Entitlements ,Zoning Plan Check,Expired,2017-03-21,,,2017-04-21,2017-03-20,422858600582652365,HABBEFAC068F172A9
+53c9ba55267f6e7d,plans,2017-03,Coastal Development Permit - Design Review,Design Review,Approved,2017-03-27,,,2023-05-11,2019-03-27,397673971758059061,HD68BF0684EAA5775
+77d3cc9054f94c48,plans,2017-03,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2017-03-27,,,2023-05-11,2017-09-25,397673971758059061,HD68BF0684EAA5775
+4e418ea080b9220e,plans,2017-04,Real Property Report,Real Property Report,Completed,2017-04-03,,,,2017-10-02,224212487514349153,H8E7FAA6FF15C88B5
+ff88f974e79bba62,plans,2017-04,Concept Review - Design Review,Design Review,Completed,2017-04-05,,,2017-07-13,,1148566272354134651,H2273EE0D01A266E5
+ac7408df38045c2f,plans,2017-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2017-04-11,,,2018-08-14,2017-06-27,637610110819639124,HDBD7539CAB8486CD
+45ad48327ffaead7,plans,2017-05,Home Occupation - Director,Director,Completed,2017-05-01,,,2017-05-01,,369980134464303304,HA5C60A0316C4C730
+4c9fe2ca3d3cfbc3,plans,2017-05,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2017-05-05,,,,2017-06-05,224212487514349153,H8E7FAA6FF15C88B5
+45e1dfe042dbe48e,plans,2017-05,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2017-05-31,,,2018-07-02,2017-11-27,756459699811203964,HF3824F588BD443E9
+91bef956717991c4,plans,2017-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2017-06-06,,,2017-07-05,2017-07-06,742169910120004538,H5E453E0A92966CFB
+619e022fb85e4c7d,plans,2017-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2017-06-21,,,2017-08-16,2017-12-18,561015459198463638,HB9FFC306AECD555E
+f9fc42f8b37c019e,plans,2017-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Corrections Required - Incomplete,2017-06-21,,,2017-08-16,2017-12-18,561015459198463638,HB9FFC306AECD555E
+485399a8200de30e,plans,2017-06,Real Property Report,Real Property Report,Completed,2017-06-22,,,,2017-12-19,71897758651085234,H468524EAA761FEF2
+16694574b91ac954,plans,2017-07,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2017-07-03,,,2017-08-03,2017-08-02,657558142707750307,H24E1CB04244EC6A2
+827c04c845d13b71,plans,2017-07,Real Property Report,Real Property Report,Completed,2017-07-25,,,2017-08-01,2018-01-22,860067199941807878,H755E8D7789503860
+f872360c0d9f9c68,plans,2017-07,Real Property Report,Real Property Report,In Process,2017-07-26,,,,2018-01-22,290367011135348678,H0BC4D830B803EDAE
+12447c02e3a976e6,plans,2017-08,Real Property Report,Real Property Report,Completed,2017-08-15,,,,2018-02-12,31035165663969547,H8E28B7943FFBAA7B
+26cff4eda46acb77,plans,2017-08,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2017-08-23,,,2018-06-12,2017-09-22,746686552527545315,H5281B5E48A41DAA2
+1ce0f493be8781e4,plans,2017-08,Real Property Report,Real Property Report,Completed,2017-08-24,,,,2018-02-20,563682932660551155,H8634E6C6DC435A38
+2a14f8b5374b2d0a,plans,2017-08,Real Property Report,Real Property Report,In Process,2017-08-29,,,,2018-02-26,381446428027763844,H6AE2AA1457615290
+b81d2652efe41377,plans,2017-08,Real Property Report,Real Property Report,Completed,2017-08-31,,,,2018-02-27,945762122603565654,HB638AEB9E2C1B206
+9395039966bc79f2,plans,2017-09,Real Property Report,Real Property Report,In Process,2017-09-05,,,,2018-03-05,452834263552915852,H02DC484C23DFE426
+ad0dff9ba3ff3f8b,plans,2017-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2017-09-07,,,,2017-10-09,71897758651085234,H468524EAA761FEF2
+124db4529e33e7df,plans,2017-09,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2017-09-21,,,2019-04-29,2018-03-20,940396956841622943,H1D912B1A7AB0FB75
+98cb014089b39636,plans,2017-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2017-10-12,,,2017-11-22,2017-05-22,1148566272354134651,H2273EE0D01A266E5
+19fe464ace74880d,plans,2017-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2017-10-20,,,,2017-11-20,31035165663969547,H8E28B7943FFBAA7B
+c6d935873b2869b4,plans,2017-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2017-11-07,,,2017-12-13,2018-05-07,746686552527545315,H5281B5E48A41DAA2
+62ab9d95af5e06cf,plans,2017-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2017-11-09,,,2017-12-13,2015-04-06,474891102615200014,HE7B49A67EFA133CD
+6463e8a2a6015189,plans,2017-11,Coastal Development Permit - Design Review,Design Review,In Process,2017-11-22,,,,2019-11-22,1148566272354134651,H2273EE0D01A266E5
+add236f8c6c77058,plans,2017-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2017-11-22,,,2018-04-12,2018-05-21,1148566272354134651,H2273EE0D01A266E5
+5ffe9675a357c639,plans,2017-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2017-11-27,,,2017-10-02,2017-11-07,199632442160133153,H21E5140EEF71CC14
+3b1bac74ca7287b1,plans,2017-12,Coastal Development Permit - Design Review,Design Review,Completed,2017-12-13,,,2018-03-22,2019-12-13,474891102615200014,HE7B49A67EFA133CD
+7dd0a9631ba24a09,plans,2017-12,Design Review - DRB Design Review,DRB Design Review,Completed,2017-12-13,,,2018-03-22,2018-06-11,474891102615200014,HE7B49A67EFA133CD
+72ca0e495fbdd8d6,plans,2017-12,Coastal Development Permit - Design Review,Design Review,Denied,2017-12-20,,,2018-06-28,2019-12-20,199632442160133153,H21E5140EEF71CC14
+8217d180c155dc74,plans,2017-12,Design Review - DRB Design Review,DRB Design Review,Denied,2017-12-20,,,2018-06-28,2018-06-18,199632442160133153,H21E5140EEF71CC14
+657ca1217fee4fa3,plans,2017-12,Variance - Design Review,Design Review,Approved,2017-12-21,,,2018-05-22,2018-06-27,637610110819639124,HDBD7539CAB8486CD
+bb731df8cd8e536e,plans,2017-12,WELO - Full compliance required,Full compliance required,Denied,2017-12-21,,,2018-06-28,,199632442160133153,H21E5140EEF71CC14
+297a4dc5214bc496,plans,2018-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-01-23,,,2018-05-15,2018-02-22,860067199941807878,H755E8D7789503860
+37550f23e94810d2,plans,2018-01,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-01-29,,,2018-02-15,2018-02-06,224212487514349153,H8E7FAA6FF15C88B5
+014f783494054176,plans,2018-02,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2018-02-15,,,2018-10-25,2018-08-14,224212487514349153,H8E7FAA6FF15C88B5
+1d775496a37ec38b,plans,2018-02,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2018-02-15,,,2018-10-25,2018-08-14,224212487514349153,H8E7FAA6FF15C88B5
+a7118cd9d2e704ed,plans,2018-02,Coastal Development Permit - Design Review,Design Review,Approved,2018-02-15,,,2018-10-25,2020-02-17,224212487514349153,H8E7FAA6FF15C88B5
+ff46e817b7ecee4b,plans,2018-02,WELO - Prescriptive compliance eligible,Prescriptive compliance eligible,In Process,2018-02-15,,,,,224212487514349153,H8E7FAA6FF15C88B5
+391625b1aa640c70,plans,2018-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-03-05,,,2018-04-11,2017-11-29,573248511266440591,H06FCE3F7542C671D
+94a88fc7f95d835e,plans,2018-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-03-14,,,2018-04-19,2018-10-01,756459699811203964,HF3824F588BD443E9
+b9bbe0eb52c709ea,plans,2018-03,Residential Planning Entitlements ,Zoning Plan Check,Expired,2018-03-26,,,2018-04-26,2017-09-18,369980134464303304,HA5C60A0316C4C730
+9392d9920517b063,plans,2018-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),VOID,2018-04-11,,,,2018-10-08,573248511266440591,H06FCE3F7542C671D
+b4e329803749f470,plans,2018-04,Variance - Design Review,Design Review,VOID,2018-04-11,,,,2018-10-08,573248511266440591,H06FCE3F7542C671D
+76ef6b2a856ff663,plans,2018-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-04-18,,,2018-05-08,2014-12-29,113072132772032093,H9428EC415C0F0CF1
+18aa8b72536b7b76,plans,2018-04,Coastal Development Permit - Design Review,Design Review,Approved,2018-04-23,,,2023-08-08,2020-04-22,642716325900228383,HA15888A603EB0B55
+6d7def39fd5f3b19,plans,2018-04,WELO - Full compliance required,Full compliance required,In Process,2018-04-23,,,,,642716325900228383,HA15888A603EB0B55
+a4a74308f96008bc,plans,2018-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2018-04-23,,,2023-08-08,2018-10-22,642716325900228383,HA15888A603EB0B55
+3151f7985289c7ad,plans,2018-04,Real Property Report,Real Property Report,Completed,2018-04-25,,,,2018-10-22,645036974816024657,H60EDA2505B9CF8E4
+da7d6dc7d3cdcdf6,plans,2018-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-04-25,,,2018-06-01,2018-06-11,71897758651085234,H468524EAA761FEF2
+c29d5454469bb853,plans,2018-05,Building Plan Check - Major Building Plan Check,Major Building Plan Check,VOID,2018-05-09,,,2018-10-08,2019-05-02,944222656276251788,H6AE2AA1457615290
+ae521f738b0e0972,plans,2018-05,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-05-17,,,2018-08-13,2018-06-18,645036974816024657,H60EDA2505B9CF8E4
+3f9dbea75926625e,plans,2018-06,Coastal Development Permit - Design Review,Design Review,Approved,2018-06-01,,,2019-03-28,2020-06-01,71897758651085234,H468524EAA761FEF2
+a5ee691d1a42b715,plans,2018-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2018-06-01,,,2019-03-28,2018-11-28,71897758651085234,H468524EAA761FEF2
+f75dd8bd25acbda9,plans,2018-06,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2018-06-01,,,2019-03-28,2018-11-28,71897758651085234,H468524EAA761FEF2
+f1e23d3423fb2e6f,plans,2018-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-06-14,,,2018-07-16,2018-06-18,451962190831301952,HD833E419D727A3BF
+3d332d19cd47eb4a,plans,2018-06,Real Property Report,Real Property Report,Completed,2018-06-20,,,,2018-12-17,48694258920837735,HF906C0E02B1C473A
+6c49c4aab08521f4,plans,2018-06,Historic - N/A (DO NOT USE),N/A (DO NOT USE),In Process,2018-06-25,,,,,657558142707750307,H24E1CB04244EC6A2
+220519622656d050,plans,2018-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-07-16,,,2018-08-08,2016-12-26,775146669732730161,H02E1D52F78F43C26
+993a0cd480932a99,plans,2018-07,Coastal Development Permit - Administrative/Emergency,Administrative/Emergency,Approved,2018-07-16,,,2018-08-07,2020-07-15,451962190831301952,HD833E419D727A3BF
+cac3bd1eba2f85da,plans,2018-07,Second Residential Unit,Second Residential Unit,In Process,2018-07-16,,,,,451962190831301952,HD833E419D727A3BF
+290afa3b54968869,plans,2018-07,Variance - Design Review,Design Review,Approved,2018-07-17,,,2018-10-25,2019-01-14,224212487514349153,H8E7FAA6FF15C88B5
+317665fbb78d568d,plans,2018-07,Design Review - DRB Design Review,DRB Design Review,Approved,2018-07-23,,,2018-10-25,2019-01-21,559237795324773682,H641EE03EF8422E97
+719d6c8147ec048d,plans,2018-07,Coastal Development Permit - Design Review,Design Review,Approved,2018-07-23,,,2018-10-25,2020-07-22,559237795324773682,H641EE03EF8422E97
+e13023ba0fdda7a3,plans,2018-07,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2018-07-23,,,2018-10-25,2019-01-21,559237795324773682,H641EE03EF8422E97
+50cb0d99398f71c3,plans,2018-07,Real Property Report,Real Property Report,Completed,2018-07-24,,,,2019-01-21,788498123524426013,H575EA1985A5C6A2F
+a183d82e1583963a,plans,2018-07,Real Property Report,Real Property Report,In Process,2018-07-25,,,,2019-01-21,1082190841862531555,H080C5C8A79E4B69A
+d93b96c600438a2f,plans,2018-07,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-07-25,,,2018-08-29,2018-08-24,1082190841862531555,H080C5C8A79E4B69A
+e096cd48e0817192,plans,2018-07,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2018-07-26,,,2019-02-26,2019-01-22,1148566272354134651,H2273EE0D01A266E5
+6a94d807ae8c0b1b,plans,2018-08,Real Property Report,Real Property Report,Completed,2018-08-07,,,,2019-02-04,878824161559103901,HB7CB69317940711F
+240d41d446b27aa4,plans,2018-08,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-08-15,,,2018-12-17,2018-09-14,977318209432971048,HE58CB204855DD86F
+bfe68be4cbca3fdd,plans,2018-08,Real Property Report,Real Property Report,Completed,2018-08-21,,,2018-08-29,2019-02-18,258944101096630649,HCA2170B6D3C3ABCE
+d8e447729b1b89c2,plans,2018-08,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Withdrawn,2018-08-30,,,,2019-02-26,637610110819639124,HDBD7539CAB8486CD
+1fa0c76a5012dc9c,plans,2018-09,Real Property Report,Real Property Report,Completed,2018-09-06,,,,2019-03-05,612911416696728034,H765F41D91866B61A
+275391891f1d1e47,plans,2018-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-09-06,,,2018-11-06,2015-09-30,509672617969836134,HCBBED89B78D10676
+60cdbaf3bf86d773,plans,2018-09,Concept Review - Design Review,Design Review,In Process,2018-09-10,,,,,700319451342553143,HF72943851EFA8B17
+1eed3f4ed290f150,plans,2018-09,Real Property Report,Real Property Report,Completed,2018-09-12,,,,2019-03-11,681732727331252014,HC0287B5D666BEF97
+eda94b8dcdd3e86c,plans,2018-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-09-13,,,2019-01-09,2016-12-28,756459699811203964,HF3824F588BD443E9
+2708772fd52b5e6c,plans,2018-09,WELO - Full compliance required,Full compliance required,In Process,2018-09-19,,,,,146195368835031245,H5D6B448FC89F4E55
+c441a60a309e3972,plans,2018-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-10-04,,,2018-11-19,2018-10-15,452834263552915852,H02DC484C23DFE426
+fb57a744eeb703bb,plans,2018-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-10-08,,,2018-10-09,2019-04-08,199632442160133153,HB6082E9F2B386F76
+1cffd489e4c0dfdc,plans,2018-10,Design Review - DRB Design Review,DRB Design Review,Approved,2018-10-09,,,2018-11-08,2019-04-08,199632442160133153,HB6082E9F2B386F76
+5505f6a8bd1767de,plans,2018-10,Coastal Development Permit - Design Review,Design Review,Approved,2018-10-09,,,2018-11-08,2020-10-08,199632442160133153,HB6082E9F2B386F76
+ebddd0255421cf50,plans,2018-10,WELO - Full compliance required,Full compliance required,Approved,2018-10-09,,,2018-11-08,,199632442160133153,HB6082E9F2B386F76
+1d5fa9be81a82e2b,plans,2018-10,Real Property Report,Real Property Report,In Process,2018-10-15,,,,2019-04-15,709608070511047935,H1DFD0A6E7F1AAC04
+d8f5a5cbaffd0e02,plans,2018-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-10-19,,,2018-11-12,2018-11-19,429061020728843060,HA7EB4F104DFBC886
+1e822ea254ffa733,plans,2018-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2018-11-01,,,2019-04-25,2018-05-07,354524974480408834,H12DE96208436BAF4
+0c26b671ec5a55d5,plans,2018-11,Real Property Report,Real Property Report,Completed,2018-11-02,,,,2019-05-01,1152367864059097028,H70C9799370D6C21E
+b8f2fd53d66251be,plans,2018-11,Real Property Report,Real Property Report,Completed,2018-11-02,,,,2019-05-01,111415916916404666,H29138A1BB04D57EB
+fbbc75bc4694f0bf,plans,2018-11,Real Property Report,Real Property Report,In Process,2018-11-02,,,,2019-05-01,350638916961770526,H55B300DB52249B8D
+0155aa77e22f2e6a,plans,2018-11,Coastal Development Permit - Design Review,Design Review,Approved,2018-11-06,,,2019-04-25,2020-11-05,509672617969836134,HCBBED89B78D10676
+15df1d301bba7125,plans,2018-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2018-11-06,,,2022-01-27,2019-05-06,509672617969836134,HCBBED89B78D10676
+3b6181502ed90aaa,plans,2018-11,Variance - Design Review,Design Review,Approved,2018-11-06,,,2019-04-25,2019-05-06,509672617969836134,HCBBED89B78D10676
+ff30a60532ff18ea,plans,2018-11,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-11-07,,,,2018-12-07,258944101096630649,HA3BBE7688FB950B5
+1fd5f25bca01ee9c,plans,2018-11,Design Review - DRB Design Review,DRB Design Review,Approved,2018-11-19,,,2019-06-13,2019-05-20,452834263552915852,H02DC484C23DFE426
+0f205b0b56910f27,plans,2018-12,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2018-12-03,,,2019-04-04,2019-01-02,945762122603565654,H49F6A132519B863A
+a3ef541dd13510a9,plans,2018-12,WELO - Full compliance required,Full compliance required,In Process,2018-12-06,,,,,1082190841862531555,HD0A4B499474BA5A7
+28c8eecc75178864,plans,2018-12,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-12-12,,,2019-05-13,2017-04-25,333043154874214506,H6F74DE97331F9EEB
+32b75cdbbeca14c9,plans,2018-12,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2018-12-18,,,2018-12-19,2019-04-29,452834263552915852,HE87706F7AE3165B3
+d01f9299c9213c91,plans,2018-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2018-12-19,,,2019-05-02,2019-06-17,224212487514349153,H8E7FAA6FF15C88B5
+1ec40ecf410ede93,plans,2019-01,Coastal Development Permit - Design Review,Design Review,VOID,2019-01-02,,,,2021-01-01,397673971758059061,HD68BF0684EAA5775
+baf9707b96f8a4d7,plans,2019-01,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),VOID,2019-01-02,,,,2019-07-01,397673971758059061,HD68BF0684EAA5775
+7d93838f334be016,plans,2019-01,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-01-09,,,2019-01-09,2019-07-08,756459699811203964,HF3824F588BD443E9
+99e734bb9a659e9c,plans,2019-01,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2019-01-09,,,2019-06-13,2019-07-08,756459699811203964,HF3824F588BD443E9
+d9a0d5e488fc0420,plans,2019-01,Coastal Development Permit - Design Review,Design Review,In Process,2019-01-09,,,,2021-01-08,756459699811203964,HF3824F588BD443E9
+930dd022c0b65cee,plans,2019-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2019-01-24,,,2021-05-03,2019-07-23,474891102615200014,HE7B49A67EFA133CD
+41ad9f8f5593def0,plans,2019-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2019-01-30,,,2019-06-04,2019-07-29,944222656276251788,H6AE2AA1457615290
+45bc0603efb6125d,plans,2019-02,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-02-06,,,2019-02-24,2017-08-07,573248511266440591,H06FCE3F7542C671D
+67e0f88c6072b41a,plans,2019-02,Real Property Report,Real Property Report,Completed,2019-02-07,,,,2019-08-06,360389355957581343,H58FE40BC6F1B613B
+540ba37ee0728873,plans,2019-02,Design Review - DRB Design Review,DRB Design Review,Approved,2019-02-24,,,2019-04-25,2019-08-23,573248511266440591,H06FCE3F7542C671D
+0b875302625889ff,plans,2019-02,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2019-02-25,,,2019-04-05,2019-03-27,878824161559103901,HB7CB69317940711F
+3c27c8ad3f2a6ef7,plans,2019-03,Design Review - DRB Design Review,DRB Design Review,Approved,2019-03-13,,,2019-04-25,2019-09-09,746686552527545315,H5281B5E48A41DAA2
+532985b59f69ad8c,plans,2019-03,Coastal Development Permit - Design Review,Design Review,Approved,2019-03-13,,,2019-04-25,2021-03-12,746686552527545315,H5281B5E48A41DAA2
+a891ba37a8e23015,plans,2019-03,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2019-03-13,,,2021-07-13,2019-09-09,113072132772032093,H9428EC415C0F0CF1
+c43fa5d12a407aa3,plans,2019-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-03-14,,,2019-04-11,2018-12-03,982122282558146704,H5B68FC6C9595BF4E
+f5ca02c0f3ced312,plans,2019-03,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),In Process,2019-03-17,,,,2020-02-11,645036974816024657,H60EDA2505B9CF8E4
+68da337c705de020,plans,2019-03,Design Review - DRB Design Review,DRB Design Review,In Process,2019-03-27,,,,2019-09-23,451962190831301952,HD833E419D727A3BF
+1a6a2109a1c02a51,plans,2019-04,Design Review - DRB Design Review,DRB Design Review,Approved,2019-04-11,,,2019-09-12,2019-10-08,146195368835031245,H5D6B448FC89F4E55
+8517cbbb1dfddc34,plans,2019-04,Coastal Development Permit - Design Review,Design Review,Approved,2019-04-11,,,2019-09-12,2021-04-12,146195368835031245,H5D6B448FC89F4E55
+b71fe5c05a2a70a1,plans,2019-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-04-11,,,,2015-05-20,146195368835031245,H5D6B448FC89F4E55
+d164ea1c35427c35,plans,2019-04,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2019-04-11,,,2019-09-12,2019-10-08,146195368835031245,H5D6B448FC89F4E55
+a3ab1d1c4ff793a7,plans,2019-04,Residential Planning Entitlements ,Zoning Plan Check,Withdrawn,2019-04-16,,,2019-05-08,,31035165663969547,H8E28B7943FFBAA7B
+f1a9ff53ad3415ea,plans,2019-04,Design Review - DRB Design Review,DRB Design Review,Approved,2019-04-30,,,2019-08-08,2019-10-28,982122282558146704,H5B68FC6C9595BF4E
+e8c083d93128c63a,plans,2019-05,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2019-05-07,,,2022-01-21,2022-03-22,71897758651085234,H468524EAA761FEF2
+0af837d0b6fb45c9,plans,2019-05,WELO - Full compliance required,Full compliance required,In Process,2019-05-13,,,,,333043154874214506,H6F74DE97331F9EEB
+54558a111d47f73c,plans,2019-05,Coastal Development Permit - Design Review,Design Review,VOID,2019-05-13,,,,2021-05-12,333043154874214506,H6F74DE97331F9EEB
+e3e1fea8dec7cb7d,plans,2019-05,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2019-05-13,,,2019-06-27,2019-11-12,333043154874214506,H6F74DE97331F9EEB
+1fc1a4f43b01ff63,plans,2019-05,WELO - Full compliance required,Full compliance required,VOID,2019-05-15,,,,,71897758651085234,H468524EAA761FEF2
+219ff9ffb7ac3bab,plans,2019-05,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2019-05-21,,,2019-06-04,2019-06-20,681732727331252014,HC0287B5D666BEF97
 7927581fa3ef4628,plans,2019-05,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2019-05-21,,,2021-01-28,2019-11-18,1010356058583872929,H521D8C85D4EA0F84
+187a76fcbb6a2a17,plans,2019-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-05-22,,,2019-08-19,2019-05-06,1082190841862531555,HD0A4B499474BA5A7
+3cd98a5a28b73f7b,plans,2019-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2019-06-27,,,2022-04-06,2019-12-24,573248511266440591,H06FCE3F7542C671D
+48ce10aa3b7ea721,plans,2019-07,Historic - Alteration to Historic Register Structure,Alteration to Historic Register Structure,In Process,2019-07-09,,,,,746686552527545315,H5281B5E48A41DAA2
+c1b67b21af32b340,plans,2019-07,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2019-07-09,,,2019-11-25,2019-08-08,563682932660551155,H8634E6C6DC435A38
+a3a0d6a3a45b78ec,plans,2019-07,Real Property Report,Real Property Report,Completed,2019-07-11,,,,2020-01-07,559237795324773682,H641EE03EF8422E97
+b0592f2910e91338,plans,2019-07,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Withdrawn,2019-07-18,,,,2020-01-14,637610110819639124,HDBD7539CAB8486CD
+ff989a49bfff1c13,plans,2019-07,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2019-07-18,,,,2020-01-14,637610110819639124,HDBD7539CAB8486CD
+0ac72a73653dea49,plans,2019-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-07-30,,,2019-08-08,2019-07-24,945762122603565654,HB638AEB9E2C1B206
+e53dd53f895c2657,plans,2019-07,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2019-07-31,,,2019-08-06,2016-02-17,397673971758059061,HD68BF0684EAA5775
+707a5de9aff506c2,plans,2019-08,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2019-08-08,,,2021-10-11,2020-02-04,945762122603565654,HB638AEB9E2C1B206
+72b6ffd0230d385d,plans,2019-08,Variance - Design Review,Design Review,In Process,2019-08-08,,,,2020-02-04,945762122603565654,HB638AEB9E2C1B206
+eff48884a63e43da,plans,2019-08,Coastal Development Permit - Design Review,Design Review,Approved,2019-08-08,,,2022-05-24,2021-08-09,945762122603565654,HB638AEB9E2C1B206
+36784cd83ae36dfa,plans,2019-08,Variance - Design Review,Design Review,In Process,2019-08-15,,,,2020-02-11,645036974816024657,H60EDA2505B9CF8E4
+e0d78c97cfa29ca9,plans,2019-08,Coastal Development Permit - Design Review,Design Review,In Process,2019-08-15,,,,2021-08-16,645036974816024657,H60EDA2505B9CF8E4
+e903021fb01e0bde,plans,2019-08,Revocable Encroachment Permit,Revocable Encroachment Permit,Completed,2019-08-15,,,2020-02-13,2020-02-11,645036974816024657,H60EDA2505B9CF8E4
+556a2231ec16f6f5,plans,2019-08,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2019-08-19,,,2020-06-11,2020-02-17,1082190841862531555,HD0A4B499474BA5A7
+ef2c9df1bb54bf6f,plans,2019-08,Coastal Development Permit - Design Review,Design Review,Approved,2019-08-19,,,2020-06-11,2021-08-18,1082190841862531555,HD0A4B499474BA5A7
+52b35d231afbbe79,plans,2019-08,Residential Planning Entitlements ,Zoning Plan Check,Out for Corrections - Incomplete,2019-08-21,,,2019-06-07,2017-12-18,657558142707750307,H24E1CB04244EC6A2
+a5f60dd099ba5e24,plans,2019-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-08-28,,,2019-10-03,,645036974816024657,H60EDA2505B9CF8E4
+acb06509e394e485,plans,2019-09,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2019-09-11,,,2019-10-01,2020-03-09,1056456662855370221,H4CE553C8472E14DD
+93522c41b2e43f1c,plans,2019-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-09-17,,,2019-04-04,2019-06-18,451962190831301952,HD833E419D727A3BF
+680077509d1674e7,plans,2019-09,Residential Planning Entitlements ,Zoning Plan Check,Expired,2019-09-24,,,2019-10-24,2019-11-18,324740405126644593,H5C524D410E374645
+1de17144bc907ec3,plans,2019-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2019-10-04,,,2020-08-31,2020-04-01,775146669732730161,H02E1D52F78F43C26
+5cb93c8ad583e87e,plans,2019-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2019-10-07,,,,2019-11-06,360389355957581343,H58FE40BC6F1B613B
+478ef018fd565339,plans,2019-10,Real Property Report,Real Property Report,Completed,2019-10-09,,,,2020-04-06,324740405126644593,H5C524D410E374645
+d1a336d8aaf488c0,plans,2019-10,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Construction Revision,2019-10-10,,,2019-10-10,2020-04-07,224212487514349153,H8E7FAA6FF15C88B5
+b85ef50fe1cf875a,plans,2019-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-10-16,,,2019-11-15,,700319451342553143,HF72943851EFA8B17
+d4b66722363a6fb8,plans,2019-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2019-10-31,,,,2020-04-28,224212487514349153,H8E7FAA6FF15C88B5
+b6a2b7048010b6b2,plans,2019-11,Real Property Report,Real Property Report,Completed,2019-11-06,,,,2020-05-04,902098072940043633,HEF3147137E4C88CA
+c08d8c33f82e7430,plans,2019-11,Design Review - DRB Design Review,DRB Design Review,Approved,2019-11-07,,,2020-03-12,2020-05-05,743668461980564318,H52D0860A74E29460
+cf493371b6cf1115,plans,2019-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2019-11-07,,,2019-11-12,2020-05-05,224212487514349153,H8E7FAA6FF15C88B5
+1ea2d2bacf6b67d1,plans,2019-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2019-11-13,,,2019-12-12,2020-05-11,944222656276251788,H6AE2AA1457615290
+570754d93d969340,plans,2019-11,Coastal Development Permit - Design Review,Design Review,In Process,2019-11-15,,,,2021-11-15,700319451342553143,HF72943851EFA8B17
+ac7aaa7399c5535d,plans,2019-11,Design Review - DRB Design Review,DRB Design Review,In Process,2019-11-15,,,,2020-05-13,700319451342553143,HF72943851EFA8B17
+4a2b972d0c9605d5,plans,2019-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2019-11-26,,,,2020-04-13,1056456662855370221,H4CE553C8472E14DD
+edb063dc52d6fe8c,plans,2019-12,Residential Planning Entitlements ,Zoning Plan Check,Import  (DO NOT USE),2019-12-09,,,2020-01-23,2019-12-23,801805553410407435,H967914783AFCD1E7
+57dc8009cbbcc53c,plans,2019-12,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,VOID,2019-12-10,,,,2020-01-09,227289961638931407,H5382336249D11E65
+e3ed627d7967c1b9,plans,2019-12,Historic - Demolition,Demolition,Completed,2019-12-10,,,2020-02-11,,1056456662855370221,H4CE553C8472E14DD
+49193988bd425441,plans,2019-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2019-12-19,,,2020-09-28,2020-06-16,509672617969836134,HCBBED89B78D10676
+5279d434d56780b8,plans,2019-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2019-12-24,,,2021-04-13,2021-03-22,199632442160133153,H21E5140EEF71CC14
+a83289dd56401688,plans,2019-12,Design Review - Administrative,Administrative,Approved,2019-12-26,,,2020-02-06,2020-06-23,224212487514349153,H8E7FAA6FF15C88B5
+198388a3de5fdfc5,plans,2019-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Building Recheck,2019-12-30,,,,2020-06-29,146195368835031245,H5D6B448FC89F4E55
+bbd98685b30b97d8,plans,2020-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2020-01-16,,,2020-02-10,2020-02-17,48694258920837735,HF906C0E02B1C473A
+534ed3aaf63fdf05,plans,2020-01,Residential Planning Entitlements ,Zoning Plan Check,Corrections Required - Incomplete,2020-01-22,,,2020-02-21,2020-06-09,811865302994435583,H2ADEB24A342BFC6B
+90688fe114951caf,plans,2020-01,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2020-01-23,,,,2020-02-24,873197942816568181,H17BF595EC58D838E
+799401397013a769,plans,2020-01,Home Occupation - Director,Director,Approved,2020-01-27,,,2020-01-27,,982122282558146704,HED05FB84622E4A9D
+501f582900be94fe,plans,2020-02,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2020-02-07,,,2022-11-22,2021-03-02,945762122603565654,HB638AEB9E2C1B206
+76674e9935134f58,plans,2020-02,Historic - Demolition,Demolition,In Process,2020-02-13,,,,,563682932660551155,H8634E6C6DC435A38
+a6a94d8f39fe5604,plans,2020-02,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Construction Revision,2020-02-20,,,2020-03-06,2020-08-18,944222656276251788,H6AE2AA1457615290
+36588db809cf3596,plans,2020-02,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2020-02-26,,,2020-03-17,2020-04-15,1152367864059097028,H890EB149A842F36E
+39382619f72df6bf,plans,2020-02,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2020-02-26,,,2020-03-19,2020-04-15,350638916961770526,HCE7F4096D175CD3A
+c484af96afa8afcf,plans,2020-02,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2020-02-26,,,2020-07-07,2020-08-24,224212487514349153,H8E7FAA6FF15C88B5
+16dc00811fafc2ef,plans,2020-03,Real Property Report,Real Property Report,Completed,2020-03-06,,,2020-04-08,2020-09-02,743668461980564318,H52D0860A74E29460
+1bc9dfb9f0d6241e,plans,2020-03,Real Property Report,Real Property Report,Completed,2020-03-10,,,2020-04-14,2020-09-07,688759322349325328,HB1CC4BB2E4332969
+130c5f9a9fa9ba72,plans,2020-03,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2020-03-19,,,2020-09-03,2020-09-15,350638916961770526,HCE7F4096D175CD3A
+2aef89a293ea8d91,plans,2020-03,Coastal Development Permit - Design Review,Design Review,Approved,2020-03-19,,,2020-09-03,2022-03-21,350638916961770526,HCE7F4096D175CD3A
+9dd86b0ebfabc78f,plans,2020-03,Design Review - DRB Design Review,DRB Design Review,Approved,2020-03-19,,,2020-09-03,2020-09-15,350638916961770526,HCE7F4096D175CD3A
+a0dbc1b2938674d6,plans,2020-03,Revocable Encroachment Permit,Revocable Encroachment Permit,Completed,2020-03-19,,,2020-07-09,2020-09-15,1152367864059097028,H890EB149A842F36E
+ced52c6f195d2594,plans,2020-03,Coastal Development Permit - Design Review,Design Review,Completed,2020-03-19,,,2020-07-09,2022-03-21,1152367864059097028,H890EB149A842F36E
+f284afdbf6546d60,plans,2020-03,Design Review - DRB Design Review,DRB Design Review,Completed,2020-03-19,,,2020-07-09,2020-09-15,1152367864059097028,H890EB149A842F36E
+25f23c0598481e42,plans,2020-03,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-03-26,,,2020-04-30,2018-01-24,642716325900228383,HA15888A603EB0B55
+a0bc737b532057bb,plans,2020-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-04-13,,,2020-09-29,2020-06-22,111415916916404666,HF1A6DB80A9E1A1A3
+cf3d356d44e19259,plans,2020-04,Home Occupation - Director,Director,Approved,2020-04-13,,,2020-04-13,,1042415580214311130,H63E6052551A712EC
+f78819a02371f914,plans,2020-04,Historic - Alteration to Historic Register Structure,Alteration to Historic Register Structure,Completed,2020-04-22,,,,,360389355957581343,H58FE40BC6F1B613B
+6addf8bbe1cd6215,plans,2020-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-04-29,,,2020-05-28,2020-10-27,688759322349325328,HB1CC4BB2E4332969
+3641f4c08e115187,plans,2020-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-04-30,,,2020-05-28,2020-05-18,31035165663969547,H8E28B7943FFBAA7B
+382581905ba756c4,plans,2020-05,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2020-05-07,,,2020-10-30,2020-11-03,645036974816024657,H60EDA2505B9CF8E4
+d6cd09b08fd9b1f2,plans,2020-05,Conditional Use Permit - Change of Use,Change of Use,Denied,2020-05-12,,,2020-08-05,2020-05-18,1065024722265624213,HD4DBF61C240B9147
+e5d92d349e345b0e,plans,2020-05,Design Review - Planning Commission Design Review,Planning Commission Design Review,Import  (DO NOT USE),2020-05-12,,,,2020-05-18,1065024722265624213,HD4DBF61C240B9147
+085bc89e16be3c30,plans,2020-05,Residential Planning Entitlements ,Zoning Plan Check,Withdrawn,2020-05-28,,,2020-07-07,2020-10-05,421274069470038166,H74F346A3C13728C3
+6019ac6c8921d1f7,plans,2020-05,Coastal Development Permit - Administrative/Emergency,Administrative/Emergency,Approved,2020-05-28,,,2020-06-26,2022-05-30,688759322349325328,HB1CC4BB2E4332969
+846adc2440487590,plans,2020-05,Second Residential Unit,Second Residential Unit,Approved,2020-05-28,,,2020-06-26,,688759322349325328,HB1CC4BB2E4332969
+bc0dbf33d67af3d3,plans,2020-05,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2020-05-28,,,2020-08-06,2020-11-24,31035165663969547,H8E28B7943FFBAA7B
+d8aae2ecc084fd9b,plans,2020-05,Coastal Development Permit - Design Review,Design Review,Approved,2020-05-28,,,2020-08-06,2022-05-30,31035165663969547,H8E28B7943FFBAA7B
+7b85963bc9bb9998,plans,2020-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2020-06-05,,,2020-07-27,2020-12-02,451962190831301952,HD833E419D727A3BF
+bec6bf1be8f8efed,plans,2020-06,Coastal Development Permit - Design Review,Design Review,Approved,2020-06-15,,,2020-11-12,2022-06-15,111415916916404666,HF1A6DB80A9E1A1A3
+d3009658f90c81e6,plans,2020-06,Design Review - DRB Design Review,DRB Design Review,Approved,2020-06-15,,,2020-11-12,2020-12-14,111415916916404666,HF1A6DB80A9E1A1A3
+92735f1736cde555,plans,2020-06,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,In Process,2020-06-16,,,,,10218652467043776,HC5ED0BC6915403EB
+938b06aba4c109c2,plans,2020-06,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2020-06-17,,,2020-06-17,2020-12-14,224212487514349153,H8E7FAA6FF15C88B5
+765d9db7057b513e,plans,2020-07,Real Property Report,Real Property Report,Completed,2020-07-01,,,2020-08-04,2021-04-12,374289071916206272,H140B8430D5C6AA8D
+9d3eae81ec44d9b0,plans,2020-07,Real Property Report,Real Property Report,Completed,2020-07-02,,,2020-08-04,2021-04-13,199632442160133153,H21E5140EEF71CC14
+97b9991fdd16e50e,plans,2020-07,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Construction Revision,2020-07-21,,,2020-07-21,2021-04-20,637610110819639124,HDBD7539CAB8486CD
+de2bc1f0aca8170a,plans,2020-07,Home Occupation - Director,Director,Approved,2020-07-28,,,2020-07-28,,746686552527545315,H5281B5E48A41DAA2
+2e17fd67c9900a59,plans,2020-08,Real Property Report,Real Property Report,Completed,2020-08-11,,,2020-09-16,2021-04-13,290367011135348678,H0BC4D830B803EDAE
+9447075f8d1a7da0,plans,2020-08,Real Property Report,Real Property Report,In Process,2020-08-13,,,,2021-03-16,351551253249115608,HB3BBEBC3C522BA5B
+e7c962a09bae4447,plans,2020-08,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2020-08-19,,,,2021-03-09,31035165663969547,H8E28B7943FFBAA7B
+f5a50ecb40a34e73,plans,2020-08,Real Property Report,Real Property Report,Completed,2020-08-27,,,2020-08-13,2021-04-13,422858600582652365,HABBEFAC068F172A9
+3cffb00526d7cd6e,plans,2020-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2020-09-03,,,2020-10-13,2021-03-02,451962190831301952,HD833E419D727A3BF
+0d9d426a8dfe54ab,plans,2020-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2020-09-09,,,2020-09-17,2021-03-08,688759322349325328,HB1CC4BB2E4332969
+b9d2b78c23ff6dff,plans,2020-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2020-09-10,,,2021-06-15,2021-03-09,333043154874214506,H6F74DE97331F9EEB
+ac055d21c4545b5e,plans,2020-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,VOID,2020-09-14,,,,2020-10-14,539828994045097842,HFBECE08595E34002
+219f737b20e94e49,plans,2020-09,Coastal Development Permit - Design Review,Design Review,Withdrawn,2020-09-17,,,2020-11-12,2022-09-19,421274069470038166,H74F346A3C13728C3
+2fb8ff8a933380ab,plans,2020-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2020-09-17,,,2021-03-11,2021-03-16,1152367864059097028,H890EB149A842F36E
+dc16396bdcc0cab4,plans,2020-09,Variance - Design Review,Design Review,Withdrawn,2020-09-17,,,2020-11-12,2021-03-16,421274069470038166,H74F346A3C13728C3
+f813bd2ca6513e86,plans,2020-09,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,Completed,2020-09-17,,,,,873197942816568181,H17BF595EC58D838E
+5b0096ee37daa79f,plans,2020-09,Real Property Report,Real Property Report,Completed,2020-09-18,,,2020-07-30,2021-03-17,589385029919359042,H5B945B6A6B263F9F
+964634ec64d10ed8,plans,2020-09,Real Property Report,Real Property Report,In Process,2020-09-18,,,,2021-03-17,150290093850898771,H5FBCE0FAC0D03D03
+dade4ac501afc503,plans,2020-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2020-09-24,,,,2021-03-23,688759322349325328,HB1CC4BB2E4332969
+03ff9ac2f2994e60,plans,2020-10,View Preservation,View Preservation,Completed,2020-10-13,,,2021-01-12,,290367011135348678,H0BC4D830B803EDAE
+305d5e64263585a6,plans,2020-10,Real Property Report,Real Property Report,In Process,2020-10-13,,,,2021-04-12,452834263552915852,H02DC484C23DFE426
+a50313fbec7b7836,plans,2020-10,CEQA - CEQA Non-Exempt,CEQA Non-Exempt,In Process,2020-10-14,,,,,563682932660551155,H8634E6C6DC435A38
+d693a288383a2a6c,plans,2020-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2020-10-15,,,2020-08-18,2021-04-13,944222656276251788,H6AE2AA1457615290
+f1da8239ccdbd4c0,plans,2020-10,Real Property Report,Real Property Report,Completed,2020-10-16,,,2020-11-18,2021-04-14,1051860123893539134,H9255887DB94A9637
+392f241eefbedf04,plans,2020-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2020-10-19,,,,2020-11-18,612911416696728034,H765F41D91866B61A
+56c671301ae1bee9,plans,2020-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),VOID,2020-10-19,,,,2021-04-19,743668461980564318,H52D0860A74E29460
+9fe3593972aa2893,plans,2020-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2020-10-19,,,2021-03-09,2021-04-19,350638916961770526,HCE7F4096D175CD3A
+2838eca7917d42b1,plans,2020-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2020-10-20,,,,2021-04-19,452834263552915852,H02DC484C23DFE426
+9d1690c7b71cb61a,plans,2020-10,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-10-20,,,2020-12-07,,855298279866199924,H5F6295A90816FFCB
+d2ffd72a859cc2a9,plans,2020-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2020-10-20,,,,2021-04-19,637610110819639124,HDBD7539CAB8486CD
+4fbbc920754b84dc,plans,2020-10,Real Property Report,Real Property Report,Completed,2020-10-26,,,2020-12-08,2021-06-07,249477524227520129,H50889B5FC176871A
+2ff8bd947c285fb9,plans,2020-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2020-11-12,,,2020-12-11,2021-04-05,1082190841862531555,H080C5C8A79E4B69A
+7f3b3164b3d9ad45,plans,2020-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2020-11-18,,,2020-11-18,2021-05-17,688759322349325328,HB1CC4BB2E4332969
+4e5197a36a2d1a57,plans,2020-11,Real Property Report,Real Property Report,Completed,2020-11-19,,,2021-01-05,2021-05-18,71897758651085234,H468524EAA761FEF2
+be5f329e9e35a08e,plans,2020-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2020-11-23,,,,2021-05-24,561015459198463638,HB9FFC306AECD555E
+8418c1cfcf6cb450,plans,2020-11,Residential Planning Entitlements ,Zoning Plan Check,VOID,2020-11-30,,,,2021-05-31,982122282558146704,H5B68FC6C9595BF4E
+b87cad1c69713589,plans,2020-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2020-12-01,,,,2021-05-31,982122282558146704,H5B68FC6C9595BF4E
+2be26887c21bac72,plans,2020-12,Revocable Encroachment Permit,Revocable Encroachment Permit,In Process,2020-12-07,,,,2021-06-07,855298279866199924,H5F6295A90816FFCB
+1134b250ab40685d,plans,2020-12,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2020-12-14,,,2020-12-17,2020-11-03,227289961638931407,H5382336249D11E65
+d61b401a74f91853,plans,2020-12,Design Review - DRB Design Review,DRB Design Review,In Process,2020-12-17,,,,2021-06-15,227289961638931407,H5382336249D11E65
+fbaf7cf6a4e33dde,plans,2020-12,Coastal Development Permit - Design Review,Design Review,In Process,2020-12-17,,,,2022-12-19,227289961638931407,H5382336249D11E65
+dc23e58c77ab18dd,plans,2020-12,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2020-12-22,,,2021-01-22,,709608070511047935,H91ADB9ACA1168229
+455a91d6475650fb,plans,2021-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2021-01-26,,,2021-04-16,2021-07-26,111415916916404666,HF1A6DB80A9E1A1A3
+5439cb2215780a04,plans,2021-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2021-01-27,,,2021-07-28,2021-07-26,637610110819639124,HDBD7539CAB8486CD
+1017d103b1abc453,plans,2021-02,Revocable Encroachment Permit,Revocable Encroachment Permit,Completed,2021-02-04,,,2021-05-13,2021-08-03,709608070511047935,H91ADB9ACA1168229
+599b1188338f8a15,plans,2021-02,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-02-04,,,2021-05-13,2021-08-03,709608070511047935,H91ADB9ACA1168229
+6cee171b15028689,plans,2021-02,Coastal Development Permit - Design Review,Design Review,VOID,2021-02-04,,,2021-05-13,2023-02-06,709608070511047935,H91ADB9ACA1168229
+a8f2c77922e3a89a,plans,2021-02,Variance - Design Review,Design Review,VOID,2021-02-04,,,,2021-08-03,709608070511047935,H91ADB9ACA1168229
+df2e1e146c9fd0e4,plans,2021-02,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-02-04,,,,2021-08-03,688759322349325328,HB1CC4BB2E4332969
 d995d89eac218e2b,plans,2021-02,Real Property Report,Real Property Report,In Process,2021-02-10,,,,2021-08-09,1007444272004539906,H9AEFAF8E92A9F401
+d50c7cf0621e23d8,plans,2021-02,Real Property Report,Real Property Report,In Process,2021-02-11,,,,2021-08-10,408965473376526750,H52E674E9310B35F4
+52405b2eac56c6ac,plans,2021-02,Real Property Report,Real Property Report,In Process,2021-02-24,,,,2021-08-23,700319451342553143,HF72943851EFA8B17
+91ec889e3c9a0d03,plans,2021-02,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-02-25,,,2021-04-19,2021-04-19,743668461980564318,H52D0860A74E29460
+3d0b9ce83d000653,plans,2021-03,Real Property Report,Real Property Report,Completed,2021-03-09,,,2021-04-15,2021-09-06,657356968243752327,HBF069A19690FD2E5
+d53122ac68f54188,plans,2021-03,Real Property Report,Real Property Report,Completed,2021-03-11,,,2021-03-11,2021-09-07,989855448792070430,H3526041209662039
+b273c4ec972ff82d,plans,2021-03,Real Property Report,Real Property Report,Completed,2021-03-16,,,2021-04-22,2021-09-13,437991890368086031,H03383ABBC6D697B2
+d88cf45950be03ce,plans,2021-03,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2021-03-16,,,2021-06-24,2021-09-13,637610110819639124,HDBD7539CAB8486CD
 47842d5928b3de76,plans,2021-03,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-03-30,,,2021-03-30,2021-09-27,1010356058583872929,H521D8C85D4EA0F84
 6eb2c4722afcb038,plans,2021-03,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-03-30,,,2021-03-30,2021-09-27,1010356058583872929,H521D8C85D4EA0F84
+b14ae115e4c36bd0,plans,2021-04,Residential Planning Entitlements ,Zoning Plan Check,Completed,2021-04-01,,,2021-04-26,,360389355957581343,H58FE40BC6F1B613B
+04b009ca42a35d95,plans,2021-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-04-02,,,2021-04-21,2017-10-24,871442862458909935,H6A764ADD8CE78CAA
+145666ab5a1aafba,plans,2021-04,Coastal Development Permit - Design Review,Design Review,Approved,2021-04-02,,,2025-06-12,2023-04-03,977318209432971048,HE58CB204855DD86F
+4e5622d0a1ab40d3,plans,2021-04,Variance - Design Review,Design Review,Approved,2021-04-02,,,2025-06-12,2021-09-29,977318209432971048,HE58CB204855DD86F
+849d87ff3fe10bd7,plans,2021-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-04-02,,,2025-06-12,2021-09-29,977318209432971048,HE58CB204855DD86F
 669456faf239bd2e,plans,2021-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-04-05,,,2021-05-06,2021-05-05,1007444272004539906,H9AEFAF8E92A9F401
+7d8be8bd32642b6b,plans,2021-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-04-05,,,2021-05-06,2021-05-05,408965473376526750,H52E674E9310B35F4
+f6159ce9e1230501,plans,2021-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-04-07,,,2021-07-22,2021-05-07,158429431501955741,H3356E33039F8CEA9
+76a4ba8c35799f50,plans,2021-04,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2021-04-14,,,,2021-05-14,421274069470038166,H74F346A3C13728C3
+f4c9ff1048422d92,plans,2021-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2021-04-14,,,,2021-10-11,1082190841862531555,H080C5C8A79E4B69A
+3281f3519408f1f5,plans,2021-04,Coastal Development Permit - Design Review,Design Review,Approved,2021-04-21,,,2021-09-23,2023-04-21,871442862458909935,H6A764ADD8CE78CAA
+46a13b97f549bf28,plans,2021-04,Design Review - DRB Design Review,DRB Design Review,In Process,2021-04-21,,,,2021-10-18,645036974816024657,H60EDA2505B9CF8E4
+8879f11b668359cc,plans,2021-04,Second Residential Unit,Second Residential Unit,Approved,2021-04-21,,,2021-09-23,,871442862458909935,H6A764ADD8CE78CAA
+d9e8f77bb723cfe0,plans,2021-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-04-21,,,2021-09-23,2021-10-18,871442862458909935,H6A764ADD8CE78CAA
+a00407192b90f31b,plans,2021-04,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-04-26,,,2021-07-08,2021-10-25,360389355957581343,H58FE40BC6F1B613B
+54f34030c99f19c1,plans,2021-04,Real Property Report,Real Property Report,In Process,2021-04-27,,,,2021-10-25,10218652467043776,HC5ED0BC6915403EB
+5d1c3967bd0650a0,plans,2021-04,Real Property Report,Real Property Report,In Process,2021-04-29,,,,2021-10-26,828240804325484801,H52F6F7CA2459BD94
+ad99ec28e341cf90,plans,2021-05,Real Property Report,Real Property Report,In Process,2021-05-03,,,,2021-11-01,694550963432126993,HE0C414B7DE6B6A69
+d5cdebfeb2efdb75,plans,2021-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-05-11,,,2021-06-09,2021-04-26,324740405126644593,H5C524D410E374645
+66357ef2a15afd2e,plans,2021-05,Real Property Report,Real Property Report,In Process,2021-05-19,,,,2021-11-15,113072132772032093,H9428EC415C0F0CF1
+7ee2a9474773691a,plans,2021-05,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2021-05-25,,,2022-02-03,2021-11-22,227289961638931407,H5382336249D11E65
+473ae508a5eda242,plans,2021-05,Coastal Development Permit - Design Review,Design Review,Approved,2021-05-26,,,2021-10-28,2023-05-26,743668461980564318,H52D0860A74E29460
+bf11bff1c838fa8c,plans,2021-05,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-05-26,,,2021-10-28,2021-11-22,743668461980564318,H52D0860A74E29460
+12634b0c63a98f88,plans,2021-06,Variance - Design Review,Design Review,Withdrawn,2021-06-09,,,2021-10-14,2021-12-06,324740405126644593,H5C524D410E374645
+314c76a50aa86812,plans,2021-06,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2021-06-09,,,2021-10-14,2021-12-06,324740405126644593,H5C524D410E374645
+73f71e380fac96d7,plans,2021-06,Coastal Development Permit - Design Review,Design Review,Approved,2021-06-09,,,2021-10-14,2023-06-09,324740405126644593,H5C524D410E374645
+77f56e86a99b3a8e,plans,2021-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-06-09,,,2021-10-14,2021-12-06,324740405126644593,H5C524D410E374645
+0d5e768d52c09faf,plans,2021-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-06-15,,,2021-06-15,2021-12-13,350638916961770526,HCE7F4096D175CD3A
+55f655e5db1a74a1,plans,2021-06,Real Property Report,Real Property Report,In Process,2021-06-15,,,,2021-12-13,354524974480408834,H12DE96208436BAF4
+710d9677c0d21f33,plans,2021-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2021-06-15,,,2021-10-26,2021-12-13,700319451342553143,HF72943851EFA8B17
+d4f9389c1c2adb2c,plans,2021-06,Real Property Report,Real Property Report,Completed,2021-06-15,,,2021-07-08,2021-12-13,589385029919359042,H5B945B6A6B263F9F
+264f62f239a275f5,plans,2021-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-06-21,,,2021-07-01,2021-07-21,249477524227520129,H50889B5FC176871A
+c26753a1608b70fd,plans,2021-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2021-06-22,,,,2021-07-22,437991890368086031,H03383ABBC6D697B2
+d59727767da1e9b5,plans,2021-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Zoning Pre-Site (DO NOT USE),2021-06-22,,,,2021-07-22,374289071916206272,H140B8430D5C6AA8D
+d9071b167d89f66c,plans,2021-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-06-24,,,2021-07-13,2021-12-21,645036974816024657,H60EDA2505B9CF8E4
+704cbc042bc97582,plans,2021-06,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-06-29,,,2021-08-19,2021-07-29,226403592481202023,H6A38A93215438DD7
+d26fb8b1d66eee1c,plans,2021-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2021-06-30,,,2021-08-25,2021-12-27,902098072940043633,HEF3147137E4C88CA
+9d59b78e807e5f08,plans,2021-07,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2021-07-01,,,2021-09-14,2021-12-28,333043154874214506,H6F74DE97331F9EEB
+8ae3737365b65c39,plans,2021-07,Real Property Report,Real Property Report,Completed,2021-07-12,,,2021-07-14,2022-01-10,71897758651085234,H468524EAA761FEF2
+a9ddb6801e39b262,plans,2021-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-07-19,,,2021-08-11,2021-03-29,48694258920837735,HF906C0E02B1C473A
+a096b2ac807bb2ae,plans,2021-07,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-07-23,,,2021-11-09,2021-05-03,788498123524426013,H575EA1985A5C6A2F
+09c6b7ab3b5b9b84,plans,2021-07,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-07-28,,,2021-10-28,2022-01-24,48694258920837735,HF906C0E02B1C473A
+25e2b984b95d0de6,plans,2021-07,Residential Planning Entitlements ,Zoning Plan Check,Expired,2021-07-28,,,2024-08-13,2026-08-12,258944101096630649,HCA2170B6D3C3ABCE
+4d5c1185224d387b,plans,2021-07,Real Property Report,Real Property Report,Completed,2021-07-28,,,2021-08-12,2022-01-24,431658069646272096,H6993619BC4B423C2
+f7e16844d313445b,plans,2021-08,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-08-10,,,2021-10-07,2021-09-09,357766638765189492,H10C01043CED16DEA
+54f774be07b9b719,plans,2021-08,Coastal Development Permit - Design Review,Design Review,Approved,2021-08-11,,,2021-10-28,2023-08-11,48694258920837735,HF906C0E02B1C473A
+7ce8db3022be530f,plans,2021-08,Variance - Design Review,Design Review,Approved,2021-08-11,,,2021-10-28,2022-02-07,48694258920837735,HF906C0E02B1C473A
+d94061806cb77e01,plans,2021-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-08-16,,,2021-09-09,2021-10-18,451962190831301952,HD833E419D727A3BF
+679d9247525ffefa,plans,2021-08,Real Property Report,Real Property Report,Completed,2021-08-17,,,2021-08-30,2022-02-14,431658069646272096,H6993619BC4B423C2
+e18e72f4a502d2c0,plans,2021-08,Residential Planning Entitlements ,Zoning Plan Check,Expired,2021-08-18,,,,2022-02-14,421274069470038166,H74F346A3C13728C3
+da822f583e130055,plans,2021-08,Real Property Report,Real Property Report,Completed,2021-08-23,,,2021-08-25,2022-02-21,227289961638931407,H5382336249D11E65
 77ca9725cd088db0,plans,2021-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-08-24,,,2022-02-14,2020-09-02,1013568190647532764,H7F1DE6A56473BCE4
+361b239a26588a26,plans,2021-09,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-09-01,,,2022-06-23,2022-02-28,258944101096630649,HCA2170B6D3C3ABCE
+42a3464eeb73a235,plans,2021-09,Variance - Design Review,Design Review,Approved,2021-09-01,,,2022-06-23,2022-02-28,258944101096630649,HCA2170B6D3C3ABCE
+ba62916926195d55,plans,2021-09,Real Property Report,Real Property Report,Completed,2021-09-01,,,2021-09-16,2022-02-28,430960618130915109,HBF7E53B64B43A30D
+4884824a9698d03d,plans,2021-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Completed,2021-09-07,,,2021-09-30,2021-10-07,657558142707750307,H24E1CB04244EC6A2
+612421b4925439d5,plans,2021-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2021-09-09,,,2021-10-06,2021-11-01,878824161559103901,HB7CB69317940711F
+a5b20f72b6cf53a7,plans,2021-09,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2021-09-09,,,2021-11-09,2022-03-08,333043154874214506,H6F74DE97331F9EEB
+b6d00ee8991add39,plans,2021-09,Coastal Development Permit - Administrative/Emergency,Administrative/Emergency,In Process,2021-09-09,,,,2023-09-11,451962190831301952,HD833E419D727A3BF
+d7089ebeb94c3d4e,plans,2021-09,Second Residential Unit,Second Residential Unit,In Process,2021-09-09,,,,,451962190831301952,HD833E419D727A3BF
+70299bffb290ed28,plans,2021-09,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2021-09-13,,,2022-02-10,2020-05-19,563682932660551155,H8634E6C6DC435A38
+e5ee41bf3f35176d,plans,2021-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Withdrawn,2021-09-16,,,2021-10-21,2021-10-18,1051860123893539134,H9255887DB94A9637
+ed4d26384a36968d,plans,2021-09,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Withdrawn,2021-09-16,,,2021-10-26,2021-10-18,989855448792070430,H3526041209662039
+5c2830d24cd9724d,plans,2021-09,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2021-09-17,,,2022-04-12,2022-03-16,902098072940043633,HEF3147137E4C88CA
+c8f5adc7b149b0b5,plans,2021-09,View Restoration - View Restoration,View Restoration,Notice of Intent  (DO NOT USE),2021-09-21,,,,,1027460306530326857,H82696A19DA253410
+dfa66ba59188618d,plans,2021-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-09-29,,,2021-11-15,2022-03-28,350638916961770526,HCE7F4096D175CD3A
+37d81c110aefbd6c,plans,2021-10,Pre-Application - Zoning Pre-Site,Zoning Pre-Site,Withdrawn,2021-10-06,,,,2021-11-05,688759322349325328,HB1CC4BB2E4332969
+d2e1ce31a0399cf9,plans,2021-10,Coastal Development Permit - Design Review,Design Review,Approved,2021-10-06,,,2021-11-18,2023-10-06,878824161559103901,HB7CB69317940711F
+e0c32b95b31de985,plans,2021-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2021-10-06,,,2021-11-18,2022-04-04,878824161559103901,HB7CB69317940711F
+55f1565b32f7ad9a,plans,2021-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2021-10-15,,,2021-12-16,2022-04-13,451962190831301952,HD833E419D727A3BF
+b23249bd1d916304,plans,2021-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2021-10-21,,,,2022-04-19,709608070511047935,H91ADB9ACA1168229
+c9376935e6c3de66,plans,2021-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,VOID,2021-11-09,,,,2022-05-09,358302353869643102,H73129CBA473F6387
+dd1506e050e05a84,plans,2021-11,Coastal Development Permit - Design Review,Design Review,"Cleared, subject to requirements",2021-11-09,,,,2023-11-09,788498123524426013,H575EA1985A5C6A2F
+7c10734b11182e66,plans,2021-11,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2021-11-10,,,2021-12-20,2022-05-09,350638916961770526,HCE7F4096D175CD3A
+9821a395bc9d0b29,plans,2021-11,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2021-11-10,,,2021-12-20,2022-05-09,1152367864059097028,H890EB149A842F36E
+45d6708a475bb90d,plans,2021-11,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2021-11-15,,,,2022-05-16,224212487514349153,H8E7FAA6FF15C88B5
+7f4f6e79936e9bc3,plans,2021-11,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Corrections Required - Incomplete,2021-11-15,,,,2022-05-16,360389355957581343,H58FE40BC6F1B613B
+dee80742e8644950,plans,2021-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2021-11-15,,,2022-06-06,2022-05-16,360389355957581343,H58FE40BC6F1B613B
+029b63f49a8e021e,plans,2021-11,Real Property Report,Real Property Report,Completed,2021-11-17,,,2021-11-30,2022-05-16,871442862458909935,H6A764ADD8CE78CAA
+32a57cb84d8f30e9,plans,2021-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Construction Revision,2021-11-17,,,2021-12-22,2022-05-16,982122282558146704,H5B68FC6C9595BF4E
+b289379359d6d41b,plans,2021-11,Real Property Report,Real Property Report,Completed,2021-11-22,,,2021-12-07,2022-05-23,645036974816024657,H60EDA2505B9CF8E4
+5d4bb45f63560894,plans,2021-11,Variance - Design Review,Design Review,In Process,2021-11-28,,,,2022-05-27,788498123524426013,H575EA1985A5C6A2F
+83754bbb662a1878,plans,2021-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),In Process,2021-11-28,,,,2022-05-27,788498123524426013,H575EA1985A5C6A2F
+b571399496dcd481,plans,2021-12,Real Property Report,Real Property Report,Completed,2021-12-15,,,2021-12-29,2022-06-13,688759322349325328,HB1CC4BB2E4332969
+211eb66a712d0cfc,plans,2021-12,Residential Planning Entitlements ,Zoning Plan Check,Out for Corrections - Incomplete,2021-12-27,,,,2022-06-27,369980134464303304,HA5C60A0316C4C730
+83884fed4ae6c752,plans,2022-01,Real Property Report,Real Property Report,Completed,2022-01-05,,,2022-01-18,2022-07-04,347703159011659667,H6E656D7408B2E19E
+dbab324618df3fb7,plans,2022-01,Coastal Development Permit - Design Review,Design Review,VOID,2022-01-18,,,,2024-01-18,430960618130915109,HBF7E53B64B43A30D
+4f7a9180f28a5229,plans,2022-01,Administrative Use Permit - Administrative,Administrative,Approved,2022-01-21,,,2022-04-18,2022-07-20,573248511266440591,H06FCE3F7542C671D
+1185ae48e9159478,plans,2022-01,Real Property Report,Real Property Report,Completed,2022-01-27,,,2022-02-15,2022-07-26,1042415580214311130,H63E6052551A712EC
+8192899f6a7172cc,plans,2022-01,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Corrections Required - Incomplete,2022-01-27,,,,2022-07-26,474891102615200014,HE7B49A67EFA133CD
+66083416e3ccaf39,plans,2022-01,Real Property Report,Real Property Report,Completed,2022-01-31,,,2022-02-17,2022-08-01,422858600582652365,HABBEFAC068F172A9
+b54dc67b2d9b7560,plans,2022-02,Real Property Report,Real Property Report,Completed,2022-02-01,,,2022-02-22,2022-08-01,484490816839822251,HBBB4DB5F9C57B5F7
+8f95dfff54244a18,plans,2022-02,Real Property Report,Real Property Report,Completed,2022-02-04,,,2022-02-23,2022-08-03,10218652467043776,HC5ED0BC6915403EB
+b81701511e4e83dc,plans,2022-02,Home Occupation - Director,Director,In Process,2022-02-07,,,,,811865302994435583,H2ADEB24A342BFC6B
+8875e6203e77601d,plans,2022-02,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2022-02-15,,,2022-03-10,2022-08-15,111415916916404666,HF1A6DB80A9E1A1A3
+6922ef5f44c44d27,plans,2022-03,Second Residential Unit,Second Residential Unit,Approved,2022-03-02,,,2022-03-02,,452834263552915852,H02DC484C23DFE426
+9c649225f43b49ec,plans,2022-03,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-03-04,,,2023-06-13,2022-08-31,351551253249115608,HB3BBEBC3C522BA5B
+f5da56b8a5da2e9e,plans,2022-03,Coastal Development Permit - Design Review,Design Review,Approved,2022-03-04,,,2023-06-13,2024-03-04,351551253249115608,HB3BBEBC3C522BA5B
+f7cc33db41d9068e,plans,2022-03,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2022-03-04,,,2023-06-13,2022-08-31,351551253249115608,HB3BBEBC3C522BA5B
+4c5b3e2d97a59daa,plans,2022-03,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2022-03-21,,,2023-01-10,2022-09-19,982122282558146704,H5B68FC6C9595BF4E
+9dbd0cf3b2c6d5a5,plans,2022-03,Real Property Report,Real Property Report,Completed,2022-03-22,,,2022-03-31,2022-09-19,421274069470038166,H74F346A3C13728C3
+5250f4acedc4ceb3,plans,2022-03,Real Property Report,Real Property Report,Completed,2022-03-31,,,2022-04-21,2022-09-27,860067199941807878,H755E8D7789503860
+27cddbf36187d8ac,plans,2022-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2022-04-07,,,,2022-10-04,48694258920837735,HF906C0E02B1C473A
+9a487a97a8f1ca28,plans,2022-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Cleared,2022-04-14,,,,2022-10-11,982122282558146704,H5B68FC6C9595BF4E
+277e3e6d855d672b,plans,2022-04,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-04-19,,,2022-05-25,2022-07-04,642716325900228383,HA15888A603EB0B55
+bc1c4220d53ab858,plans,2022-04,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-04-21,,,2022-11-15,2022-10-18,743668461980564318,H52D0860A74E29460
+cb2a7a329c8142fd,plans,2022-04,Real Property Report,Real Property Report,Completed,2022-04-29,,,2022-05-17,2022-10-26,1027460306530326857,H82696A19DA253410
+1eb4e402170a051e,plans,2022-05,View Preservation,View Preservation,In Process,2022-05-02,,,,,258944101096630649,HCA2170B6D3C3ABCE
+cd013027fc4c9890,plans,2022-05,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-05-18,,,2022-06-21,2022-09-28,1082190841862531555,H080C5C8A79E4B69A
 1c17fae99512798e,plans,2022-05,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-05-23,,,2022-08-11,2022-11-21,1013568190647532764,H7F1DE6A56473BCE4
 37747a07dc2f8938,plans,2022-05,Variance - Design Review,Design Review,Approved,2022-05-23,,,2022-08-11,2022-11-21,1013568190647532764,H7F1DE6A56473BCE4
+e457d8c639ce4bf6,plans,2022-05,Residential Planning Entitlements ,Zoning Plan Check,Expired,2022-05-31,,,,2022-08-16,871442862458909935,H6A764ADD8CE78CAA
+9ffd8a1b395a2b6e,plans,2022-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-06-02,,,2022-06-23,,902098072940043633,HEF3147137E4C88CA
+de3966df05ae3e6d,plans,2022-06,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-06-02,,,2022-08-26,,1042415580214311130,H63E6052551A712EC
+0bad9adda90521a0,plans,2022-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-06-08,,,2023-06-22,2022-12-05,357766638765189492,H10C01043CED16DEA
+e7c8584669239695,plans,2022-06,Variance - Design Review,Design Review,Approved,2022-06-08,,,2023-06-22,2022-12-05,357766638765189492,H10C01043CED16DEA
+5d6a543b628bdb3c,plans,2022-06,Second Residential Unit,Second Residential Unit,Cleared,2022-06-21,,,2022-06-21,,1082190841862531555,H080C5C8A79E4B69A
+804065c76ed224a6,plans,2022-06,Real Property Report,Real Property Report,Completed,2022-06-21,,,2022-06-30,2022-12-19,321915130423945516,HA20F324675350627
+a2bd875025d8a604,plans,2022-06,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-06-23,,,2022-10-06,2022-04-11,226403592481202023,H6A38A93215438DD7
+a504b55afcf8323a,plans,2022-06,Design Review - DRB Design Review,DRB Design Review,Approved,2022-06-23,,,2022-09-08,2022-12-20,902098072940043633,HEF3147137E4C88CA
+058846706e4c5b85,plans,2022-06,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-06-27,,,2021-12-07,2021-07-05,351551253249115608,HB3BBEBC3C522BA5B
+707d46a487df3248,plans,2022-06,Address Assignment/Change - Address Assignment,Address Assignment,Approved,2022-06-29,,,2022-07-21,2022-12-26,1082190841862531555,H080C5C8A79E4B69A
+c58abe73eb447f38,plans,2022-06,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-06-29,,,,2022-12-26,1082190841862531555,H080C5C8A79E4B69A
 4275569211318730,plans,2022-06,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-06-30,,,2025-01-09,2022-12-27,1007444272004539906,H9AEFAF8E92A9F401
+00c2ea24ea1cd9ac,plans,2022-07,Real Property Report,Real Property Report,Completed,2022-07-05,,,2022-07-18,2023-01-02,4804257824931914,H86B62BADAB71A139
+d20effd4577cfc6f,plans,2022-07,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-07-11,,,,2021-12-13,539828994045097842,HFBECE08595E34002
+b4d7bafddd2ad61b,plans,2022-07,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-07-20,,,,2021-07-05,612911416696728034,H765F41D91866B61A
+989be220bd495d61,plans,2022-07,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-07-26,,,,2022-06-14,657558142707750307,H24E1CB04244EC6A2
+aa2b6cfd64d1e4fe,plans,2022-07,Lot Line Adjustment - Lot Line / Boundary Adjustment,Lot Line / Boundary Adjustment,Approved,2022-07-26,,,2024-08-13,2023-01-23,1042415580214311130,H63E6052551A712EC
+f9005a7cc24d479c,plans,2022-08,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-08-03,,,2022-10-27,2021-05-17,1056456662855370221,H4CE553C8472E14DD
+110de55286ff9b53,plans,2022-08,Coastal Development Permit - Design Review,Design Review,Approved,2022-08-15,,,2023-04-27,2024-08-14,612911416696728034,H765F41D91866B61A
+97bd91da7f57ca17,plans,2022-08,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-08-15,,,2023-02-09,2023-02-13,539828994045097842,HFBECE08595E34002
+d5b5ef1ec475dd2d,plans,2022-08,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-08-15,,,2023-04-27,2023-02-13,612911416696728034,H765F41D91866B61A
+bf9315088106e400,plans,2022-08,Building Plan Check - Major Building Plan Check,Major Building Plan Check,"Cleared, subject to requirements",2022-08-17,,,,2024-02-20,878824161559103901,HB7CB69317940711F
 1a8fbd75d4964954,plans,2022-08,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2022-08-19,,,,2023-02-15,1010356058583872929,H521D8C85D4EA0F84
+acb9c18e65b0427f,plans,2022-08,Residential Planning Entitlements ,Zoning Plan Check,VOID,2022-08-25,,,,2023-02-21,158429431501955741,H3356E33039F8CEA9
+e6c2803fb857af2e,plans,2022-08,Residential Planning Entitlements ,Zoning Plan Check,Approved,2022-08-30,,,2023-05-11,2018-01-29,10218652467043776,HC5ED0BC6915403EB
+ec51e0f27aa06b26,plans,2022-08,Design Review - Administrative,Administrative,VOID,2022-08-31,,,,2023-02-27,982122282558146704,H5B68FC6C9595BF4E
+83e0203e72bd5715,plans,2022-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-09-07,,,2022-11-09,2023-03-06,4804257824931914,H86B62BADAB71A139
+b78cee7e9fb9be0a,plans,2022-09,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-09-07,,,,2023-03-06,113072132772032093,H9428EC415C0F0CF1
+6c9bf8ed52ac1daf,plans,2022-09,Residential Planning Entitlements ,Zoning Plan Check,On Hold,2022-09-19,,,2020-09-04,,977318209432971048,HE58CB204855DD86F
+ac2162d93b0b484d,plans,2022-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-09-19,,,2022-09-30,2023-03-20,982122282558146704,H5B68FC6C9595BF4E
+c4782ca97d732f51,plans,2022-09,Design Review - DRB Design Review,DRB Design Review,Completed,2022-09-19,,,2023-01-26,2023-03-20,358302353869643102,H73129CBA473F6387
+525d53bb1af1f59e,plans,2022-09,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-09-22,,,2023-07-27,2021-03-16,873197942816568181,H17BF595EC58D838E
+6b224eec84463c96,plans,2022-09,Design Review - Administrative,Administrative,Approved,2022-09-30,,,2022-11-09,2023-03-29,982122282558146704,H5B68FC6C9595BF4E
+c1a4f05aebca60f4,plans,2022-09,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2022-09-30,,,2022-07-22,2022-03-21,437991890368086031,H03383ABBC6D697B2
+4d8c4851c0d3ae58,plans,2022-10,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-10-05,,,2022-11-03,2023-04-03,700319451342553143,HF72943851EFA8B17
+050706bebf84c4c1,plans,2022-10,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-10-12,,,2024-03-14,2023-04-10,563682932660551155,H8634E6C6DC435A38
+b7a89bba5463c981,plans,2022-10,Coastal Development Permit - Design Review,Design Review,Approved,2022-10-12,,,2024-03-14,2024-10-11,563682932660551155,H8634E6C6DC435A38
+e5e2029cfa761706,plans,2022-10,Real Property Report,Real Property Report,Completed,2022-10-17,,,2022-10-27,2023-04-17,247989484791820697,H51754696CAFF6DCE
+1d0b749b0ffd62f5,plans,2022-10,Variance - Design Review,Design Review,Completed,2022-10-24,,,2023-01-26,2023-04-24,358302353869643102,H73129CBA473F6387
+2a39a8508accef08,plans,2022-10,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2022-10-24,,,2023-03-08,2023-04-24,743668461980564318,H52D0860A74E29460
+42a54b1015dcb831,plans,2022-10,Real Property Report,Real Property Report,Completed,2022-10-27,,,2022-11-07,2023-04-25,945762122603565654,HB638AEB9E2C1B206
 7214abfe92327a30,plans,2022-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-11-10,,,,2023-05-09,1013568190647532764,H7F1DE6A56473BCE4
+5218949c9f46d97c,plans,2022-11,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2022-11-14,,,2023-07-05,2023-05-15,360389355957581343,H58FE40BC6F1B613B
+789822a0d99c35a0,plans,2022-11,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-11-14,,,2022-11-22,2023-05-15,333043154874214506,H6F74DE97331F9EEB
+e53671e3c6cc790d,plans,2022-11,Residential Planning Entitlements ,Zoning Plan Check,Cleared,2022-11-14,,,2022-12-13,2022-05-31,192909890172913606,H6B07189B416F55D1
+f9c36907daa202e7,plans,2022-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-11-15,,,2023-04-27,2023-05-15,347703159011659667,H6E656D7408B2E19E
+461f2f3673d0d527,plans,2022-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Expired,2022-11-17,,,,2023-05-16,1051860123893539134,H9255887DB94A9637
+59bd9a16185bdae8,plans,2022-11,Coastal Development Permit - Non-Appealable Zone,Non-Appealable Zone ,Expired,2022-11-17,,,,2024-11-18,1051860123893539134,H9255887DB94A9637
+ce1f02e8c1e3944b,plans,2022-11,Residential Planning Entitlements ,Zoning Plan Check,Completed,2022-11-17,,,2022-11-17,,1051860123893539134,H9255887DB94A9637
+c9a25b3f9c0e8e4b,plans,2022-11,Revocable Encroachment Permit,Revocable Encroachment Permit,In Process,2022-11-21,,,,2023-05-22,347703159011659667,H6E656D7408B2E19E
+9f256b6fb6382a61,plans,2022-11,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-11-22,,,2023-02-23,2023-05-22,657558142707750307,H24E1CB04244EC6A2
+b3552877c67d43f9,plans,2022-11,Variance - Design Review,Design Review,Approved,2022-11-22,,,2023-02-23,2023-05-22,657558142707750307,H24E1CB04244EC6A2
 cd63d4a2c7316613,plans,2022-11,Address Assignment/Change - Address Assignment,Address Assignment,Completed,2022-11-28,,,2024-08-07,2023-05-29,1013568190647532764,H7F1DE6A56473BCE4
+6e3f911dae3e0747,plans,2022-12,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),DRB Staff-Assisted Design Review (DO NOT USE),Approved,2022-12-06,,,2023-09-28,2023-06-05,431658069646272096,H6993619BC4B423C2
+ff43bddffc537c47,plans,2022-12,Coastal Development Permit - Design Review,Design Review,Approved,2022-12-06,,,2023-09-28,2024-12-05,431658069646272096,H6993619BC4B423C2
+fcde7b78277950bf,plans,2022-12,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Cleared,2022-12-08,,,,2023-06-06,709608070511047935,H91ADB9ACA1168229
+ef53e7f8e7e580a5,plans,2022-12,Real Property Report,Real Property Report,Completed,2022-12-12,,,2022-12-21,2023-06-12,229018794198931828,H9A9F7A6FBA36B884
+50f928863e525a65,plans,2022-12,Conditional Use Permit - Minor Design Review,Minor Design Review,Approved,2022-12-13,,,2023-01-18,2023-06-12,192909890172913606,H6B07189B416F55D1
+c5e87fa40efea236,plans,2022-12,Design Review - Planning Commission Design Review,Planning Commission Design Review,Approved,2022-12-13,,,2023-01-18,2023-06-12,192909890172913606,H6B07189B416F55D1
+ff3a023bdb3790af,plans,2022-12,Revocable Encroachment Permit,Revocable Encroachment Permit,Approved,2022-12-13,,,2023-01-18,2023-06-12,192909890172913606,H6B07189B416F55D1
+e22f7145f100d1b6,plans,2022-12,Building Plan Check - Non-Major Building Plan Check,Non-Major Building Plan Check,Approved,2022-12-19,,,2023-02-08,2023-06-19,333043154874214506,H6F74DE97331F9EEB
 740ebb42ef7f8a4e,plans,2022-12,Building Plan Check - Major Building Plan Check,Major Building Plan Check,Approved,2022-12-23,,,,2023-06-21,1010356058583872929,H521D8C85D4EA0F84
 291caf34a720161a,plans,2023-01,Real Property Report,Real Property Report,Completed,2023-01-03,,,2023-01-11,2023-07-03,758925150886820540,H2D29989A45E0B82F
 3876b1163d58e3c5,plans,2023-01,Residential Planning Entitlements ,Zoning Plan Check,"Cleared, subject to requirements",2023-01-03,,,,,422687728454915492,H319AF2AEED297C3B

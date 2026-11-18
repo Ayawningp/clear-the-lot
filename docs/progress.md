@@ -281,6 +281,38 @@ looks for each permit in the portal. The parcel lookup was first extended to tho
 - **All within the interval.** The ranking's 90% interval for Yorba Linda is 1.7 to 8.2 months;
   6.1 is inside it. 8.5 and 10.6 are on a subset and are not a replacement figure.
 
+### Laguna Beach ranked parcels and verification (plan step 13, November 17, 2026)
+
+Parcel lookup on the 103 parcels behind Laguna Beach's two rankings (approval wait and permit
+wait): 101 new, 204 requests at one per 8 seconds, one connection reset (waited 90 seconds, then
+continued; no 403 or 429). The portal files now reach back to 2000 (plans) and 2010 (permits).
+
+| `data/portal/verification.csv` | Yorba Linda | Laguna Beach |
+|---|---:|---:|
+| Finished permits in the ranked permit wait | 31 | 54 |
+| Found in the portal | 18 | 44 |
+| Same permit date | 15 | 38 |
+| Median, ranked (APR) | 5.2 | 12.5 |
+| Median on found permits, APR / portal dates | 8.5 / 10.6 | 12.5 / 12.9 |
+| APR "still waiting", of which the portal shows a permit | 11 / 2 | 47 / 17 |
+| Ranked approval dates checked / found / same day | not in portal | 105 / 86 / 43 |
+
+- **Laguna Beach's permit wait holds.** On the 44 permits found, the median moves from 12.5 to 12.9
+  months with the city's issue dates.
+- **The five 54 to 82 month outliers:** the portal confirms the permit date for 4. In those 4 the
+  building permit application came 2 to 5 years after the approval, so most of the wait is before
+  any building application. For 2, the portal shows a newer approval than the APR's; measured from
+  it (HCD's "last approval") they are 34.5 and 49.1 months, not 70.4 and 58.5. 2 have no approval in
+  the portal to check.
+- **Approvals agree less than permits:** 43 of 86 the same day, 57 within 30 days. As before, a
+  home often has more than one approval.
+- `portal_link.py` and `portal_master.py` re-run on the longer history: 493 housing permits (452
+  before), 167 linked and issued (118), 106 waiting, 220 with no entitlement (232); identical permit
+  by permit. 20 permits that had "no entitlement found" now link to an approval from before 2023.
+  New single-family: 14.0 months on 59 permits (was 12.5 on 22).
+- **33 portal records (none housing) carry 1901 as the applied date,** a placeholder. They don't
+  reach any wait because they are not housing types; any new use of `applied` should drop them.
+
 ### Parcel lookup for EnerGov, and one command for both platforms (plan step 12, November 17, 2026)
 
 - `energov.py --parcels-from <APR Table A2 CSV>`: every plan and permit on each APR parcel, any

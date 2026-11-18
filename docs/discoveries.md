@@ -8,6 +8,13 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 17, 2026
 
+- **Laguna Beach's long waits are mostly before the building application.** In 4 of its 5 longest
+  approval-to-permit waits (54 to 82 months), the city's portal shows the building application
+  filed 2 to 5 years after the approval. The APR can't show this; the portal can. Whether the
+  owner or the city caused the gap is unknown.
+- **The APR sometimes reports an older approval than the latest one.** For 2 of those 5, the portal
+  shows a newer approval; from it the waits are 34.5 and 49.1 months, not 70.4 and 58.5.
+
 - **A city's whole report year can be filled in rather than measured.** Yorba Linda's 2020 APR gives
   approval, permit and occupancy on the same day for 8 rows, and approval and permit on the same day
   for 11. Our flags (same-day share, near-zero median) and a standard IQR outlier rule all miss it,
