@@ -18,6 +18,12 @@ STAGES = ["ent", "bp", "co"]
 # ASSUMPTION (team, 2026-11-17): an application with no Table A2 row counts as still waiting for
 # approval only when its latest Table A status is this. A blank status is unknown, not waiting.
 WAITING_STATUSES = {"Pending"}
+# Same-day report flag (plan step 15). ASSUMPTION (team, 2026-11-17), chosen from the OC data:
+# a city's report year is flagged when at least SAME_DAY_MIN_ROWS of its rows that carry two
+# stage dates give two stages on the same day, and they are at least SAME_DAY_MIN_SHARE of those
+# rows. Measured: most reports have 0 to 3 such rows; Yorba Linda 2020 has 15 of 38 (39%).
+SAME_DAY_MIN_ROWS = 5
+SAME_DAY_MIN_SHARE = 0.25
 
 
 def ownership_rows(df: pd.DataFrame) -> pd.DataFrame:
@@ -28,6 +34,38 @@ def ownership_rows(df: pd.DataFrame) -> pd.DataFrame:
 
 def adu_rows(df: pd.DataFrame) -> pd.DataFrame:
     return df[df["UNIT_CAT"] == "ADU"].copy()
+
+
+def _same_day(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """Per row: carries two stage dates (approval+permit or permit+occupancy); and gives two of
+    them on the same day."""
+    eb = df["ent_date"].notna() & df["bp_date"].notna()
+    bc = df["bp_date"].notna() & df["co_date"].notna()
+    same = (eb & (df["ent_date"] == df["bp_date"])) | (bc & (df["bp_date"] == df["co_date"]))
+    return (eb | bc), same
+
+
+def same_day_reports(df: pd.DataFrame) -> pd.DataFrame:
+    """One row per city report year: rows with two stage dates, how many give two stages on the
+    same day, the share, and whether the report is flagged."""
+    multi, same = _same_day(df)
+    g = df.assign(_multi=multi, _same=same).groupby(["city", "year"])
+    out = pd.DataFrame({"rows_two_dates": g["_multi"].sum(), "same_day_rows": g["_same"].sum()})
+    out["share"] = (out["same_day_rows"] / out["rows_two_dates"]).fillna(0.0)
+    out["flagged"] = (out["same_day_rows"] >= SAME_DAY_MIN_ROWS) & (out["share"] >= SAME_DAY_MIN_SHARE)
+    return out.reset_index()
+
+
+def drop_same_day_rows(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Drop the same-day rows of flagged reports, before stitching (plan step 15). A home approved,
+    permitted and occupied on one day is not possible, and a report full of such rows looks filled
+    in rather than measured. Only those rows go: the rest of the report and the city stay.
+    Returns (kept rows, the report table)."""
+    reports = same_day_reports(df)
+    flagged = set(map(tuple, reports.loc[reports["flagged"], ["city", "year"]].to_numpy()))
+    _, same = _same_day(df)
+    in_flagged = pd.Series([(c, y) in flagged for c, y in zip(df["city"], df["year"])], index=df.index)
+    return df[~(same & in_flagged)].copy(), reports
 
 
 class _DSU:

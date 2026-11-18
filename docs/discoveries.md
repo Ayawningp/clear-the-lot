@@ -8,6 +8,11 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 17, 2026
 
+- **Filled-in report years are not rare in Orange County.** A simple count (rows giving two stages
+  on the same day, per city report) flags 9 of 139 reports, 4 of them Fullerton's. Dropping those
+  rows moves Yorba Linda from 5.2 to 7.9 months and makes 16 of its 20 ranked permits checkable in
+  its portal (was 18 of 31).
+
 - **Laguna Beach's long waits are mostly before the building application.** In 4 of its 5 longest
   approval-to-permit waits (54 to 82 months), the city's portal shows the building application
   filed 2 to 5 years after the approval. The APR can't show this; the portal can. Whether the

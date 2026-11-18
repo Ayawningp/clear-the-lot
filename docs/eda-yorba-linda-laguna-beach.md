@@ -1,5 +1,10 @@
 # Yorba Linda vs Laguna Beach: exploratory data analysis
 
+> **Update, later on November 17, 2026:** the same-day report flag (plan step 15) now drops the 2020
+> Yorba Linda rows this analysis found. Yorba Linda's ranked permit wait is 7.9 months, not 5.2;
+> Laguna Beach's is unchanged at 12.5. The tables below describe the data before the flag;
+> `python eda.py` now prints the flagged data.
+
 **Written November 17, 2026.** An exploratory comparison of the two cities in the demo, with a focus
 on outliers. Every table below is printed by `python eda.py` (no network, about a minute). Portal
 figures also need the cached checks from `python apr_compare.py --city <city> --pipeline`.

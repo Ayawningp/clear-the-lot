@@ -14,13 +14,22 @@ done the same day.
 State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
 committed, not pushed.
 
+**End of day, November 17, 2026: a good stopping point.** Done today: steps 4 to 7, 10, 12, 13
+and 15; the demo cities checked against their own portals; an exploratory comparison
+(`docs/eda-yorba-linda-laguna-beach.md`). Tests pass (49); the app runs. **Start tomorrow with:**
+step 11 (a person: which of the other 32 cities have a portal, and on which platform), then
+`python lookup.py --city <new city> --download` and `apr_compare.py --city <new city> --pipeline`
+for the first one found. Optional code tasks: show `data/portal/verification.csv` in the app; the
+"open parcels" re-check (Keeping it current); the rest of Laguna Beach's 424 parcels, in several
+runs.
+
 **Current goal (team, November 17, 2026): a strong dataset, and a scraper that is easy to reuse
 across Orange County cities.** Steps 11 to 15 below are the plan for it; the reasons are in
 [What the portal checks changed](#what-the-portal-checks-changed). **Step 12 is built:**
 `python lookup.py --city <key>` runs the parcel lookup on either platform. **Step 13 is done for
 both portal cities** (`data/portal/verification.csv`): Laguna Beach's ranked permit wait holds
-against its own records (12.5 months APR, 12.9 portal, 38 of 44 dates identical). **Next:** step 11
-(a person) to find the next city, and step 15 (the same-day flag).
+against its own records (12.5 months APR, 12.9 portal, 38 of 44 dates identical). **Step 15 is
+done:** Yorba Linda's permit wait is now 7.9 months (was 5.2), still the demo's fast city.
 
 **Steps 4 to 7 and 10 are done.** Results in the steps table below and in `docs/progress.md`.
 Steps 1, 2, 3, 8 and 9 wait on a person.
@@ -29,7 +38,7 @@ Steps 1, 2, 3, 8 and 9 wait on a person.
 the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
 is 8.5 months (APR) or 10.6 (portal issue dates). The 5.2 comes from adding 13 permits, mostly 2020,
 that the portal does not have and whose APR approval and permit are days apart (median 0.3 months).
-**Decided by the team the same day: Yorba Linda stays the demo's fast city,** with the caution shown. Details in `docs/progress.md`
+**Decided by the team the same day: Yorba Linda stays the demo's fast city,** with the caution shown. After step 15 its figure is 7.9 months. Details in `docs/progress.md`
 and the full comparison in `docs/eda-yorba-linda-laguna-beach.md`. Not built yet: a per-report
 flag for rows giving several stages on the same day, which would catch Yorba Linda's 2020 report.
 
@@ -88,7 +97,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 12 | **One lookup interface for every platform:** a city and a list of APR parcels in; housing permits with applied and issued dates out, in the same columns. `accela.py` has it (`--parcels-from`); add it to `energov.py`. Added November 17, 2026. | Code | **Built November 17, 2026.** `energov.py --parcels-from` and `lookup.py` (one command for both platforms). Tested on 2 known Laguna Beach parcels: all 4 cached permits found on each, plus older ones; 3 more parcels looked up (8 requests), records back to 2010. Parcel numbers must keep their dashes. Not yet run on all 424 parcels since 2018 (about 850 requests, 2 hours). |
 | 13 | **Verify every portal city's ranked numbers** with `apr_compare.py --pipeline`, and record per city: permits found, same-day agreement, the median on confirmed permits, and APR "still waiting" projects that have a permit. Added November 17, 2026. | Code | **Done November 17, 2026** for Laguna Beach and Yorba Linda: `data/portal/verification.csv` (aggregates only), written by `apr_compare.py --pipeline`. Not yet shown in the app. |
 | 14 | **Record what each portal holds** in `cities.json`: record families kept current, earliest year held, whether it has approval dates. Added November 17, 2026. | Code + a person | Filled for every portal city, from the step 13 checks. |
-| 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`timelines.py`) | Yorba Linda's 2020 rows are flagged automatically, with a test. Expected effect: Yorba Linda 8.3 against Laguna Beach 12.6 months, still the fast city. |
+| 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`stitch.py`) | **Done November 17, 2026.** `stitch.drop_same_day_rows()`, before stitching. Rule (`ASSUMPTION`): at least 5 rows with two stage dates on the same day, and at least 25% of such rows, in one city's report year. Flags 9 reports, drops 192 rows. Yorba Linda 7.9 months (19 batches) against Laguna Beach 12.5; still the fast city. Demo now about $34k per home, 3.5×. Tests in `tests/test_flags_pending.py`. |
 
 Steps 4 to 7 and step 10 don't depend on the people steps and can start now. Order for steps 11 to 15:
 11 (a person, can start now) alongside 12; then 13 and 14 for each new city; 15 any time. Step 8

@@ -281,6 +281,40 @@ looks for each permit in the portal. The parcel lookup was first extended to tho
 - **All within the interval.** The ranking's 90% interval for Yorba Linda is 1.7 to 8.2 months;
   6.1 is inside it. 8.5 and 10.6 are on a subset and are not a replacement figure.
 
+### Same-day report flag (plan step 15, November 17, 2026)
+
+`stitch.drop_same_day_rows()` runs before stitching. For each city's report year it counts rows
+that carry two stage dates (approval and permit, or permit and occupancy) and how many give both on
+the same day. Measured first across all Orange County reports: most have 0 to 3 such rows; a few
+have many. Rule (`ASSUMPTION`): flag a report with at least 5 such rows that are at least 25% of
+its two-date rows; drop only those rows.
+
+| Flagged report | Two-date rows | Same day | Share |
+|---|---:|---:|---:|
+| Fullerton 2025 | 95 | 87 | 92% |
+| Fullerton 2024 | 29 | 20 | 69% |
+| Yorba Linda 2020 | 38 | 15 | 39% |
+| Garden Grove 2023 | 15 | 15 | 100% |
+| Anaheim 2025 | 56 | 14 | 25% |
+| Fullerton 2021 | 22 | 13 | 59% |
+| Fullerton 2022 | 22 | 13 | 59% |
+| San Juan Capistrano 2018 | 23 | 8 | 35% |
+| Fountain Valley 2019 | 10 | 7 | 70% |
+
+Not flagged, for comparison: Anaheim 2019 (15 of 149, 10%).
+
+Effect (approval → permit, owner, 1 to 200 units): Yorba Linda 5.2 → **7.9 months** (24 → 19
+batches; same-day share 21% → 0%); Laguna Beach unchanged at 12.5. The same 8 cities are rankable
+on the permit wait; Fullerton now has 11 batches but stays flagged for dates after the report
+year. On the approval wait only Garden Grove (12 → 11 batches) and Anaheim (31 → 23) change.
+
+Verification refreshed (`data/portal/verification.csv`): Yorba Linda 16 of 20 ranked permits found
+in its portal, 14 with the same date; 8.8 months on those (APR dates), 11.7 (portal dates).
+
+Demo, recomputed with the app's own receipt code and checked in the app: Yorba Linda saves about
+**$34,196 per home** against Laguna Beach (was $56,151), multiplier **3.5×** (was 5.1×). Dollar
+figures are `ASSUMPTION`s.
+
 ### Laguna Beach ranked parcels and verification (plan step 13, November 17, 2026)
 
 Parcel lookup on the 103 parcels behind Laguna Beach's two rankings (approval wait and permit

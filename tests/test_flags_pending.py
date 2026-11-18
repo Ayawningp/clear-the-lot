@@ -101,3 +101,36 @@ def test_future_date_is_dropped_and_counted(make_a2):
     s = summarize(stitch(clean_a2(make_a2(rows))), data_end=END, pull_date=pd.Timestamp("2026-11-07"))
     r = s[s["stage"] == "ent_bp"].iloc[0]
     assert r["n"] == 10 and r["future_dates"] == 1
+
+
+# Step 15
+from stitch import SAME_DAY_MIN_ROWS, drop_same_day_rows, same_day_reports  # noqa: E402
+
+
+def _report(make_a2, year, same, normal, city="TESTVILLE"):
+    rows = [a2_row(year, apn=f"{year % 100}0-000-{i:02d}", city=city, ent=f"{year}-03-01",
+                   bp=f"{year}-03-01", co=f"{year}-03-01") for i in range(same)]
+    rows += [a2_row(year, apn=f"{year % 100}9-000-{i:02d}", city=city, ent=f"{year}-01-01",
+                    bp=f"{year}-06-01") for i in range(normal)]
+    return rows
+
+
+def test_report_full_of_same_day_rows_is_flagged_and_only_those_rows_drop(make_a2):
+    rows = _report(make_a2, 2020, same=6, normal=6) + _report(make_a2, 2021, same=1, normal=10)
+    a2 = clean_a2(make_a2(rows))
+    reports = same_day_reports(a2).set_index("year")
+    assert bool(reports.loc[2020, "flagged"]) and not bool(reports.loc[2021, "flagged"])
+    kept, _ = drop_same_day_rows(a2)
+    assert len(kept) == len(a2) - 6                                   # 2020's six same-day rows
+    assert (kept["year"] == 2021).sum() == 11                          # 2021 untouched, its one same-day row kept
+    assert (kept["year"] == 2020).sum() == 6                           # 2020's normal rows kept
+
+
+def test_few_same_day_rows_never_flag(make_a2):
+    rows = _report(make_a2, 2020, same=SAME_DAY_MIN_ROWS - 1, normal=0)   # 100% share, too few rows
+    assert not same_day_reports(clean_a2(make_a2(rows)))["flagged"].any()
+
+
+def test_low_share_never_flags(make_a2):
+    rows = _report(make_a2, 2020, same=6, normal=40)                      # 13%
+    assert not same_day_reports(clean_a2(make_a2(rows)))["flagged"].any()

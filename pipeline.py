@@ -5,7 +5,8 @@ from pathlib import Path
 import pandas as pd
 
 from clean import clean_a, clean_a2
-from stitch import attach_applications, match_rate, ownership_rows, pending_applications, stitch
+from stitch import (attach_applications, drop_same_day_rows, match_rate, ownership_rows,
+                    pending_applications, stitch)
 from timelines import pooled_baseline, summarize
 
 ROOT = Path(__file__).parent
@@ -26,6 +27,8 @@ def build(min_units: int = 1, max_units: int = 10_000):
     data_end = pd.Timestamp(f"{latest_year}-12-31")
 
     owned = ownership_rows(a2)
+    # Same-day rows in reports that look filled in are dropped before stitching (plan step 15).
+    owned, same_day = drop_same_day_rows(owned)
     projects = attach_applications(stitch(owned), a)
     # Applications with no approval yet (plan step 4), so the approval wait counts who waits.
     pending = pending_applications(a, a2, first_id=int(projects["project_id"].max()) + 1)
@@ -43,6 +46,8 @@ def build(min_units: int = 1, max_units: int = 10_000):
         "summary_split": summary_split,
         "match": match_rate(projects[projects["match_method"] != "application_only"]),
         "pending_applications": len(pending),
+        "same_day_reports": same_day[same_day["flagged"]],
+        "same_day_rows_dropped": int(same_day.loc[same_day["flagged"], "same_day_rows"].sum()),
         "data_end": data_end,
         "latest_year": latest_year,
         "rows_a2": len(a2), "rows_owned": len(owned), "rows_a": len(a),
