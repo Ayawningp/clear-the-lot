@@ -79,3 +79,21 @@ def test_portal_approval_after_the_application_contradicts_pending(tmp_path, mon
     out = mark_portal_contradicted(pend, {"t": {"name": "Testville", "housing_permit_types": ["New Home"]}})
     # k1: permit issued after the application. k2: only an older permit. k3: nothing on the parcel.
     assert list(out["pending_status"]) == ["portal_contradicted", "status_unknown", "waiting"]
+
+
+def test_portal_with_no_housing_records_leaves_pending_unchanged(tmp_path, monkeypatch):
+    import pipeline
+    cols = ["record_key", "module", "apply_month", "case_type", "work_class", "status", "applied",
+            "issued", "finaled", "completed", "expires", "apn_key", "addr_key"]
+    pd.DataFrame([["r1", "permits", "", "Reroof", "", "Issued", "2024-01-01", "2024-06-01",
+                   "", "", "", "k1", ""]], columns=cols).to_csv(tmp_path / "t_permits.csv", index=False)
+    monkeypatch.setattr(pipeline, "PORTAL", tmp_path)
+    pend = pd.DataFrame({"city": ["TESTVILLE"], "apn_norm": ["k1"],
+                         "app_date": pd.to_datetime(["2023-01-01"]), "pending_status": ["waiting"]})
+    out = mark_portal_contradicted(pend, {"t": {"name": "Testville", "housing_permit_types": []}})
+    assert list(out["pending_status"]) == ["waiting"]
+
+
+def test_only_cities_with_published_rows_feed_the_pipeline():
+    from pipeline import portal_cities
+    assert set(portal_cities()) == {"laguna_beach"}

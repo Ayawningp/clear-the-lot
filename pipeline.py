@@ -37,14 +37,15 @@ def stale_cutoff(projects: pd.DataFrame, data_end: pd.Timestamp) -> dict:
 
 
 def portal_cities() -> dict:
-    """Portal cities whose pull is committed and cleared to publish, so every clone gets the same
-    answer. A city marked NOT CLEARED (Yorba Linda) is left out even if its files are on disk."""
+    """Portal cities whose rows are committed (cities.json "publish_rows": true), so every clone
+    gets the same answer. Cities pulled only locally (Yorba Linda, Seal Beach) are left out even
+    when their files are on this machine."""
     f = PORTAL / "cities.json"
     if not f.exists():
         return {}
     out = {}
     for k, c in json.loads(f.read_text(encoding="utf-8")).items():
-        if k.startswith("_") or str(c.get("terms_notes", "")).startswith("NOT CLEARED"):
+        if k.startswith("_") or c.get("publish_rows") is not True:
             continue
         if (PORTAL / f"{k}_permits.csv").exists():
             out[k] = c
@@ -77,6 +78,8 @@ def mark_portal_contradicted(pending: pd.DataFrame, cities: dict | None = None) 
         d = pd.concat(dates).dropna()
         d = d[d.apn_key != ""]
         latest = d.groupby("apn_key")["d"].max()
+        if latest.empty:
+            continue
         hit = out.loc[mask, "apn_norm"].map(latest)
         contradicted = hit.notna() & (hit >= out.loc[mask, "app_date"])
         out.loc[contradicted[contradicted].index, "pending_status"] = "portal_contradicted"

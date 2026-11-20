@@ -60,7 +60,8 @@
       "Reference Only",
       "Revoked"
     ],
-    "record_number_formats": "Seen 2026-11-20 (4 requests): building permits 'R<yy>-<4 digits>' for every residential permit type (new homes, ADUs, reroofs, fences...), 'MF' multifamily, 'C' commercial, 'E','M','P' trades; planning 'ZPC-<yyyy>-<4 digits>' for Zoning Plan Check (incl. 'Residential Planning Entitlements' and ADU/JADU), 'CDP-', 'DR-' and others. Record numbers are never saved; the date search already returns every record."
+    "record_number_formats": "Seen 2026-11-20 (4 requests): building permits 'R<yy>-<4 digits>' for every residential permit type (new homes, ADUs, reroofs, fences...), 'MF' multifamily, 'C' commercial, 'E','M','P' trades; planning 'ZPC-<yyyy>-<4 digits>' for Zoning Plan Check (incl. 'Residential Planning Entitlements' and ADU/JADU), 'CDP-', 'DR-' and others. Record numbers are never saved; the date search already returns every record.",
+    "publish_rows": true
   },
   "yorba_linda": {
     "name": "Yorba Linda",
@@ -137,7 +138,8 @@
     ],
     "housing_permit_types": [
       "Residential New Building"
-    ]
+    ],
+    "publish_rows": false
   },
   "seal_beach": {
     "name": "Seal Beach",
@@ -156,7 +158,8 @@
     "delay_seconds": 8,
     "source_checked": "2026-11-20",
     "portal_linked_from": "https://sealbeachca.gov/Portals/0/Building%20Instructions.pdf",
-    "attribution": "Source: City of Seal Beach, public permit portal (Tyler EnerGov Citizen Self Service)."
+    "attribution": "Source: City of Seal Beach, public permit portal (Tyler EnerGov Citizen Self Service).",
+    "publish_rows": false
   },
   "mission_viejo": {
     "name": "Mission Viejo",
