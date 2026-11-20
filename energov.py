@@ -63,6 +63,12 @@ def load_city(key: str) -> dict:
     cities = json.loads((PORTAL / "cities.json").read_text(encoding="utf-8"))
     if key not in cities or key.startswith("_"):
         sys.exit(f"Unknown city '{key}'. Known: {[k for k in cities if not k.startswith('_')]}")
+    if cities[key].get("inventory_only"):
+        # Plan step 11: the inventory entry is not a go-ahead to pull. A person first confirms an
+        # anonymous public search and reads the terms.
+        sys.exit(f"{key} is in the portal inventory only. Before pulling: confirm the portal has a "
+                 "public search without login, read the terms of use (terms_checked, terms_notes), "
+                 "fill the type lists, then remove 'inventory_only' in data/portal/cities.json.")
     return cities[key]
 
 

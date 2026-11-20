@@ -70,3 +70,19 @@ def test_rebuild_merges_months_and_parcels_once(tmp_path, monkeypatch):
     energov.rebuild("testville", "permits")
     rows = energov.read_csv(tmp_path / "testville_permits.csv")
     assert [r["applied"] for r in rows] == ["2016-03-01", "2024-03-01"]
+
+
+def test_every_oc_jurisdiction_is_in_the_inventory_and_inventory_entries_refuse_to_pull():
+    """Plan step 11: one cities.json entry per APR jurisdiction; inventory-only entries stop the fetchers."""
+    import json
+    import pytest
+    from energov import PORTAL, load_city
+    data = json.loads((PORTAL / "cities.json").read_text(encoding="utf-8"))
+    entries = {k: v for k, v in data.items() if not k.startswith("_")}
+    assert len(entries) == 34
+    for k, v in entries.items():
+        assert v["platform"] in {"energov", "accela", "etrakit", "citytech", "opengov", "other", "unknown"}
+        if v.get("inventory_only"):
+            with pytest.raises(SystemExit):
+                load_city(k)
+    assert load_city("laguna_beach")["platform"] == "energov"

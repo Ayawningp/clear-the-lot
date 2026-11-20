@@ -8,6 +8,17 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 20, 2026
 
+- **Tyler EnerGov is Orange County's most common permit system, but not a majority.** Of 34
+  jurisdictions: 13 EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other or the County's own,
+  1 unknown. Our two fetchers cover 18 at most, and only where the portal has a public search without
+  login, which the team confirmed for 6 so far. The 4 CityTech portals look login-only. EnerGov address
+  paths differ (`/apps/selfservice`, `/energov_prod/selfservice`, a tylertech.com host), so
+  `energov.py` may need small changes per city. Web search leads checked on city websites by a team
+  member; details per city in `cities.json`.
+- **Several cities changed systems recently** (Santa Ana to Accela on July 1, 2026; Orange in February
+  2025; Irvine moved some applications to Symbium). A new portal may not hold records from before the
+  switch, so check the earliest year each one holds (plan step 14).
+
 - **Counting ADUs changes the demo more than any fix so far.** With ADUs, Yorba Linda's permit wait
   is 6.5 months and Laguna Beach's 8.0 (was 7.9 and 12.5), the county's typical permit wait falls
   from 11.0 to 5.0 months, and both demo cities' approval waits are flagged near-zero (ADU approvals
