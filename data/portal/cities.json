@@ -143,7 +143,6 @@
     "name": "Seal Beach",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on sealbeachca.gov PDFs",
@@ -153,7 +152,11 @@
     "inventory_notes": "Registration required to apply. Test anonymous search as for Laguna Beach. Same URL pattern as Laguna Beach: best next EnerGov city (plan step 8).",
     "robots_txt": "none (HTTP 404 on the portal, 2026-11-20)",
     "terms_url": "https://web.archive.org/web/20260814194443/https://www.sealbeachca.gov/Terms",
-    "terms_notes": "Read 2026-11-20 from the Internet Archive copy of 2026-08-14 (saved as PDF by a team member); the live page https://www.sealbeachca.gov/Terms answers HTTP 404 and the site search finds no terms, so whether these terms are still in force is unknown. Scope: 'The City of Seal Beach Web Site (\"the Web Site\") is comprised of various Web pages operated by the City of Seal Beach.' Whether that covers the Tyler-hosted permit portal is unknown. Relevant clauses, verbatim: (1) 'You may not use the City of Seal Beach Web Site in any manner which could damage, disable, overburden, or impair the Web Site'; (2) 'You may not obtain or attempt to obtain any materials or information through any means not intentionally made available or provided for through the Web Site.'; (3) 'All contents of the City of Seal Beach Web Site are: Copyright 2014 City of Seal Beach, CA and/or its suppliers. All rights reserved.' and 'Any rights not expressly granted herein are reserved.' Not mentioned: automated access, robots, scraping, attribution. A person must decide whether calling the portal's public search directly (the same requests its search page sends) is a means 'intentionally made available'. Until then: no pull; rows, if pulled, stay out of git because of (3)."
+    "terms_notes": "Read 2026-11-20 from the Internet Archive copy of 2026-08-14 (saved as PDF by a team member); the live page https://www.sealbeachca.gov/Terms answers HTTP 404 and the site search finds no terms, so whether these terms are still in force is unknown. Scope: 'The City of Seal Beach Web Site (\"the Web Site\") is comprised of various Web pages operated by the City of Seal Beach.' Whether that covers the Tyler-hosted permit portal is unknown. Relevant clauses, verbatim: (1) 'You may not use the City of Seal Beach Web Site in any manner which could damage, disable, overburden, or impair the Web Site'; (2) 'You may not obtain or attempt to obtain any materials or information through any means not intentionally made available or provided for through the Web Site.'; (3) 'All contents of the City of Seal Beach Web Site are: Copyright 2014 City of Seal Beach, CA and/or its suppliers. All rights reserved.' and 'Any rights not expressly granted herein are reserved.' Not mentioned: automated access, robots, scraping, attribution. A person must decide whether calling the portal's public search directly (the same requests its search page sends) is a means 'intentionally made available'. Until then: no pull; rows, if pulled, stay out of git because of (3). DECISION (team, 2026-11-20): pull, treating the portal's public search as a means the city provides: same requests as its search page, one every 8 seconds, stop on any block. Rows stay out of git (.gitignore) because of the copyright clause; only our computed medians and counts are committed.",
+    "delay_seconds": 8,
+    "source_checked": "2026-11-20",
+    "portal_linked_from": "https://sealbeachca.gov/Portals/0/Building%20Instructions.pdf",
+    "attribution": "Source: City of Seal Beach, public permit portal (Tyler EnerGov Citizen Self Service)."
   },
   "mission_viejo": {
     "name": "Mission Viejo",
