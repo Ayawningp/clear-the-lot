@@ -142,16 +142,20 @@ def badge(label: str) -> str:
 
 
 @st.cache_data(show_spinner="Stitching the state's yearly reports into projects...")
-def load(min_units, max_units):
-    return build(min_units=min_units, max_units=max_units)
+def load(min_units, max_units, include_adus):
+    return build(min_units=min_units, max_units=max_units, include_adus=include_adus)
 
 
 # ---------------- sidebar: your project ----------------
 st.sidebar.markdown("## Your project")
 st.sidebar.caption("Starting numbers come from the event's example home. Change them to match yours.")
 unit_range = st.sidebar.slider("Units per project to compare (like-for-like)", 1, 200, (1, 200))
-r = load(*unit_range)
+include_adus = st.sidebar.toggle("Count ADUs", value=True,
+                                 help="Team decision, November 20, 2026: ADUs count because they add homes. "
+                                      "Turn off for full homes only (owner-occupied).")
+r = load(*unit_range, include_adus)
 summary, match = r["summary"], r["match"]
+no_adu = r["summary_no_adu"].set_index(["city", "stage"])
 data_end = r["data_end"].date().isoformat()
 cities = sorted(summary["city"].unique())
 
@@ -174,7 +178,8 @@ with st.sidebar.expander("Change the cost assumptions"):
                          min_value=0, disabled=not loan_not_drawn)
     include_build = st.toggle("Include permit to move-in (mostly construction)", value=False,
                               help="Off by default: this step depends mostly on the builder, not the city.")
-st.sidebar.caption("Owner-occupied homes only. ADUs and rentals are always left out.")
+st.sidebar.caption("Owner-occupied homes, plus every ADU (most ADUs are reported as rentals)." if include_adus
+                   else "Owner-occupied homes only. ADUs and rentals are left out.")
 STAGES_USED = ["app_ent", "ent_bp"] + (["bp_co"] if include_build else [])
 FOOTNOTE = (f"† ASSUMPTION. Estimated at &#36;{c:,.0f} a month per home and a &#36;{g0:,.0f} starting gap, "
             "both derived from the event's example home, not a real project.")
@@ -260,14 +265,20 @@ with tab_t:
             note = ""
             if ok and row["flagged"]:
                 note = f' <span class="muted">⚠ {esc(row["flags"])}</span>'
+            na = no_adu.loc[(city, row["stage"])] if (city, row["stage"]) in no_adu.index else None
+            na_med = f"{na['median']:.1f}" if na is not None and na["n"] >= 10 else "unknown"
             body += (f'<tr><td>{FRIENDLY.get(row["stage"], esc(row["stage_label"]))}{note}</td>'
-                     f'<td class="r"><strong>{med}</strong></td><td>{rng}</td><td class="r">{int(row["n"])}</td>'
-                     f'<td class="r">{int(row["still_waiting"])}</td><td>{badge(row["label"])}</td></tr>')
+                     f'<td class="r"><strong>{med}</strong></td><td>{rng}</td>'
+                     + (f'<td class="r">{na_med}</td>' if include_adus else '')
+                     + f'<td class="r">{int(row["n"])}</td>'
+                     f'<td class="r">{int(row["still_waiting"])}</td><td class="r">{int(row.get("status_unknown", 0))}</td>'
+                     f'<td>{badge(row["label"])}</td></tr>')
         if not body:
-            body = '<tr><td colspan="6">No ownership projects with stage dates.</td></tr>'
+            body = '<tr><td colspan="8">No projects with stage dates.</td></tr>'
+        na_head = '<th class="r">Without ADUs</th>' if include_adus else ''
         show(f"""<h3 class="dr-h2">{city_name(city)}, step by step</h3><div class="card" style="overflow-x:auto;padding:6px 10px">
-        <table class="dr"><thead><tr><th>Step</th><th class="r">Typical months</th><th>Likely range (90%)</th>
-        <th class="r">Finished</th><th class="r">Still waiting</th><th>How sure</th></tr></thead><tbody>{body}</tbody></table></div>""")
+        <table class="dr"><thead><tr><th>Step</th><th class="r">Typical months</th><th>Likely range (90%)</th>{na_head}
+        <th class="r">Finished</th><th class="r">Still waiting</th><th class="r">Status unknown</th><th>How sure</th></tr></thead><tbody>{body}</tbody></table></div>""")
 
     city_table(city_a)
     city_table(city_b)
@@ -280,9 +291,12 @@ with tab_t:
         allv["Step"] = allv["stage"].map(FRIENDLY)
         st.dataframe(allv[["City", "Step", "Median months", "Finished", "Still waiting", "How sure"]],
                      hide_index=True, width="stretch")
-    st.caption(f"{match['projects']:,} ownership projects; {match['cross_year_rate']:.0%} linked across two or more "
+    st.caption(f"{match['projects']:,} projects; {match['cross_year_rate']:.0%} linked across two or more "
                "yearly reports. \"Still waiting\" means a step started with no next date reported; the reports "
-               "don't record cancellations.")
+               "don't record cancellations. \"Status unknown\" (ASSUMPTION): an application the report calls "
+               "Pending that was filed longer ago than 9 in 10 finished approvals took "
+               f"({', '.join(f'{k} {v} months' for k, v in r['stale_pending_months'].items())}), or that the "
+               "city's own portal shows as approved or permitted. \"Pending\" may only mean no one updated the record.")
 
 # ---------------- 2. Receipt ----------------
 with tab_r:

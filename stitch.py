@@ -17,7 +17,22 @@ RANK = {"single_row": 0, "apn": 1, "prior_apn": 2, "address": 3}
 STAGES = ["ent", "bp", "co"]
 # ASSUMPTION (team, 2026-11-17): an application with no Table A2 row counts as still waiting for
 # approval only when its latest Table A status is this. A blank status is unknown, not waiting.
+# Revised 2026-11-20: "Pending" can also mean nobody updated the record (Yorba Linda's portal has
+# planning records "Pending" since 2023 with no history), so a Pending application is split into
+# three groups by pending_status: "waiting", "status_unknown" (filed longer ago than
+# STALE_PENDING_QUANTILE of finished approval waits) and "portal_contradicted" (the city's portal
+# shows a later approval or housing permit on the parcel; set in pipeline.py). Only "waiting"
+# counts as still waiting.
 WAITING_STATUSES = {"Pending"}
+# ASSUMPTION (team, 2026-11-20): a Pending application older than the 90th percentile of finished
+# Orange County approval waits (application -> approval, in batches) is "status unknown".
+# Based on the data, not on any rule: 9 in 10 approvals that did happen came sooner than this.
+STALE_PENDING_QUANTILE = 0.9
+# Team decision 2026-11-20: ADUs count, because they add homes. All ADUs whatever tenure the APR
+# gives (about 4 in 5 OC ADU rows are reported as rentals); other home types stay owner-only.
+# ASSUMPTION: an ADU and the main house on one parcel are separate projects, so ADU rows are
+# stitched apart from other rows and never lend each other dates.
+INCLUDE_ADUS = True
 # Same-day report flag (plan step 15). ASSUMPTION (team, 2026-11-17), chosen from the OC data:
 # a city's report year is flagged when at least SAME_DAY_MIN_ROWS of its rows that carry two
 # stage dates give two stages on the same day, and they are at least SAME_DAY_MIN_SHARE of those
@@ -34,6 +49,34 @@ def ownership_rows(df: pd.DataFrame) -> pd.DataFrame:
 
 def adu_rows(df: pd.DataFrame) -> pd.DataFrame:
     return df[df["UNIT_CAT"] == "ADU"].copy()
+
+
+def ranked_rows(df: pd.DataFrame, include_adus: bool = INCLUDE_ADUS) -> pd.DataFrame:
+    """Rows the ranking uses: owner, non-ADU rows, plus every ADU row when include_adus."""
+    keep = (df["TENURE"] == "Owner") & (df["UNIT_CAT"] != "ADU")
+    if include_adus:
+        keep |= df["UNIT_CAT"] == "ADU"
+    return df[keep].copy()
+
+
+def stitch_by_kind(df: pd.DataFrame) -> pd.DataFrame:
+    """stitch() run separately on ADU rows and on all other rows, so an ADU and the main house on
+    the same parcel stay two projects. Adds is_adu; project_id runs on across both."""
+    parts = []
+    for adu in (False, True):
+        sub = df[(df["UNIT_CAT"] == "ADU") == adu]
+        if sub.empty:
+            continue
+        p = stitch(sub)
+        p["is_adu"] = adu
+        parts.append(p)
+    if not parts:
+        out = stitch(df)
+        out["is_adu"] = pd.Series(dtype=bool)
+        return out
+    out = pd.concat(parts, ignore_index=True)
+    out["project_id"] = range(1, len(out) + 1)
+    return out
 
 
 def _same_day(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
@@ -185,14 +228,20 @@ def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.Dat
     p = projects.copy()
     a = a_clean[a_clean["apn_norm"] != ""]
     a = a.assign(_late_app=(a["app_date"].dt.year > a["year"]).fillna(False).astype(bool))
-    grp = a.groupby(["city", "apn_norm"])
+    keys = ["city", "apn_norm"]
+    # With ADUs stitched apart (stitch_by_kind), an ADU application joins only the ADU project.
+    if "is_adu" in p and "UNIT_CAT" in a:
+        a = a.assign(is_adu=a["UNIT_CAT"] == "ADU")
+        p["is_adu"] = p["is_adu"].astype(bool)
+        keys.append("is_adu")
+    grp = a.groupby(keys)
     apps = pd.DataFrame({
         "app_date": grp["app_date"].min(),
         "conflict_app": grp["app_date"].nunique() > 1,
         "sb35_app": grp["sb35"].any(),
         "late_app": grp["_late_app"].any(),
     }).reset_index()
-    p = p.merge(apps, on=["city", "apn_norm"], how="left")
+    p = p.merge(apps, on=keys, how="left")
     p["app_match"] = p["app_date"].notna().map({True: "apn", False: ""})
     p["conflict_app"] = p["conflict_app"].astype("boolean").fillna(False).astype(bool)
     p["sb35_app"] = p["sb35_app"].astype("boolean").fillna(False).astype(bool)
@@ -204,7 +253,10 @@ def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.Dat
     return p
 
 
-def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id: int) -> pd.DataFrame:
+def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id: int,
+                         include_adus: bool = False,
+                         stale_before: "pd.Timestamp | dict | None" = None
+                         ) -> pd.DataFrame:
     """Applications with no approval yet, as projects with an app_date and nothing after it,
     so the approval wait can count who is still waiting (plan step 4).
 
@@ -214,18 +266,22 @@ def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id
     that city (any tenure, as APN or prior APN) and whose latest status is in WAITING_STATUSES.
     Rows with no APN are skipped: they can't be told apart across years.
 
+    With include_adus, ADU applications are added too, grouped apart from other applications.
+    pending_status: "status_unknown" when the application was filed before `stale_before` (one
+    date, or {is_adu: date}; see STALE_PENDING_QUANTILE), otherwise "waiting". pipeline.py may set "portal_contradicted".
+
     Limits: an application approved under a different APN than it was filed under shows as
     waiting here by mistake. The APR has no cancellation data, so "still waiting" means "no
     further activity reported"."""
-    cols = list(stitch(a2_clean.iloc[0:0]).columns)
-    a = ownership_rows(a_clean)
+    cols = list(stitch(a2_clean.iloc[0:0]).columns) + ["is_adu", "pending_status"]
+    a = ranked_rows(a_clean, include_adus) if include_adus else ownership_rows(a_clean)
     a = a[(a["apn_norm"] != "") & a["app_date"].notna()]
     if a.empty or "app_status" not in a:
         return pd.DataFrame(columns=cols)
     known = set(zip(a2_clean["city"], a2_clean["apn_norm"])) | set(zip(a2_clean["city"], a2_clean["prior_apn_norm"]))
     a = a[[(c, k) not in known for c, k in zip(a["city"], a["apn_norm"])]]
-    a = a.sort_values("year")
-    g = a.groupby(["city", "apn_norm"], sort=True)
+    a = a.assign(is_adu=a["UNIT_CAT"] == "ADU").sort_values("year")
+    g = a.groupby(["city", "apn_norm", "is_adu"], sort=True)
     out = pd.DataFrame({
         "unit_cat": g["UNIT_CAT"].agg(lambda s: s.mode().iat[0]),
         "tenure": g["TENURE"].agg(lambda s: s.mode().iat[0]),
@@ -238,9 +294,15 @@ def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id
         "app_date": g["app_date"].min(),
         "app_status": g["app_status"].last(),
     }).reset_index()
-    late = (a["app_date"].dt.year > a["year"]).groupby([a["city"], a["apn_norm"]]).any()
-    out["late_app"] = late.reindex(pd.MultiIndex.from_frame(out[["city", "apn_norm"]])).to_numpy()
+    late = (a["app_date"].dt.year > a["year"]).groupby([a["city"], a["apn_norm"], a["is_adu"]]).any()
+    out["late_app"] = late.reindex(pd.MultiIndex.from_frame(out[["city", "apn_norm", "is_adu"]])).to_numpy()
     out = out[out["app_status"].isin(WAITING_STATUSES)].drop(columns="app_status")
+    out["pending_status"] = "waiting"
+    if stale_before is not None:
+        cut = (out["is_adu"].map(stale_before) if isinstance(stale_before, dict)
+               else pd.Series(stale_before, index=out.index))
+        cut = pd.to_datetime(cut)
+        out.loc[(out["app_date"] < cut).fillna(False), "pending_status"] = "status_unknown"
     for s in STAGES:
         out[f"{s}_date"] = pd.NaT
         out[f"conflict_{s}"] = False

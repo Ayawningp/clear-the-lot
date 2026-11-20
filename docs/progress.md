@@ -391,6 +391,46 @@ address first, then on the parcel.
 - `apr_compare.py`: 71 matched (67 ADU, 4 SFD); 69 on parcel, 2 on address; 65 of 71 identical.
 - Conclusion and caveats in `docs/plan.md`, Step 10.
 
+## November 20, 2026: ADUs counted, Pending split, Laguna Beach record numbers
+
+**Team decisions:** ADUs count, because they add homes. "Pending" in the APR is not proof that an
+application is still waiting.
+
+**ADUs.** `stitch.ranked_rows()` keeps owner rows of every other home type plus every ADU row
+(about 4 in 5 OC ADU rows are reported as rentals). `stitch.stitch_by_kind()` stitches ADU rows
+apart from other rows, so an ADU and the main house on one parcel are two projects (`ASSUMPTION`),
+and an ADU application joins only the ADU. Switch: `INCLUDE_ADUS` in `stitch.py` (on), "Count ADUs"
+in the app (on), `apr_compare.py --pipeline --no-adus`. Each city table in the app shows a "Without
+ADUs" column.
+
+| Figure (1-200 units) | With ADUs | Full homes only |
+|---|---|---|
+| Ranked rows / projects | 48,571 / 21,111 | 32,968 / 11,807 |
+| Yorba Linda permit wait | 6.5 months (119 batches) | 7.9 (19) |
+| Laguna Beach permit wait | 8.0 months (156) | 12.5 (48) |
+| Approval waits, both demo cities | flagged near-zero | 2.7 and 2.3 months |
+| County typical permit wait | 5.0 months | 11.0 |
+| Demo receipt, 6 homes, default `ASSUMPTION` costs | about $12.1k per home, 1.9× | about $33.7k per home, 3.5× |
+| Portal check, Yorba Linda | 89 of 131 found, 77 same day | 16 of 20, 14 |
+| Portal check, Laguna Beach | 92 of 182 found, 64 same day | 44 of 54, 38 |
+
+**Pending.** Each Pending application with no approval in any report is now *waiting*, *status
+unknown* or *portal contradicted* (`pending_status`). Status unknown: filed longer ago than the 90th
+percentile of finished OC approval waits for the same kind of home, leaving out same-day batches
+(19.0 months full homes, 9.5 ADUs; `ASSUMPTION`, `STALE_PENDING_QUANTILE`). Portal contradicted: a
+portal cleared to publish (Laguna Beach only) shows an approval or housing permit on the parcel on
+or after the application date. Only *waiting* counts as still waiting; the app shows "Status
+unknown" in its own column. With ADUs: 1,680 Pending, 744 waiting, 932 status unknown, 4
+contradicted. Full homes only: 514, 302, 211, 1. Medians do not change.
+
+**Laguna Beach record numbers.** 4 requests on November 20, 2026, 8 seconds apart: the portal's
+search form and one page each of November 2026 permits and plans. Only masked patterns and counts
+were printed. `R<yy>-` is every residential building permit; `ZPC-<yyyy>-` is Zoning Plan Check.
+Recorded in `cities.json` (`record_number_formats`). Its "Residential Planning Entitlements" type is
+not in our approval list; see plan step 16.
+
+Tests: 55 pass (6 new in `tests/test_adus_pending_status.py`).
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

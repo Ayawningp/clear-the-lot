@@ -6,6 +6,33 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## November 20, 2026
+
+- **Counting ADUs changes the demo more than any fix so far.** With ADUs, Yorba Linda's permit wait
+  is 6.5 months and Laguna Beach's 8.0 (was 7.9 and 12.5), the county's typical permit wait falls
+  from 11.0 to 5.0 months, and both demo cities' approval waits are flagged near-zero (ADU approvals
+  are mostly reported on the application day). Full homes only, the numbers barely move. Computed
+  with `pipeline.build(1, 200)` with and without ADUs.
+- **With ADUs, the portals check far more of the ranking.** Yorba Linda: 89 of 131 ranked permits
+  found in its portal, 77 dates identical (was 16 of 20). Laguna Beach: 92 of 182, 64 identical, 22
+  where the APR date is the portal's application date. `data/portal/verification.csv`.
+- **Most "Pending" applications are old.** Of 1,680 Pending applications with no approval in any
+  report (ADUs included), 932 were filed longer ago than 9 in 10 finished approvals took. They now
+  count as "status unknown", not still waiting. Pending may only mean no one updated the record, as
+  on Yorba Linda's portal. Not confirmed per application.
+- **An ADU application could lend its date to the house on the same parcel.** Applications joined
+  on parcel alone. Now an ADU application joins only an ADU project. Full-homes approval waits moved
+  a little (Laguna Beach 2.3 months from 56 batches to 2.3 from 53).
+- **Laguna Beach record numbers tell the record family, not whether it is housing.** Seen on one
+  page of November 2026 permits and plans (4 requests): `R26-` is every 2026 residential building
+  permit, reroofs and fences included; `ZPC-2026-` is Zoning Plan Check, including "Residential
+  Planning Entitlements" and ADU/JADU reviews. Our date search already returns all of them, so a
+  prefix search adds nothing for Laguna Beach.
+- **Our approval list skips Laguna Beach's ZPC "Residential Planning Entitlements".** 1,487 records
+  (most 2023 onward), none counted as approvals. 83 of 461 housing permits have one on the parcel
+  before them and no approval we count. Whether it is an approval or a zoning check of building
+  plans is unknown: a planner should decide (plan step 16).
+
 ## November 17, 2026
 
 - **Filled-in report years are not rare in Orange County.** A simple count (rows giving two stages

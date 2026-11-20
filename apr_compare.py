@@ -197,7 +197,7 @@ def compare_approvals(city_key: str, apr: pd.DataFrame) -> pd.DataFrame | None:
     return m
 
 
-def check_pipeline(city_key: str) -> pd.DataFrame:
+def check_pipeline(city_key: str, include_adus: bool | None = None) -> pd.DataFrame:
     """Check the permit wait the ranking actually uses (pipeline.build(1, 200), approval ->
     building permit) against the portal: for each of the city's projects in that stage, the
     portal housing permit on the same parcel with the issue date nearest the APR permit date.
@@ -212,7 +212,9 @@ def check_pipeline(city_key: str) -> pd.DataFrame:
     portal = portal[portal.case_type.isin(city["housing_permit_types"]) & (portal.apn_key != "")]
     portal = portal.assign(issued=pd.to_datetime(portal.issued, errors="coerce"),
                            applied=pd.to_datetime(portal.applied, errors="coerce"))
-    projects = build(1, 200)["projects"]
+    from stitch import INCLUDE_ADUS
+    include_adus = INCLUDE_ADUS if include_adus is None else include_adus
+    projects = build(1, 200, include_adus=include_adus)["projects"]
     projects = projects[projects.city == city["name"].upper()]
     d = durations(projects)
     d = d[d.stage == "ent_bp"].merge(projects[["project_id", "apn_norm", "bp_date", "unit_cat"]],
@@ -237,7 +239,8 @@ def check_pipeline(city_key: str) -> pd.DataFrame:
     fin = m[m.apr_months.notna()]
     hit = fin[fin.portal_issued.notna()]
     diff = (hit.apr_permit - hit.portal_issued).dt.days
-    print(f"{city['name']}, approval -> building permit, as ranked (owner, non-ADU, 1-200 units):")
+    print(f"{city['name']}, approval -> building permit, as ranked "
+          f"({'owner non-ADU + all ADUs' if include_adus else 'owner, non-ADU'}, 1-200 units):")
     print(f"  finished projects: {len(fin)}; portal housing permit on the parcel: "
           f"{(fin.portal_permits_on_parcel > 0).sum()}; matched within {MAX_GAP_DAYS} days: {len(hit)}")
     if len(hit):
@@ -289,7 +292,7 @@ def check_pipeline(city_key: str) -> pd.DataFrame:
         print("  APPROVALS: not checked (the portal has no dated approvals for this city).")
 
     # Step 13: one summary row per city, aggregates only, so it can be published.
-    summary = {"city": city["name"], "checked_on": pd.Timestamp.today().date().isoformat(),
+    summary = {"city": city["name"], "includes_adus": include_adus, "checked_on": pd.Timestamp.today().date().isoformat(),
                "permit_wait_finished": len(fin), "permits_found_in_portal": len(hit),
                "permit_dates_same_day": int((diff == 0).sum()) if len(hit) else 0,
                "median_ranked_apr": round(float(np.median(batches(fin.assign(
@@ -300,8 +303,11 @@ def check_pipeline(city_key: str) -> pd.DataFrame:
                "approvals_checked": ent_checked, "approvals_found": ent_matched, "approval_dates_same_day": ent_same}
     vf = PORTAL / "verification.csv"
     table = pd.read_csv(vf, dtype=str) if vf.exists() else pd.DataFrame()
-    table = pd.concat([table[table.get("city", pd.Series(dtype=str)) != city["name"]] if len(table) else table,
-                       pd.DataFrame([summary]).astype(str)], ignore_index=True)
+    if len(table) and "includes_adus" not in table:
+        table.insert(1, "includes_adus", "False")  # rows checked before ADUs counted (2026-11-17)
+    same = ((table.city == city["name"]) & (table.includes_adus == str(include_adus))) if len(table) else None
+    table = pd.concat([table[~same] if len(table) else table, pd.DataFrame([summary]).astype(str)],
+                      ignore_index=True)
     table.to_csv(vf, index=False)
     print(f"-> {vf.relative_to(ROOT)} (one row per city; aggregates only)")
     return m
@@ -314,9 +320,10 @@ if __name__ == "__main__":
                    help="raw: data/raw/<city>_tablea2.csv (un-hashed); sample: the committed hashed sample")
     p.add_argument("--download", action="store_true", help="fetch the city's APR rows first (raw only)")
     p.add_argument("--pipeline", action="store_true", help="check the ranked permit wait itself")
+    p.add_argument("--no-adus", action="store_true", help="with --pipeline: rank without ADUs")
     a = p.parse_args()
     if a.pipeline:
-        check_pipeline(a.city)
+        check_pipeline(a.city, include_adus=False if a.no_adus else None)
         raise SystemExit
     if a.download:
         download(a.city, load_city(a.city))

@@ -56,6 +56,12 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
         has_later = p[later].notna().any(axis=1) if later else pd.Series(False, index=p.index)
         missing_end = p[end].isna()
         waiting = missing_end & ~has_later
+        # A Pending application that is stale or contradicted by the portal is "status unknown",
+        # not still waiting (stitch.WAITING_STATUSES, revised 2026-11-20).
+        unknown = pd.Series(False, index=p.index)
+        if "pending_status" in p:
+            unknown = waiting & p["pending_status"].isin(["status_unknown", "portal_contradicted"])
+        waiting = waiting & ~unknown
         future = pd.Series(False, index=p.index)
         if pull_date is not None:
             future = ((p[start] > pull_date) | (p[end] > pull_date)).fillna(False)
@@ -73,13 +79,14 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             "start_date": p[start].values,
             "months": months.values,
             "still_waiting": waiting.values,
+            "status_unknown": unknown.values,
             "order_excluded": out_of_order.values,
             "suspect_date": suspect.values,
             "future_date": future.values,
         }))
     if not rows:
         return pd.DataFrame(columns=["project_id", "city", "streamlined", "stage", "start_date",
-                                     "months", "still_waiting", "order_excluded", "suspect_date",
+                                     "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
                                      "future_date"])
     d = pd.concat(rows, ignore_index=True)
     assert (d["months"].dropna() >= 0).all()
@@ -91,15 +98,19 @@ def batches(d: pd.DataFrame, by=("city",)) -> pd.DataFrame:
     Large subdivisions file hundreds of parcels approved on one day; counting each parcel
     would overstate the evidence. Batch duration = median of its finished parcels."""
     keys = list(by) + ["stage", "start_date"]
+    if "status_unknown" not in d:
+        d = d.assign(status_unknown=False)
     g = d.groupby(keys, sort=False, dropna=False)
     b = pd.DataFrame({
         "months": g["months"].median(),
         "parcels": g.size(),
         "any_finished": g["months"].count() > 0,
         "all_waiting": g["still_waiting"].all(),
+        "all_unknown": g["status_unknown"].all(),
         "any_order": g["order_excluded"].any(),
     }).reset_index()
     b["still_waiting"] = b["all_waiting"] & ~b["any_finished"]
+    b["status_unknown"] = b["all_unknown"] & ~b["any_finished"]
     return b
 
 
@@ -178,6 +189,7 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
             "stage_label": STAGE_LABELS[rec["stage"]],
             "n": n, "median": med, "ci_low": lo, "ci_high": hi, "label": label,
             "still_waiting": int(grp["still_waiting"].sum()),
+            "status_unknown": int(grp["status_unknown"].sum()),
             "order_excluded": int(order_by.get(keys, 0)),
             "parcels_finished": int(parcels_by.get(keys, 0)),
             "parcels_still_waiting": int(waiting_parcels_by.get(keys, 0)),

@@ -11,6 +11,16 @@ done the same day.
 
 ## Pick up here
 
+**November 20, 2026 update.** Team decisions: **ADUs count** (they add homes), and **"Pending" is not
+proof of waiting** (it can mean no one updated the record). Built the same day: ADUs in the ranking
+with a "without ADUs" figure beside every number and a switch in the app; Pending split three ways
+(step 4). **This changes the demo:** with ADUs, Yorba Linda's permit wait is 6.5 months against
+Laguna Beach's 8.0 and both approval waits are flagged near-zero, so the receipt is about $12k per
+home (1.9×); full homes only, it stays 7.9 against 12.5 months, about $34k (3.5×). The team should
+pick which one the pitch leads with. Laguna Beach's record numbers were checked (R26- and ZPC); its
+"Residential Planning Entitlements" (ZPC) records are not in our approval list, and a planner
+should say whether they belong (step 16). Details in `docs/progress.md` and `docs/discoveries.md`.
+
 State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
 committed, not pushed.
 
@@ -48,7 +58,7 @@ flag for rows giving several stages on the same day, which would catch Yorba Lin
 |---|---|
 | The URL of the Laguna Beach terms page behind the step 1 answer. | `terms_url` for `laguna_beach` in `data/portal/cities.json` |
 | Open the Laguna Beach Building & Permits page in a browser and confirm its portal link points to source [6]. | `source_notes` in `cities.json` |
-| Are ADUs ranked? (second half of step 2) | [Decisions](#decisions-for-the-team) |
+| Are Laguna Beach's ZPC "Residential Planning Entitlements" approvals? (step 16) | `entitlement_plan_type_prefixes` for `laguna_beach` in `cities.json` |
 | May Yorba Linda rows be published? The city website's terms prohibit re-using or distributing its web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
 **On this machine only, not in git** (a fresh clone will not have them):
@@ -83,9 +93,9 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | # | Step | Who | Done when |
 |---|---|---|---|
 | 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026, with one open item.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). Open: the URL of the terms page is not recorded yet. |
-| 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. Open: whether ADUs are ranked has no team answer yet; the recommendation stands. |
+| 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. **ADUs: decided November 20, 2026: they count**, whatever tenure the APR gives, with a "without ADUs" figure shown beside each number. |
 | 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. **2 of 34 known:** Laguna Beach (Tyler EnerGov) and Yorba Linda (Accela Citizen Access) [7]. |
-| 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | **Done November 17, 2026.** `pending_applications()` adds owner, non-ADU Table A applications whose APN has no Table A2 row and whose latest status is "Pending" (`ASSUMPTION`; blank status is not counted). 514 added; 414 still-waiting batches on the approval wait. Medians unchanged. Tests in `tests/test_flags_pending.py`. |
+| 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | **Done November 17, 2026.** `pending_applications()` adds owner, non-ADU Table A applications whose APN has no Table A2 row and whose latest status is "Pending" (`ASSUMPTION`; blank status is not counted). 514 added; 414 still-waiting batches on the approval wait. Medians unchanged. Tests in `tests/test_flags_pending.py`. **Revised November 20, 2026:** "Pending" may only mean no one updated the record, so each Pending application is *waiting*, *status unknown* (filed longer ago than 9 in 10 finished OC approvals took: 19.0 months for full homes, 9.5 for ADUs, `ASSUMPTION`) or *portal contradicted* (the city's portal shows a later approval or housing permit on the parcel; Laguna Beach only). Only *waiting* counts as still waiting. With ADUs: 1,680 Pending, 744 waiting, 932 status unknown, 4 contradicted. Tests in `tests/test_adus_pending_status.py`. |
 | 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | **Done November 17, 2026.** San Juan Capistrano's 0.4 months is flagged. Thresholds, all `ASSUMPTION`: same-day share 50% or more, median under 1 month, 5% or more of a stage's projects with a date after its report year or after the data pull. Future-dated durations are dropped. Placentia's permit wait is newly flagged. |
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | **Done November 17, 2026** (`apr_compare.py --source sample`). Permits: 207 in both, 149 same date, 39 where the APR date is the portal's application date. Approvals: 129 in both, 40 same date, 66 within 30 days. See `docs/progress.md`. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | **Done November 17, 2026.** Both files: 452 permits, 118 issued (8.3 months), 102 waiting, 232 with no entitlement, identical permit by permit. Look-back 3 years before the permit application (`ASSUMPTION`; cuts nothing today). |
@@ -98,6 +108,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 13 | **Verify every portal city's ranked numbers** with `apr_compare.py --pipeline`, and record per city: permits found, same-day agreement, the median on confirmed permits, and APR "still waiting" projects that have a permit. Added November 17, 2026. | Code | **Done November 17, 2026** for Laguna Beach and Yorba Linda: `data/portal/verification.csv` (aggregates only), written by `apr_compare.py --pipeline`. Not yet shown in the app. |
 | 14 | **Record what each portal holds** in `cities.json`: record families kept current, earliest year held, whether it has approval dates. Added November 17, 2026. | Code + a person | Filled for every portal city, from the step 13 checks. |
 | 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`stitch.py`) | **Done November 17, 2026.** `stitch.drop_same_day_rows()`, before stitching. Rule (`ASSUMPTION`): at least 5 rows with two stage dates on the same day, and at least 25% of such rows, in one city's report year. Flags 9 reports, drops 192 rows. Yorba Linda 7.9 months (19 batches) against Laguna Beach 12.5; still the fast city. Demo now about $34k per home, 3.5×. Tests in `tests/test_flags_pending.py`. |
+| 16 | **Laguna Beach ZPC records.** Decide whether "Residential Planning Entitlements" (record numbers ZPC-, work class "Zoning Plan Check") are approvals for the approval wait. Added November 20, 2026. | A planner | 1,487 such records, none counted. 83 of 461 housing permits have one on the parcel before them and no approval we count. `cities.json` updated or the type marked "not an approval". |
 
 Steps 4 to 7 and step 10 don't depend on the people steps and can start now. Order for steps 11 to 15:
 11 (a person, can start now) alongside 12; then 13 and 14 for each new city; 15 any time. Step 8
@@ -126,6 +137,12 @@ describe a "Public Permit Portal" with a "Search Public Records" link (seen Nove
 not seen the link's target address, for the same HTTP 403 reason. A person should open the page in a
 browser and confirm it points to the portal in source [6].
 
+**Update, November 20, 2026, reported by a team member:** an attorney based in Laguna Beach reviewed
+the three conditions and said they are correct. Their practice is personal injury; they have
+experience of construction permits and of web scraping. This supports the answer but is not a formal
+legal opinion or a land-use attorney's review, and it does not give the terms page URL, which is still
+open. It does not cover Yorba Linda, whose rows stay out of git.
+
 **Worth a person's judgment:** the city website itself refuses automated requests. The permit portal
 is a separate site on Tyler's servers and has not refused us at 8 seconds per request, but the 403 is a
 signal about how the city feels about bots. We do not work around it.
@@ -152,7 +169,7 @@ day the city deemed it complete. This is an `ASSUMPTION`, not a city definition.
 - **A better answer exists for Accela cities.** Yorba Linda's portal records an "Application
   Submittal" step with its own result and date, so the start of the wait is stated by the city
   instead of assumed. See [Yorba Linda](#yorba-linda-from-the-city-portal).
-- **ADUs:** no team answer yet. The recommendation in [Decisions](#decisions-for-the-team) stands.
+- **ADUs: decided November 20, 2026: they count,** because they add homes. See [Decisions](#decisions-for-the-team).
 
 ## Step 10: Yorba Linda address search
 
@@ -245,9 +262,9 @@ city means by those dates is unknown. We treat "applied" as submittal ([Step 2](
 
 | | APR | Portal (Laguna Beach) |
 |---|---|---|
-| Included | Owner-occupied, non-ADU, 1 to 200 units | New single-family, ADU and new mixed-use permits; all approved entitlement plans |
+| Included | Owner-occupied, plus all ADUs (from November 20, 2026), 1 to 200 units | New single-family, ADU and new mixed-use permits; all approved entitlement plans |
 | Tenure known | Yes | No |
-| ADUs | Excluded | Included |
+| ADUs | Included from November 20, 2026 (excluded before); "without ADUs" shown beside | Included |
 
 The team needs to pick one population for the ranking (see [Decisions](#decisions-for-the-team)).
 
@@ -507,7 +524,7 @@ scraper, link and master file work (`docs/progress.md`).
 
 | Decision | Recommendation | Why |
 |---|---|---|
-| Which projects count? | Owner-occupied, non-ADU, 1-200 units for the ranking; show ADUs separately | It matches the APR pipeline and the tool's purpose. The portal can't tell tenure, so its numbers need that caveat. |
+| Which projects count? | **Decided November 20, 2026:** owner-occupied homes plus every ADU (any tenure), 1-200 units; a "without ADUs" figure beside each number | ADUs add homes. About 4 in 5 OC ADU rows are reported as rentals, so all are kept. `ASSUMPTION`: an ADU and the main house on one parcel are two projects. Switch: `INCLUDE_ADUS` in `stitch.py`, "Count ADUs" in the app. |
 | One combined score or two rankings? | Two rankings, side by side | A city can be quick to approve and slow to permit. Laguna Beach is 2.3 months on approval and 12.5 on permits. |
 | What counts as "applied" in a portal? | **Decided November 15, 2026:** submittal, marked `ASSUMPTION` | No city definition found. See [Step 2](#step-2-what-applied-means). Where a portal records a submittal-accepted step (Yorba Linda), use that. |
 | First or last entitlement? | Last | It matches HCD's "completed entitlement". In the Laguna Beach portal data the first gives 9.9 months against 8.4. |

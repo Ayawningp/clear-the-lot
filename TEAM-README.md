@@ -18,6 +18,8 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 
 **The demo:** from entitlement to building permit, the median Yorba Linda ownership approval took **7.9 months** and the median Laguna Beach one took **12.5 months** (APR data through 2025). At the assumed carrying cost, choosing Yorba Linda saves about **$34k per home** in waiting, about 2.5 times the whole $13.6k gap the project started with. Dollar figures are **ASSUMPTION**; the months are real.
 
+> **ADUs now count (team decision, November 20, 2026)**, and that changes the demo. Counting ADUs, which the app does by default, Yorba Linda's permit wait is **6.5 months** against Laguna Beach's **8.0**, both approval waits are flagged as near-zero, and the receipt falls to about **$12k per home (1.9×)**. The figures above are for full homes only; the app's "Count ADUs" switch shows both, and each city table has a "Without ADUs" column. Checked against both portals the same day (`data/portal/verification.csv`). The team should pick which one the pitch leads with.
+
 > **How the 7.9 months was checked (November 17, 2026).** Both cities' figures were checked against each city's own permit portal (`data/portal/verification.csv`). Laguna Beach: 44 of 54 permits found, 38 with the same date; 12.5 months on APR dates, 12.9 on the city's. Yorba Linda: 16 of 20 found, 14 with the same date; 7.9 months as ranked, 8.8 on the found permits (APR dates) and 11.7 (city dates). Yorba Linda's figure was 5.2 months until the same-day report flag (plan step 15) dropped 11 rows from its 2020 report that gave approval, permit and occupancy on the same day. **The team decided on November 17, 2026 to keep Yorba Linda as the demo's fast city.** Full comparison: [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md) (`python eda.py`; its tables predate the flag).
 
 Why it matters: in the event's worked example, a 10-month slip raised total cost about 18% ($454k → $535k) but grew the gap about **7x** (about $13.6k → about $95k). Figures from the event's synthetic example deal. **ASSUMPTION.**
@@ -43,12 +45,12 @@ A Streamlit app with four tabs, running on real state data for every Orange Coun
 **2. Stitching yearly reports into projects.** Each yearly APR report only includes the dates that happened in that reporting year. A project approved in 2021, permitted in 2023 and finished in 2025 appears in three different reports. `clean.py` and `stitch.py` combine those rows into one project:
 
 1. **Clean:** reduce APNs to digits only; uppercase addresses and standardize suffixes; parse dates.
-2. **Filter first:** owner-tenure projects only. ADUs and rentals never enter the ownership comparison.
+2. **Filter first:** owner-tenure homes, plus every ADU whatever its tenure (team decision, November 20, 2026: ADUs add homes). ADU rows are stitched apart from other rows, so an ADU and the main house on one parcel are two projects (`ASSUMPTION`). Other rentals never enter.
 3. **Match, within a city, in order:** same APN → prior APN to current APN → same normalized address (only when a row has no APN). The rule used is stored in `match_method`.
 4. **One date per stage:** if rows disagree on a stage's date, we keep the earliest and set a `conflict` flag. One APN often carries several permits (one per home), so most conflicts are phased permits, not bad data.
 5. **Order check:** a later stage dated before an earlier one is flagged and excluded. Durations are never negative.
 
-**Result:** 53,578 Orange County A2 rows → 33,160 ownership, non-ADU rows → **11,871 projects**. **28.6%** of them (3,394) were linked across two or more reporting years: 4,032 by APN, 5 by prior APN and 986 by address; 6,848 are single rows. The app's default 1–200 unit filter shows 11,832 projects and a 28% match rate.
+**Result, with ADUs (November 20, 2026):** 53,578 Orange County A2 rows → 48,571 rows → **21,150 projects**, 33.7% linked across two or more years. **Full homes only, as first built:** 53,578 Orange County A2 rows → 33,160 ownership, non-ADU rows → **11,871 projects**. **28.6%** of them (3,394) were linked across two or more reporting years: 4,032 by APN, 5 by prior APN and 986 by address; 6,848 are single rows. The app's default 1–200 unit filter shows 11,832 projects and a 28% match rate.
 
 **3. Timeline statistics** (`timelines.py`).
 
@@ -180,7 +182,8 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 
 - **Only 28.6% of ownership projects link across years.** The rest are single rows, so many projects only ever show one stage. Medians come from the projects that did link, which may not be typical.
 - The data **can't separate city-caused delay from developer-caused delay.**
-- Project complexity is only partly controlled (owner tenure, no ADUs, unit-count range). Approval batches are a proxy for a project, not an exact one.
+- **"Pending" may only mean no one updated the record.** A Pending application filed longer ago than 9 in 10 finished approvals took (19.0 months full homes, 9.5 ADUs; `ASSUMPTION`), or that the city's portal shows as approved, is counted as "status unknown", not still waiting. With ADUs: 744 waiting, 932 status unknown, 4 contradicted by the Laguna Beach portal.
+- Project complexity is only partly controlled (owner tenure except ADUs, ADUs shown with and without, unit-count range). Approval batches are a proxy for a project, not an exact one.
 - The APR has **no cancellation data**, so stalled projects are reported as "no further activity reported," not as cancelled.
 - Only projects whose earlier stage was reported in 2018 or later can be timed, which leaves out some of the longest timelines.
 - Some cities report the same date for two stages; those stages are flagged and left out of receipts.

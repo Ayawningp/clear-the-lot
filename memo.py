@@ -10,7 +10,7 @@ DISCLAIMER = "Prototype, not legal or financial advice."
 
 LIMITATIONS = [
     "The data cannot separate city-caused delay from developer-caused delay.",
-    "Project complexity is only partly controlled (owner tenure, no ADUs, unit-count range, streamlined split).",
+    "Project complexity is only partly controlled (owner tenure except ADUs, which count whatever their tenure; unit-count range; streamlined split).",
     "The APR has no cancellation data; projects with no next-stage date are 'no further activity reported'.",
     "Only projects whose earlier stage was reported in 2018 or later can be timed, which biases long timelines out.",
     "All dollar figures come from one synthetic deal and are ASSUMPTIONS.",
