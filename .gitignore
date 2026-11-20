@@ -31,3 +31,4 @@ data/portal/cache/
 
 # portal pulls not yet cleared for publishing (see terms_notes in data/portal/cities.json)
 data/portal/yorba_linda_*.csv
+data/portal/seal_beach_*.csv

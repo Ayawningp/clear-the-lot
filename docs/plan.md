@@ -60,7 +60,7 @@ flag for rows giving several stages on the same day, which would catch Yorba Lin
 
 | Open item | Where it goes |
 |---|---|
-| The URL of the Laguna Beach terms page behind the step 1 answer. | `terms_url` for `laguna_beach` in `data/portal/cities.json` |
+| Where the three Laguna Beach conditions in step 1 come from. The city's legal notices page (read November 20, 2026) does not contain them. | `terms_notes` for `laguna_beach` in `data/portal/cities.json` |
 | Open the Laguna Beach Building & Permits page in a browser and confirm its portal link points to source [6]. | `source_notes` in `cities.json` |
 | Are Laguna Beach's ZPC "Residential Planning Entitlements" approvals? (step 16) | `entitlement_plan_type_prefixes` for `laguna_beach` in `cities.json` |
 | May Yorba Linda rows be published? The city website's terms prohibit re-using or distributing its web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
@@ -96,14 +96,14 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 
 | # | Step | Who | Done when |
 |---|---|---|---|
-| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026, with one open item.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). Open: the URL of the terms page is not recorded yet. |
+| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026; terms page read November 20, 2026.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). The city's legal notices are silent on automated access and re-use. Still open: the source of the three reported conditions, and the portal link check in a browser. |
 | 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. **ADUs: decided November 20, 2026: they count**, whatever tenure the APR gives, with a "without ADUs" figure shown beside each number. |
 | 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. **Done November 20, 2026 through step 11:** all 34 in `cities.json`. |
 | 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | **Done November 17, 2026.** `pending_applications()` adds owner, non-ADU Table A applications whose APN has no Table A2 row and whose latest status is "Pending" (`ASSUMPTION`; blank status is not counted). 514 added; 414 still-waiting batches on the approval wait. Medians unchanged. Tests in `tests/test_flags_pending.py`. **Revised November 20, 2026:** "Pending" may only mean no one updated the record, so each Pending application is *waiting*, *status unknown* (filed longer ago than 9 in 10 finished OC approvals took: 19.0 months for full homes, 9.5 for ADUs, `ASSUMPTION`) or *portal contradicted* (the city's portal shows a later approval or housing permit on the parcel; Laguna Beach only). Only *waiting* counts as still waiting. With ADUs: 1,680 Pending, 744 waiting, 932 status unknown, 4 contradicted. Tests in `tests/test_adus_pending_status.py`. |
 | 5 | Add flags for near-zero medians, a high same-day share, and out-of-year and future dates. | Code (`timelines.py`) | **Done November 17, 2026.** San Juan Capistrano's 0.4 months is flagged. Thresholds, all `ASSUMPTION`: same-day share 50% or more, median under 1 month, 5% or more of a stage's projects with a date after its report year or after the data pull. Future-dated durations are dropped. Placentia's permit wait is newly flagged. |
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | **Done November 17, 2026** (`apr_compare.py --source sample`). Permits: 207 in both, 149 same date, 39 where the APR date is the portal's application date. Approvals: 129 in both, 40 same date, 66 within 30 days. See `docs/progress.md`. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | **Done November 17, 2026.** Both files: 452 permits, 118 issued (8.3 months), 102 waiting, 232 with no entitlement, identical permit by permit. Look-back 3 years before the permit application (`ASSUMPTION`; cuts nothing today). |
-| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Partly done:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
+| 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | Both metrics are computed for two cities, and we know what had to change. **Started November 20, 2026 with Seal Beach:** its EnerGov portal answers without login and has the date filter (2 requests, no records); no `robots.txt`. **Waiting on a person to read the city's [Terms of Use](https://www.sealbeachca.gov/Terms)**, which refused our automated fetch (HTTP 404). Seal Beach rows are git-ignored until then. **Earlier:** Yorba Linda was tested on November 15 but is on Accela. Its portal confirms APR permit dates (63 of 69 identical) and gives no approval dates. |
 | 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. |
 | 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
 
@@ -140,6 +140,14 @@ come from is not recorded, and we could not read the city's terms ourselves: on 
 describe a "Public Permit Portal" with a "Search Public Records" link (seen November 15, 2026). We have
 not seen the link's target address, for the same HTTP 403 reason. A person should open the page in a
 browser and confirm it points to the portal in source [6].
+
+**Terms page found, November 20, 2026.** A team member read and saved the city's
+[Legal Notices About this Website](https://www.lagunabeachcity.net/government/departments/city-attorney/legal-website-notices)
+page (now `terms_url`). It covers accuracy, official copies ("may be obtained from the City Clerk") and
+links ("Once you link to another site, you are subject to the policies of that site"). It says nothing
+about automated access, re-use or attribution, and **it does not contain the three conditions above**:
+their source is still unknown. Nothing on it forbids our use, and we already meet all three conditions.
+The portal is a separate Tyler site with no terms or `robots.txt` found.
 
 **Update, November 20, 2026, reported by a team member:** an attorney based in Laguna Beach reviewed
 the three conditions and said they are correct. Their practice is personal injury; they have
