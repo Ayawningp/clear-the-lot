@@ -6,6 +6,39 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## November 21, 2026
+
+How we know, for every entry here: `sensitivity.py` and `sensitivity_check.ipynb` turn one planner
+checklist rule off at a time and rerun `pipeline.build(1, 200)`; the baseline reproduces the published
+summary exactly for all 132 city-stages. Rank correlation is Spearman's, over cities ranked in both
+versions. Details in `docs/progress.md`.
+
+- **The same-day report rule (plan step 15, checklist row 14) now mostly removes ADUs.** It was set on
+  November 17, before ADUs were counted, when it dropped 192 rows. With ADUs it flags 22 reports and
+  drops 3,397 rows: 93% are ADUs, and 3,378 give only approval and permit on the same day. Only 9 give
+  approval, permit and occupancy on one day, the case the rule was written for. Same-day ADU dates fit
+  an ADU approved by staff with no separate entitlement step; not confirmed with any city.
+- **Anaheim's ranked permit wait does not compare like with like.** All 1,856 Anaheim ADU rows with an
+  approval and a permit date give both on the same day, and the rule above drops every one. The
+  published 15.8 months (26 batches, the slowest ranked city) comes from its non-ADU rows, while other
+  cities' figures include ADUs. With the rows kept, Anaheim's median is 0 months and it is flagged.
+  Fullerton loses 1,218 ADU rows the same way. A planner should decide how to treat these (checklist
+  row 14).
+- **Rules 11 and 12 decide which cities are ranked, not their order.** Turning either off adds cities
+  (1 and 3 to the approval ranking, 0 and 3 to the permit ranking) and leaves the order of the others
+  unchanged (correlation 1.00).
+- **Medians count finished applications only, so the stale-Pending rule (checklist row 16) moves no
+  rank today.** `docs/plan.md`'s ranking rules call for a Kaplan-Meier estimate; `timelines.summarize`
+  does not use one yet. With one, open applications count, censored at the end of the last report year
+  that listed them as Pending. Only "waiting" cases open: correlation 0.83, Garden Grove 4th to 7th
+  (3.0 to 7.9 months). Stale cases open too: correlation 0.29; San Clemente 1.5 to 30.2 months, Santa
+  Ana 6.1 to 12.6, Garden Grove never reaches a median. Which is right depends on whether those
+  Pending records are real open cases, which only the cities can say.
+- **Including rentals barely moves the order.** Rentals of every type (checklist row 6): correlation
+  0.98 (approval) and 1.00 (permit), 2 cities added to each ranking. Also removing the 200-unit cap
+  (row 8) adds Irvine and Laguna Niguel to the permit ranking and moves no ranked city. A
+  100%-affordable split could not be tested: the committed sample has no income-band columns.
+
 ## November 20, 2026
 
 - **A second EnerGov city needed no code changes.** Seal Beach's portal took the same requests as

@@ -123,10 +123,10 @@ Test output (Python 3.15, Windows, November 20, 2026):
 
 ```
 $ python -m pytest -q
-58 passed
+75 passed
 ```
 
-The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, and the memo number guard (with a mocked Claude client, no network).
+The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, the memo number guard (with a mocked Claude client, no network), and the sensitivity check's rule switches and Kaplan-Meier median.
 
 ### Files
 
@@ -148,7 +148,9 @@ portal_link.py    portal approvals linked to housing permits by site, with a loo
 portal_master.py  one file per city: every housing record grouped by site
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
-tests/            58 offline tests with hand-made fixtures
+sensitivity.py    reruns the rankings with one checklist rule off at a time and compares the city order
+sensitivity_check.ipynb  the same check with its gates, results and notes
+tests/            75 offline tests with hand-made fixtures
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
 data/portal/verification.csv   APR vs portal checks per city (aggregates only)
@@ -195,6 +197,8 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - The APR has **no cancellation data**, so stalled projects are reported as "no further activity reported," not as cancelled.
 - Only projects whose earlier stage was reported in 2018 or later can be timed, which leaves out some of the longest timelines.
 - Some cities report the same date for two stages; those stages are flagged and left out of receipts.
+- **Anaheim's permit wait is not like for like.** The same-day rule drops all 1,856 of its ADU rows, so its ranked 15.8 months (the slowest) comes from non-ADU homes only, while other cities' figures include ADUs. Kept, it is 0 months and flagged. Waiting on the planner (checklist row 14).
+- **Medians count finished applications only.** Counting open ones (Kaplan-Meier, tested in `sensitivity.py`, not in the app) reorders the approval wait; how much depends on whether old Pending records are real.
 - Cities with fewer than 10 approval batches show "Insufficient evidence" instead of a median. That is unknown, not fast. Huntington Beach is one of them.
 - A step where the slower city is quicker counts as a **negative** line (full homes only, Laguna Beach is 0.4 months faster than Yorba Linda from application to approval), which partly offsets its longer permit step.
 - All dollar figures come from **one synthetic deal**. Don't use them for a real budget.
@@ -216,13 +220,13 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - **ASSUMPTION:** which plan types count as entitlements, which statuses count as approved, and which permit types count as housing are the team's choices from the portal's type names, not city or HCD definitions (see `assumption_note` in `cities.json`). The entitlement date is the plan record's `completed` date; what the city means by it is unknown. Nothing in the search results says which entitlement belongs to which permit, so the link is by parcel and can pick up an unrelated approval.
 - **Where it gets things wrong:** 236 of 452 housing permits found no entitlement (cause unknown: possibly approved before 2023, ministerial, or a parcel mismatch). Medians cover only permits already issued, so they are biased short. Not comparable to the APR numbers without review.
 - **Privacy:** parcel numbers and addresses are hashed the same way as the APR sample; permit numbers, project names and descriptions are never saved.
-- **Same-day report flag (November 17, 2026, plan step 15):** a city's report year is flagged when at least 5 of its rows that carry two stage dates give two stages on the same day, and they are at least 25% of those rows (**ASSUMPTION**). Only those rows are dropped, before stitching; the rest of the city's data stays. It flags 9 Orange County reports (Fullerton 2021, 2022, 2024, 2025; Yorba Linda 2020; Garden Grove 2023; Anaheim 2025; San Juan Capistrano 2018; Fountain Valley 2019) and drops 192 rows.
+- **Same-day report flag (November 17, 2026, plan step 15):** a city's report year is flagged when at least 5 of its rows that carry two stage dates give two stages on the same day, and they are at least 25% of those rows (**ASSUMPTION**). Only those rows are dropped, before stitching; the rest of the city's data stays. It flags 9 Orange County reports (Fullerton 2021, 2022, 2024, 2025; Yorba Linda 2020; Garden Grove 2023; Anaheim 2025; San Juan Capistrano 2018; Fountain Valley 2019) and drops 192 rows. That count predates ADUs: with ADUs counted (since November 20) it flags 22 reports and drops 3,397 rows, 93% of them ADUs whose approval and permit share a date (November 21 sensitivity check; `docs/discoveries.md`).
 - **Reporting flags and still-waiting counts (November 17, 2026):** a city-stage is flagged, and left out of the ranking, when half or more of its finished batches are same-day, its median is under 1 month, or 5% or more of its projects carry a date after the report year that listed it or after the data pull. All three thresholds are **ASSUMPTION**s set by the team. The app uses the same flags. Pending applications with no approval yet count as still waiting on the approval wait; since November 20, 2026 only recent ones do (see "Where it gets things wrong"). Placentia's permit wait is newly flagged for dates after the report year.
 - **APR against a city's own records, Laguna Beach (November 17, 2026):** `apr_compare.py --city laguna_beach --source sample` joins the committed APR sample to the Laguna Beach portal pull by parcel hash. Permits: 207 matched, 149 with the same date; for 39 the APR permit date equals the portal's *application* date instead. Approvals: 129 matched, 40 the same date, 66 within 30 days.
 - **Third city, Seal Beach (November 20, 2026, plan step 8):** the Laguna Beach EnerGov fetcher worked unchanged. Rows are kept out of git under the city's archived terms (all rights reserved); only aggregates are in the repo. Too little data to rank Seal Beach (its portal's planning records start August 2024), but the state report's permit dates matched the city's for 10 of 11 permits. Details in `docs/progress.md`.
 - **Portal inventory (November 20, 2026):** every Orange County jurisdiction is in `data/portal/cities.json` with its permit system: 13 Tyler EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Found by web search, checked by a team member on each city's website. New entries cannot be pulled until someone confirms a public search and reads the city's terms (`python lookup.py --list`).
 - **Second city, second system (November 15, 2026):** `accela.py` pulls the same columns from an Accela Citizen Access portal, tested on Yorba Linda (<https://aca-prod.accela.com/YORBALINDA>, linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building), checked November 15, 2026). Its planning records are not kept current, so it gives no approval wait; its building permits carry a dated step history. For 69 permits found in both sources, the APR's permit date equals the portal's issue date to the day for 63 (65 of 71 after the address search, November 17, 2026). Those are almost all ADUs. Yorba Linda's demo figure was checked against the portal; see "The demo" above. `apr_compare.py --city yorba_linda --pipeline` reprints that check from local files. Yorba Linda rows are **not committed**: the city website's terms prohibit re-using or distributing its web content without written permission, and whether that covers permit records is a person's call. Details in `docs/plan.md` and `docs/progress.md`.
-- **Planner review (plan step 9, open):** a [checklist of 38 judgment calls](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (the two waits, which projects count, data-quality rules, linking, each portal city's type lists) is out with a planner. Until it comes back, every one of them is an **ASSUMPTION**.
+- **Planner review (plan step 9, open):** a [checklist of 38 judgment calls](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (the two waits, which projects count, data-quality rules, linking, each portal city's type lists) is out with a planner. Until it comes back, every one of them is an **ASSUMPTION**. A sensitivity check (November 21, 2026, `python sensitivity.py`) shows which ones can move cities: the same-day rule (row 14) and stale Pending (row 16); results are in the checklist.
 - **Team knowledge lives in `docs/`:** `plan.md` (the numbered steps), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
 
 ## Data and privacy

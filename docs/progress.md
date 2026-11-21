@@ -1,6 +1,6 @@
 # Progress: city permit portal scraper
 
-**Date:** November 10, 2026, last updated November 20. **Status:** working for three cities: Laguna Beach and Seal Beach (Tyler EnerGov, same fetcher) and Yorba Linda (Accela). Used to check the APR's dates (`data/portal/verification.csv`); not part of the app's numbers yet. Newest sections near the end.
+**Date:** November 10, 2026, last updated November 21. **Status:** working for three cities: Laguna Beach and Seal Beach (Tyler EnerGov, same fetcher) and Yorba Linda (Accela). Used to check the APR's dates (`data/portal/verification.csv`); not part of the app's numbers yet. Newest sections near the end.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: the portal can't separate city delay from applicant delay.
@@ -462,6 +462,48 @@ meaning unknown) and "Other - Planning Applications" (940, meaning unknown).
 **What it shows.** The EnerGov path carries over without code changes. A small city with a young portal
 does not become rankable: the portal only reaches back to August 2024 for approvals. The APR's permit
 dates again agree with the city's own records.
+
+## November 21, 2026: sensitivity check of the planner checklist rules
+
+A methods reviewer asked whether the checklist's data-quality and scope rules move cities in the
+rankings. `sensitivity.py` reruns `pipeline.build(1, 200)` with one rule off at a time and compares
+the city order with the published baseline. Rules are switched off by setting module values for one
+run and restoring them; `pipeline.py`, `stitch.py` and `timelines.py` are unchanged.
+
+```
+python -m pytest -q tests/test_sensitivity.py   # 17 gates, about 1 minute
+python sensitivity.py                           # prints the comparison
+```
+
+`sensitivity_check.ipynb` holds the same code, the gates and the results with written notes. Run it
+from the repo root.
+
+**Method.** Ranked = 10 or more finished batches and no flag. Batches are the pipeline's own (same
+city, stage and start date). Compared among cities ranked in both versions: Spearman's rank
+correlation, and cities that move 3 or more places (`ASSUMPTION` of this check). The two
+Kaplan-Meier versions change the approval wait only, keep the baseline's flags, and censor an open
+application at Dec 31 of the last report year that listed it as Pending (the APR status is a
+year-end snapshot). Their medians use the midpoint convention, so with nothing open they equal the
+ordinary median.
+
+| Version | Approval wait: ranked, correlation | Permit wait: ranked, correlation | Cities that move 3+ places |
+|---|---|---|---|
+| Baseline | 8 | 10 | |
+| Rule 11 off | 9, 1.00 | 10, 1.00 | none |
+| Rule 12 off | 11, 1.00 | 13, 1.00 | none |
+| Rule 14 off | 11, 1.00 | 9, 0.98 (Anaheim flagged) | none |
+| Rules 11, 12, 14 off | 19, 1.00 | 15, 0.44 | Anaheim 10th to 1st (15.8 to 0 months) |
+| Kaplan-Meier, "waiting" open | 8, 0.83 | unchanged | Garden Grove 4th to 7th |
+| Kaplan-Meier, stale Pending open too | 8, 0.29 | unchanged | San Clemente 2nd to 7th, Garden Grove 4th to 8th, Santa Ana 8th to 5th |
+| Rentals included | 10, 0.98 | 12, 1.00 | none |
+| Rentals included, no 200-unit cap | 10, 0.98 | 14, 1.00 | none |
+
+What it means is in `docs/discoveries.md` (November 21, 2026). The planner checklist has a
+"Sensitivity check" section and a tested result in the rows for rules 6, 8, 11, 12, 14 and 16. No
+rule was changed: that waits for the planner (plan step 9).
+
+Tests: 75 pass (17 new in `tests/test_sensitivity.py`). Run on pandas 3.0.5; `requirements.txt`
+pins 3.1.1.
 
 ## Adding another city
 

@@ -1,28 +1,34 @@
 # Plan: Orange County approval and permit wait rankings
 
 **Status:** steps 1 to 8 and 10 to 15 done; step 9 (planner review) and step 16 open. Written
-November 7, 2026; last updated November 20, 2026.
+November 7, 2026; last updated November 21, 2026.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
 
 ## Pick up here
 
-State on **November 20, 2026, end of day**, for whoever opens this next. The hackathon ended on
+State on **November 21, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
-`portal-scraper` branch, committed, not pushed. Tests pass (58); the app runs.
+`portal-scraper` branch, committed, not pushed. Tests pass (75); the app runs. November 21's
+sensitivity check (`sensitivity.py`, `sensitivity_check.ipynb`, `tests/test_sensitivity.py`) is
+not committed yet.
 
 **Before `main`: only step 9 is open.** Steps 1 to 8 are done. Step 9 is a planner's review: the
 [planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (38 rows, each Confirm /
 Correct / Unsure) is out with a planner. When it comes back: change the rules and `cities.json` lists
 it corrects, rerun `python pipeline.py` and `apr_compare.py --pipeline` for each portal city, update
-the figures in `TEAM-README.md`, and mark step 9 (and step 16) done.
+the figures in `TEAM-README.md`, and mark step 9 (and step 16) done. Since November 21 the checklist
+also carries a sensitivity check: rules 14 (same-day rows) and 16 (stale Pending) are the ones that
+can move cities, so put them to the planner first. Rerun `python sensitivity.py` after any rule
+change.
 
 **Decisions waiting on the team:**
 
 | Open item | Where it goes |
 |---|---|
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.5 months, about $34k, 3.5×). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
+| Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Leave Anaheim ranked, mark it, or report ADUs apart? Found November 21, 2026; see `docs/discoveries.md`. | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
 | May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
 **Where things stand:**
@@ -58,6 +64,9 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
+- November 21: sensitivity check of the checklist's rules. Rules 11 and 12 change who is ranked, not
+  the order; rentals barely move it; the same-day rule drops mostly ADUs and sets Anaheim's figure;
+  counting open applications reorders the approval wait. Checklist updated; no rule changed.
 - November 20: ADUs counted; Pending split; Laguna Beach record numbers (R26-, ZPC) checked and step 16
   added; portal inventory (step 11, closes step 3); Seal Beach pulled (step 8); step 1 closed;
   planner checklist sent.
@@ -91,7 +100,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | **Done November 17, 2026** (`apr_compare.py --source sample`). Permits: 207 in both, 149 same date, 39 where the APR date is the portal's application date. Approvals: 129 in both, 40 same date, 66 within 30 days. See `docs/progress.md`. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | **Done November 17, 2026.** Both files: 452 permits, 118 issued (8.3 months), 102 waiting, 232 with no entitlement, identical permit by permit. Look-back 3 years before the permit application (`ASSUMPTION`; cuts nothing today). |
 | 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | **Done November 20, 2026 with Seal Beach.** `energov.py` worked with no code change; only the `cities.json` entry and its type lists (`ASSUMPTION`) were new. 170 requests, no refusals. Terms: archived copy read, team decided to pull with rows kept out of git (see `terms_notes`). Both metrics computed, but **neither is rankable for Seal Beach**: the portal's planning records start August 2024, so only 8 housing permits link to an approval (9.2 months, under the 10 needed), and the APR has 4 permit batches. The APR's permit dates check out (10 of 11 identical). See `docs/progress.md`. |
-| 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. **Checklist drafted November 20, 2026:** [Planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY), 38 rows (the two waits, which projects count, data-quality rules, linking, and the Laguna Beach, Seal Beach and Yorba Linda type lists, step 16 included), each with a Confirm / Correct / Unsure choice. |
+| 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. **Checklist drafted November 20, 2026:** [Planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY), 38 rows (the two waits, which projects count, data-quality rules, linking, and the Laguna Beach, Seal Beach and Yorba Linda type lists, step 16 included), each with a Confirm / Correct / Unsure choice. **Sensitivity check added November 21, 2026** (`sensitivity.py`): rows 14 and 16 can move cities; rows 6, 8, 11 and 12 mostly change which cities are ranked. |
 | 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
 
 | 11 | **Portal inventory.** For each of the 34 jurisdictions: public permit portal or not, platform (EnerGov, Accela, other, none, unknown), link from the city's own website, terms of use, with a source and date. Replaces step 3. Added November 17, 2026. | A person | **Done November 20, 2026.** Every jurisdiction has an entry in `cities.json`: Tyler EnerGov 13 (incl. Laguna Beach; 2 of them likely, not confirmed), Accela 5 (incl. Yorba Linda; Brea likely), eTRAKiT 3, CityTech 4, OpenGov 3 (Cypress not verified on the city site), other 5 (Garden Grove, Placentia, Newport Beach, Orange, Irvine) plus the County, unknown 1 (Villa Park). Leads from a web search, checked by a team member on the cities' websites the same day. New entries are `inventory_only`: the fetchers refuse them until someone confirms an anonymous public search and reads the terms. Public search confirmed by the team for 6 (Tustin, Brea, San Juan Capistrano, San Clemente, Garden Grove, Irvine); likely login-only for the 4 CityTech cities. |
@@ -465,7 +474,9 @@ These apply to both rankings.
 - **Flagged cities sit outside the ranking.** Flags: a high same-day share, a median near zero, dates
   outside the reporting year, and future dates. Choose the thresholds in Phase 1.
 - **Count what is still waiting.** Use a Kaplan-Meier estimate so stalled projects count. Label them
-  "no further activity reported", because the APR has no cancellation data.
+  "no further activity reported", because the APR has no cancellation data. Not built yet:
+  `timelines.summarize` uses finished batches only. `sensitivity.py` has a tested Kaplan-Meier median;
+  it reorders the approval wait (November 21, 2026, `docs/discoveries.md`).
 - **Split ministerial from discretionary if the data allows.** Check whether Table A's project type
   field joins well enough, given the low application join rate.
 - **Show the evidence on every row:** count, interval, still-waiting count, flags, source (`APR` or
