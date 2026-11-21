@@ -1,6 +1,6 @@
 # Progress: city permit portal scraper
 
-**Date:** November 10, 2026, updated November 15. **Status:** working for Laguna Beach (Tyler EnerGov); a second fetcher for Accela tested on Yorba Linda. Not part of the app yet.
+**Date:** November 10, 2026, last updated November 20. **Status:** working for three cities: Laguna Beach and Seal Beach (Tyler EnerGov, same fetcher) and Yorba Linda (Accela). Used to check the APR's dates (`data/portal/verification.csv`); not part of the app's numbers yet. Newest sections near the end.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: the portal can't separate city delay from applicant delay.

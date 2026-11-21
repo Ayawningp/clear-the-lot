@@ -1,86 +1,69 @@
 # Plan: Orange County approval and permit wait rankings
 
-**Status:** plan, partly built. Written November 7, 2026. Rewritten November 10, 2026 to fix the
-goal on two rankings. Updated November 15, 2026: steps 1 and 2 answered (each with an open item), and
-a second city, Yorba Linda, test-pulled from a different portal system. Updated November 17, 2026:
-step 10 run on a sample; the Yorba Linda tract homes are not in the public portal. Steps 4 to 7
-done the same day.
+**Status:** steps 1 to 8 and 10 to 15 done; step 9 (planner review) and step 16 open. Written
+November 7, 2026; last updated November 20, 2026.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
 
 ## Pick up here
 
-**November 20, 2026, end of day:** **step 8 done with Seal Beach** (no code change needed; too little
-data to rank it). Step 1 closed the same day (portal link confirmed in a browser; the three
-conditions kept as our own rules). **Only step 9 (planner review, with step 16 and Seal Beach's type
-lists) is left before `main`.**
+State on **November 20, 2026, end of day**, for whoever opens this next. Work is on the
+`portal-scraper` branch, committed, not pushed. Tests pass (58); the app runs.
 
-**November 20, 2026, later:** step 11 done (portal inventory, all 34 jurisdictions; steps 1 to 9 still
-open: 1's terms URL, 8, 9). Next for step 8: **Seal Beach**, whose portal address follows Laguna Beach's
-pattern. Before pulling: check its public search by hand and read its terms.
+**Before `main`: only step 9 is open.** Steps 1 to 8 are done. Step 9 is a planner's review: the
+[planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (38 rows, each Confirm /
+Correct / Unsure) is out with a planner. When it comes back: change the rules and `cities.json` lists
+it corrects, rerun `python pipeline.py` and `apr_compare.py --pipeline` for each portal city, update
+the figures in `TEAM-README.md`, and mark step 9 (and step 16) done.
 
-**November 20, 2026 update.** Team decisions: **ADUs count** (they add homes), and **"Pending" is not
-proof of waiting** (it can mean no one updated the record). Built the same day: ADUs in the ranking
-with a "without ADUs" figure beside every number and a switch in the app; Pending split three ways
-(step 4). **This changes the demo:** with ADUs, Yorba Linda's permit wait is 6.5 months against
-Laguna Beach's 8.0 and both approval waits are flagged near-zero, so the receipt is about $12k per
-home (1.9×); full homes only, it stays 7.9 against 12.5 months, about $34k (3.5×). The team should
-pick which one the pitch leads with. Laguna Beach's record numbers were checked (R26- and ZPC); its
-"Residential Planning Entitlements" (ZPC) records are not in our approval list, and a planner
-should say whether they belong (step 16). Details in `docs/progress.md` and `docs/discoveries.md`.
-
-State on November 17, 2026, for whoever opens this next. Work is on the `portal-scraper` branch,
-committed, not pushed.
-
-**End of day, November 17, 2026: a good stopping point.** Done today: steps 4 to 7, 10, 12, 13
-and 15; the demo cities checked against their own portals; an exploratory comparison
-(`docs/eda-yorba-linda-laguna-beach.md`). Tests pass (49); the app runs. **Start tomorrow with:**
-step 11 (a person: which of the other 32 cities have a portal, and on which platform), then
-`python lookup.py --city <new city> --download` and `apr_compare.py --city <new city> --pipeline`
-for the first one found. Optional code tasks: show `data/portal/verification.csv` in the app; the
-"open parcels" re-check (Keeping it current); the rest of Laguna Beach's 424 parcels, in several
-runs.
-
-**Current goal (team, November 17, 2026): a strong dataset, and a scraper that is easy to reuse
-across Orange County cities.** Steps 11 to 15 below are the plan for it; the reasons are in
-[What the portal checks changed](#what-the-portal-checks-changed). **Step 12 is built:**
-`python lookup.py --city <key>` runs the parcel lookup on either platform. **Step 13 is done for
-both portal cities** (`data/portal/verification.csv`): Laguna Beach's ranked permit wait holds
-against its own records (12.5 months APR, 12.9 portal, 38 of 44 dates identical). **Step 15 is
-done:** Yorba Linda's permit wait is now 7.9 months (was 5.2), still the demo's fast city.
-
-**Steps 4 to 7 and 10 are done.** Results in the steps table below and in `docs/progress.md`.
-Steps 1, 2, 3, 8 and 9 wait on a person.
-
-**Yorba Linda's 5.2-month permit wait was checked against the portal (November 17, 2026).** Where
-the portal has the permit (18 of 31), the APR's date holds (15 identical), but the wait on those 18
-is 8.5 months (APR) or 10.6 (portal issue dates). The 5.2 comes from adding 13 permits, mostly 2020,
-that the portal does not have and whose APR approval and permit are days apart (median 0.3 months).
-**Decided by the team the same day: Yorba Linda stays the demo's fast city,** with the caution shown. After step 15 its figure is 7.9 months. Details in `docs/progress.md`
-and the full comparison in `docs/eda-yorba-linda-laguna-beach.md`. Not built yet: a per-report
-flag for rows giving several stages on the same day, which would catch Yorba Linda's 2020 report.
-
-**Waiting on a person:**
+**Decisions waiting on the team:**
 
 | Open item | Where it goes |
 |---|---|
-| Are Laguna Beach's ZPC "Residential Planning Entitlements" approvals? (step 16) | `entitlement_plan_type_prefixes` for `laguna_beach` in `cities.json` |
-| May Yorba Linda rows be published? The city website's terms prohibit re-using or distributing its web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
+| Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.5 months, about $34k, 3.5×). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
+| May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
+
+**Where things stand:**
+
+- **Rankings:** both waits computed for all 34 jurisdictions from the APR, with ADUs counted (team
+  decision, November 20) and a "without ADUs" figure beside each. Pending applications are split into
+  waiting, status unknown and contradicted by a portal (step 4, revised November 20).
+- **Portals:** all 34 jurisdictions inventoried in `cities.json` (step 11): 13 EnerGov, 5 Accela,
+  3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Three pulled: Laguna Beach (rows committed),
+  Yorba Linda and Seal Beach (rows local only). `energov.py` carried over to Seal Beach unchanged.
+- **Checks:** APR permit dates match the cities' own records in all three portal cities
+  (`data/portal/verification.csv`).
+- **Our rules for every city** (step 1): credit the city, no overload, no restricted assets. They are
+  the team's rules, not any city's terms.
+
+**Good next code tasks** (none blocks `main`): the next EnerGov city with a public search (Lake Forest
+has the same portal pattern; read its terms first); show `verification.csv` in the app; step 14
+(record each portal's earliest year and which record families are kept current).
 
 **On this machine only, not in git** (a fresh clone will not have them):
 
 - `data/portal/yorba_linda_permits.csv`, `_plans.csv`, `_steps.csv`: 388 permits, 150 planning
   records and their dated histories.
-- `data/portal/cache/yorba_linda/`: the per-record cache, so re-runs request nothing twice, and
-  `apr_compare.csv`, the 69 matched permits.
+- `data/portal/seal_beach_*.csv`: 9,726 permits, 1,274 planning records, the link and master files.
+- `data/portal/cache/`: per-month and per-record caches, so re-runs request nothing twice.
 - `data/raw/yorba_linda_tablea2.csv`: Yorba Linda's public APR Table A2 rows with un-hashed parcel
   numbers and addresses, from data.ca.gov. Needed for parcel and address lookups.
 
 If they are gone: `python apr_compare.py --city yorba_linda --download` fetches the APR rows again,
-and the parcel lookup (command in `docs/progress.md`) rebuilds the permits in about 560 requests and
-75 minutes. With the files in place, `python apr_compare.py --city yorba_linda` reprints the
-comparison without contacting the portal.
+and the parcel lookup (command in `docs/progress.md`) rebuilds Yorba Linda's permits in about 560
+requests and 75 minutes. `python energov.py --city seal_beach --start 2023-01 --end 2026-10` rebuilds
+Seal Beach's in about 176 requests and 25 minutes.
+
+**History** (details in `docs/progress.md` and `docs/discoveries.md`):
+
+- November 20: ADUs counted; Pending split; Laguna Beach record numbers (R26-, ZPC) checked and step 16
+  added; portal inventory (step 11, closes step 3); Seal Beach pulled (step 8); step 1 closed;
+  planner checklist sent.
+- November 17: steps 4 to 7, 10, 12, 13 and 15. Yorba Linda's 5.2-month permit wait became 7.9 after
+  the same-day report flag; the team kept it as the demo's fast city.
+- November 15: steps 1 and 2 answered; Yorba Linda pulled from Accela.
+- November 10: Laguna Beach pulled from EnerGov; the goal fixed on two rankings.
 
 ## Goal
 
@@ -117,11 +100,11 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`stitch.py`) | **Done November 17, 2026.** `stitch.drop_same_day_rows()`, before stitching. Rule (`ASSUMPTION`): at least 5 rows with two stage dates on the same day, and at least 25% of such rows, in one city's report year. Flags 9 reports, drops 192 rows. Yorba Linda 7.9 months (19 batches) against Laguna Beach 12.5; still the fast city. Demo now about $34k per home, 3.5×. Tests in `tests/test_flags_pending.py`. |
 | 16 | **Laguna Beach ZPC records.** Decide whether "Residential Planning Entitlements" (record numbers ZPC-, work class "Zoning Plan Check") are approvals for the approval wait. Added November 20, 2026. | A planner | 1,487 such records, none counted. 83 of 461 housing permits have one on the parcel before them and no approval we count. `cities.json` updated or the type marked "not an approval". |
 
-Steps 4 to 7 and step 10 don't depend on the people steps and can start now. Order for steps 11 to 15:
-11 (a person, can start now) alongside 12; then 13 and 14 for each new city; 15 any time. Step 8
-becomes "the next city on a platform we support", once step 11 names one. The rule in `CLAUDE.md`
-against pushing to `main` names steps 1 to 9; step 10 was added later and is not part of it. Step 8 should wait for step 1: if
-the terms don't allow it, we should not pull a second city the same way.
+Open now: step 9 (a planner, via the checklist) and step 16 (in the same review). Step 14 is partly
+filled (`earliest_records` for Seal Beach); finish it for Laguna Beach and Yorba Linda from the step
+13 checks. For each new portal city: read its terms, confirm a public search, then steps 12 to 14. The
+rule in `CLAUDE.md` against pushing to `main` names steps 1 to 9; steps 10 to 16 were added later and
+are not part of it.
 
 ## Step 1: may we pull and publish Laguna Beach?
 

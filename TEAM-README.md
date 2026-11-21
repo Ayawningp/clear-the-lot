@@ -16,11 +16,18 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 **Before:** they choose a city on reputation and anecdotes.
 **After:** a side-by-side receipt for each city. It shows the median months per approval stage (with sample size and uncertainty), the dollar cost of that waiting per home, and how much the waiting multiplies the funding gap.
 
-**The demo:** from entitlement to building permit, the median Yorba Linda ownership approval took **7.9 months** and the median Laguna Beach one took **12.5 months** (APR data through 2025). At the assumed carrying cost, choosing Yorba Linda saves about **$34k per home** in waiting, about 2.5 times the whole $13.6k gap the project started with. Dollar figures are **ASSUMPTION**; the months are real.
+**The demo:** Yorba Linda against Laguna Beach, APR data through 2025. The app's "Count ADUs" switch (on by default since the team decided ADUs count, November 20, 2026) gives two versions. Dollar figures are **ASSUMPTION**; the months are real.
 
-> **ADUs now count (team decision, November 20, 2026)**, and that changes the demo. Counting ADUs, which the app does by default, Yorba Linda's permit wait is **6.5 months** against Laguna Beach's **8.0**, both approval waits are flagged as near-zero, and the receipt falls to about **$12k per home (1.9×)**. The figures above are for full homes only; the app's "Count ADUs" switch shows both, and each city table has a "Without ADUs" column. Checked against both portals the same day (`data/portal/verification.csv`). The team should pick which one the pitch leads with.
+| | Count ADUs (default) | Full homes only |
+|---|---|---|
+| Approval → building permit, Yorba Linda | **6.5 months** (119 batches) | **7.9 months** (19) |
+| Approval → building permit, Laguna Beach | **8.0 months** (156) | **12.5 months** (48) |
+| Application → approval | both flagged near-zero (ADU approvals are mostly reported same-day) | 2.7 and 2.3 months |
+| Waiting cost of choosing Laguna Beach, 6 homes | about **$12k per home**, gap 1.9× | about **$34k per home**, gap 3.5× |
 
-> **How the 7.9 months was checked (November 17, 2026).** Both cities' figures were checked against each city's own permit portal (`data/portal/verification.csv`). Laguna Beach: 44 of 54 permits found, 38 with the same date; 12.5 months on APR dates, 12.9 on the city's. Yorba Linda: 16 of 20 found, 14 with the same date; 7.9 months as ranked, 8.8 on the found permits (APR dates) and 11.7 (city dates). Yorba Linda's figure was 5.2 months until the same-day report flag (plan step 15) dropped 11 rows from its 2020 report that gave approval, permit and occupancy on the same day. **The team decided on November 17, 2026 to keep Yorba Linda as the demo's fast city.** Full comparison: [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md) (`python eda.py`; its tables predate the flag).
+> **Open for the team:** which version the pitch leads with.
+
+> **How the figures were checked (November 17 and 20, 2026).** Both cities' permit waits were checked against each city's own permit portal (`data/portal/verification.csv`). Counting ADUs: Laguna Beach 92 of 182 permits found, 64 with the same date, 8.0 months on APR dates and 8.6 with the city's; Yorba Linda 89 of 131 found, 77 with the same date, 6.5 and 6.9. Full homes only: Laguna Beach 44 of 54 permits found, 38 with the same date; 12.5 months on APR dates, 12.9 on the city's. Yorba Linda: 16 of 20 found, 14 with the same date; 7.9 months as ranked, 8.8 on the found permits (APR dates) and 11.7 (city dates). Yorba Linda's figure was 5.2 months until the same-day report flag (plan step 15) dropped 11 rows from its 2020 report that gave approval, permit and occupancy on the same day. **The team decided on November 17, 2026 to keep Yorba Linda as the demo's fast city.** Full comparison: [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md) (`python eda.py`; its tables predate the flag).
 
 Why it matters: in the event's worked example, a 10-month slip raised total cost about 18% ($454k → $535k) but grew the gap about **7x** (about $13.6k → about $95k). Figures from the event's synthetic example deal. **ASSUMPTION.**
 
@@ -30,9 +37,9 @@ A Streamlit app with four tabs, running on real state data for every Orange Coun
 
 | Tab | What it shows |
 |---|---|
-| **Timelines** | For each city and approval stage: median months, 90% confidence interval, number of approvals, sample-size label, and the number of projects still waiting. Overall project count, match rate and data date. |
-| **Receipt** | An itemized receipt for the slower of your two cities, priced against the faster one's schedule (e.g. "Approval to building permit: 4.6 months longer × $8,100"), with the gap multiplier as the headline (Laguna Beach vs Yorba Linda: 3.5×). Shown per home and per project. Assumptions are editable in the sidebar. |
-| **Compare** | Two cities side by side ("Building in Yorba Linda saves about $34,196 per home in waiting costs"), plus a Claude-written board memo. |
+| **Timelines** | For each city and approval stage: median months, 90% confidence interval, number of approvals, sample-size label, projects still waiting, and applications whose status is unknown. With ADUs counted, a "Without ADUs" column sits beside each median. Overall project count, match rate and data date. |
+| **Receipt** | An itemized receipt for the slower of your two cities, priced against the faster one's schedule (e.g. "Approval to building permit: 4.6 months longer × $8,100"), with the gap multiplier as the headline (Laguna Beach vs Yorba Linda: 1.9× counting ADUs, 3.5× full homes only). Shown per home and per project. Assumptions are editable in the sidebar. |
+| **Compare** | Two cities side by side (Yorba Linda vs Laguna Beach: about $12k per home in waiting costs counting ADUs, about $34k full homes only; **ASSUMPTION** dollar inputs), plus a Claude-written board memo. |
 | **Limitations** | What the data can't tell you, what is real versus assumed, data dates, and links to sources. |
 
 **Demo video:** <!-- TODO: link, or "uploaded on the hub" -->
@@ -112,15 +119,14 @@ Environment variables: `ANTHROPIC_API_KEY` (optional, memo only). It goes in you
 
 To rebuild the sample from scratch, download the full Table A and A2 CSVs from data.ca.gov into `data/raw/tablea.csv` and `data/raw/tablea2.csv` (git-ignored, too big for GitHub) and run `python extract.py`.
 
-Test output (Python 3.14.7, Windows, November 7, 2026):
+Test output (Python 3.15, Windows, November 20, 2026):
 
 ```
 $ python -m pytest -q
-.........................                                                [100%]
-25 passed
+58 passed
 ```
 
-The tests cover cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, and the memo number guard (with a mocked Claude client, no network).
+The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, and the memo number guard (with a mocked Claude client, no network).
 
 ### Files
 
@@ -136,14 +142,16 @@ memo.py           Claude board memo + number guard + backup fallback
 pipeline.py       end to end: sample → projects → per-city summaries
 app.py            Streamlit: Timelines, Receipt, Compare, Limitations
 lookup.py         one command for any portal city: parcel lookup from APR rows, or recent months
-energov.py        Tyler EnerGov portal fetcher (Laguna Beach): month and parcel modes
+energov.py        Tyler EnerGov portal fetcher (Laguna Beach, Seal Beach): month and parcel modes
 accela.py         Accela Citizen Access fetcher (Yorba Linda): date, parcel and address modes
 portal_link.py    portal approvals linked to housing permits by site, with a look-back limit
 portal_master.py  one file per city: every housing record grouped by site
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
-tests/            46 offline tests with hand-made fixtures
+tests/            58 offline tests with hand-made fixtures
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
+data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
+data/portal/verification.csv   APR vs portal checks per city (aggregates only)
 docs/fields.md    exact APR field names and how the data is shaped
 docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outliers
 .env.example      ANTHROPIC_API_KEY= (name only)
@@ -164,7 +172,7 @@ docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outlie
 Every number we made up is labelled ASSUMPTION here and in the tool.
 
 **Cities:** all 34 Orange County jurisdictions, including unincorporated Orange County. Many have too few ownership projects for a median; the app says "Insufficient evidence" for those.
-**Demo pair:** Yorba Linda and Laguna Beach, picked because both have 20+ approval batches for application → entitlement and entitlement → building permit.
+**Demo pair:** Yorba Linda and Laguna Beach, picked because both have 20+ approval batches for application → entitlement and entitlement → building permit (full homes only; counting ADUs, both approval waits are flagged near-zero), and both have a public permit portal to check against.
 
 ## What is real and what is mocked
 
@@ -180,7 +188,7 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 
 ## Where it gets things wrong
 
-- **Only 28.6% of ownership projects link across years.** The rest are single rows, so many projects only ever show one stage. Medians come from the projects that did link, which may not be typical.
+- **Only about a third of projects link across years** (33.7% counting ADUs, 28.4% full homes only). The rest are single rows, so many projects only ever show one stage. Medians come from the projects that did link, which may not be typical.
 - The data **can't separate city-caused delay from developer-caused delay.**
 - **"Pending" may only mean no one updated the record.** A Pending application filed longer ago than 9 in 10 finished approvals took (19.0 months full homes, 9.5 ADUs; `ASSUMPTION`), or that the city's portal shows as approved, is counted as "status unknown", not still waiting. With ADUs: 744 waiting, 932 status unknown, 4 contradicted by the Laguna Beach portal.
 - Project complexity is only partly controlled (owner tenure except ADUs, ADUs shown with and without, unit-count range). Approval batches are a proxy for a project, not an exact one.
@@ -188,7 +196,7 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - Only projects whose earlier stage was reported in 2018 or later can be timed, which leaves out some of the longest timelines.
 - Some cities report the same date for two stages; those stages are flagged and left out of receipts.
 - Cities with fewer than 10 approval batches show "Insufficient evidence" instead of a median. That is unknown, not fast. Huntington Beach is one of them.
-- A step where the slower city is quicker counts as a **negative** line (Laguna Beach is 0.4 months faster than Yorba Linda from application to approval), which partly offsets its longer permit step.
+- A step where the slower city is quicker counts as a **negative** line (full homes only, Laguna Beach is 0.4 months faster than Yorba Linda from application to approval), which partly offsets its longer permit step.
 - All dollar figures come from **one synthetic deal**. Don't use them for a real budget.
 
 ## Next steps
@@ -196,11 +204,12 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - **Next month:** a nonprofit could use the Timelines tab as-is to set expectations with its board, replacing the synthetic dollar inputs with its own carrying cost and gap.
 - **One more week:** raise the match rate (fuzzy address matching, using unit counts to link phased permits); extend to every California county, since every city files an APR; add a Kaplan-Meier estimate that treats still-waiting projects as censored; check the stitched timelines against a few cities' own permit records.
 
-## Experiment: city permit portal scraper (not part of the app yet)
+## City permit portals (checks the APR; not part of the app's numbers yet)
 
 `energov.py` pulls plan (entitlement) and permit records from a city's public Tyler EnerGov Citizen Self Service search, one month at a time, and `portal_link.py` links entitlement approvals to housing building permits on the same parcel. Cities are configured in `data/portal/cities.json`.
 
-- **Source:** Laguna Beach public portal, <https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice>, checked November 10, 2026. No login. No `robots.txt` and no terms of use were found; **a person still needs to confirm the link from the city's own website and check terms before any larger pull.**
+- **Source:** Laguna Beach public portal, <https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice>, checked November 10, 2026. No login, no `robots.txt`, no terms on the portal. The link was confirmed from the city's website in a browser and the city's [legal notices](https://www.lagunabeachcity.net/government/departments/city-attorney/legal-website-notices) read on November 20, 2026: they say nothing against automated access or re-use.
+- **Our rules for every city** (team decision, November 20, 2026; not any city's terms): credit the city as the source; no server overload (one request every 8 seconds, cache, stop on any block); no logos, seals, proprietary map software or personal records. Rows are committed only for cities whose terms allow it (`publish_rows` in `cities.json`: Laguna Beach); Yorba Linda and Seal Beach rows stay on the machine that pulled them, and only aggregates are committed.
 - **Pulled:** records applied January 2023 to October 2026: 9,825 plans and 9,483 permits, in about 270 requests. At one request every 4 seconds the portal reset the connection after about 50 requests; at one every 8 seconds the rest completed.
 - **Run:** `python energov.py --city laguna_beach --start 2023-01 --end 2026-10 --list-types`, then `python portal_link.py --city laguna_beach`. Finished months are cached, so re-runs do not re-request them.
 - **Master file:** `python portal_master.py --city laguna_beach` merges plans and permits into `data/portal/laguna_beach_master.csv`, one timeline per site, housing records only (1,119 records at 453 sites; new-home and ADU permits plus entitlement plans at those sites). ASSUMPTION: a site is every address and parcel that any record connects; a few large merged sites may be wrong. Full write-up in `docs/progress.md`.
@@ -208,11 +217,12 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - **Where it gets things wrong:** 236 of 452 housing permits found no entitlement (cause unknown: possibly approved before 2023, ministerial, or a parcel mismatch). Medians cover only permits already issued, so they are biased short. Not comparable to the APR numbers without review.
 - **Privacy:** parcel numbers and addresses are hashed the same way as the APR sample; permit numbers, project names and descriptions are never saved.
 - **Same-day report flag (November 17, 2026, plan step 15):** a city's report year is flagged when at least 5 of its rows that carry two stage dates give two stages on the same day, and they are at least 25% of those rows (**ASSUMPTION**). Only those rows are dropped, before stitching; the rest of the city's data stays. It flags 9 Orange County reports (Fullerton 2021, 2022, 2024, 2025; Yorba Linda 2020; Garden Grove 2023; Anaheim 2025; San Juan Capistrano 2018; Fountain Valley 2019) and drops 192 rows.
-- **Reporting flags and still-waiting counts (November 17, 2026):** a city-stage is flagged, and left out of the ranking, when half or more of its finished batches are same-day, its median is under 1 month, or 5% or more of its projects carry a date after the report year that listed it or after the data pull. All three thresholds are **ASSUMPTION**s set by the team. The app uses the same flags. Pending applications with no approval yet now count as still waiting on the approval wait (414 batches countywide). Placentia's permit wait is newly flagged for dates after the report year.
+- **Reporting flags and still-waiting counts (November 17, 2026):** a city-stage is flagged, and left out of the ranking, when half or more of its finished batches are same-day, its median is under 1 month, or 5% or more of its projects carry a date after the report year that listed it or after the data pull. All three thresholds are **ASSUMPTION**s set by the team. The app uses the same flags. Pending applications with no approval yet count as still waiting on the approval wait; since November 20, 2026 only recent ones do (see "Where it gets things wrong"). Placentia's permit wait is newly flagged for dates after the report year.
 - **APR against a city's own records, Laguna Beach (November 17, 2026):** `apr_compare.py --city laguna_beach --source sample` joins the committed APR sample to the Laguna Beach portal pull by parcel hash. Permits: 207 matched, 149 with the same date; for 39 the APR permit date equals the portal's *application* date instead. Approvals: 129 matched, 40 the same date, 66 within 30 days.
 - **Third city, Seal Beach (November 20, 2026, plan step 8):** the Laguna Beach EnerGov fetcher worked unchanged. Rows are kept out of git under the city's archived terms (all rights reserved); only aggregates are in the repo. Too little data to rank Seal Beach (its portal's planning records start August 2024), but the state report's permit dates matched the city's for 10 of 11 permits. Details in `docs/progress.md`.
 - **Portal inventory (November 20, 2026):** every Orange County jurisdiction is in `data/portal/cities.json` with its permit system: 13 Tyler EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Found by web search, checked by a team member on each city's website. New entries cannot be pulled until someone confirms a public search and reads the city's terms (`python lookup.py --list`).
-- **Second city, second system (November 15, 2026):** `accela.py` pulls the same columns from an Accela Citizen Access portal, tested on Yorba Linda (<https://aca-prod.accela.com/YORBALINDA>, linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building), checked November 15, 2026). Its planning records are not kept current, so it gives no approval wait; its building permits carry a dated step history. For 69 permits found in both sources, the APR's permit date equals the portal's issue date to the day for 63 (65 of 71 after the address search, November 17, 2026). Those are almost all ADUs. The 5.2-month Yorba Linda figure in the demo was checked against the portal on November 17, 2026; see the caution under "The demo" above. `apr_compare.py --city yorba_linda --pipeline` reprints that check. `apr_compare.py --city yorba_linda` reprints that check from local files. Yorba Linda rows are **not committed**: the city website's terms prohibit re-using or distributing its web content without written permission, and whether that covers permit records is a person's call. Details in `docs/plan.md` and `docs/progress.md`.
+- **Second city, second system (November 15, 2026):** `accela.py` pulls the same columns from an Accela Citizen Access portal, tested on Yorba Linda (<https://aca-prod.accela.com/YORBALINDA>, linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building), checked November 15, 2026). Its planning records are not kept current, so it gives no approval wait; its building permits carry a dated step history. For 69 permits found in both sources, the APR's permit date equals the portal's issue date to the day for 63 (65 of 71 after the address search, November 17, 2026). Those are almost all ADUs. Yorba Linda's demo figure was checked against the portal; see "The demo" above. `apr_compare.py --city yorba_linda --pipeline` reprints that check from local files. Yorba Linda rows are **not committed**: the city website's terms prohibit re-using or distributing its web content without written permission, and whether that covers permit records is a person's call. Details in `docs/plan.md` and `docs/progress.md`.
+- **Planner review (plan step 9, open):** a [checklist of 38 judgment calls](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (the two waits, which projects count, data-quality rules, linking, each portal city's type lists) is out with a planner. Until it comes back, every one of them is an **ASSUMPTION**.
 - **Team knowledge lives in `docs/`:** `plan.md` (the numbered steps), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
 
 ## Data and privacy
