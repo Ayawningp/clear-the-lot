@@ -8,6 +8,17 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 ## November 20, 2026
 
+- **A second EnerGov city needed no code changes.** Seal Beach's portal took the same requests as
+  Laguna Beach's; only its `cities.json` entry and type lists were new. Evidence that the EnerGov path
+  scales, for portals on the same `/apps/selfservice` pattern.
+- **A portal only reaches back to its launch.** Seal Beach's planning records start August 2024 (its
+  EnerGov launch); building permits were carried over from 2023. So most of its housing permits have no
+  approval in the portal, and a young portal cannot fill the APR's older gaps. Check each portal's
+  earliest year before planning on it (`earliest_records` in `cities.json`).
+- **The archived copy is the way to read a terms page that has gone.** Seal Beach's Terms of Use is a
+  404 on the live site; the Internet Archive copy of August 14, 2026 was read and saved by a team member.
+  Whether it is still in force is unknown.
+
 - **Tyler EnerGov is Orange County's most common permit system, but not a majority.** Of 34
   jurisdictions: 13 EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other or the County's own,
   1 unknown. Our two fetchers cover 18 at most, and only where the portal has a public search without

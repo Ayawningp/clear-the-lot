@@ -431,6 +431,38 @@ not in our approval list; see plan step 16.
 
 Tests: 55 pass (6 new in `tests/test_adus_pending_status.py`).
 
+## November 20, 2026: Seal Beach, the second EnerGov city (plan step 8)
+
+**Terms.** The live Terms of Use page is gone (HTTP 404, not found by the site search either). A team
+member read and saved the [Internet Archive copy of August 14, 2026](https://web.archive.org/web/20260814194443/https://www.sealbeachca.gov/Terms).
+It is silent on automated access, forbids obtaining information "through any means not intentionally
+made available or provided for through the Web Site" and reserves all rights in the site's contents.
+**Team decision:** pull, using only the portal's public search at one request every 8 seconds, with the
+rows kept out of git (`data/portal/seal_beach_*.csv` is ignored). Only aggregates are committed.
+
+**Pull.** `python energov.py --city seal_beach --start 2023-01 --end 2026-10 --list-types`: 176
+requests in all (6 for a first month, 170 for the rest), no refusals, one dropped connection on our
+side (recovered after 90 seconds). 9,726 permits (applied 2023 onward) and 1,274 planning records
+(applied August 2024 onward, the portal's launch). No code change.
+
+**Type lists** (`ASSUMPTION`, in `cities.json`, for a planner): housing permits are residential new
+construction (20 since 2023, not void) and ADUs (27). Approvals are the discretionary planning types,
+including Coastal In-Concept Review. Left out for a planner: "Development Permit, Residential" (35,
+meaning unknown) and "Other - Planning Applications" (940, meaning unknown).
+
+| What | Result | Rankable? |
+|---|---|---|
+| Approval → building permit, portal (`portal_link.py`) | 47 housing permits; 8 linked and issued, median 9.2 months; 30 with no approval found | No: under 10 |
+| Approval → building permit, APR | 4 batches, median 0.6 months, high same-day share | No |
+| Application → approval, portal | 160 approved planning applications of every kind, median 2.1 months (Site Plan Review 1.8, Coastal In-Concept 2.6) | Not housing-only |
+| Building application → issue, portal | 34 issued housing permits, median 4.9 months (ADUs 4.7 from 20, new homes 7.2 from 14) | A split the APR can't give |
+| APR permit dates vs portal | 10 of 11 matched permits identical | Checks out |
+| APR approval dates vs portal | 2 of 2 matched within 7 days | Too few |
+
+**What it shows.** The EnerGov path carries over without code changes. A small city with a young portal
+does not become rankable: the portal only reaches back to August 2024 for approvals. The APR's permit
+dates again agree with the city's own records.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

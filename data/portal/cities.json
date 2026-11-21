@@ -159,7 +159,38 @@
     "source_checked": "2026-11-20",
     "portal_linked_from": "https://sealbeachca.gov/Portals/0/Building%20Instructions.pdf",
     "attribution": "Source: City of Seal Beach, public permit portal (Tyler EnerGov Citizen Self Service).",
-    "publish_rows": false
+    "publish_rows": false,
+    "assumption_note": "ASSUMPTION (team, 2026-11-20, not reviewed by a planner): chosen from the type and status names the portal returned for 2023-01 to 2026-10. Housing permits: new residential construction and ADUs only. Left out, for a planner to decide: 'Development Permit, Residential' (35 records, meaning unknown), 'Building (Residential) - Seal Beach Mobile Home Park' (2), and the trade permits for new construction (electrical, mechanical, plumbing), which follow a building permit. Approvals: the discretionary planning types that can come before a home. 'Coastal In-Concept Review' is the city's sign-off before a Coastal Commission permit, not the final coastal approval (ASSUMPTION). 'Other - Planning Applications' (940 records) is left out because its meaning is unknown. Planning records start August 2024 (the portal's launch); building permits go back to 2023.",
+    "housing_permit_types": [
+      "Building (Residential) - New Construction",
+      "Building (Residential) - ADU"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Site Plan Review",
+      "Major Site Plan Review",
+      "Minor Use Permit",
+      "Conditional Use Permit",
+      "Variance",
+      "Coastal In-Concept Review",
+      "Tentative Parcel Map",
+      "Zone Change",
+      "Specific Plan"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Canceled",
+      "Withdrawn",
+      "Expired"
+    ],
+    "earliest_records": {
+      "permits": "2023-01 (applied)",
+      "plans": "2024-08 (applied; portal launched 2024-08-19)"
+    }
   },
   "mission_viejo": {
     "name": "Mission Viejo",
