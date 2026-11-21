@@ -162,8 +162,7 @@ The portal is a separate Tyler site with no terms or `robots.txt` found.
 **Update, November 20, 2026, reported by a team member:** an attorney based in Laguna Beach reviewed
 the three conditions and said they are correct (as rules to follow; it does not make them the city's terms). Their practice is personal injury; they have
 experience of construction permits and of web scraping. This supports the answer but is not a formal
-legal opinion or a land-use attorney's review, and it does not give the terms page URL, which is still
-open. It does not cover Yorba Linda, whose rows stay out of git.
+legal opinion or a land-use attorney's review. It does not cover Yorba Linda, whose rows stay out of git.
 
 **Worth a person's judgment:** the city website itself refuses automated requests. The permit portal
 is a separate site on Tyler's servers and has not refused us at 8 seconds per request, but the 403 is a
