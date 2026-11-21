@@ -12,8 +12,9 @@ done the same day.
 ## Pick up here
 
 **November 20, 2026, end of day:** **step 8 done with Seal Beach** (no code change needed; too little
-data to rank it). Steps 1 to 9 still open: 1 (source of the three conditions; portal link in a
-browser) and 9 (planner review, with step 16 and Seal Beach's type lists).
+data to rank it). Step 1 closed the same day (portal link confirmed in a browser; the three
+conditions kept as our own rules). **Only step 9 (planner review, with step 16 and Seal Beach's type
+lists) is left before `main`.**
 
 **November 20, 2026, later:** step 11 done (portal inventory, all 34 jurisdictions; steps 1 to 9 still
 open: 1's terms URL, 8, 9). Next for step 8: **Seal Beach**, whose portal address follows Laguna Beach's
@@ -64,7 +65,6 @@ flag for rows giving several stages on the same day, which would catch Yorba Lin
 
 | Open item | Where it goes |
 |---|---|
-| Where the three Laguna Beach conditions in step 1 come from. The city's legal notices page (read November 20, 2026) does not contain them. | `terms_notes` for `laguna_beach` in `data/portal/cities.json` |
 | Are Laguna Beach's ZPC "Residential Planning Entitlements" approvals? (step 16) | `entitlement_plan_type_prefixes` for `laguna_beach` in `cities.json` |
 | May Yorba Linda rows be published? The city website's terms prohibit re-using or distributing its web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
@@ -99,7 +99,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 
 | # | Step | Who | Done when |
 |---|---|---|---|
-| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026; terms page read November 20, 2026.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). The city's legal notices are silent on automated access and re-use. Portal link confirmed in a browser November 20, 2026. Still open: the source of the three reported conditions. |
+| 1 | Confirm the Laguna Beach portal link on the city's own website and read its terms of use. | A person | **Answered yes, November 15, 2026; terms page read November 20, 2026.** See [Step 1](#step-1-may-we-pull-and-publish-laguna-beach). The city's legal notices are silent on automated access and re-use. Portal link confirmed in a browser November 20, 2026. **Done November 20, 2026:** the three conditions have no city source and are kept as the team's own rules for every city. |
 | 2 | Decide the open definitions: what "applied" means in a portal, and whether ADUs are ranked. | The team | **Answered November 15, 2026.** See [Step 2](#step-2-what-applied-means). "Applied" is treated as submittal, as an `ASSUMPTION`. **ADUs: decided November 20, 2026: they count**, whatever tenure the APR gives, with a "without ADUs" figure shown beside each number. |
 | 3 | List which of the 34 jurisdictions have a public permit portal, and on which system. | A person | `cities.json` or a new table has every jurisdiction marked EnerGov, other, none or unknown, each with a source and date. **Done November 20, 2026 through step 11:** all 34 in `cities.json`. |
 | 4 | Count applications that have no approval yet, so the approval wait shows who is still waiting. | Code (`stitch.py`, `timelines.py`) | **Done November 17, 2026.** `pending_applications()` adds owner, non-ADU Table A applications whose APN has no Table A2 row and whose latest status is "Pending" (`ASSUMPTION`; blank status is not counted). 514 added; 414 still-waiting batches on the approval wait. Medians unchanged. Tests in `tests/test_flags_pending.py`. **Revised November 20, 2026:** "Pending" may only mean no one updated the record, so each Pending application is *waiting*, *status unknown* (filed longer ago than 9 in 10 finished OC approvals took: 19.0 months for full homes, 9.5 for ADUs, `ASSUMPTION`) or *portal contradicted* (the city's portal shows a later approval or housing permit on the parcel; Laguna Beach only). Only *waiting* counts as still waiting. With ADUs: 1,680 Pending, 744 waiting, 932 status unknown, 4 contradicted. Tests in `tests/test_adus_pending_status.py`. |
@@ -125,18 +125,25 @@ the terms don't allow it, we should not pull a second city the same way.
 
 ## Step 1: may we pull and publish Laguna Beach?
 
-**Answer from the team, November 15, 2026: yes, with a source and date, on three conditions.**
+**Answer: yes, with a source and date.** The city's terms page, its
+[Legal Notices About this Website](https://www.lagunabeachcity.net/government/departments/city-attorney/legal-website-notices)
+(read November 20, 2026), says nothing against automated access or re-use.
 
-| Condition | How the repo meets it |
+**Our rules for every portal city (team decision, November 20, 2026).** The three conditions below were
+first reported on November 15 as Laguna Beach's terms, but no source for them was found: they are not on
+the legal notices page. The team kept them as **our own rules**, applied to every city we pull, on top of
+whatever each city's terms say. They are not the city's terms; do not cite them as such.
+
+| Our rule | How the repo meets it |
 |---|---|
 | Attribution: credit the municipality as the source of public data. | `attribution` in `cities.json`; every portal figure in this file and `docs/progress.md` names the city portal and the date pulled. |
 | Automated access: no server overload or bot-driven traffic spikes. | One request every 8 seconds, every finished month cached, stop on HTTP 403 or 429 (`energov.py`). |
 | Restricted assets: no copyrighted logos, official seals, proprietary GIS mapping software or personal records. | We store no images or map layers. Addresses and parcel numbers are one-way hashes; permit numbers, names and descriptions are never saved. |
 
-**Not independently verified.** The three conditions were reported by a team member. The page they
-come from is not recorded, and we could not read the city's terms ourselves: on November 15, 2026
-`www.lagunabeachcity.net` answered HTTP 403 to our automated requests. Add the terms page URL to
-`terms_url` in `cities.json`.
+**History.** The three conditions were reported by a team member on November 15, 2026, with no source
+page; `www.lagunabeachcity.net` answered HTTP 403 to our automated requests, so we could not check
+them. On November 20 the legal notices page was read in a browser and did not contain them, so they
+were relabeled as our rules.
 
 **Portal link: partly confirmed.** Search-engine copies of the city's
 [Building & Permits page](https://www.lagunabeachcity.net/government/departments/community-development/building-permits)
@@ -148,12 +155,12 @@ browser and confirm it points to the portal in source [6].
 [Legal Notices About this Website](https://www.lagunabeachcity.net/government/departments/city-attorney/legal-website-notices)
 page (now `terms_url`). It covers accuracy, official copies ("may be obtained from the City Clerk") and
 links ("Once you link to another site, you are subject to the policies of that site"). It says nothing
-about automated access, re-use or attribution, and **it does not contain the three conditions above**:
-their source is still unknown. Nothing on it forbids our use, and we already meet all three conditions.
+about automated access, re-use or attribution, and **it does not contain the three conditions above**,
+so they are now our own rules (see above). Nothing on it forbids our use.
 The portal is a separate Tyler site with no terms or `robots.txt` found.
 
 **Update, November 20, 2026, reported by a team member:** an attorney based in Laguna Beach reviewed
-the three conditions and said they are correct. Their practice is personal injury; they have
+the three conditions and said they are correct (as rules to follow; it does not make them the city's terms). Their practice is personal injury; they have
 experience of construction permits and of web scraping. This supports the answer but is not a formal
 legal opinion or a land-use attorney's review, and it does not give the terms page URL, which is still
 open. It does not cover Yorba Linda, whose rows stay out of git.
