@@ -5,7 +5,7 @@
 **Team:** <!-- TODO: team name -->
 **Members:** Ashton Peng (builder) · toshi (data pipeline) · <!-- TODO: presenter and other members -->
 **Lane:** 2 Clear it
-**Built at:** Claude Impact Lab: UCI × SoCal Affordable Housing, November 7, 2026
+**Built at:** Claude Impact Lab: UCI × SoCal Affordable Housing, November 7, 2026. The hackathon is over; the project is still being improved.
 
 > Prototype, not legal or financial advice.
 

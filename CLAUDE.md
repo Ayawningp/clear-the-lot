@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-You are working with a team at a one-day hackathon, the Claude Impact Lab: UCI × SoCal Affordable
-Housing. The team is building a prototype that helps get more affordable homes built in Southern
-California. Teams mix engineers, designers, and people from real estate, nonprofits, city
-government and finance. Some have never used a terminal.
+This project started at a one-day hackathon, the Claude Impact Lab: UCI × SoCal Affordable Housing
+(November 7, 2026). **The hackathon is over.** There is no submission deadline, no judging and no
+time box; the owner is now improving the prototype on their own schedule. It still helps get more
+affordable homes built in Southern California. Collaborators may come from real estate, nonprofits,
+city government and finance, and some have never used a terminal.
 
 ## The context
 
@@ -48,7 +49,8 @@ See `docs/background.md`.
 
 ## Where things are
 
-- `docs/ground-rules.md`: the event rules in full.
+- `docs/ground-rules.md`: the hackathon's rules in full (historical; its rules on honesty, sources,
+  personal information and data still apply).
 - `docs/plan.md`, `docs/progress.md`, `docs/discoveries.md`, `docs/closed-ideas.md`: the team's own
   knowledge. Plan: what we will do and the numbered steps. Progress: what was built and what it
   produced. Discoveries: what we learned that changes how we work. Closed ideas: what we dropped and
@@ -57,20 +59,19 @@ See `docs/background.md`.
 - `docs/fields.md`: the APR field names the pipeline uses.
 - `TEAM-README.md`: the team's README. Keep it current.
 
-## How to work today
+## How to work now
 
-- The team has about four and a half hours in its breakout room (10:00 AM to 2:30 PM). Help them build
-  what they decide, and get something working early.
-- A live demo is required for finalists. A working rough tool beats a polished pitch. Keep a
-  runnable version at all times.
-- Judges score four equal areas: **Impact** (a nonprofit or city would use it next month to help get homes built),
-  **Works** (live demo on real data, sources shown), **Scale** (a believable path to the next 100
-  projects) and **Innovation** (a new way to see or solve the problem). Ties go to Impact. Build
-  sources in from the start, not at the end, and favor a believable path over a big claim.
+- **The hackathon ended on November 7, 2026.** Do not mention submission deadlines, judges, finalists
+  or a time box, and do not rush work to meet one. Help the owner improve what they decide, at their pace.
+- Keep a runnable version at all times. A working tool on real data, with sources shown, still beats
+  a polished claim.
+- The event's scoring areas remain a useful yardstick, not a deadline: **Impact** (a nonprofit or city
+  would use it to help get homes built), **Works** (real data, sources shown), **Scale** (a believable
+  path to the next 100 projects) and **Innovation**. Favor a believable path over a big claim.
 - When two sources disagree, or a source looks out of date, show that to the user. Do not pick
   silently. Laws get renumbered and income limits get revised mid-year.
 - Say "unknown" when it is unknown. A confident wrong answer is the worst outcome here.
-- Keep the team's README current as you go. Submissions are due at 2:30 PM.
+- Keep the team's README current as you go.
 - Commit often with clear messages.
-- The repo must be public by submission time. Check there is no personal information and no key
-  in it or in its history.
+- Before the repo is made public, or anything is pushed, check there is no personal information and
+  no key in it or in its history.

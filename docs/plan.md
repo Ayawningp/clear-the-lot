@@ -8,7 +8,8 @@ November 7, 2026; last updated November 20, 2026.
 
 ## Pick up here
 
-State on **November 20, 2026, end of day**, for whoever opens this next. Work is on the
+State on **November 20, 2026, end of day**, for whoever opens this next. The hackathon ended on
+November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, committed, not pushed. Tests pass (58); the app runs.
 
 **Before `main`: only step 9 is open.** Steps 1 to 8 are done. Step 9 is a planner's review: the
