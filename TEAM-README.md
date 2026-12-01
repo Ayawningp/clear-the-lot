@@ -151,11 +151,13 @@ eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
 sensitivity.py    reruns the rankings with one checklist rule off at a time and compares the city order
 sensitivity_check.ipynb  the same check with its gates, results and notes
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)
+same_day_check.py APR same-day rows checked against the portals (checklist row 14)
 tests/            75 offline tests with hand-made fixtures
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
 data/portal/verification.csv   APR vs portal checks per city (aggregates only)
 data/portal/pending_check.csv  Pending label vs portal outcome per city (aggregates only)
+data/portal/same_day_check.csv same-day rows vs portal dates per city (aggregates only)
 docs/fields.md    exact APR field names and how the data is shaped
 docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outliers
 .env.example      ANTHROPIC_API_KEY= (name only)

@@ -1,0 +1,10 @@
+city,dropped,kind,is_adu,rows,found_in_portal,permit_date_same,permit_date_within_7d,median_applied_to_issued_m,applied_1m_plus_before_apr_approval,median_applied_before_apr_approval_m,with_portal_approval,median_portal_approval_to_issue_m,median_issued_to_finaled_m,finaled_same_day,checked_on
+Laguna Beach,False,approval=permit,True,3.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Laguna Beach,False,permit=occupancy,True,1.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Seal Beach,False,approval=permit,False,1.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Seal Beach,False,approval=permit,True,2.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Yorba Linda,False,approval=permit,True,1.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Yorba Linda,False,permit=occupancy,True,1.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Yorba Linda,True,approval=permit,False,11.0,2.0,1.0,2.0,0.1,0.0,0.0,0.0,,0.43,0.0,2026-12-01
+Yorba Linda,True,permit=occupancy,False,6.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01
+Yorba Linda,True,permit=occupancy,True,11.0,0.0,0.0,0.0,,0.0,,0.0,,,0.0,2026-12-01

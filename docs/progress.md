@@ -543,6 +543,29 @@ What it shows:
 The portal's statuses are the cities' words; what "Resubmittal Required" or "In Process" means for
 how long an application stays open is unknown.
 
+## December 1, 2026: same-day rule against the portals (checklist row 14): not answerable yet
+
+`python same_day_check.py` joins every APR same-day row in the three portal cities (approval = permit,
+or permit = occupancy; dropped by `stitch.drop_same_day_rows` or not) to the nearest housing permit on
+the parcel in the portal pull, and reads the portal's applied, issued and finaled dates. No request was
+sent. Aggregates: `data/portal/same_day_check.csv`.
+
+**Result: 2 of 37 rows found, too few to say anything.** Only Yorba Linda has flagged reports among the
+portal cities (2020 and 2022, 28 rows dropped); Laguna Beach (4 rows, 2022), Seal Beach (3, 2020) and
+Yorba Linda 2021 (2) are same-day rows in reports that are not flagged. Why so few:
+
+- Laguna Beach and Seal Beach were pulled by month from January 2023; these rows are 2020 to 2022.
+- Yorba Linda's parcel lookup covered APR rows from 2023 and the parcels behind the ranked wait. The
+  dropped rows are not in the ranked wait, so 23 of their 26 parcels were never looked up.
+
+To answer it: a parcel lookup on those parcels only (`accela.py --parcels-from` with the Yorba Linda
+rows, about 75 requests and 10 minutes at 8 seconds each, estimated from the 21-parcel run on
+November 17). Anaheim, whose ranked permit wait this rule sets, has no portal pull; the rule cannot be
+checked there from portal data yet.
+
+Seen on the way: 2 Laguna Beach permits in the pull have an issue date after December 1, 2026 (a
+demolition and an electrical permit, not housing types). They touch no figure.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
