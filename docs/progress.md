@@ -505,6 +505,44 @@ rule was changed: that waits for the planner (plan step 9).
 Tests: 75 pass (17 new in `tests/test_sensitivity.py`). Run on pandas 3.0.5; `requirements.txt`
 pins 3.1.1.
 
+## December 1, 2026: stale-Pending rule checked against the portals (checklist row 16)
+
+`python pending_check.py` takes every APR "Pending" application in the three portal cities, as
+`pipeline.py` labels it (*waiting* or *status unknown*, by age), and looks up the parcel hash in that
+city's portal pull already on disk. No request was sent to any portal. Aggregates only:
+`data/portal/pending_check.csv`. Portal outcome on the parcel, after the APR application date:
+**moved on** (approved entitlement or issued housing permit), **in process** (a live housing permit or
+entitlement plan, none approved yet; void, withdrawn, cancelled, denied and expired plans left out,
+`ASSUMPTION`), or **no record**.
+
+| City | Label | Pending | Moved on | In process | No record |
+|---|---|---:|---:|---:|---:|
+| Laguna Beach | status unknown | 20 (2 full homes, 18 ADUs) | 4 | 4 | 12 |
+| Seal Beach | status unknown | 17 (7 full homes, 10 ADUs) | 3 | 7 | 7 |
+| Seal Beach | waiting | 4 (full homes) | 1 | 3 | 0 |
+| Yorba Linda | status unknown | 7 | 0 | 0 | 7 |
+| Yorba Linda | waiting | 12 | 0 | 1 | 11 |
+
+What it shows:
+
+- **The sample is small: 60 Pending applications, 41 with a usable portal check** (Laguna Beach and
+  Seal Beach). Yorba Linda tells us nothing: its pull looked up only parcels with an APR approval row,
+  and a Pending application has none by definition (1 of 19 parcels was in the pull).
+- **Rows labelled *waiting* hold up.** 1 of 4 (Seal Beach) had moved on; 3 are in process in the
+  portal, as the label says.
+- **Rows labelled *status unknown* are mixed, not mostly finished.** Of 37, 7 had moved on (the
+  APR's "Pending" was out of date) and 11 have a live record in the portal (Seal Beach plans mostly
+  "Resubmittal Required"; Laguna Beach "In Process"). Those 11 may still be waiting, and the rule
+  leaves them out of the approval wait. 19 have nothing in the pull.
+- **What it means for row 16:** the age cutoff does not separate finished from waiting; in these two
+  cities more stale rows look still open than finished. That fits the sensitivity check (Kaplan-Meier
+  with stale Pending kept open reorders the approval wait). Too few rows to change the rule; it is
+  evidence for the planner.
+- **Laguna Beach agrees with the pipeline:** the 4 moved on are the 4 `portal_contradicted` rows.
+
+The portal's statuses are the cities' words; what "Resubmittal Required" or "In Process" means for
+how long an application stays open is unknown.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
