@@ -1,7 +1,9 @@
 # Plan: Orange County approval and permit wait rankings
 
-**Status:** steps 1 to 8 and 10 to 15 done; step 9 (planner review) and step 16 open. Written
-November 7, 2026; last updated November 21, 2026.
+**Status:** steps 1 to 8 and 10 to 15 done; step 9 (planner review) and step 16 open. The checklist
+came back December 1; its answers are sorted into adopted, held and open in
+[Checklist answers](#checklist-answers-december-2-2026). Written November 7, 2026; last updated
+December 2, 2026.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
@@ -16,7 +18,9 @@ not committed yet.
 
 **Before `main`: only step 9 is open.** Steps 1 to 8 are done. Step 9 is a planner's review: the
 [planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (38 rows, each Confirm /
-Correct / Unsure) is out with a planner. When it comes back: change the rules and `cities.json` lists
+Correct / Unsure) came back on December 1, 2026 with CrossBeam's answers; see
+[Checklist answers](#checklist-answers-december-2-2026) for what was adopted, held and left open. Next:
+code the adopted rows, decide the held ones, then change the rules and `cities.json` lists
 it corrects, rerun `python pipeline.py` and `apr_compare.py --pipeline` for each portal city, update
 the figures in `TEAM-README.md`, and mark step 9 (and step 16) done. Since November 21 the checklist
 also carries a sensitivity check: rules 14 (same-day rows) and 16 (stale Pending) are the ones that
@@ -64,6 +68,8 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
+- December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
+  adopted, 13 held with reasons, 2 open for a City. No code changed.
 - November 21: sensitivity check of the checklist's rules. Rules 11 and 12 change who is ranked, not
   the order; rentals barely move it; the same-day rule drops mostly ADUs and sets Anaheim's figure;
   counting open applications reorders the approval wait. Checklist updated; no rule changed.
@@ -115,6 +121,66 @@ filled (`earliest_records` for Seal Beach); finish it for Laguna Beach and Yorba
 13 checks. For each new portal city: read its terms, confirm a public search, then steps 12 to 14. The
 rule in `CLAUDE.md` against pushing to `main` names steps 1 to 9; steps 10 to 16 were added later and
 are not part of it.
+
+## Checklist answers (December 2, 2026)
+
+The checklist came back on December 1, 2026 as "Planner review checklist: Orange County permit wait
+rankings" (PDF, Mike Brown) [8]. Its Decisions are **CrossBeam's pre-filled answers**; the PDF does
+not say a city or planning professional confirmed each row. Totals: 18 Confirm, 18 Correct, 2 Unsure.
+The team checked the answers on December 2 against HCD's current Instructions and FAQ [9][10], our APR
+sample and our portal files (`docs/discoveries.md`, December 2). Gov. Code citations and the Coastal
+Commission's coastal program list could not be read (HTTP 403), so they are **unverified**.
+
+**Adopted as written (team decision, December 2, 2026).** No code has changed yet. Each row is a
+change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensitivity.py`.
+
+| Row | Rule now | Change to make | Where |
+|---|---|---|---|
+| 2 | Permit wait = approval to permit issued | Keep. Label it: includes the applicant's time drawing construction plans; the APR has no building-permit application date. | App, `TEAM-README.md` |
+| 3 | Earliest date per stage | Keep. For multi-building projects the earliest permit is the right end. | `stitch.py` |
+| 4 | Portal permit wait starts at the last approval | Keep. Keep an appeal record if a portal shows one, since it can move the end. | `portal_link.py` |
+| 7 | ADU and house on one parcel are two projects | Keep. Flag ADUs filed with a new house: the city may hold the ADU decision until it decides the house (Gov. Code § 66317, unverified), so their wait is really the house's. | `stitch.py` |
+| 8 | 1 to 200 units | Keep for the prototype. Later option: report 25-or-fewer and 26-or-more apart instead of capping. | `pipeline.py` |
+| 9 | Same-day starts in one city count once | Keep, and apply the same batching to permits issued the same day on lots of a tract. | `timelines.py` |
+| 10 | Sample-size bands | Keep. The bootstrap intervals we already compute should be shown next to each band. | App |
+| 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. | `timelines.py` |
+| 15 | Only "Pending" counts as still waiting | Keep. "Disapproved" ends the wait as a decision. | `stitch.py` |
+| 17 | Portal approval contradicts Pending | Keep. Before closing, check the portal record is the same project, not an unrelated remodel. | `pending_check.py` |
+| 19 | Approval links to a permit within 3 years | Keep. Basis: Laguna Design Review lapses two years after it takes effect, extensions allowed (LBMC 25.05.040, per [8], unverified); tentative maps 24 months (Gov. Code § 66452.6, unverified). | `portal_link.py` |
+| 22 | Laguna housing permit types | Keep. Read the 6 "Multifamily Permit" / "(OLD)" records; check where JADUs are filed. | `cities.json` |
+| 24 | Laguna coastal exemptions and waivers are not approvals | Keep. | `cities.json` |
+| 25 | Laguna approval statuses | Keep. "Denied" is a decision, not an approval. | `cities.json` |
+| 26 | Laguna dead permits | Add **Expired**: count it when it has an issue date, dead when not. 78 of our 89 Expired permits have one. | `cities.json`, `portal_link.py` |
+| 28 | Seal Beach housing permit types | Keep. Check where JADUs are filed. | `cities.json` |
+| 30 | Seal Beach trade and mobile home park permits left out | Keep trade permits out. Count a park record if it installs a new home (2 records). | `cities.json` |
+| 31 | Seal Beach approval types | Keep. Its two additions depend on rows 32 (held) and 33 (sample first). | `cities.json` |
+| 34 | Seal Beach dead permits | Expired with an issue date counts, as row 26. | `cities.json` |
+| 35 | Yorba Linda housing permit type | Split ADUs out of "Residential New Building" before the ADU ranking. Method open: the checklist suggests a model reading descriptions, but we never save descriptions (personal information), so this needs a team decision. | `accela.py` |
+| 36 | Yorba Linda planning types | Keep. Use them only to confirm an approval exists, never for its date. | `apr_compare.py` |
+| 37 | Yorba Linda issued and finaled steps | Keep. Compare with the record's own issued date on a sample. | `accela.py` |
+| 38 | Yorba Linda dead permits | Expired with an issue date counts; add Withdrawn or Cancelled if the portal uses them. | `cities.json` |
+
+**Held: the team agrees with the direction but not the detail.** Reasons in `docs/discoveries.md`,
+December 2.
+
+| Row | Checklist answer | What holds it |
+|---|---|---|
+| 1, 5 | Start the wait at the completeness date, in the APR and the portals | Confirmed by HCD [9][10]. Rename the approval wait "complete application to approval". Joining on the Local Jurisdiction Tracking ID is not adopted: the ID changes between stages and is kept out of git (row 21). |
+| 6 | Include rentals; split ADU / other and ministerial / discretionary (Table A field 14) | Field 14 is real [9], but `extract.py` drops `PROJECT_TYPE`. Re-extract and check how often it is filled in 2018 to 2025 before relying on it. |
+| 11 | Same-day flag on discretionary rows only | Needs field 14, as row 6. |
+| 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. |
+| 14 | Recode same-day rows as "no approval step"; ADU wait from application to permit | Adopt the recode, but for every city, not only the 22 flagged reports, and take those rows out of the approval wait too. Show § 66317's 60 days as a reference, not a pass/fail line. |
+| 16 | Drop the age cutoff; censor Pending at the report date | This is the Kaplan-Meier variant already tested (correlation 0.29; San Clemente 1.5 to 30.2 months). Adopt only with censored counts and intervals shown. Censor at Dec 31 of the report year, not April 1. |
+| 18, 21 | Join on Prior APN, then the tracking ID, then parcel and date | Prior APN: adopt. Tracking ID: local, uncommitted data only, logging which method paired each row. |
+| 23, 27 | Count Laguna ZPCs: the approval when no discretionary case follows, else the start | Direction reproduces in our data (68 to 76% followed, not 73%). Choose and record the window before coding. Ord. 1732 is unverified. |
+| 32 | End Seal Beach's coastal-zone wait at the Coastal Commission's permit | Table A2 field 5 asks for approvals "issued by the jurisdiction" [9]. Rank on the City's part; show the Commission's part beside it. We have no Commission data (the 87 items are CrossBeam's). |
+| 33 | "Other - Planning Applications" like Laguna's ZPC | Sample first, as the checklist says. |
+
+**Open for a City:** row 20 (what each portal's "completed" date records) and row 29 (Seal Beach's
+"Development Permit, Residential", 36 records in our pull).
+
+Step 9 closes when the adopted rows are coded and rerun, the held rows are decided, and rows 20 and 29
+have an answer or are marked unknown in `cities.json`.
 
 ## Step 1: may we pull and publish Laguna Beach?
 
@@ -575,3 +641,12 @@ Sources 1 to 4 checked November 7, 2026. Source 6 checked November 10, 2026. Sou
 5. Orange County APR figures: computed from `data/sample/oc_tablea.csv` and `oc_tablea2.csv` with `pipeline.build(1, 200)`, using the data downloaded on November 7, 2026.
 6. [Laguna Beach Citizen Self Service portal](https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice) (Tyler EnerGov), checked November 10, 2026: public permit and plan search, no login. No `robots.txt` or terms of use found. Figures computed from `data/portal/laguna_beach_master.csv` with `portal_master.py`.
 7. [Yorba Linda Accela Citizen Access portal](https://aca-prod.accela.com/YORBALINDA/Cap/CapHome.aspx?module=Building&TabName=Building), checked November 15, 2026: linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building) as the "Accela Citizen Access online portal". Public record search, no login. No `robots.txt` (404). City website [Terms and Conditions](https://www.yorbalindaca.gov/124/Terms-and-Conditions) read the same day: silent on automated access; prohibit re-using, distributing or mirroring the City's web content without written permission. Figures computed from the local, uncommitted `data/portal/yorba_linda_*.csv`.
+8. "Planner review checklist: Orange County permit wait rankings", PDF dated December 1, 2026 (Mike
+   Brown; answers by CrossBeam). Received by the owner; not in the repo. Its counts come from
+   CrossBeam's copy of the portal records, not ours.
+9. [HCD APR Instructions, 2026](https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/housing-element/2026-apr-instructions.pdf),
+   read December 2, 2026: Definitions 4 and 8; Table A fields 1, 4, 13 and 14; Table A2 field 5.
+10. [HCD APR Frequently Asked Questions](https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/housing-element/2026-apr-faq.pdf),
+   dated November 2026, read December 2, 2026: section E question 1 (entitlement; jurisdictions
+   without an entitlement process), Table A questions 11 and 12. The checklist cites a January 2026
+   edition; we read the November 2026 one.

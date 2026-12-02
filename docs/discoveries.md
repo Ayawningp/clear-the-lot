@@ -6,6 +6,62 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 2, 2026
+
+From checking the returned planner checklist (CrossBeam's answers, PDF dated December 1, 2026)
+against HCD's 2026 APR Instructions and November 2026 FAQ (read December 2), our APR sample
+(`data/sample/oc_tablea.csv`) and our portal files. Which rows were adopted is in `docs/plan.md`,
+"Checklist answers". Gov. Code sections and the Coastal Commission's coastal program list answered
+HTTP 403, so every statute and coastal-program claim below is **unverified**.
+
+- **HCD confirms the APR's start date is the completeness date.** Definition 4: "'Application
+  submitted' means an application submittal that has been determined complete by the jurisdiction."
+  Table A field 4 says the same, with a worked example. So the APR approval wait is complete
+  application to approval, not filing to approval. Checklist rows 1 and 5.
+- **Table A reports only a project's first application.** FAQ, Table A question 12: the planning
+  application if there is one, otherwise the building permit. For an ADU with no planning step, the
+  Table A date is the building permit application.
+- **A city with no entitlement step reports no entitlement date.** FAQ section E question 1: report
+  the application in Table A and the permits in Table A2. So most same-day ADU rows mean "no approval
+  step", not a reporting error (checklist row 14). The checklist cites a January 2026 FAQ; the one on
+  HCD's site today is dated November 2026.
+- **An application appears in Table A in one report year.** In our sample, 13,682 of 13,754
+  applications appear in only one year, and 1 of 4,330 Pending ones appears in more than one. So a
+  "Pending" status is a snapshot from that year, which supports censoring it at the end of that year
+  (row 16). HCD's own texts differ slightly here: the Instructions say Table A reports applications
+  that "changed status" in the year, while the FAQ says those "determined complete" in the year. Our
+  data fits the FAQ.
+- **The checklist's fix for stale Pending is the Kaplan-Meier variant already tested.** Censoring
+  every Pending application at its report year, stale ones included, is the November 21 version with
+  rank correlation 0.29 (San Clemente 1.5 to 30.2 months, Garden Grove no median). With most
+  applications censored within a year, a city's median rests on the few finished cases, so it needs
+  its censored count and interval shown. The checklist's April 1 date is the filing deadline; the
+  status describes the reporting year, so we censor at December 31.
+- **Table A has a ministerial or discretionary flag, but our sample dropped it.** Instructions,
+  Table A field 14 (mixed projects count as discretionary). The full download's `PROJECT_TYPE`
+  column is probably this field (not confirmed); `extract.py` does not keep it. How often it is filled
+  for 2018 to 2025 is unknown. Rows 6 and 11 depend on it.
+- **The Local Jurisdiction Tracking ID is a weak join key for us.** The Instructions require it but
+  allow "N/A" (Table A field 1). `docs/fields.md` found it is often a per-permit number that changes
+  between stages, and we keep it out of git because a permit number leads to an address. Useful for
+  matching portal records in local data only (rows 1, 18, 21).
+- **The APR's entitlement date is the city's, not the Coastal Commission's.** Table A2 field 5 asks
+  for the date "all required land use approvals or entitlements were issued by the jurisdiction",
+  while Definition 8 ("completed entitlement") covers all land use approvals needed for a permit.
+  For Seal Beach (row 32) a portal wait ending at the Commission's permit would not match what the APR
+  measures. Seal Beach having no certified coastal program is CrossBeam's claim, not checked.
+- **The checklist's portal counts are close to ours but not equal.** They come from CrossBeam's copy
+  of the records. Laguna Beach since 2023: approval-status planning records 5,281 (ours 7,324), Denied
+  17 (18), Expired building permits 43 (60), ADU/JADU planning cases 104 (100). Seal Beach: "Other -
+  Planning Applications" 940 (940), mobile home park 2 (2), "Development Permit, Residential" 35 (36).
+- **Most expired Laguna Beach permits were issued first.** 78 of 89 Expired building permits have an
+  issue date, so treating Expired as dead (rows 26, 34, 38) dropped real permit waits.
+- **Laguna's ZPCs usually open a discretionary case, as the checklist found.** Of 963 cleared or
+  approved ZPCs with a parcel, 653 (68%) have a Design Review, coastal permit, variance or use permit
+  applied on the parcel within 365 days (732, 76%, within 730); the nearest one follows by a median of
+  57 to 70 days. The checklist gives 73% and 50 days without saying its window. The direction holds;
+  the window must be chosen before coding row 27.
+
 ## November 21, 2026
 
 How we know, for every entry here: `sensitivity.py` and `sensitivity_check.ipynb` turn one planner
