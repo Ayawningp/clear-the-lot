@@ -566,6 +566,37 @@ checked there from portal data yet.
 Seen on the way: 2 Laguna Beach permits in the pull have an issue date after December 1, 2026 (a
 demolition and an electrical permit, not housing types). They touch no figure.
 
+## December 2, 2026: checklist answers recorded; Expired permits (checklist rows 26, 34, 38)
+
+The checklist came back with CrossBeam's answers. The team checked them (see `docs/discoveries.md`,
+December 2) and sorted the 38 rows in `docs/plan.md`, "Checklist answers": 23 adopted, 13 held, 2 open
+for a City.
+
+First adopted rule coded: an **Expired** portal permit counts in the permit wait when it has an issue
+date, and is dead when it has none. `cities.json` has a new list per city,
+`permit_dead_unless_issued_statuses` (`["Expired"]` for Laguna Beach, Seal Beach and Yorba Linda;
+Expired removed from Seal Beach's and Yorba Linda's `permit_dead_statuses`).
+`portal_link.is_dead_permit()` applies both lists and is used by `portal_link.py`, `portal_master.py`
+and `apr_compare.py`. Test: `test_expired_counts_only_when_issued` in `tests/test_portal_link.py`.
+
+Result: **no figure changed.**
+
+| City | Housing permits | Expired | Expired with an issue date | Effect |
+|---|---:|---:|---:|---|
+| Laguna Beach | 532 | 4 | 4 | None: Expired was never on Laguna's dead list |
+| Seal Beach | 52 | 0 | 0 | None |
+| Yorba Linda | 289 | 53 | 2 | Now counted; no match in `verification.csv` changed |
+
+The 60 to 89 Expired Laguna Beach permits counted on December 2 are almost all non-housing types.
+`apr_compare.py --pipeline` rerun for Laguna Beach and Yorba Linda: identical figures, new
+`checked_on` dates in `verification.csv`. Laguna Beach's link file today: 493 housing permits, 167
+issued (median 9.9 months, last approval), 106 waiting, 220 with no entitlement; the November 10
+figures above (452, 117, 8.4) are from the first pull.
+
+Housekeeping: scipy installed from `requirements.txt` (the venv lacked it, so
+`tests/test_sensitivity.py` could not run); an untracked `Claude outputs/` folder holding an identical
+copy of `sensitivity.py` and its test was deleted, because pytest picked up the copy.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
@@ -587,15 +618,6 @@ Beach.
 
 ## Next steps
 
-The current list, in order, is the Next steps table in `docs/plan.md`; "Pick up here" at the top
-of that file says what is ready to run. Carried over from the Laguna Beach work and still open:
-
-- A planner reviews the entitlement and housing type lists (plan step 9).
-- Make `portal_link.py` use the merged sites, and limit how far back an entitlement can be linked
-  (plan step 7).
-- Pull Laguna Beach records from before 2023 to see how many "no entitlement found" permits it
-  explains.
-- Join Laguna Beach portal records to the APR sample by parcel hash (plan step 6). The same join
-  worked for Yorba Linda: 69 permits matched.
-- Add a second Tyler EnerGov city (plan step 8). Yorba Linda did not count: it is on Accela.
-- ~~Yorba Linda address search (plan step 10).~~ Done on a sample, November 17, 2026; see below.
+The current list, in order, is "Pick up here" at the top of `docs/plan.md`. Still open from the
+Laguna Beach work: pull Laguna Beach records from before 2023 to see how many "no entitlement found"
+permits it explains. (Plan steps 6, 7, 8 and 10 are done; step 9 is in progress.)

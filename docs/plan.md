@@ -10,29 +10,50 @@ December 2, 2026.
 
 ## Pick up here
 
-State on **November 21, 2026**, for whoever opens this next. The hackathon ended on
+State on **December 2, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
-`portal-scraper` branch, committed, not pushed. Tests pass (75); the app runs. November 21's
-sensitivity check (`sensitivity.py`, `sensitivity_check.ipynb`, `tests/test_sensitivity.py`) is
-not committed yet.
+`portal-scraper` branch, everything committed, nothing pushed (the branch is 35 commits ahead
+of `origin`; pushing the branch is allowed, pushing to `main` is not). Tests: 75 passed on
+December 2 before the Expired change, and the 59 fast ones (every file but `test_sensitivity.py`)
+after it, plus 1 new. The full suite takes about 15 minutes because `tests/test_sensitivity.py`
+reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
+`pip install -r requirements.txt` (scipy is needed).
 
-**Before `main`: only step 9 is open.** Steps 1 to 8 are done. Step 9 is a planner's review: the
-[planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (38 rows, each Confirm /
-Correct / Unsure) came back on December 1, 2026 with CrossBeam's answers; see
-[Checklist answers](#checklist-answers-december-2-2026) for what was adopted, held and left open. Next:
-code the adopted rows, decide the held ones, then change the rules and `cities.json` lists
-it corrects, rerun `python pipeline.py` and `apr_compare.py --pipeline` for each portal city, update
-the figures in `TEAM-README.md`, and mark step 9 (and step 16) done. Since November 21 the checklist
-also carries a sensitivity check: rules 14 (same-day rows) and 16 (stale Pending) are the ones that
-can move cities, so put them to the planner first. Rerun `python sensitivity.py` after any rule
-change.
+**Before `main`: only step 9 is open.** The planner checklist came back on December 1, 2026 with
+CrossBeam's answers. On December 2 the team sorted every row into adopted (23), held (13) and open for a
+City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reasons for holding are in
+`docs/discoveries.md`, December 2.
+
+**Next, in order:**
+
+1. ~~Rows 26, 34, 38: Expired permits that were issued count.~~ **Done December 2** (`is_dead_permit`
+   in `portal_link.py`, `permit_dead_unless_issued_statuses` in `cities.json`). No figure changed.
+2. Row 9: building permits issued the same day on lots of one tract count as one batch
+   (`timelines.py`). Changes APR rankings: rerun `python pipeline.py` and `python sensitivity.py`.
+3. Row 13: drop the impossible rows (dates after their report year or after the pull) themselves,
+   flagged city or not (`timelines.py`). Same reruns.
+4. Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to approval",
+   HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing construction
+   plans).
+5. The rest of the adopted table: rows 7, 17, 22, 28, 30, 36, 37 need small checks or flags; rows 3,
+   4, 8, 10, 15, 19, 24, 25, 31 need no code now. Row 35 (splitting Yorba Linda ADUs) needs a team
+   decision first: descriptions are never saved.
+6. Unblock the held rows: re-extract `PROJECT_TYPE` (Table A field 14, ministerial or discretionary)
+   in `extract.py` and count how often it is filled per year. Rows 6, 11 and 14 wait on it.
+7. Decide each held row, ask San Juan Capistrano (row 12) and Seal Beach (rows 29, 33) or mark them
+   unknown, then rerun everything, update `TEAM-README.md` and mark step 9 and step 16 done.
+
+After any rule change: `python pipeline.py`, `python apr_compare.py --city <city> --pipeline` for
+`laguna_beach` and `yorba_linda` (Seal Beach is not rankable), `python sensitivity.py`. A rerun of
+`portal_link.py` rewrites `days_waiting_so_far` with today's date; revert that file if no rule
+touched it, so commits show only real changes.
 
 **Decisions waiting on the team:**
 
 | Open item | Where it goes |
 |---|---|
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.5 months, about $34k, 3.5×). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
-| Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Leave Anaheim ranked, mark it, or report ADUs apart? Found November 21, 2026; see `docs/discoveries.md`. | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
+| Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **held December 2** until the recode covers every city (see [Checklist answers](#checklist-answers-december-2-2026)). | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
 | May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
 **Where things stand:**
@@ -69,7 +90,10 @@ Seal Beach's in about 176 requests and 25 minutes.
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
 - December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
-  adopted, 13 held with reasons, 2 open for a City. No code changed.
+  adopted, 13 held with reasons, 2 open for a City. Rows 26, 34, 38 coded (Expired permits that were
+  issued count); no figure changed. scipy installed; a stray copy of `sensitivity.py` removed.
+- December 1: stale-Pending (row 16) and same-day (row 14) rules checked against the portals
+  (`pending_check.py`, `same_day_check.py`); too few rows to change either rule. Checklist returned.
 - November 21: sensitivity check of the checklist's rules. Rules 11 and 12 change who is ranked, not
   the order; rentals barely move it; the same-day rule drops mostly ADUs and sets Anaheim's figure;
   counting open applications reorders the approval wait. Checklist updated; no rule changed.
@@ -150,15 +174,15 @@ change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensi
 | 22 | Laguna housing permit types | Keep. Read the 6 "Multifamily Permit" / "(OLD)" records; check where JADUs are filed. | `cities.json` |
 | 24 | Laguna coastal exemptions and waivers are not approvals | Keep. | `cities.json` |
 | 25 | Laguna approval statuses | Keep. "Denied" is a decision, not an approval. | `cities.json` |
-| 26 | Laguna dead permits | Add **Expired**: count it when it has an issue date, dead when not. 78 of our 89 Expired permits have one. | `cities.json`, `portal_link.py` |
+| 26 | Laguna dead permits | Add **Expired**: count it when it has an issue date, dead when not. **Done December 2.** Only 4 Expired permits are housing types, all issued and already counted, so nothing moved. | `cities.json`, `portal_link.py` |
 | 28 | Seal Beach housing permit types | Keep. Check where JADUs are filed. | `cities.json` |
 | 30 | Seal Beach trade and mobile home park permits left out | Keep trade permits out. Count a park record if it installs a new home (2 records). | `cities.json` |
 | 31 | Seal Beach approval types | Keep. Its two additions depend on rows 32 (held) and 33 (sample first). | `cities.json` |
-| 34 | Seal Beach dead permits | Expired with an issue date counts, as row 26. | `cities.json` |
+| 34 | Seal Beach dead permits | Expired with an issue date counts, as row 26. **Done December 2** (no Expired housing permits). | `cities.json` |
 | 35 | Yorba Linda housing permit type | Split ADUs out of "Residential New Building" before the ADU ranking. Method open: the checklist suggests a model reading descriptions, but we never save descriptions (personal information), so this needs a team decision. | `accela.py` |
 | 36 | Yorba Linda planning types | Keep. Use them only to confirm an approval exists, never for its date. | `apr_compare.py` |
 | 37 | Yorba Linda issued and finaled steps | Keep. Compare with the record's own issued date on a sample. | `accela.py` |
-| 38 | Yorba Linda dead permits | Expired with an issue date counts; add Withdrawn or Cancelled if the portal uses them. | `cities.json` |
+| 38 | Yorba Linda dead permits | Expired with an issue date counts; add Withdrawn or Cancelled if the portal uses them. **Expired done December 2** (2 of 53 Expired housing permits were issued; no match changed). Withdrawn or Cancelled not checked yet. | `cities.json` |
 
 **Held: the team agrees with the direction but not the detail.** Reasons in `docs/discoveries.md`,
 December 2.
