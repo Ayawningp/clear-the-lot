@@ -95,16 +95,25 @@ def is_entitlement(r: dict, city: dict) -> bool:
             and bool(r["completed"]))
 
 
+def is_dead_permit(r: dict, city: dict) -> bool:
+    """A permit that never counts: a status in `permit_dead_statuses`, or a status in
+    `permit_dead_unless_issued_statuses` (Expired) with no issue date. An Expired permit that was
+    issued still has a real issue date and belongs in the permit wait (planner checklist rows 26, 34
+    and 38, adopted December 2, 2026)."""
+    if r["status"] in city.get("permit_dead_statuses", []):
+        return True
+    return r["status"] in city.get("permit_dead_unless_issued_statuses", []) and not r["issued"]
+
+
 def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> list[dict]:
     root = site_keys(plans + permits)
     ents = defaultdict(list)
     for r in plans:
         if is_entitlement(r, city) and site_of(r, root):
             ents[site_of(r, root)].append(r["completed"])
-    dead = set(city.get("permit_dead_statuses", []))
     out = []
     for p in permits:
-        if p["case_type"] not in city["housing_permit_types"] or p["status"] in dead:
+        if p["case_type"] not in city["housing_permit_types"] or is_dead_permit(p, city):
             continue
         issued = _d(p["issued"])
         site = site_of(p, root)

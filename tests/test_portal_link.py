@@ -62,3 +62,18 @@ def test_link_and_master_agree():
     assert link["b1"]["ent_last"] == "2023-08-01"  # the LAST approval
     assert link["b2"]["outcome"] == "no entitlement found"
     assert link["b3"]["outcome"] == "no permit issued yet"
+
+
+def test_expired_counts_only_when_issued():
+    # Checklist rows 26, 34, 38: an issued permit that later expired keeps its issue date;
+    # one that expired without issue is dead, as is any Void permit.
+    city = {**CITY, "permit_dead_unless_issued_statuses": ["Expired"]}
+    plans = [rec("plans", "p1", "HADDR1", "111", "2023-01-01", completed="2023-03-01")]
+    permits = [rec("permits", "b1", "HADDR1", "111", "2023-04-01", issued="2023-09-01", status="Expired"),
+               rec("permits", "b2", "HADDR1", "111", "2023-05-01", status="Expired"),
+               rec("permits", "b3", "HADDR1", "111", "2023-05-01", issued="2023-09-01", status="Void")]
+    link = {r["permit_key"]: r for r in portal_link.link(plans, permits, city, TODAY)}
+    assert list(link) == ["b1"] and link["b1"]["outcome"] == "issued"
+    master = [r["record_key"] for r in portal_master.build(plans, permits, city, TODAY)
+              if r["is_housing_permit"] == "yes"]
+    assert master == ["b1"]

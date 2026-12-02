@@ -40,7 +40,7 @@ from accela import addr_search_key
 from clean import norm_apn
 from energov import PORTAL, ROOT, load_city
 from extract import _hash
-from portal_link import is_entitlement
+from portal_link import is_dead_permit, is_entitlement
 
 RAW = ROOT / "data" / "raw"
 SAMPLE = ROOT / "data" / "sample" / "oc_tablea2.csv"
@@ -103,7 +103,7 @@ def compare(city_key: str, source: str = "raw") -> pd.DataFrame:
     # Housing permits only (types and dead statuses from cities.json): an APR permit must not
     # pair with a reroof or a fence on the same parcel.
     portal = portal[portal.case_type.isin(city["housing_permit_types"])
-                    & ~portal.status.isin(city.get("permit_dead_statuses", []))]
+                    & ~portal.apply(lambda r: is_dead_permit(r, city), axis=1)]
     portal = portal[(portal.apn_key != "") | (portal.addr_key != "")]
     for col in ("applied", "issued"):
         portal[col] = pd.to_datetime(portal[col], errors="coerce")

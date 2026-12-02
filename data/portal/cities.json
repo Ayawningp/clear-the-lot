@@ -60,6 +60,10 @@
       "Reference Only",
       "Revoked"
     ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired"
+    ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
     "record_number_formats": "Seen 2026-11-20 (4 requests): building permits 'R<yy>-<4 digits>' for every residential permit type (new homes, ADUs, reroofs, fences...), 'MF' multifamily, 'C' commercial, 'E','M','P' trades; planning 'ZPC-<yyyy>-<4 digits>' for Zoning Plan Check (incl. 'Residential Planning Entitlements' and ADU/JADU), 'CDP-', 'DR-' and others. Record numbers are never saved; the date search already returns every record.",
     "publish_rows": true
   },
@@ -133,9 +137,12 @@
     ],
     "assumption_note": "ASSUMPTION (team, 2026-11-15, not reviewed by a planner): the record types above were chosen from the names on the portal's search form. 'Residential New Building' is taken as the housing permit; whether it includes ADUs is unknown. The *_steps lists name the Processing Status entries we read as approval and issuance.",
     "permit_dead_statuses": [
-      "Void",
+      "Void"
+    ],
+    "permit_dead_unless_issued_statuses": [
       "Expired"
     ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
     "housing_permit_types": [
       "Residential New Building"
     ],
@@ -184,9 +191,12 @@
     "permit_dead_statuses": [
       "Void",
       "Canceled",
-      "Withdrawn",
+      "Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
       "Expired"
     ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
     "earliest_records": {
       "permits": "2023-01 (applied)",
       "plans": "2024-08 (applied; portal launched 2024-08-19)"

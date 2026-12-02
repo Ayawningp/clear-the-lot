@@ -44,7 +44,7 @@ import datetime as dt
 from collections import Counter, defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
-from portal_link import is_entitlement, linkable, site_keys
+from portal_link import is_dead_permit, is_entitlement, linkable, site_keys
 
 FIELDS = ["site_key", "site_seq", "site_records", "site_addresses", "site_parcels", "addr_key",
           "apn_key", "module", "case_type", "work_class", "status", "applied", "completed",
@@ -62,14 +62,13 @@ def _days(start: str, end: str):
 def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
     """Fill the duration columns in place. Rows must already carry `site_key`."""
     approvals = defaultdict(list)  # site -> completed dates of approved entitlements
-    dead = set(city.get("permit_dead_statuses", []))
     for r in rows:
         plan = r["module"] == "plans"
         ent = plan and is_entitlement(r, city)
         r["is_entitlement"] = ("yes" if ent else "no") if plan else ""
         r["days_apply_to_approval"] = _days(r["applied"], r["completed"]) if plan else ""
         r["days_apply_to_issue"] = "" if plan else _days(r["applied"], r["issued"])
-        housing = not plan and r["case_type"] in city["housing_permit_types"] and r["status"] not in dead
+        housing = not plan and r["case_type"] in city["housing_permit_types"] and not is_dead_permit(r, city)
         r["is_housing_permit"] = "" if plan else ("yes" if housing else "no")
         if ent and r["site_key"]:
             approvals[r["site_key"]].append(r["completed"])
