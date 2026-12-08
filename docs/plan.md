@@ -54,6 +54,8 @@ touched it, so commits show only real changes.
 |---|---|
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.5 months, about $34k, 3.5×). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
 | Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **held December 2** until the recode covers every city (see [Checklist answers](#checklist-answers-december-2-2026)). | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
+| Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Rank ADUs apart (as row 14 suggests), or show the without-ADU figure first for such cities? See `docs/discoveries.md`, December 8. | The app's ranking; `TEAM-README.md` |
+| Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before row 16's censoring. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
 **Where things stand:**

@@ -6,6 +6,28 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 8, 2026
+
+From `pipeline.build(1, 200)` on the APR sample, while measuring checklist row 9. The two field
+observations are the owner's, **not confirmed** with either city or any source.
+
+- **Westminster's and Santa Ana's waits are mostly ADU waits.** ADUs are 91% of Westminster's
+  projects and 92% of Santa Ana's. Permit wait with ADUs and without: Westminster 3.1 months (386
+  batches) against 7.7 (10 batches); Santa Ana 1.0 (56, flagged near-zero) against 15.2 (10). Approval
+  wait: Westminster 3.5 against 4.5; Santa Ana 6.1 against too few to show. The owner reports both
+  cities are tough on ADUs and that ADUs there often remove parking spaces, so some ADUs may skew a
+  city's months. The finished-ADU medians are short, so if the cities are tough, it may show in
+  applications that stall, are withdrawn or are denied rather than in the medians. Not checked yet;
+  no statute on ADU parking has been read for this.
+- **An application or permit can be abandoned without ever being closed.** Owner's observation.
+  Where we handle it: APR Pending applications older than 9 in 10 finished approvals are "status
+  unknown", not still waiting (plan step 4, November 20). Where we do not: 599 APR projects have an
+  approval and no permit or occupancy, 244 of them approved more than 36 months before December 31,
+  2025, and all count as still waiting for a permit with no age limit; in the portals, an unissued
+  permit whose status is not dead counts as "no permit issued yet" however old it is
+  (`portal_link.py`). Medians use finished projects only, so this inflates the still-waiting counts,
+  not the medians; it would move medians if the censoring of checklist row 16 is adopted.
+
 ## December 2, 2026
 
 From checking the returned planner checklist (CrossBeam's answers, PDF dated December 1, 2026)
