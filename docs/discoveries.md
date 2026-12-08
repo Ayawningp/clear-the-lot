@@ -27,6 +27,26 @@ observations are the owner's, **not confirmed** with either city or any source.
   permit whose status is not dead counts as "no permit issued yet" however old it is
   (`portal_link.py`). Medians use finished projects only, so this inflates the still-waiting counts,
   not the medians; it would move medians if the censoring of checklist row 16 is adopted.
+- **Checklist row 9 (tract permits issued the same day count once) barely matters, and we cannot
+  find a tract.** APNs are hashed, so there is no tract or book-page number. Tested on the permit
+  wait for all 32 cities with a stage: (A) also merge non-ADU projects permitted on the same day;
+  (B) the same, only when they share a parent parcel (`PRIOR_APN`). No ranking changes under either.
+  A merges 9 groups: 2 look like real developments (Tustin, 18 homes, 36 units, permitted July 9,
+  2019 on one parent parcel; Cypress, 3 projects, 295 units, waits 29.6 to 30.0 months) and 7 look
+  like coincidences (Anaheim's apartment projects with waits of 6.7 and 24.7 months; small pairs in
+  Laguna Beach, Laguna Niguel, San Juan Capistrano and Yorba Linda, one with waits of 3.3 and 45.3).
+  Anaheim moves 15.8 to 16.6 months under A, for the wrong reason. B merges only Tustin's tract
+  (28 to 27 batches); `PRIOR_APN` is filled almost only in Tustin (360 rows).
+- **The cities that build tracts barely report entitlement dates.** Projects with an approval date:
+  Irvine 22 of 4,653, Lake Forest 3 of 1,631, Newport Beach 4 of 261, the County 7 of 2,302. So
+  their permit wait has 0 to 7 batches: missing, not slow. None of their rows is dropped by the
+  same-day rule. Why they leave it blank is unknown.
+- **San Juan Capistrano reports entitlement dates decades old.** Eleven single-family projects in its
+  2021 report give approval on July 1, 1961 (8 projects, permit waits about 716 to 724 months) or
+  November 15, 2002 (3 projects, about 218 to 228 months). They may be the original tract or map
+  approvals for lots built out now; not confirmed. Laguna Beach has one from 2002. 23 finished waits
+  over 10 years in all. The median is unchanged (0.5 months), but no rule catches them: row 13
+  catches dates after the report year, not before it.
 
 ## December 2, 2026
 
