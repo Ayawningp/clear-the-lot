@@ -22,6 +22,19 @@ NEAR_ZERO_MONTHS = 1.0     # median below this: catches San Juan Capistrano's 0.
 SUSPECT_DATE_SHARE = 0.05  # share of the stage's parcels with a date after its report year or
                            # after the data pull; below this a few typos do not flag a city
 
+# Planner checklist row 9 (adopted 2026-12-02, coded 2026-12-08): in the permit wait, finished
+# non-ADU projects permitted on the same day on lots of one tract count as one batch. APNs are
+# hashed, so a tract is known only by a shared parent parcel (PRIOR_APN). ASSUMPTION: same city,
+# same permit date and same parent parcel = one tract. Same permit date alone was tested and
+# rejected: it merged unrelated projects (docs/discoveries.md, December 8, 2026).
+TRACT_BATCHES = True
+# Checklist row 13 (adopted 2026-12-02), old dates: a stage that starts more than this many years
+# before the first report year that listed the project is dropped, like a future date, and counted.
+# ASSUMPTION (team, 2026-12-08): 10 years. Catches San Juan Capistrano's 1961 and 2002 approvals on
+# homes in its 2021 report and one 2002 approval in Laguna Beach; the next oldest approval date in
+# the sample is 2014. None = off.
+OLD_DATE_YEARS = 10
+
 
 def sample_label(n: int) -> str:
     if n < 10:
@@ -42,7 +55,9 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
     durations are never negative. A project counts as still waiting only if it has no
     end date AND no later-stage date (a project with a CO is not waiting for a permit).
     suspect_date: the start or end date sits after the report year that listed it, or after
-    `pull_date`. A date after `pull_date` cannot be real, so that duration is dropped."""
+    `pull_date`. A date after `pull_date` cannot be real, so that duration is dropped.
+    old_date: the start date is more than OLD_DATE_YEARS before the project's first report year;
+    that duration is dropped too (checklist row 13)."""
     rows = []
     for key, start, end, _ in STAGE_DEFS:
         if start not in projects or end not in projects:
@@ -70,13 +85,21 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             late = c.replace("_date", "")
             if f"late_{late}" in p:
                 suspect |= p[f"late_{late}"].fillna(False).astype(bool)
-        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end & ~future)
+        old = pd.Series(False, index=p.index)
+        if OLD_DATE_YEARS is not None and "first_year" in p:
+            first = pd.to_numeric(p["first_year"], errors="coerce")
+            old = (p[start].dt.year < first - OLD_DATE_YEARS).fillna(False).astype(bool)
+        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end & ~future & ~old)
         rows.append(pd.DataFrame({
             "project_id": p["project_id"].values,
             "city": p["city"].values,
             "streamlined": p["streamlined"].values if "streamlined" in p else False,
+            "is_adu": p["is_adu"].fillna(False).astype(bool).values if "is_adu" in p else False,
+            "prior_apn": p["prior_apn_norm"].fillna("").values if "prior_apn_norm" in p else "",
             "stage": key,
             "start_date": p[start].values,
+            "end_date": p[end].values,
+            "old_date": old.values,
             "months": months.values,
             "still_waiting": waiting.values,
             "status_unknown": unknown.values,
@@ -85,8 +108,8 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             "future_date": future.values,
         }))
     if not rows:
-        return pd.DataFrame(columns=["project_id", "city", "streamlined", "stage", "start_date",
-                                     "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
+        return pd.DataFrame(columns=["project_id", "city", "streamlined", "is_adu", "prior_apn", "stage",
+                                     "start_date", "end_date", "old_date", "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
                                      "future_date"])
     d = pd.concat(rows, ignore_index=True)
     assert (d["months"].dropna() >= 0).all()
@@ -96,22 +119,53 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
 def batches(d: pd.DataFrame, by=("city",)) -> pd.DataFrame:
     """Collapse parcels into approval batches: same group, same stage, same stage start date.
     Large subdivisions file hundreds of parcels approved on one day; counting each parcel
-    would overstate the evidence. Batch duration = median of its finished parcels."""
+    would overstate the evidence. Batch duration = median of its finished parcels.
+    With TRACT_BATCHES, permit-wait batches are also joined when finished non-ADU projects share a
+    permit date and a parent parcel (checklist row 9); the batch keeps its earliest start date."""
     keys = list(by) + ["stage", "start_date"]
     if "status_unknown" not in d:
         d = d.assign(status_unknown=False)
-    g = d.groupby(keys, sort=False, dropna=False)
-    b = pd.DataFrame({
-        "months": g["months"].median(),
-        "parcels": g.size(),
-        "any_finished": g["months"].count() > 0,
-        "all_waiting": g["still_waiting"].all(),
-        "all_unknown": g["status_unknown"].all(),
-        "any_order": g["order_excluded"].any(),
-    }).reset_index()
+    d = d.reset_index(drop=True)
+    batch_id = d.groupby(keys, sort=False, dropna=False).ngroup().to_numpy()
+    if TRACT_BATCHES and {"end_date", "prior_apn", "is_adu"} <= set(d.columns):
+        batch_id = _join_tracts(d, list(by), batch_id)
+    g = d.assign(_batch=batch_id).groupby("_batch", sort=False)
+    b = pd.DataFrame({k: g[k].first() for k in list(by) + ["stage"]})
+    b["start_date"] = g["start_date"].min()
+    b = b.assign(
+        months=g["months"].median(),
+        parcels=g.size(),
+        any_finished=g["months"].count() > 0,
+        all_waiting=g["still_waiting"].all(),
+        all_unknown=g["status_unknown"].all(),
+        any_order=g["order_excluded"].any(),
+    ).reset_index(drop=True)
     b["still_waiting"] = b["all_waiting"] & ~b["any_finished"]
     b["status_unknown"] = b["all_unknown"] & ~b["any_finished"]
     return b
+
+
+def _join_tracts(d: pd.DataFrame, by: list, batch_id: np.ndarray) -> np.ndarray:
+    """Union start-date batches whose finished non-ADU permit-wait projects share a permit date
+    and a parent parcel within one group (checklist row 9)."""
+    tract = ((d["stage"] == "ent_bp") & ~d["is_adu"].astype(bool) & d["months"].notna()
+             & d["end_date"].notna() & d["prior_apn"].fillna("").astype(str).ne(""))
+    if not tract.any():
+        return batch_id
+    parent = list(range(int(batch_id.max()) + 1))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    t = d[tract].assign(_batch=batch_id[tract.to_numpy()])
+    for _, grp in t.groupby(by + ["end_date", "prior_apn"], sort=False):
+        ids = grp["_batch"].unique()
+        for other in ids[1:]:
+            parent[find(int(other))] = find(int(ids[0]))
+    return np.array([find(int(i)) for i in batch_id])
 
 
 def bootstrap_ci(values, n_draws=N_DRAWS, seed=SEED, level=CI_LEVEL):
@@ -158,6 +212,7 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
     by = list(by)
     suspect_by = d.groupby(by + ["stage"])["suspect_date"].sum()
     future_by = d.groupby(by + ["stage"])["future_date"].sum()
+    old_by = d.groupby(by + ["stage"])["old_date"].sum()
     entered_by = d.groupby(by + ["stage"]).size()
     b = batches(d, by=by)
     order_by = d.groupby(by + ["stage"])["order_excluded"].sum()
@@ -183,6 +238,7 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
             "same_day_share": same_day,
             "suspect_dates": suspect,
             "future_dates": int(future_by.get(keys, 0)),
+            "old_dates": int(old_by.get(keys, 0)),
             "suspect_share": suspect_share,
             "flags": "; ".join(flags),
             "flagged": bool(flags),

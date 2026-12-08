@@ -32,11 +32,16 @@ observations are the owner's, **not confirmed** with either city or any source.
   wait for all 32 cities with a stage: (A) also merge non-ADU projects permitted on the same day;
   (B) the same, only when they share a parent parcel (`PRIOR_APN`). No ranking changes under either.
   A merges 9 groups: 2 look like real developments (Tustin, 18 homes, 36 units, permitted July 9,
-  2019 on one parent parcel; Cypress, 3 projects, 295 units, waits 29.6 to 30.0 months) and 7 look
-  like coincidences (Anaheim's apartment projects with waits of 6.7 and 24.7 months; small pairs in
+  2019 in two phases; Cypress, 3 projects, 295 units, waits 29.6 to 30.0 months) and 7 look like
+  coincidences (Anaheim's apartment projects with waits of 6.7 and 24.7 months; small pairs in
   Laguna Beach, Laguna Niguel, San Juan Capistrano and Yorba Linda, one with waits of 3.3 and 45.3).
-  Anaheim moves 15.8 to 16.6 months under A, for the wrong reason. B merges only Tustin's tract
-  (28 to 27 batches); `PRIOR_APN` is filled almost only in Tustin (360 rows).
+  Anaheim moves 15.8 to 16.6 months under A, for the wrong reason. **B merges nothing.** A first
+  scratch count said B merged Tustin's 18 homes (28 to 27 batches); that was an error in the
+  scratch script, which looked parent parcels up by APN, and those 18 homes have no APN. Each
+  Tustin phase has its own parent parcel (8 homes approved December 6, 2016 on one, 10 approved
+  January 16, 2018 on another). In the pipeline, 348 non-ADU projects with an approval and a permit
+  carry a parent parcel (344 in Tustin), and none share a permit day and a parent across two
+  approval dates. B was coded (`timelines.TRACT_BATCHES`) and changes no figure today.
 - **The cities that build tracts barely report entitlement dates.** Projects with an approval date:
   Irvine 22 of 4,653, Lake Forest 3 of 1,631, Newport Beach 4 of 261, the County 7 of 2,302. So
   their permit wait has 0 to 7 batches: missing, not slow. None of their rows is dropped by the

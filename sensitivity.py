@@ -38,6 +38,8 @@ VARIANTS = {
     "V5b_km_rule16_off": "As V5a, and stale Pending cases also count as open (rule 16 off)",
     "V6_rentals": "Rule 6 off: rentals of every type included",
     "V7_rentals_no_cap": "Rules 6 and 8 off: rentals included and no 200-unit cap",
+    "V8_rule9_off": "Rule 9 off: tract permits issued the same day are not joined into one batch",
+    "V9_old_dates_kept": "Rule 13 old-date part off: dates over 10 years before the report are kept",
 }
 
 
@@ -68,6 +70,8 @@ def _settings(name):
         "baseline": ([], 200), "V1_rule11_off": (off11, 200), "V2_rule12_off": (off12, 200),
         "V3_rule14_off": (off14, 200), "V4_rules11_12_14_off": (off11 + off12 + off14, 200),
         "V6_rentals": (rent, 200), "V7_rentals_no_cap": (rent, 10 ** 9),
+        "V8_rule9_off": ([(timelines, "TRACT_BATCHES", False)], 200),
+        "V9_old_dates_kept": ([(timelines, "OLD_DATE_YEARS", None)], 200),
     }[name]
 
 

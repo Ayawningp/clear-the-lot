@@ -1,0 +1,83 @@
+"""Checklist row 9 (tract permits issued the same day count once) and row 13's old-date rule.
+All fixtures are made up: no real parcel, address or project. No network."""
+import pandas as pd
+
+import timelines
+from conftest import a2_row
+from clean import clean_a2
+from stitch import stitch, stitch_by_kind
+from timelines import summarize
+
+END = pd.Timestamp("2025-12-31")
+PARENT = "900-000-00"
+
+
+def _tract(parent=PARENT, cat="SFD", bp="2021-09-01"):
+    """6 made-up lots of one tract: 3 approved Feb 1, 3 approved Mar 1, all permitted on one day."""
+    rows = [a2_row(2021, apn=f"900-001-{i:02d}", prior=parent, cat=cat, ent="2021-02-01", bp=bp) for i in range(3)]
+    rows += [a2_row(2021, apn=f"900-002-{i:02d}", prior=parent, cat=cat, ent="2021-03-01", bp=bp) for i in range(3)]
+    return rows
+
+
+def _permit_wait(make_a2, rows):
+    s = summarize(stitch_by_kind(clean_a2(make_a2(rows))), data_end=END)
+    return s[s["stage"] == "ent_bp"].iloc[0]
+
+
+def test_stitch_keeps_the_parent_parcel(make_a2):
+    p = stitch(clean_a2(make_a2(_tract())))
+    assert len(p) == 6                       # lots stay separate projects
+    assert p["prior_apn_norm"].nunique() == 1 and (p["prior_apn_norm"] != "").all()
+
+
+def test_tract_lots_permitted_the_same_day_are_one_batch(make_a2):
+    r = _permit_wait(make_a2, _tract())
+    assert r["n"] == 1 and r["parcels_finished"] == 6
+
+
+def test_same_permit_day_without_a_shared_parent_stays_apart(make_a2):
+    rows = _tract(parent="")
+    assert _permit_wait(make_a2, rows)["n"] == 2
+
+
+def test_different_parents_stay_apart(make_a2):
+    rows = _tract()[:3] + _tract(parent="900-999-00")[3:]
+    assert _permit_wait(make_a2, rows)["n"] == 2
+
+
+def test_different_permit_days_stay_apart(make_a2):
+    rows = _tract()[:3] + _tract(bp="2021-10-01")[3:]
+    assert _permit_wait(make_a2, rows)["n"] == 2
+
+
+def test_adus_are_never_joined_as_a_tract(make_a2):
+    assert _permit_wait(make_a2, _tract(cat="ADU"))["n"] == 2
+
+
+def test_rule9_switch_off(make_a2, monkeypatch):
+    monkeypatch.setattr(timelines, "TRACT_BATCHES", False)
+    assert _permit_wait(make_a2, _tract())["n"] == 2
+
+
+def _with_old(ent_old="1961-07-01", year=2021):
+    rows = [a2_row(year, apn=f"100-000-{i:02d}", ent=f"{year}-01-{i+1:02d}", bp=f"{year}-07-{i+1:02d}") for i in range(10)]
+    rows.append(a2_row(year, apn="555-555-55", ent=ent_old, bp=f"{year}-05-01"))
+    return rows
+
+
+def test_start_date_decades_before_the_report_is_dropped_and_counted(make_a2):
+    r = _permit_wait(make_a2, _with_old())
+    assert r["n"] == 10 and r["old_dates"] == 1
+    assert r["median"] < 12                   # the 60-year wait is not in the median
+
+
+def test_older_but_plausible_approval_is_kept(make_a2):
+    # 7 years before the report: an approval carried forward, within the 10-year ASSUMPTION
+    r = _permit_wait(make_a2, _with_old(ent_old="2014-03-10"))
+    assert r["n"] == 11 and r["old_dates"] == 0
+
+
+def test_old_date_switch_off(make_a2, monkeypatch):
+    monkeypatch.setattr(timelines, "OLD_DATE_YEARS", None)
+    r = _permit_wait(make_a2, _with_old())
+    assert r["n"] == 11 and r["old_dates"] == 0

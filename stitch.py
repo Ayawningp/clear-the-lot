@@ -186,6 +186,10 @@ def stitch(df: pd.DataFrame) -> pd.DataFrame:
     out = pd.DataFrame({
         "city": g["city"].first(),
         "apn_norm": g["apn_norm"].agg(lambda s: next((x for x in s if x), "")),
+        # Parent parcel, when a row gives one that is not its own APN: lots of one tract often
+        # share it (checklist row 9, timelines.batches). Hashed like the APN.
+        "prior_apn_norm": df.assign(_p=df["prior_apn_norm"].where(df["prior_apn_norm"] != df["apn_norm"], ""))
+                            .groupby("_root", sort=False)["_p"].agg(lambda s: next((x for x in s if x), "")),
         "unit_cat": g["UNIT_CAT"].agg(lambda s: s.mode().iat[0]),
         "tenure": g["TENURE"].agg(lambda s: s.mode().iat[0]),
         "n_rows": g.size(),

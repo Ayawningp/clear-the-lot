@@ -21,7 +21,7 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 | | Count ADUs (default) | Full homes only |
 |---|---|---|
 | Approval → building permit, Yorba Linda | **6.5 months** (119 batches) | **7.9 months** (19) |
-| Approval → building permit, Laguna Beach | **8.0 months** (156) | **12.5 months** (48) |
+| Approval → building permit, Laguna Beach | **8.0 months** (155) | **12.5 months** (48) |
 | Application → approval | both flagged near-zero (ADU approvals are mostly reported same-day) | 2.7 and 2.3 months |
 | Waiting cost of choosing Laguna Beach, 6 homes | about **$12k per home**, gap 1.9× | about **$34k per home**, gap 3.5× |
 
@@ -62,7 +62,7 @@ A Streamlit app with four tabs, running on real state data for every Orange Coun
 **3. Timeline statistics** (`timelines.py`).
 
 - Months for each stage: application → entitlement, entitlement → building permit, building permit → occupancy, and entitlement → occupancy end to end.
-- **Approval batches, not parcels:** parcels in one city that share the same stage start date count once, so a 300-lot subdivision is one data point, not 300.
+- **Approval batches, not parcels:** parcels in one city that share the same stage start date count once, so a 300-lot subdivision is one data point, not 300. In the permit wait, tract lots permitted on the same day also count once when they share a parent parcel, even if they were approved on different days (planner checklist row 9, December 8, 2026; **ASSUMPTION** that a shared parent parcel marks one tract, since parcel numbers are hashed). It changes no figure in today's data.
 - **Median with a 90% bootstrap confidence interval** for each city and stage.
 - **Sample-size labels:**
 
@@ -126,7 +126,7 @@ $ python -m pytest -q
 75 passed
 ```
 
-The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, the memo number guard (with a mocked Claude client, no network), and the sensitivity check's rule switches and Kaplan-Meier median.
+The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, tract permits joined by parent parcel, old dates dropped, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, the memo number guard (with a mocked Claude client, no network), and the sensitivity check's rule switches and Kaplan-Meier median.
 
 ### Files
 
@@ -227,6 +227,7 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 - **Privacy:** parcel numbers and addresses are hashed the same way as the APR sample; permit numbers, project names and descriptions are never saved.
 - **Same-day report flag (November 17, 2026, plan step 15):** a city's report year is flagged when at least 5 of its rows that carry two stage dates give two stages on the same day, and they are at least 25% of those rows (**ASSUMPTION**). Only those rows are dropped, before stitching; the rest of the city's data stays. It flags 9 Orange County reports (Fullerton 2021, 2022, 2024, 2025; Yorba Linda 2020; Garden Grove 2023; Anaheim 2025; San Juan Capistrano 2018; Fountain Valley 2019) and drops 192 rows. That count predates ADUs: with ADUs counted (since November 20) it flags 22 reports and drops 3,397 rows, 93% of them ADUs whose approval and permit share a date (November 21 sensitivity check; `docs/discoveries.md`).
 - **Reporting flags and still-waiting counts (November 17, 2026):** a city-stage is flagged, and left out of the ranking, when half or more of its finished batches are same-day, its median is under 1 month, or 5% or more of its projects carry a date after the report year that listed it or after the data pull. All three thresholds are **ASSUMPTION**s set by the team. The app uses the same flags. Pending applications with no approval yet count as still waiting on the approval wait; since November 20, 2026 only recent ones do (see "Where it gets things wrong"). Placentia's permit wait is newly flagged for dates after the report year.
+- **Old dates dropped (December 8, 2026, planner checklist row 13):** a wait whose start date is more than 10 years before the first report that listed the project is dropped and counted (`old_dates` in the summary; **ASSUMPTION**: 10 years). It drops 11 San Juan Capistrano homes in its 2021 report with approvals dated 1961 or 2002 (permit waits of about 19 and 60 years) and one 2002 approval in Laguna Beach (8.0 months unchanged, 156 to 155 batches). No ranking changes. Whether those dates are the original tract approvals is unknown.
 - **APR against a city's own records, Laguna Beach (November 17, 2026):** `apr_compare.py --city laguna_beach --source sample` joins the committed APR sample to the Laguna Beach portal pull by parcel hash. Permits: 207 matched, 149 with the same date; for 39 the APR permit date equals the portal's *application* date instead. Approvals: 129 matched, 40 the same date, 66 within 30 days.
 - **Third city, Seal Beach (November 20, 2026, plan step 8):** the Laguna Beach EnerGov fetcher worked unchanged. Rows are kept out of git under the city's archived terms (all rights reserved); only aggregates are in the repo. Too little data to rank Seal Beach (its portal's planning records start August 2024), but the state report's permit dates matched the city's for 10 of 11 permits. Details in `docs/progress.md`.
 - **Portal inventory (November 20, 2026):** every Orange County jurisdiction is in `data/portal/cities.json` with its permit system: 13 Tyler EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Found by web search, checked by a team member on each city's website. New entries cannot be pulled until someone confirms a public search and reads the city's terms (`python lookup.py --list`).

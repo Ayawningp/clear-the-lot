@@ -3,21 +3,21 @@
 **Status:** steps 1 to 8 and 10 to 15 done; step 9 (planner review) and step 16 open. The checklist
 came back December 1; its answers are sorted into adopted, held and open in
 [Checklist answers](#checklist-answers-december-2-2026). Written November 7, 2026; last updated
-December 2, 2026.
+December 8, 2026.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
 
 ## Pick up here
 
-State on **December 2, 2026**, for whoever opens this next. The hackathon ended on
+State on **December 8, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
-`portal-scraper` branch, everything committed, nothing pushed (the branch is 35 commits ahead
-of `origin`; pushing the branch is allowed, pushing to `main` is not). Tests: 75 passed on
-December 2 before the Expired change, and the 59 fast ones (every file but `test_sensitivity.py`)
-after it, plus 1 new. The full suite takes about 15 minutes because `tests/test_sensitivity.py`
-reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
-`pip install -r requirements.txt` (scipy is needed).
+`portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
+pushing to `main` is not). Tests: 86 passed on December 8. The full suite takes about 2 to 3
+minutes because `tests/test_sensitivity.py` reruns the pipeline;
+`pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
+`python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
+moved: if the project folder moves, delete `.venv` and make it again.
 
 **Before `main`: only step 9 is open.** The planner checklist came back on December 1, 2026 with
 CrossBeam's answers. On December 2 the team sorted every row into adopted (23), held (13) and open for a
@@ -28,10 +28,13 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
 
 1. ~~Rows 26, 34, 38: Expired permits that were issued count.~~ **Done December 2** (`is_dead_permit`
    in `portal_link.py`, `permit_dead_unless_issued_statuses` in `cities.json`). No figure changed.
-2. Row 9: building permits issued the same day on lots of one tract count as one batch
-   (`timelines.py`). Changes APR rankings: rerun `python pipeline.py` and `python sensitivity.py`.
+2. ~~Row 9: building permits issued the same day on lots of one tract count as one batch.~~ **Done
+   December 8** (`timelines.TRACT_BATCHES`): joined only when they share a parent parcel; same
+   permit day alone merged unrelated projects. No figure changed.
 3. Row 13: drop the impossible rows (dates after their report year or after the pull) themselves,
-   flagged city or not (`timelines.py`). Same reruns.
+   flagged city or not (`timelines.py`). Same reruns. **Old-date part done December 8**
+   (`timelines.OLD_DATE_YEARS`, 10 years, `ASSUMPTION`): 12 waits dropped, no ranking changed.
+   Dates after the report year are still only flagged.
 4. Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to approval",
    HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing construction
    plans).
@@ -91,6 +94,11 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
+- December 8: venv rebuilt after the project folder moved. Row 9 measured city by city and coded
+  (tract permits joined by parent parcel; changes nothing today); old-date part of row 13 coded
+  (12 waits dropped in San Juan Capistrano and Laguna Beach). Westminster and Santa Ana ADU share,
+  abandoned-but-open records, and the tract cities' missing approval dates recorded in
+  `docs/discoveries.md`.
 - December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
   adopted, 13 held with reasons, 2 open for a City. Rows 26, 34, 38 coded (Expired permits that were
   issued count); no figure changed. scipy installed; a stray copy of `sensitivity.py` removed.
@@ -167,9 +175,9 @@ change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensi
 | 4 | Portal permit wait starts at the last approval | Keep. Keep an appeal record if a portal shows one, since it can move the end. | `portal_link.py` |
 | 7 | ADU and house on one parcel are two projects | Keep. Flag ADUs filed with a new house: the city may hold the ADU decision until it decides the house (Gov. Code § 66317, unverified), so their wait is really the house's. | `stitch.py` |
 | 8 | 1 to 200 units | Keep for the prototype. Later option: report 25-or-fewer and 26-or-more apart instead of capping. | `pipeline.py` |
-| 9 | Same-day starts in one city count once | Keep, and apply the same batching to permits issued the same day on lots of a tract. | `timelines.py` |
+| 9 | Same-day starts in one city count once | Keep, and apply the same batching to permits issued the same day on lots of a tract. **Done December 8**: a tract is a shared parent parcel (`ASSUMPTION`); no figure changed. | `timelines.py` |
 | 10 | Sample-size bands | Keep. The bootstrap intervals we already compute should be shown next to each band. | App |
-| 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. | `timelines.py` |
+| 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. **Old dates done December 8** (more than 10 years before the report, `ASSUMPTION`); dates after the report year still to drop. | `timelines.py` |
 | 15 | Only "Pending" counts as still waiting | Keep. "Disapproved" ends the wait as a decision. | `stitch.py` |
 | 17 | Portal approval contradicts Pending | Keep. Before closing, check the portal record is the same project, not an unrelated remodel. | `pending_check.py` |
 | 19 | Approval links to a permit within 3 years | Keep. Basis: Laguna Design Review lapses two years after it takes effect, extensions allowed (LBMC 25.05.040, per [8], unverified); tentative maps 24 months (Gov. Code § 66452.6, unverified). | `portal_link.py` |

@@ -597,6 +597,36 @@ Housekeeping: scipy installed from `requirements.txt` (the venv lacked it, so
 `tests/test_sensitivity.py` could not run); an untracked `Claude outputs/` folder holding an identical
 copy of `sensitivity.py` and its test was deleted, because pytest picked up the copy.
 
+## December 8, 2026: tract permits (checklist row 9) and old dates (row 13)
+
+**Row 9.** Measured first on all 32 cities with a permit wait, three at a time, with data checks
+after each group (the "now" figures reproduced the published ones). Two ways to find a tract, since
+APNs are hashed: same permit day alone (merged 9 groups, 7 of them unrelated projects; moved Anaheim
+15.8 to 16.6 months for the wrong reason) or same permit day and same parent parcel. The team chose
+the second. Coded: `stitch()` keeps each project's parent parcel (`prior_apn_norm`, hashed);
+`timelines.batches()` joins permit-wait batches whose finished non-ADU projects share a permit date
+and a parent parcel; switch `timelines.TRACT_BATCHES`. **No figure changed**: no two approval dates
+share a permit day and parent in today's data (Tustin's 18 homes permitted July 9, 2019 are two
+phases on two parent parcels). A scratch count had said it would merge Tustin; that count was wrong
+(see `docs/discoveries.md`, December 8).
+
+**Row 13, old dates.** `timelines.durations()` drops a wait whose start date is more than
+`OLD_DATE_YEARS` (10, `ASSUMPTION`) before the project's first report year, and `summarize()` counts
+them in `old_dates`.
+
+| City and stage | Batches before → after | Median before → after (months) | Old dates |
+|---|---|---|---:|
+| San Juan Capistrano, permit wait | 36 → 34 | 0.5 → 0.5 (still flagged near-zero) | 11 |
+| San Juan Capistrano, approval to occupancy | 31 → 29 | 9.7 → 9.5 | 11 |
+| Laguna Beach, approval wait | 166 → 165 | 0.1 → 0.1 (still flagged) | 1 |
+| Laguna Beach, permit wait | 156 → 155 | 8.0 → 8.0 | 1 |
+| Laguna Beach, approval to occupancy | 83 → 82 | 22.6 → 22.2 | 1 |
+
+Both ranked orders are unchanged (`sensitivity.py`: new variants V8 and V9 each give rank
+correlation 1.00 and no city entering or leaving). `apr_compare.py --pipeline`: Laguna Beach 182 →
+181 finished permit waits in `verification.csv`, other columns identical; Yorba Linda identical.
+Tests: `tests/test_tract_old_dates.py` (10 new); 86 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
