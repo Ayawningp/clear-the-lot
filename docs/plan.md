@@ -37,9 +37,11 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    (`timelines.DROP_LATE_DATES`): 507 waits dropped, 33 city-stages changed, the 18 flags unchanged;
    no city enters or leaves a ranking. Placentia and San Clemente now tie for 2nd on the approval
    wait (1.53 months each).
-4. Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to approval",
-   HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing construction
-   plans).
+4. ~~Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to
+   approval", HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing
+   construction plans).~~ **Done December 8** (`timelines.STAGE_LABELS` and `STAGE_NOTES`; shown
+   under the app's step tables and in the board memo's limitations). Labels only; no figure changed.
+   The portal approval wait still starts at submittal (row 5, held).
 5. The rest of the adopted table: rows 7, 17, 22, 28, 30, 36, 37 need small checks or flags; rows 3,
    4, 8, 10, 15, 19, 24, 25, 31 need no code now. Row 35 (splitting Yorba Linda ADUs) needs a team
    decision first: descriptions are never saved.

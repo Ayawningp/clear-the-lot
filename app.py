@@ -12,7 +12,7 @@ import streamlit as st
 from memo import LIMITATIONS, build_memo_input, generate_memo, load_backup
 from pipeline import DATA_PULLED, build
 from receipt import DEFAULTS, SUMMABLE, city_difference, receipt
-from timelines import STAGE_LABELS
+from timelines import HCD_INSTRUCTIONS_2026, STAGE_LABELS, STAGE_NOTES
 
 st.set_page_config(page_title="Delay Receipt", page_icon="🏠", layout="wide")
 
@@ -25,7 +25,7 @@ BACKGROUND_URL = EVENT_REPO + "/blob/main/docs/background.md"
 
 # Plain-language stage names used on screen (the data's own labels stay in STAGE_LABELS).
 FRIENDLY = {
-    "app_ent": "Application to approval",
+    "app_ent": "Complete application to approval",
     "ent_bp": "Approval to building permit",
     "bp_co": "Building permit to move-in",
     "ent_co": "Approval to move-in (whole path)",
@@ -282,6 +282,8 @@ with tab_t:
 
     city_table(city_a)
     city_table(city_b)
+    st.caption(" ".join(f"**{FRIENDLY[s]}.** {STAGE_NOTES[s]}" for s in ("app_ent", "ent_bp"))
+               + f" [HCD APR Instructions 2026]({HCD_INSTRUCTIONS_2026}), read December 2, 2026.")
 
     with st.expander("All Orange County cities"):
         allv = summary[summary["stage"].isin(STAGES_USED)].copy()
@@ -463,6 +465,7 @@ with tab_l:
     <div class="card"><h2>Where the numbers come from</h2><ul style="margin:0;padding-left:22px">
     <li><a href="{APR_URL}">Housing Element Annual Progress Reports (Tables A and A2), California Department of Housing and Community Development</a>, downloaded {DATA_PULLED}, data through {data_end}</li>
     <li><a href="{HCD_URL}">How cities fill in those reports (HCD instructions)</a>: dates are reported only in the year they happen</li>
+    <li><a href="{HCD_INSTRUCTIONS_2026}">HCD APR Instructions, 2026</a>, read December 2, 2026: Definition 4, an application counts as submitted once the city has found it complete, so the approval wait starts there</li>
     <li><a href="{BACKGROUND_URL}">The event's example home</a>: a &#36;95k gap after a 10-month slip, about 7 times larger (synthetic, ASSUMPTION)</li>
     </ul><p class="muted" style="margin:10px 0 0">Prototype, not legal or financial advice.</p></div>""")
     with st.expander("Full list of limitations"):

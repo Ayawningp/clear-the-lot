@@ -22,7 +22,7 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 |---|---|---|
 | Approval → building permit, Yorba Linda | **6.5 months** (119 batches) | **7.9 months** (19) |
 | Approval → building permit, Laguna Beach | **8.0 months** (155) | **12.4 months** (46) |
-| Application → approval | both flagged near-zero (ADU approvals are mostly reported same-day) | 2.7 and 2.3 months |
+| Complete application → approval | both flagged near-zero (ADU approvals are mostly reported same-day) | 2.7 and 2.3 months |
 | Waiting cost of choosing Laguna Beach, 6 homes | about **$12k per home**, gap 1.9× | about **$32k per home**, gap 3.4× (was $34k, 3.5× before dates after the report year were dropped, December 8, 2026) |
 
 > **Open for the team:** which version the pitch leads with.
@@ -61,7 +61,10 @@ A Streamlit app with four tabs, running on real state data for every Orange Coun
 
 **3. Timeline statistics** (`timelines.py`).
 
-- Months for each stage: application → entitlement, entitlement → building permit, building permit → occupancy, and entitlement → occupancy end to end.
+- Months for each stage: complete application → entitlement, entitlement → building permit, building permit → occupancy, and entitlement → occupancy end to end.
+- **What the two ranked waits measure** (planner checklist rows 1 and 2, December 8, 2026; shown in the app and listed in the board memo's limitations):
+  - **Approval wait** starts when the city found the application *complete*, not when it was first filed. HCD's [APR Instructions, 2026](https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/housing-element/2026-apr-instructions.pdf), Definition 4: "'Application submitted' means an application submittal that has been determined complete by the jurisdiction" (read December 2, 2026). Time before completeness is not counted. The portal approval wait (`apr_compare.py`) still starts at submittal (an `ASSUMPTION`, plan step 2); moving it to completeness is checklist row 5, held.
+  - **Permit wait** ends when the building permit is issued. The APR has no building-permit application date, so the wait includes the applicant's time preparing construction plans as well as the city's review of them.
 - **Approval batches, not parcels:** parcels in one city that share the same stage start date count once, so a 300-lot subdivision is one data point, not 300. In the permit wait, tract lots permitted on the same day also count once when they share a parent parcel, even if they were approved on different days (planner checklist row 9, December 8, 2026; **ASSUMPTION** that a shared parent parcel marks one tract, since parcel numbers are hashed). It changes no figure in today's data.
 - **Median with a 90% bootstrap confidence interval** for each city and stage.
 - **Sample-size labels:**

@@ -647,6 +647,16 @@ The flag is unchanged (18 city-stages flagged before and after).
 
 Tests: 3 more in `tests/test_tract_old_dates.py`; 89 passed.
 
+**Labels (checklist rows 1 and 2).** The approval wait is now "Complete application → entitlement"
+("Complete application to approval" in the app), after HCD's 2026 APR Instructions, Definition 4.
+`timelines.STAGE_NOTES` holds one sentence per wait: the approval wait starts at completeness, and
+the permit wait includes the applicant's time preparing construction plans (no building-permit
+application date in Table A2). The app shows both under the step tables and links the 2026
+Instructions on the limitations tab; the board memo lists both as limitations. The app's older
+"HCD instructions" link is kept beside the new one: its caption ("dates are reported only in the
+year they happen") was not checked against the 2026 edition. Checked with a headless app run
+(`streamlit.testing`): no errors, new wording shown, old name gone. No figure changed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from timelines import STAGE_NOTES
+
 MODEL = "claude-sonnet-5-5"   # the spec asks for a fast Sonnet-class model
 BACKUP_PATH = Path(__file__).parent / "data" / "sample" / "memo_backup.md"
 DISCLAIMER = "Prototype, not legal or financial advice."
@@ -14,6 +16,8 @@ LIMITATIONS = [
     "The APR has no cancellation data; projects with no next-stage date are 'no further activity reported'.",
     "Only projects whose earlier stage was reported in 2018 or later can be timed, which biases long timelines out.",
     "All dollar figures come from one synthetic deal and are ASSUMPTIONS.",
+    STAGE_NOTES["app_ent"],
+    STAGE_NOTES["ent_bp"],
 ]
 
 SYSTEM = f"""You write one-page board memos for a nonprofit that builds affordable ownership homes.

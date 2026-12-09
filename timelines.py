@@ -5,12 +5,26 @@ import pandas as pd
 DAYS_PER_MONTH = 30.4375
 STAGE_DEFS = [
     # key, start, end, label
-    ("app_ent", "app_date", "ent_date", "Application → entitlement"),
+    ("app_ent", "app_date", "ent_date", "Complete application → entitlement"),
     ("ent_bp", "ent_date", "bp_date", "Entitlement → building permit"),
     ("bp_co", "bp_date", "co_date", "Building permit → occupancy"),
     ("ent_co", "ent_date", "co_date", "Entitlement → occupancy (end to end)"),
 ]
 STAGE_LABELS = {k: lab for k, _, _, lab in STAGE_DEFS}
+HCD_INSTRUCTIONS_2026 = ("https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/"
+                         "housing-element/2026-apr-instructions.pdf")
+# What each wait measures, shown wherever the waits are (planner checklist rows 1 and 2, adopted
+# 2026-12-02). Row 1: HCD APR Instructions 2026, Definition 4 ("'Application submitted' means an
+# application submittal that has been determined complete by the jurisdiction"), read 2026-12-02.
+# Row 2: Table A2 has no building-permit application date, only the issue date.
+STAGE_NOTES = {
+    "app_ent": ("The approval wait starts when the city found the application complete, not when it "
+                "was first filed (HCD APR Instructions 2026, Definition 4). Time spent before the "
+                "application was complete is not counted."),
+    "ent_bp": ("The permit wait ends when the building permit is issued. The reports have no date for "
+               "applying for the permit, so this wait includes the applicant's time preparing "
+               "construction plans as well as the city's review of them."),
+}
 N_DRAWS = 2000
 SEED = 20261107
 CI_LEVEL = 90
