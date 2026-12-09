@@ -33,6 +33,10 @@ TRACT_BATCHES = True
 # ASSUMPTION (team, 2026-12-08): 10 years. Catches San Juan Capistrano's 1961 and 2002 approvals on
 # homes in its 2021 report and one 2002 approval in Laguna Beach; the next oldest approval date in
 # the sample is 2014. None = off.
+# Checklist row 13 (adopted 2026-12-02, coded 2026-12-08): a wait whose start or end date falls
+# after the report year that listed it is dropped, not only flagged; the 5% flag stays. A report
+# cannot hold a date after its own year. False = only flag, as before.
+DROP_LATE_DATES = True
 OLD_DATE_YEARS = 10
 
 
@@ -56,6 +60,8 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
     end date AND no later-stage date (a project with a CO is not waiting for a permit).
     suspect_date: the start or end date sits after the report year that listed it, or after
     `pull_date`. A date after `pull_date` cannot be real, so that duration is dropped.
+    late_date: the start or end date sits after the report year that listed it; with
+    DROP_LATE_DATES that duration is dropped too (checklist row 13).
     old_date: the start date is more than OLD_DATE_YEARS before the project's first report year;
     that duration is dropped too (checklist row 13)."""
     rows = []
@@ -80,16 +86,18 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
         future = pd.Series(False, index=p.index)
         if pull_date is not None:
             future = ((p[start] > pull_date) | (p[end] > pull_date)).fillna(False)
-        suspect = future.copy()
+        late = pd.Series(False, index=p.index)
         for c in (start, end):
-            late = c.replace("_date", "")
-            if f"late_{late}" in p:
-                suspect |= p[f"late_{late}"].fillna(False).astype(bool)
+            col = f"late_{c.replace('_date', '')}"
+            if col in p:
+                late |= p[col].fillna(False).astype(bool)
+        suspect = future | late
         old = pd.Series(False, index=p.index)
         if OLD_DATE_YEARS is not None and "first_year" in p:
             first = pd.to_numeric(p["first_year"], errors="coerce")
             old = (p[start].dt.year < first - OLD_DATE_YEARS).fillna(False).astype(bool)
-        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end & ~future & ~old)
+        dropped = future | old | (late if DROP_LATE_DATES else False)
+        months = (days / DAYS_PER_MONTH).where(~out_of_order & ~missing_end & ~dropped)
         rows.append(pd.DataFrame({
             "project_id": p["project_id"].values,
             "city": p["city"].values,
@@ -100,6 +108,7 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             "start_date": p[start].values,
             "end_date": p[end].values,
             "old_date": old.values,
+            "late_date": late.values,
             "months": months.values,
             "still_waiting": waiting.values,
             "status_unknown": unknown.values,
@@ -109,7 +118,7 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
         }))
     if not rows:
         return pd.DataFrame(columns=["project_id", "city", "streamlined", "is_adu", "prior_apn", "stage",
-                                     "start_date", "end_date", "old_date", "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
+                                     "start_date", "end_date", "old_date", "late_date", "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
                                      "future_date"])
     d = pd.concat(rows, ignore_index=True)
     assert (d["months"].dropna() >= 0).all()
@@ -213,6 +222,7 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
     suspect_by = d.groupby(by + ["stage"])["suspect_date"].sum()
     future_by = d.groupby(by + ["stage"])["future_date"].sum()
     old_by = d.groupby(by + ["stage"])["old_date"].sum()
+    late_by = d.groupby(by + ["stage"])["late_date"].sum()
     entered_by = d.groupby(by + ["stage"]).size()
     b = batches(d, by=by)
     order_by = d.groupby(by + ["stage"])["order_excluded"].sum()
@@ -239,6 +249,7 @@ def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
             "suspect_dates": suspect,
             "future_dates": int(future_by.get(keys, 0)),
             "old_dates": int(old_by.get(keys, 0)),
+            "late_dates": int(late_by.get(keys, 0)),
             "suspect_share": suspect_share,
             "flags": "; ".join(flags),
             "flagged": bool(flags),

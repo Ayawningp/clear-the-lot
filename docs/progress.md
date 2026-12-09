@@ -627,6 +627,26 @@ correlation 1.00 and no city entering or leaving). `apr_compare.py --pipeline`: 
 181 finished permit waits in `verification.csv`, other columns identical; Yorba Linda identical.
 Tests: `tests/test_tract_old_dates.py` (10 new); 86 passed.
 
+**Row 13, dates after the report year.** These were counted toward the 5% flag but still used in
+the median. Now `timelines.durations()` drops a wait whose start or end date falls after the year of
+the report that listed it (switch `DROP_LATE_DATES`), and `summarize()` counts them in `late_dates`.
+The flag is unchanged (18 city-stages flagged before and after).
+
+- 507 waits dropped (110 without ADUs); 33 city-stages change. Most are building permit → occupancy
+  in Fullerton (202 waits; 143 → 90 batches, 10.1 → 8.7 months, already flagged).
+- Mission Viejo's permit wait falls from 16 to 9 batches, below the 10 needed for a median; it was
+  flagged and unranked already.
+- Rankings: no city enters or leaves. Approval wait: Placentia 1.544 → 1.528 months, now tied with
+  San Clemente (1.528) for 2nd; their intervals overlap almost entirely (1.17 to 1.78 and 1.00 to
+  2.09). Permit wait order unchanged. `sensitivity.py` V10 (rule off): rho 0.99 and 1.00.
+- Demo, full homes only: Laguna Beach permit wait 12.5 (48 batches) → 12.4 (46); waiting cost of
+  choosing Laguna Beach for 6 homes about $33.7k → $32.5k per home, gap 3.48× → 3.39×
+  (`ASSUMPTION` costs). Counting ADUs: unchanged (8.0 and 6.5 months).
+- `verification.csv`: Laguna Beach 181 → 178 finished permit waits, 92 → 91 found in the portal;
+  medians identical. Yorba Linda identical.
+
+Tests: 3 more in `tests/test_tract_old_dates.py`; 89 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 8, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 86 passed on December 8. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 89 passed on December 8. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -31,10 +31,12 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
 2. ~~Row 9: building permits issued the same day on lots of one tract count as one batch.~~ **Done
    December 8** (`timelines.TRACT_BATCHES`): joined only when they share a parent parcel; same
    permit day alone merged unrelated projects. No figure changed.
-3. Row 13: drop the impossible rows (dates after their report year or after the pull) themselves,
-   flagged city or not (`timelines.py`). Same reruns. **Old-date part done December 8**
-   (`timelines.OLD_DATE_YEARS`, 10 years, `ASSUMPTION`): 12 waits dropped, no ranking changed.
-   Dates after the report year are still only flagged.
+3. ~~Row 13: drop the impossible rows (dates after their report year or after the pull)
+   themselves, flagged city or not.~~ **Done December 8.** Old dates (`timelines.OLD_DATE_YEARS`,
+   10 years, `ASSUMPTION`): 12 waits dropped. Dates after the report year
+   (`timelines.DROP_LATE_DATES`): 507 waits dropped, 33 city-stages changed, the 18 flags unchanged;
+   no city enters or leaves a ranking. Placentia and San Clemente now tie for 2nd on the approval
+   wait (1.53 months each).
 4. Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to approval",
    HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing construction
    plans).
@@ -55,7 +57,7 @@ touched it, so commits show only real changes.
 
 | Open item | Where it goes |
 |---|---|
-| Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.5 months, about $34k, 3.5×). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
+| Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×; was 12.5, $34k, 3.5× before row 13, December 8). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
 | Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **held December 2** until the recode covers every city (see [Checklist answers](#checklist-answers-december-2-2026)). | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
 | Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Rank ADUs apart (as row 14 suggests), or show the without-ADU figure first for such cities? See `docs/discoveries.md`, December 8. | The app's ranking; `TEAM-README.md` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before row 16's censoring. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
@@ -95,8 +97,8 @@ Seal Beach's in about 176 requests and 25 minutes.
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
 - December 8: venv rebuilt after the project folder moved. Row 9 measured city by city and coded
-  (tract permits joined by parent parcel; changes nothing today); old-date part of row 13 coded
-  (12 waits dropped in San Juan Capistrano and Laguna Beach). Westminster and Santa Ana ADU share,
+  (tract permits joined by parent parcel; changes nothing today); row 13 coded (12 decades-old
+  waits and 507 waits with a date after their report year dropped; rankings hold). Westminster and Santa Ana ADU share,
   abandoned-but-open records, and the tract cities' missing approval dates recorded in
   `docs/discoveries.md`.
 - December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
@@ -177,7 +179,7 @@ change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensi
 | 8 | 1 to 200 units | Keep for the prototype. Later option: report 25-or-fewer and 26-or-more apart instead of capping. | `pipeline.py` |
 | 9 | Same-day starts in one city count once | Keep, and apply the same batching to permits issued the same day on lots of a tract. **Done December 8**: a tract is a shared parent parcel (`ASSUMPTION`); no figure changed. | `timelines.py` |
 | 10 | Sample-size bands | Keep. The bootstrap intervals we already compute should be shown next to each band. | App |
-| 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. **Old dates done December 8** (more than 10 years before the report, `ASSUMPTION`); dates after the report year still to drop. | `timelines.py` |
+| 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. **Done December 8**: old dates (more than 10 years before the report, `ASSUMPTION`) and dates after the report year are dropped; the flag stays. | `timelines.py` |
 | 15 | Only "Pending" counts as still waiting | Keep. "Disapproved" ends the wait as a decision. | `stitch.py` |
 | 17 | Portal approval contradicts Pending | Keep. Before closing, check the portal record is the same project, not an unrelated remodel. | `pending_check.py` |
 | 19 | Approval links to a permit within 3 years | Keep. Basis: Laguna Design Review lapses two years after it takes effect, extensions allowed (LBMC 25.05.040, per [8], unverified); tentative maps 24 months (Gov. Code § 66452.6, unverified). | `portal_link.py` |

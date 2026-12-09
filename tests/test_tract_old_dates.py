@@ -1,4 +1,5 @@
-"""Checklist row 9 (tract permits issued the same day count once) and row 13's old-date rule.
+"""Checklist row 9 (tract permits issued the same day count once) and row 13 (old dates and dates
+after the report year are dropped).
 All fixtures are made up: no real parcel, address or project. No network."""
 import pandas as pd
 
@@ -81,3 +82,30 @@ def test_old_date_switch_off(make_a2, monkeypatch):
     monkeypatch.setattr(timelines, "OLD_DATE_YEARS", None)
     r = _permit_wait(make_a2, _with_old())
     assert r["n"] == 11 and r["old_dates"] == 0
+
+
+def _with_late(year=2021):
+    """10 normal made-up waits plus one whose permit date is after the 2021 report that lists it."""
+    rows = [a2_row(year, apn=f"100-000-{i:02d}", ent=f"{year}-01-{i+1:02d}", bp=f"{year}-07-{i+1:02d}") for i in range(10)]
+    rows.append(a2_row(year, apn="555-555-55", ent=f"{year}-02-15", bp=f"{year + 2}-07-01"))
+    return rows
+
+
+def test_date_after_the_report_year_is_dropped_counted_and_still_flagged(make_a2):
+    r = _permit_wait(make_a2, _with_late())
+    assert r["n"] == 10 and r["late_dates"] == 1 and r["suspect_dates"] == 1
+    assert "dates after report year" in r["flags"]
+
+
+def test_late_date_switch_off_keeps_the_wait_and_the_flag(make_a2, monkeypatch):
+    monkeypatch.setattr(timelines, "DROP_LATE_DATES", False)
+    r = _permit_wait(make_a2, _with_late())
+    assert r["n"] == 11 and r["late_dates"] == 1
+    assert "dates after report year" in r["flags"]
+
+
+def test_late_date_on_another_stage_does_not_drop_this_wait(make_a2):
+    # A 2021 report giving an occupancy date in 2023: only waits ending at occupancy are dropped.
+    rows = _with_late()[:10]
+    rows.append(a2_row(2021, apn="555-555-55", ent="2021-02-15", bp="2021-07-01", co="2023-03-01"))
+    assert _permit_wait(make_a2, rows)["n"] == 11
