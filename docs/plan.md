@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 8, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 89 passed on December 8. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 92 passed on December 8. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -42,9 +42,12 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    construction plans).~~ **Done December 8** (`timelines.STAGE_LABELS` and `STAGE_NOTES`; shown
    under the app's step tables and in the board memo's limitations). Labels only; no figure changed.
    The portal approval wait still starts at submittal (row 5, held).
-5. The rest of the adopted table: rows 7, 17, 22, 28, 30, 36, 37 need small checks or flags; rows 3,
-   4, 8, 10, 15, 19, 24, 25, 31 need no code now. Row 35 (splitting Yorba Linda ADUs) needs a team
-   decision first: descriptions are never saved.
+5. ~~The rest of the adopted table.~~ **Done December 8** except row 35. Coded: rows 7 (flag ADUs
+   filed with a house), 17 (only same-kind housing records contradict Pending) and 38 (Withdrawn
+   dead; Exp Plancheck and Exp Permit as Expired). Checked, no code: 3, 4, 8, 10, 15, 19, 22, 24, 25,
+   28, 31, 36, 37. Unknown: row 30 (do the 2 Seal Beach park records install a home?) and where JADU
+   building permits go (rows 22, 28). No figure changed. **Row 35 (splitting Yorba Linda ADUs) still
+   needs a team decision**: descriptions are never saved.
 6. Unblock the held rows: re-extract `PROJECT_TYPE` (Table A field 14, ministerial or discretionary)
    in `extract.py` and count how often it is filled per year. Rows 6, 11 and 14 wait on it.
 7. Decide each held row, ask San Juan Capistrano (row 12) and Seal Beach (rows 29, 33) or mark them
@@ -100,7 +103,9 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 - December 8: venv rebuilt after the project folder moved. Row 9 measured city by city and coded
   (tract permits joined by parent parcel; changes nothing today); row 13 coded (12 decades-old
-  waits and 507 waits with a date after their report year dropped; rankings hold). Westminster and Santa Ana ADU share,
+  waits and 507 waits with a date after their report year dropped; rankings hold). Labels for rows
+  1 and 2. Rest of the adopted table: rows 7, 17 and 38 coded, the others checked; no figure
+  changed. Westminster and Santa Ana ADU share,
   abandoned-but-open records, and the tract cities' missing approval dates recorded in
   `docs/discoveries.md`.
 - December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
@@ -175,28 +180,28 @@ change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensi
 | Row | Rule now | Change to make | Where |
 |---|---|---|---|
 | 2 | Permit wait = approval to permit issued | Keep. Label it: includes the applicant's time drawing construction plans; the APR has no building-permit application date. | App, `TEAM-README.md` |
-| 3 | Earliest date per stage | Keep. For multi-building projects the earliest permit is the right end. | `stitch.py` |
-| 4 | Portal permit wait starts at the last approval | Keep. Keep an appeal record if a portal shows one, since it can move the end. | `portal_link.py` |
-| 7 | ADU and house on one parcel are two projects | Keep. Flag ADUs filed with a new house: the city may hold the ADU decision until it decides the house (Gov. Code § 66317, unverified), so their wait is really the house's. | `stitch.py` |
-| 8 | 1 to 200 units | Keep for the prototype. Later option: report 25-or-fewer and 26-or-more apart instead of capping. | `pipeline.py` |
+| 3 | Earliest date per stage | Keep. For multi-building projects the earliest permit is the right end. **Confirmed December 8**: `stitch()` keeps the earliest date. | `stitch.py` |
+| 4 | Portal permit wait starts at the last approval | Keep. Keep an appeal record if a portal shows one, since it can move the end. **Checked December 8**: no portal holds an appeal record (Laguna's 16 "appeal" hits are coastal permits in an appealable zone), so nothing to keep yet. | `portal_link.py` |
+| 7 | ADU and house on one parcel are two projects | Keep. Flag ADUs filed with a new house: the city may hold the ADU decision until it decides the house (Gov. Code § 66317, unverified), so their wait is really the house's. **Done December 8**: `adu_with_house` flags 50 ADUs that share an application or approval date with a house on the parcel; their permit wait is 11.7 months (7 finished) against 3.9 for other ADUs. Flag only. | `stitch.py` |
+| 8 | 1 to 200 units | Keep for the prototype. Later option: report 25-or-fewer and 26-or-more apart instead of capping. **Confirmed December 8** (`build(1, 200)`). | `pipeline.py` |
 | 9 | Same-day starts in one city count once | Keep, and apply the same batching to permits issued the same day on lots of a tract. **Done December 8**: a tract is a shared parent parcel (`ASSUMPTION`); no figure changed. | `timelines.py` |
-| 10 | Sample-size bands | Keep. The bootstrap intervals we already compute should be shown next to each band. | App |
+| 10 | Sample-size bands | Keep. The bootstrap intervals we already compute should be shown next to each band. **Already shown**: the app's step tables have a "Likely range (90%)" column beside the band. | App |
 | 13 | Flag at 5% out-of-year or future dates | Keep, and drop the impossible rows themselves either way. **Done December 8**: old dates (more than 10 years before the report, `ASSUMPTION`) and dates after the report year are dropped; the flag stays. | `timelines.py` |
-| 15 | Only "Pending" counts as still waiting | Keep. "Disapproved" ends the wait as a decision. | `stitch.py` |
-| 17 | Portal approval contradicts Pending | Keep. Before closing, check the portal record is the same project, not an unrelated remodel. | `pending_check.py` |
-| 19 | Approval links to a permit within 3 years | Keep. Basis: Laguna Design Review lapses two years after it takes effect, extensions allowed (LBMC 25.05.040, per [8], unverified); tentative maps 24 months (Gov. Code § 66452.6, unverified). | `portal_link.py` |
-| 22 | Laguna housing permit types | Keep. Read the 6 "Multifamily Permit" / "(OLD)" records; check where JADUs are filed. | `cities.json` |
-| 24 | Laguna coastal exemptions and waivers are not approvals | Keep. | `cities.json` |
-| 25 | Laguna approval statuses | Keep. "Denied" is a decision, not an approval. | `cities.json` |
+| 15 | Only "Pending" counts as still waiting | Keep. "Disapproved" ends the wait as a decision. **Confirmed December 8**: no other status counts as waiting. | `stitch.py` |
+| 17 | Portal approval contradicts Pending | Keep. Before closing, check the portal record is the same project, not an unrelated remodel. **Done December 8**: only a housing record of the same kind (ADU or not) contradicts; a Design Review alone does not. 3 of the 4 contradicted ADU applications were closed by a Design Review only; they are now status unknown (stale). No figure changed. | `pending_check.py` |
+| 19 | Approval links to a permit within 3 years | Keep. Basis: Laguna Design Review lapses two years after it takes effect, extensions allowed (LBMC 25.05.040, per [8], unverified); tentative maps 24 months (Gov. Code § 66452.6, unverified). **Confirmed December 8** (`MAX_LOOKBACK_DAYS = 1096`). | `portal_link.py` |
+| 22 | Laguna housing permit types | Keep. Read the 6 "Multifamily Permit" / "(OLD)" records; check where JADUs are filed. **Checked December 8**: 5 such records, not 6 (Void 2, Reference Only 1, Closed 1, On-Line Submittal 1), none issued since 2018, none on an APR parcel: kept out. JADUs are filed in the ADU planning case type ("ADUs and JADUs", 100 records); no permit type names JADUs, so where JADU building permits go is unknown. | `cities.json` |
+| 24 | Laguna coastal exemptions and waivers are not approvals | Keep. **Confirmed December 8** (`entitlement_exclude_work_classes`). | `cities.json` |
+| 25 | Laguna approval statuses | Keep. "Denied" is a decision, not an approval. **Confirmed December 8**: Denied is not in the approved list. | `cities.json` |
 | 26 | Laguna dead permits | Add **Expired**: count it when it has an issue date, dead when not. **Done December 2.** Only 4 Expired permits are housing types, all issued and already counted, so nothing moved. | `cities.json`, `portal_link.py` |
-| 28 | Seal Beach housing permit types | Keep. Check where JADUs are filed. | `cities.json` |
-| 30 | Seal Beach trade and mobile home park permits left out | Keep trade permits out. Count a park record if it installs a new home (2 records). | `cities.json` |
-| 31 | Seal Beach approval types | Keep. Its two additions depend on rows 32 (held) and 33 (sample first). | `cities.json` |
+| 28 | Seal Beach housing permit types | Keep. Check where JADUs are filed. **Checked December 8**: no type or work class names JADUs; all 31 ADU permits are work class "ADU". Where JADUs go is unknown. | `cities.json` |
+| 30 | Seal Beach trade and mobile home park permits left out | Keep trade permits out. Count a park record if it installs a new home (2 records). **Checked December 8**: 2 park records (Issued 1, Fees Due 1). Whether either installs a new home is **unknown**: descriptions are never saved. Left out until someone reads them on the portal. | `cities.json` |
+| 31 | Seal Beach approval types | Keep. Its two additions depend on rows 32 (held) and 33 (sample first). No code until rows 32 and 33. | `cities.json` |
 | 34 | Seal Beach dead permits | Expired with an issue date counts, as row 26. **Done December 2** (no Expired housing permits). | `cities.json` |
 | 35 | Yorba Linda housing permit type | Split ADUs out of "Residential New Building" before the ADU ranking. Method open: the checklist suggests a model reading descriptions, but we never save descriptions (personal information), so this needs a team decision. | `accela.py` |
-| 36 | Yorba Linda planning types | Keep. Use them only to confirm an approval exists, never for its date. | `apr_compare.py` |
-| 37 | Yorba Linda issued and finaled steps | Keep. Compare with the record's own issued date on a sample. | `accela.py` |
-| 38 | Yorba Linda dead permits | Expired with an issue date counts; add Withdrawn or Cancelled if the portal uses them. **Expired done December 2** (2 of 53 Expired housing permits were issued; no match changed). Withdrawn or Cancelled not checked yet. | `cities.json` |
+| 36 | Yorba Linda planning types | Keep. Use them only to confirm an approval exists, never for its date. **Confirmed December 8**: `apr_compare.py` reports no approval dates for Yorba Linda ("the portal has no dated approvals"). | `apr_compare.py` |
+| 37 | Yorba Linda issued and finaled steps | Keep. Compare with the record's own issued date on a sample. **Checked December 8**: 187 of 187 housing permits give the same issued date in the record and its issued step. | `accela.py` |
+| 38 | Yorba Linda dead permits | Expired with an issue date counts; add Withdrawn or Cancelled if the portal uses them. **Expired done December 2** (2 of 53 Expired housing permits were issued; no match changed). **Rest done December 8**: Withdrawn is used (6, none issued) and is now dead; Cancelled is not used; "Exp Plancheck" and "Exp Permit" treated as Expired (`ASSUMPTION`). No match changed. | `cities.json` |
 
 **Held: the team agrees with the direction but not the detail.** Reasons in `docs/discoveries.md`,
 December 2.

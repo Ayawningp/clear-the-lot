@@ -657,6 +657,25 @@ Instructions on the limitations tab; the board memo lists both as limitations. T
 year they happen") was not checked against the 2026 edition. Checked with a headless app run
 (`streamlit.testing`): no errors, new wording shown, old name gone. No figure changed.
 
+**Rest of the adopted checklist table.** Every row checked; three coded. No figure changed: the
+summaries with and without ADUs are identical to the last commit's, and so is `verification.csv`.
+
+| Row | Result |
+|---|---|
+| 7 | `stitch.flag_adu_with_house()`: an ADU sharing its parcel and an application or approval date with a house project gets `adu_with_house`. 50 flagged (353 ADUs share a parcel with a house). Their permit wait: 11.7 months (7 finished) against 3.9 for other ADUs. Flag only. |
+| 17 | `pipeline.mark_portal_contradicted()`: only an issued housing permit or an approved housing planning case of the same kind (ADU or not, `ADU_TYPE_WORDS`, `ASSUMPTION`) contradicts a Pending application. Before: 4 contradicted, 3 of them ADUs closed only by a "Design Review - Administrative". Now 1 (a new house with a new-house permit); the 3 are status unknown, being older than the stale cut-off. |
+| 38 | Yorba Linda: Withdrawn (6 housing permits, none issued) added to dead; Cancelled not used; "Exp Plancheck" (3, none issued) and "Exp Permit" (1, issued) treated as Expired (`ASSUMPTION`). |
+| 22 | Laguna "Multifamily Permit" / "(OLD)": 5 records, not 6; none issued since 2018, none on an APR parcel. JADUs: in the ADU planning case type (100); no permit type names them. |
+| 28 | Seal Beach: no JADU type or work class; ADU permits are all work class "ADU". |
+| 30 | Seal Beach park records: 2 (Issued 1, Fees Due 1). Whether they install a new home is unknown. |
+| 37 | Yorba Linda: issued date in the record equals the issued step for 187 of 187 housing permits. |
+| 4 | No appeal records in any portal; Laguna's "appeal" hits are coastal permits in an appealable zone. |
+| 3, 8, 10, 15, 19, 24, 25, 36 | Already what the code does. |
+| 31 | Waits on rows 32 and 33 (held). |
+| 35 | Not done: needs a team decision. |
+
+Tests: 3 more in `tests/test_adus_pending_status.py`; 92 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

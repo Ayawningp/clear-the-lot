@@ -257,6 +257,31 @@ def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.Dat
     return p
 
 
+def flag_adu_with_house(projects: pd.DataFrame) -> pd.DataFrame:
+    """adu_with_house: an ADU project whose parcel (city and APN) has a non-ADU project with the
+    same application or approval date, i.e. filed with a new house. The city may hold the ADU
+    decision until it decides the house (Gov. Code § 66317 per the planner checklist, unverified),
+    so its wait is really the house's (checklist row 7, adopted 2026-12-02). A flag only: medians
+    are unchanged. Returns a copy."""
+    p = projects.copy()
+    p["adu_with_house"] = False
+    if "is_adu" not in p or p.empty:
+        return p
+    adu = p["is_adu"].astype(bool)
+    house = p[~adu & (p["apn_norm"] != "")]
+    keys = set()
+    for c in ("app_date", "ent_date"):
+        if c in house:
+            h = house[house[c].notna()]
+            keys |= set(zip(h["city"], h["apn_norm"], h[c]))
+    hit = pd.Series(False, index=p.index)
+    for c in ("app_date", "ent_date"):
+        if c in p:
+            hit |= pd.Series([(ci, a, d) in keys for ci, a, d in zip(p["city"], p["apn_norm"], p[c])], index=p.index)
+    p["adu_with_house"] = adu & (p["apn_norm"] != "") & hit
+    return p
+
+
 def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id: int,
                          include_adus: bool = False,
                          stale_before: "pd.Timestamp | dict | None" = None

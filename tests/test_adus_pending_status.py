@@ -97,3 +97,59 @@ def test_portal_with_no_housing_records_leaves_pending_unchanged(tmp_path, monke
 def test_only_cities_with_published_rows_feed_the_pipeline():
     from pipeline import portal_cities
     assert set(portal_cities()) == {"laguna_beach"}
+
+
+def _portal(tmp_path, permits=(), plans=()):
+    cols = ["record_key", "module", "apply_month", "case_type", "work_class", "status", "applied",
+            "issued", "finaled", "completed", "expires", "apn_key", "addr_key"]
+    pd.DataFrame(list(permits), columns=cols).to_csv(tmp_path / "t_permits.csv", index=False)
+    pd.DataFrame(list(plans), columns=cols).to_csv(tmp_path / "t_plans.csv", index=False)
+
+
+CITY = {"t": {"name": "Testville", "housing_permit_types": ["Residential - New Single Family Residence",
+                                                            "Residential - ADU Detached"],
+              "entitlement_plan_type_prefixes": ["Design Review - ", "Accessory Dwelling Units (ADUs)"],
+              "entitlement_exclude_work_classes": [], "entitlement_approved_statuses": ["Approved"],
+              "housing_plan_type_prefixes": ["Accessory Dwelling Units (ADUs)"]}}
+
+
+def test_general_approval_on_the_parcel_does_not_contradict_pending(tmp_path, monkeypatch):
+    # Checklist row 17: a Design Review may be for a remodel, not the pending home. Made-up rows.
+    import pipeline
+    _portal(tmp_path, plans=[["p1", "plans", "", "Design Review - Administrative", "", "Approved",
+                              "2023-02-01", "", "", "2023-05-01", "", "k1", ""]])
+    monkeypatch.setattr(pipeline, "PORTAL", tmp_path)
+    pend = pd.DataFrame({"city": ["TESTVILLE"] * 2, "apn_norm": ["k1", "k1"], "is_adu": [True, False],
+                         "app_date": pd.to_datetime(["2023-01-01"] * 2), "pending_status": ["waiting"] * 2})
+    assert list(mark_portal_contradicted(pend, CITY)["pending_status"]) == ["waiting", "waiting"]
+
+
+def test_housing_record_contradicts_only_pending_of_the_same_kind(tmp_path, monkeypatch):
+    import pipeline
+    _portal(tmp_path,
+            permits=[["r1", "permits", "", "Residential - ADU Detached", "", "Issued", "2023-02-01",
+                      "2023-06-01", "", "", "", "k1", ""]],
+            plans=[["p1", "plans", "", "Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs)",
+                    "", "Approved", "2023-02-01", "", "", "2023-05-01", "", "k2", ""]])
+    monkeypatch.setattr(pipeline, "PORTAL", tmp_path)
+    pend = pd.DataFrame({"city": ["TESTVILLE"] * 4, "apn_norm": ["k1", "k1", "k2", "k2"],
+                         "is_adu": [True, False, True, False],
+                         "app_date": pd.to_datetime(["2023-01-01"] * 4), "pending_status": ["waiting"] * 4})
+    out = mark_portal_contradicted(pend, CITY)
+    # k1: an ADU permit closes the ADU application, not the house's. k2: an ADU planning case, same.
+    assert list(out["pending_status"]) == ["portal_contradicted", "waiting", "portal_contradicted", "waiting"]
+
+
+def test_adu_filed_with_a_new_house_is_flagged(make_a2):
+    # Checklist row 7. Made-up parcels: on 333 the ADU and the house share an approval date; on 444
+    # the ADU came two years later; on 555 there is no house.
+    from stitch import flag_adu_with_house, stitch_by_kind
+    rows = [a2_row(2021, apn="333-333-33", ent="2021-03-01", bp="2021-09-01"),
+            a2_row(2021, apn="333-333-33", ent="2021-03-01", bp="2022-04-01", cat="ADU", tenure="Renter"),
+            a2_row(2021, apn="444-444-44", ent="2021-03-01", bp="2021-09-01"),
+            a2_row(2023, apn="444-444-44", ent="2023-03-01", bp="2023-06-01", cat="ADU", tenure="Renter"),
+            a2_row(2021, apn="555-555-55", ent="2021-03-01", bp="2021-05-01", cat="ADU", tenure="Renter")]
+    p = flag_adu_with_house(stitch_by_kind(clean_a2(make_a2(rows))))
+    flagged = p[p["adu_with_house"]]
+    assert len(flagged) == 1 and bool(flagged["is_adu"].iloc[0])
+    assert not p.loc[~p["is_adu"], "adu_with_house"].any()

@@ -52,6 +52,16 @@ observations are the owner's, **not confirmed** with either city or any source.
   approvals for lots built out now; not confirmed. Laguna Beach has one from 2002. 23 finished waits
   over 10 years in all. The median is unchanged (0.5 months), but no rule catches them: row 13
   catches dates after the report year, not before it.
+- **ADUs filed with a new house wait much longer for their permit.** 50 ADUs share a parcel and an
+  application or approval date with a house project; their permit wait is 11.7 months against 3.9
+  for other ADUs. Only 7 have finished, so it is a hint, but it fits the checklist's row 7 (the city
+  may hold the ADU until it decides the house; Gov. Code § 66317, unverified).
+- **A general approval on a parcel is weak evidence that a Pending application finished.** 3 of the
+  4 Laguna Pending applications the portal "contradicted" were ADUs closed only by an administrative
+  Design Review, which may be for another project on the parcel. Only same-kind housing records count
+  now (row 17).
+- **Where JADUs are filed is unknown in both coastal cities.** Laguna Beach files them with ADUs in
+  one planning case type; no building permit type in Laguna Beach or Seal Beach names them.
 
 ## December 2, 2026
 

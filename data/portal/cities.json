@@ -137,12 +137,15 @@
     ],
     "assumption_note": "ASSUMPTION (team, 2026-11-15, not reviewed by a planner): the record types above were chosen from the names on the portal's search form. 'Residential New Building' is taken as the housing permit; whether it includes ADUs is unknown. The *_steps lists name the Processing Status entries we read as approval and issuance.",
     "permit_dead_statuses": [
-      "Void"
+      "Void",
+      "Withdrawn"
     ],
     "permit_dead_unless_issued_statuses": [
-      "Expired"
+      "Expired",
+      "Exp Plancheck",
+      "Exp Permit"
     ],
-    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead. Row 38's rest, December 8, 2026: Withdrawn is used (6 housing permits, none issued) and is dead; Cancelled is not used. 'Exp Plancheck' (3, none issued) and 'Exp Permit' (1, issued) are treated as Expired (ASSUMPTION from their names). 'Transfer', 'Code Enforcement' and 'Renewed' all carry an issue date and count.",
     "housing_permit_types": [
       "Residential New Building"
     ],

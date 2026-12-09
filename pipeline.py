@@ -10,7 +10,7 @@ import json
 import numpy as np
 
 from stitch import (INCLUDE_ADUS, STALE_PENDING_QUANTILE, attach_applications, drop_same_day_rows,
-                    match_rate, pending_applications, ranked_rows, stitch_by_kind)
+                    flag_adu_with_house, match_rate, pending_applications, ranked_rows, stitch_by_kind)
 from timelines import DAYS_PER_MONTH, batches, durations, pooled_baseline, summarize
 
 ROOT = Path(__file__).parent
@@ -52,12 +52,24 @@ def portal_cities() -> dict:
     return out
 
 
+# Words that mark a portal record type as an ADU. ASSUMPTION (team, 2026-12-08), from Laguna Beach's
+# type names ("Residential - ADU Attached", "Accessory Dwelling Units (ADUs) and Junior ...",
+# "Second Residential Unit"). Case-sensitive, so "Addition" is not an ADU.
+ADU_TYPE_WORDS = ("ADU", "Accessory Dwelling", "Second Residential Unit")
+
+
+def is_adu_type(case_type: str) -> bool:
+    return any(w in case_type for w in ADU_TYPE_WORDS)
+
+
 def mark_portal_contradicted(pending: pd.DataFrame, cities: dict | None = None) -> pd.DataFrame:
     """A Pending application is "portal_contradicted" when the city's portal shows, on the same
-    parcel (one-way hash) and on or after the application date, an approved entitlement or an
-    issued housing permit. Housing types, dead statuses and entitlement types come from
-    cities.json (ASSUMPTION lists, not yet reviewed by a planner). Returns a copy."""
-    from portal_link import is_entitlement
+    parcel (one-way hash) and on or after the application date, a housing record of the same kind
+    (ADU or not): an issued housing permit, or an approved housing planning case
+    (`housing_plan_type_prefixes`). A general approval such as a Design Review does not count: it
+    may be for another project on the parcel, such as a remodel (planner checklist row 17, adopted
+    2026-12-02). Type lists come from cities.json (ASSUMPTION lists). Returns a copy."""
+    from portal_link import is_dead_permit, is_entitlement
     out = pending.copy()
     cities = portal_cities() if cities is None else cities
     for key, c in cities.items():
@@ -68,20 +80,27 @@ def mark_portal_contradicted(pending: pd.DataFrame, cities: dict | None = None) 
         dates = []
         permits = pd.read_csv(PORTAL / f"{key}_permits.csv", dtype=str).fillna("")
         permits = permits[permits.case_type.isin(c.get("housing_permit_types", []))
-                          & ~permits.status.isin(c.get("permit_dead_statuses", []))]
-        dates.append(permits[["apn_key"]].assign(d=pd.to_datetime(permits.issued, errors="coerce")))
+                          & ~pd.Series([is_dead_permit(r, c) for r in permits.to_dict("records")],
+                                       index=permits.index, dtype=bool)]
+        dates.append(permits[["apn_key", "case_type"]].assign(d=pd.to_datetime(permits.issued, errors="coerce")))
         plans_f = PORTAL / f"{key}_plans.csv"
-        if plans_f.exists() and c.get("entitlement_plan_type_prefixes"):
+        housing_plans = tuple(c.get("housing_plan_type_prefixes", []))
+        if plans_f.exists() and c.get("entitlement_plan_type_prefixes") and housing_plans:
             plans = pd.read_csv(plans_f, dtype=str).fillna("")
-            plans = plans[[is_entitlement(r, c) for r in plans.to_dict("records")]]
-            dates.append(plans[["apn_key"]].assign(d=pd.to_datetime(plans.completed, errors="coerce")))
-        d = pd.concat(dates).dropna()
+            plans = plans[[is_entitlement(r, c) and r["case_type"].startswith(housing_plans)
+                           for r in plans.to_dict("records")]]
+            dates.append(plans[["apn_key", "case_type"]].assign(d=pd.to_datetime(plans.completed, errors="coerce")))
+        d = pd.concat(dates).dropna(subset=["d"])
         d = d[d.apn_key != ""]
-        latest = d.groupby("apn_key")["d"].max()
-        if latest.empty:
+        if d.empty:
             continue
-        hit = out.loc[mask, "apn_norm"].map(latest)
-        contradicted = hit.notna() & (hit >= out.loc[mask, "app_date"])
+        d["is_adu"] = d["case_type"].map(is_adu_type)
+        latest = d.groupby(["apn_key", "is_adu"])["d"].max()
+        sub = out.loc[mask]
+        kind = sub["is_adu"] if "is_adu" in sub else pd.Series(False, index=sub.index)
+        hit = pd.Series([latest.get((a, bool(k)), pd.NaT) for a, k in zip(sub["apn_norm"], kind)],
+                        index=sub.index)
+        contradicted = hit.notna() & (hit >= sub["app_date"])
         out.loc[contradicted[contradicted].index, "pending_status"] = "portal_contradicted"
     return out
 
@@ -101,7 +120,7 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
     owned = ranked_rows(a2, include_adus)
     # Same-day rows in reports that look filled in are dropped before stitching (plan step 15).
     owned, same_day = drop_same_day_rows(owned)
-    projects = attach_applications(stitch_by_kind(owned), a)
+    projects = flag_adu_with_house(attach_applications(stitch_by_kind(owned), a))
     # Applications with no approval yet (plan step 4), so the approval wait counts who waits.
     # Pending is split three ways (stitch.WAITING_STATUSES, revised 2026-11-20).
     stale = stale_cutoff(projects, data_end)
@@ -131,6 +150,8 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
         "stale_pending_months": {("ADU" if k else "other"): round(m, 1) for k, (_, m) in stale.items()},
         "match": match_rate(projects[projects["match_method"] != "application_only"]),
         "pending_applications": len(pending),
+        # ADUs filed with a new house on the same parcel (checklist row 7): flagged, not dropped.
+        "adus_with_house": int(projects["adu_with_house"].fillna(False).astype(bool).sum()),
         "same_day_reports": same_day[same_day["flagged"]],
         "same_day_rows_dropped": int(same_day.loc[same_day["flagged"], "same_day_rows"].sum()),
         "data_end": data_end,
