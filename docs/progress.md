@@ -676,6 +676,16 @@ summaries with and without ADUs are identical to the last commit's, and so is `v
 
 Tests: 3 more in `tests/test_adus_pending_status.py`; 92 passed.
 
+**`PROJECT_TYPE` added (plan item 6).** The full statewide download is no longer on this machine,
+so `extract.py` gained `--from-api`: Orange County rows only, kept columns only (no notes, names or
+tracking IDs), through the data.ca.gov datastore API, sorted by record id, one request every 8
+seconds (3 for Table A, 11 for Table A2). The resources were modified on data.ca.gov on December 4,
+2026. Table A came back identical to our sample except for the new column, and was rewritten in its
+committed row order (each line = old line + `PROJECT_TYPE`). Table A2 came back with one duplicate
+Garden Grove row; its committed sample was kept unchanged. `clean_a` adds `project_type`. Pipeline
+summary identical. Fill rate and reach in `docs/fields.md` and `docs/discoveries.md`. Tests: 2 new
+in `tests/test_pipeline.py`; 94 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

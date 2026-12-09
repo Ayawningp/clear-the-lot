@@ -74,4 +74,7 @@ def clean_a(df: pd.DataFrame) -> pd.DataFrame:
         out["proposed_units"] = _num(out["TOT_PROPOSED_UNITS"])
     if "APPLICATION_STATUS" in out:
         out["app_status"] = out["APPLICATION_STATUS"].astype(str).str.strip()
+    # Table A field 14: "Ministerial", "Discretionary" or "" (unknown). Filled in OC only from the
+    # 2023 reports on, so "" before then means not reported, not ministerial.
+    out["project_type"] = (out["PROJECT_TYPE"].astype(str).str.strip() if "PROJECT_TYPE" in out else "")
     return out

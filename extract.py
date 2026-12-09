@@ -10,10 +10,18 @@ Outputs (committed, small):
   data/sample/oc_tablea.csv, data/sample/oc_tablea2.csv
 
 Run:  python extract.py
+      python extract.py --from-api   no full download needed: fetches only Orange County's rows
+                                     and only the kept columns through the documented data.ca.gov
+                                     API (about 3 requests for Table A and 11 for Table A2, 8 s
+                                     apart) into data/raw/oc_*_api.csv, then extracts from those.
 """
 import csv
 import hashlib
+import json
 import sys
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from clean import norm_address, norm_apn
@@ -31,6 +39,10 @@ KEEP_A = [
     "UNIT_CAT", "TENURE", "APP_SUBMIT_DT",
     "TOT_PROPOSED_UNITS", "TOT_APPROVED_UNITS", "TOT_DISAPPROVED_UNITS",
     "APP_SUBMITTED_SB35", "APPLICATION_STATUS",
+    # Ministerial or discretionary (HCD APR Instructions 2026, Table A field 14; values seen in OC:
+    # "Ministerial", "Discretionary", blank). Filled for every OC row in the 2023 to 2025 reports and
+    # almost none before (checked 2026-12-08). Planner checklist rows 6, 11 and 14 need it.
+    "PROJECT_TYPE",
 ]
 KEEP_A2 = [
     "JURIS_NAME", "CNTY_NAME", "YEAR", "PRIOR_APN", "APN", "STREET_ADDRESS",
@@ -77,9 +89,45 @@ def extract(src: Path, dst: Path, keep: list[str], county: str = "Orange") -> in
     return n
 
 
+API = "https://data.ca.gov/api/3/action/datastore_search?"
+RESOURCE = {"A": "c78b769d-cc02-4050-91ef-79ded665b5a8", "A2": "fe505d9b-8c36-42ba-ba30-08bc4f34e022"}
+PAGE = 5000
+DELAY_SECONDS = 8
+
+
+def fetch_county(resource: str, dst: Path, keep: list[str], county: str = "Orange") -> int:
+    """One county's rows, kept columns only, through the documented data.ca.gov datastore API.
+    Paged, one request every DELAY_SECONDS. Writes a CSV extract() can read (git-ignored)."""
+    fields = list(dict.fromkeys(keep + ["CNTY_NAME"]))
+    rows, offset = [], 0
+    while True:
+        # Sorted by record id: offset paging with no sort can repeat or skip rows between pages.
+        q = urllib.parse.urlencode({"resource_id": resource, "limit": PAGE, "offset": offset, "sort": "_id asc",
+                                    "fields": ",".join(fields), "filters": json.dumps({"CNTY_NAME": county})})
+        req = urllib.request.Request(API + q, headers={"User-Agent": "research prototype"})
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            batch = json.load(resp)["result"]["records"]
+        rows += batch
+        offset += len(batch)
+        if len(batch) < PAGE:
+            break
+        time.sleep(DELAY_SECONDS)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with open(dst, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows({k: "" if r.get(k) is None else str(r[k]) for k in fields} for r in rows)
+    return len(rows)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    na = extract(RAW / "tablea.csv", OUT / "oc_tablea.csv", KEEP_A)
-    na2 = extract(RAW / "tablea2.csv", OUT / "oc_tablea2.csv", KEEP_A2)
+    src_a, src_a2 = RAW / "tablea.csv", RAW / "tablea2.csv"
+    if "--from-api" in sys.argv:
+        src_a, src_a2 = RAW / "oc_tablea_api.csv", RAW / "oc_tablea2_api.csv"
+        print(f"Table A:  {fetch_county(RESOURCE['A'], src_a, KEEP_A)} rows fetched -> {src_a.name}")
+        print(f"Table A2: {fetch_county(RESOURCE['A2'], src_a2, KEEP_A2)} rows fetched -> {src_a2.name}")
+    na = extract(src_a, OUT / "oc_tablea.csv", KEEP_A)
+    na2 = extract(src_a2, OUT / "oc_tablea2.csv", KEEP_A2)
     print(f"Table A:  {na} Orange County rows -> data/sample/oc_tablea.csv")
     print(f"Table A2: {na2} Orange County rows -> data/sample/oc_tablea2.csv")

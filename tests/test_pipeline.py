@@ -162,3 +162,24 @@ def test_renter_and_adu_never_in_ownership(make_a2):
     p = stitch(owned)
     assert len(p) == 1
     assert pd.isna(p.iloc[0]["co_date"])   # CO came only from ADU / renter rows
+
+
+def test_project_type_is_kept_and_blank_means_unknown():
+    # Table A field 14 (checklist rows 6, 11, 14). Made-up rows; old extracts without the column still load.
+    from clean import clean_a
+    base = {"JURIS_NAME": "TESTVILLE", "CNTY_NAME": "Orange", "YEAR": "2023", "PRIOR_APN": "", "APN": "1",
+            "STREET_ADDRESS": "", "UNIT_CAT": "SFD", "TENURE": "Owner", "APP_SUBMIT_DT": "2023-01-01",
+            "TOT_PROPOSED_UNITS": "1", "TOT_APPROVED_UNITS": "0", "TOT_DISAPPROVED_UNITS": "0",
+            "APP_SUBMITTED_SB35": "No", "APPLICATION_STATUS": "Pending"}
+    a = clean_a(pd.DataFrame([{**base, "PROJECT_TYPE": "Ministerial"}, {**base, "PROJECT_TYPE": ""}]))
+    assert list(a["project_type"]) == ["Ministerial", ""]
+    assert (clean_a(pd.DataFrame([base]))["project_type"] == "").all()
+
+
+def test_committed_sample_has_project_type_from_2023():
+    from pipeline import load_raw
+    a, _ = load_raw()
+    filled = a["PROJECT_TYPE"].str.strip().ne("").groupby(a["YEAR"]).mean()
+    assert set(a["PROJECT_TYPE"].unique()) <= {"", "Ministerial", "Discretionary"}
+    # 1 of 991 rows in the 2018 reports is filled; none in 2019 or 2020 (checked 2026-12-08)
+    assert (filled[["2023", "2024", "2025"]] == 1).all() and (filled[["2018", "2019", "2020"]] < 0.01).all()

@@ -60,6 +60,15 @@ observations are the owner's, **not confirmed** with either city or any source.
   4 Laguna Pending applications the portal "contradicted" were ADUs closed only by an administrative
   Design Review, which may be for another project on the parcel. Only same-kind housing records count
   now (row 17).
+- **The ministerial or discretionary flag exists only from the 2023 reports on.** Table A's
+  `PROJECT_TYPE` is filled for every Orange County application in the 2023 to 2025 reports and for
+  almost none before. Joined to our projects, it covers 49% of finished approval waits and 28% of
+  finished permit waits. Most ADUs that have it are ministerial (732 of 767 approval waits, median
+  0.7 months). So rows 6, 11 and 14 can split by it for recent years only; older projects stay
+  "unknown". Why the field starts in 2023 (form change or something else) is not confirmed.
+- **The APR dataset on data.ca.gov changed after our download.** Both tables were modified on
+  December 4, 2026. For Orange County, Table A is unchanged and Table A2 gained one duplicate row. We
+  kept the November 7 Table A2. A future refresh should compare before replacing, as was done here.
 - **Where JADUs are filed is unknown in both coastal cities.** Laguna Beach files them with ADUs in
   one planning case type; no building permit type in Laguna Beach or Seal Beach names them.
 

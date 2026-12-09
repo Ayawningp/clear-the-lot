@@ -47,7 +47,7 @@ A Streamlit app with four tabs, running on real state data for every Orange Coun
 
 ### How it works
 
-**1. Extracting the data.** The team downloaded the full statewide APR Table A and A2 files from data.ca.gov once (November 7, 2026). `extract.py` keeps only Orange County rows and the columns we use. Before anything is committed, APNs and street addresses are replaced by one-way hashes, and project names, notes, geocoded addresses and city permit numbers are dropped. The app never calls the API.
+**1. Extracting the data.** The team downloaded the full statewide APR Table A and A2 files from data.ca.gov once (November 7, 2026). `extract.py` keeps only Orange County rows and the columns we use. Before anything is committed, APNs and street addresses are replaced by one-way hashes, and project names, notes, geocoded addresses and city permit numbers are dropped. The app never calls the API. Since December 8, 2026 the Table A sample also keeps `PROJECT_TYPE` (ministerial or discretionary, HCD Table A field 14), which Orange County cities filled in only from their 2023 reports on; blank means not reported. It was added through the data.ca.gov API because the full download was no longer on hand. The dataset was updated on data.ca.gov on December 4, 2026; our Table A2 sample stays at the November 7 version (the update added one duplicate Orange County row; see `docs/fields.md`).
 
 **2. Stitching yearly reports into projects.** Each yearly APR report only includes the dates that happened in that reporting year. A project approved in 2021, permitted in 2023 and finished in 2025 appears in three different reports. `clean.py` and `stitch.py` combine those rows into one project:
 
@@ -120,7 +120,7 @@ streamlit run app.py
 
 Environment variables: `ANTHROPIC_API_KEY` (optional, memo only). It goes in your local `.env`, which git ignores. No keys are in this repo.
 
-To rebuild the sample from scratch, download the full Table A and A2 CSVs from data.ca.gov into `data/raw/tablea.csv` and `data/raw/tablea2.csv` (git-ignored, too big for GitHub) and run `python extract.py`.
+To rebuild the sample from scratch, download the full Table A and A2 CSVs from data.ca.gov into `data/raw/tablea.csv` and `data/raw/tablea2.csv` (git-ignored, too big for GitHub) and run `python extract.py`. Without the full files, `python extract.py --from-api` fetches only Orange County's rows and kept columns through the documented data.ca.gov API (about 14 requests, 8 seconds apart). Either way the result reflects the dataset as it is today, so compare it with the committed sample before committing (`git diff --stat data/sample`).
 
 Test output (Python 3.15, Windows, November 20, 2026):
 

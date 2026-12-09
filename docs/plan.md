@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 8, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 92 passed on December 8. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 94 passed on December 8. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -48,8 +48,12 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    28, 31, 36, 37. Unknown: row 30 (do the 2 Seal Beach park records install a home?) and where JADU
    building permits go (rows 22, 28). No figure changed. **Row 35 (splitting Yorba Linda ADUs) still
    needs a team decision**: descriptions are never saved.
-6. Unblock the held rows: re-extract `PROJECT_TYPE` (Table A field 14, ministerial or discretionary)
-   in `extract.py` and count how often it is filled per year. Rows 6, 11 and 14 wait on it.
+6. ~~Unblock the held rows: re-extract `PROJECT_TYPE` (Table A field 14, ministerial or
+   discretionary) in `extract.py` and count how often it is filled per year.~~ **Done December 8.**
+   Filled for every OC row in the 2023 to 2025 reports, almost none before (2018 to 2020 under 1%,
+   2021 2%, 2022 10%). Values: Ministerial 7,125, Discretionary 614, blank 6,609. In the committed
+   sample (`project_type` after `clean_a`); no figure changed. It reaches 49% of finished approval
+   waits and 28% of finished permit waits, so rows 6, 11 and 14 can use it for recent years only.
 7. Decide each held row, ask San Juan Capistrano (row 12) and Seal Beach (rows 29, 33) or mark them
    unknown, then rerun everything, update `TEAM-README.md` and mark step 9 and step 16 done.
 
@@ -105,7 +109,8 @@ Seal Beach's in about 176 requests and 25 minutes.
   (tract permits joined by parent parcel; changes nothing today); row 13 coded (12 decades-old
   waits and 507 waits with a date after their report year dropped; rankings hold). Labels for rows
   1 and 2. Rest of the adopted table: rows 7, 17 and 38 coded, the others checked; no figure
-  changed. Westminster and Santa Ana ADU share,
+  changed. `PROJECT_TYPE` added to the Table A sample through the data.ca.gov API (item 6); the
+  dataset was updated on data.ca.gov on December 4, 2026 (see `docs/fields.md`). Westminster and Santa Ana ADU share,
   abandoned-but-open records, and the tract cities' missing approval dates recorded in
   `docs/discoveries.md`.
 - December 2: checklist answers checked against HCD's 2026 Instructions and FAQ and our data; 23 rows
