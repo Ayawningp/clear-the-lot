@@ -40,7 +40,7 @@ from accela import addr_search_key
 from clean import norm_apn
 from energov import PORTAL, ROOT, load_city
 from extract import _hash
-from portal_link import is_dead_permit, is_entitlement
+from portal_link import approval_keys, is_dead_permit
 
 RAW = ROOT / "data" / "raw"
 SAMPLE = ROOT / "data" / "sample" / "oc_tablea2.csv"
@@ -166,7 +166,8 @@ def compare_approvals(city_key: str, apr: pd.DataFrame) -> pd.DataFrame | None:
         print("APPROVALS. Skipped: no entitlement types for this city in cities.json.")
         return None
     plans = pd.read_csv(plans_f, dtype=str).fillna("")
-    ent = pd.Series([is_entitlement(r, city) for r in plans.to_dict("records")], index=plans.index)
+    approved = approval_keys(plans.to_dict("records"), city)
+    ent = plans.record_key.isin(approved)
     plans = plans[ent & (plans.apn_key != "")]
     plans = plans.assign(completed=pd.to_datetime(plans.completed, errors="coerce"),
                          applied=pd.to_datetime(plans.applied, errors="coerce"))
@@ -241,6 +242,8 @@ def check_pipeline(city_key: str, include_adus: bool | None = None) -> pd.DataFr
     diff = (hit.apr_permit - hit.portal_issued).dt.days
     print(f"{city['name']}, approval -> building permit, as ranked "
           f"({'owner non-ADU + all ADUs' if include_adus else 'owner, non-ADU'}, 1-200 units):")
+    if city.get("portal_check_label"):
+        print(f"  portal permits: {city['portal_check_label']}")
     print(f"  finished projects: {len(fin)}; portal housing permit on the parcel: "
           f"{(fin.portal_permits_on_parcel > 0).sum()}; matched within {MAX_GAP_DAYS} days: {len(hit)}")
     if len(hit):
@@ -274,7 +277,7 @@ def check_pipeline(city_key: str, include_adus: bool | None = None) -> pd.DataFr
     plans_f = PORTAL / f"{city_key}_plans.csv"
     if city.get("entitlement_plan_type_prefixes") and plans_f.exists():
         plans = pd.read_csv(plans_f, dtype=str).fillna("")
-        ok = pd.Series([is_entitlement(r, city) for r in plans.to_dict("records")], index=plans.index)
+        ok = plans.record_key.isin(approval_keys(plans.to_dict("records"), city))
         plans = plans[ok & (plans.apn_key != "")].assign(
             completed=lambda x: pd.to_datetime(x.completed, errors="coerce"))
         ents = projects[projects.ent_date.notna() & (projects.apn_norm != "")]

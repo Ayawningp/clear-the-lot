@@ -6,6 +6,15 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 11, 2026: the ZPC follow-up share depends on what counts as a follow-up
+
+The December 2 figures (68% of Laguna ZPCs followed by a discretionary case within 365 days, 76%
+within 730) are reproduced only when coastal exemptions and waivers count as follow-ups. With them
+excluded, as row 24 says they must be, it is 611 of the approved ZPCs (63%) within 365 days. The
+rule now coded uses the stricter count. How we know: rerunning both counts on the same Laguna Beach
+pull. Not confirmed by the City: whether a ZPC followed by a case is the start of that case's
+review (the checklist's answer to rows 23 and 27; Ord. 1732, which it cites, is unverified).
+
 ## December 11, 2026
 
 From answers to the owner's questions on checklist rows 12, 20, 29 and 33. The reply ("This reverses

@@ -2,5 +2,5 @@ city,includes_adus,checked_on,permit_wait_finished,permits_found_in_portal,permi
 Laguna Beach,False,2026-11-20,54,44,38,12.5,12.5,12.9,47,17,105,86,43
 Yorba Linda,False,2026-11-20,20,16,14,7.9,8.8,11.7,11,2,,,
 Seal Beach,True,2026-11-20,21,0,0,0.6,,,2,0,23,2,1
-Laguna Beach,True,2026-12-08,178,91,64,8.0,9.8,11.5,102,32,304,168,71
 Yorba Linda,True,2026-12-08,131,89,77,6.5,7.1,7.8,80,14,,,
+Laguna Beach,True,2026-12-11,178,91,64,8.0,9.8,11.5,102,32,304,177,73

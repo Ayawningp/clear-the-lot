@@ -1,30 +1,30 @@
 permit_key,permit_type,site_key,outcome,n_entitlements,entitlement_types,ent_first,ent_last,permit_applied,permit_issued,days_last_ent_to_issue,days_first_ent_to_issue,days_waiting_so_far
 66dd7083c5174481,Residential - New Single Family Residence,S561015459198463638,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2016-02-25,2016-02-25,2016-06-30,2017-05-23,453,453,
 1a6dce8c8a6cb6f3,Residential - New Single Family Residence,S902098072940043633,issued,2,Coastal Development Permit - Design Review; Variance - Design Review,2016-07-28,2016-07-28,2016-12-20,2017-05-31,307,307,
-2092941acc619661,Residential - New Single Family Residence,S358302353869643102,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2016-07-14,2018-07-12,2016-12-28,2020-11-10,852,1580,
+2092941acc619661,Residential - New Single Family Residence,S358302353869643102,issued,4,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2016-06-13,2018-07-12,2016-12-28,2020-11-10,852,1611,
 e83a36d7050f49ea,Residential - New Single Family Residence,S1148566272354134651,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2018-04-12,2018-04-12,2018-07-26,2019-05-02,385,385,
 943d9f29296967b9,Residential - New Single Family Residence,S474891102615200014,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2018-03-22,2018-03-22,2019-01-24,2021-05-03,1138,1138,
 00a6598136bb3c99,Residential - New Single Family Residence,S381446428027763844,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2016-03-10,2016-03-10,2019-01-30,2019-06-04,1181,1181,
-88184708aafbc536,Residential - New Single Family Residence,S113072132772032093,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2018-09-27,2018-10-25,2019-03-13,2021-09-08,1049,1077,
+88184708aafbc536,Residential - New Single Family Residence,S113072132772032093,issued,4,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2018-05-08,2018-10-25,2019-03-13,2021-09-08,1049,1219,
 e94dc001ca32d3f5,Residential - New Single Family Residence,S71897758651085234,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2019-03-28,2019-03-28,2019-04-25,2022-01-21,1030,1030,
-ad7e4b12bc3832e7,Residential - New Single Family Residence,S775146669732730161,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2018-11-08,2018-11-08,2019-10-04,2022-02-23,1203,1203,
+ad7e4b12bc3832e7,Residential - New Single Family Residence,S775146669732730161,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2018-08-08,2018-11-08,2019-10-04,2022-02-23,1203,1295,
 9a3463cbe8e1589b,Residential - New Single Family Residence,S509672617969836134,issued,2,Coastal Development Permit - Design Review; Variance - Design Review,2019-04-25,2019-04-25,2019-12-19,2020-09-28,522,522,
 04d613d036490857,Residential - New Single Family Residence,S199632442160133153,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2018-11-08,2018-11-08,2019-12-24,2022-12-12,1495,1495,
-dc830912a9929a41,Residential - New Single Family Residence,S146195368835031245,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2019-09-12,2019-09-12,2019-12-30,,,,2623
+dc830912a9929a41,Residential - New Single Family Residence,S146195368835031245,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2019-09-12,2019-09-12,2019-12-30,,,,2647
 f09e5db649b87a9f,Residential - New Single Family Residence,S945762122603565654,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2021-10-11,2022-05-24,2020-01-30,2022-11-22,182,407,
-7a91cc7cad470b20,Residential - New Single Family Residence,S645036974816024657,no entitlement found,0,,,,2020-04-21,2020-10-30,,,
+7a91cc7cad470b20,Residential - New Single Family Residence,S645036974816024657,issued,1,Residential Planning Entitlements ,2019-10-03,2019-10-03,2020-04-21,2020-10-30,393,393,
 66f367b463ba38d9,Residential - New Single Family Residence,S637610110819639124,issued,2,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2018-05-22,2018-09-13,2020-05-13,2020-05-13,608,722,
-7ea59252eb575b79,Building - Residential - Second Residential Unit,S451962190831301952,issued,1,Coastal Development Permit - Administrative/Emergency,2018-08-07,2018-08-07,2020-07-02,2020-10-15,800,800,
+7ea59252eb575b79,Building - Residential - Second Residential Unit,S451962190831301952,issued,2,Coastal Development Permit - Administrative/Emergency; Residential Planning Entitlements ,2018-08-07,2019-04-04,2020-07-02,2020-10-15,560,800,
 cebeb2b76c14dd29,Residential - New Single Family Residence,S31035165663969547,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2020-08-06,2020-08-06,2020-08-19,2021-02-16,194,194,
 d73214febe2d5b06,Building - Residential - Second Residential Unit,S688759322349325328,issued,2,Coastal Development Permit - Administrative/Emergency; Second Residential Unit,2020-06-26,2020-06-26,2020-09-09,2020-09-17,83,83,
 746eb798300d9757,Residential - New Single Family Residence,S333043154874214506,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2019-06-27,2019-06-27,2020-09-10,2021-07-12,746,746,
 57cfb75aa04b60df,Residential - New Single Family Residence,S1152367864059097028,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2020-07-09,2020-07-09,2020-09-17,2021-03-11,245,245,
 f6702ad04d13f4af,Residential - New Single Family Residence,S350638916961770526,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2020-09-03,2020-09-03,2020-10-19,2021-03-10,188,188,
-c3ead14ab027a43e,Residential - New Single Family Residence,S452834263552915852,issued,2,Design Review - DRB Design Review; Second Residential Unit,2019-06-13,2022-03-02,2020-10-20,2022-03-02,0,993,
+c3ead14ab027a43e,Residential - New Single Family Residence,S452834263552915852,issued,3,Design Review - DRB Design Review; Residential Planning Entitlements ; Second Residential Unit,2018-12-19,2022-03-02,2020-10-20,2022-03-02,0,1169,
 07e28ab90ef05210,Residential - New Single Family Residence,S561015459198463638,no entitlement found,0,,,,2020-11-23,2022-12-21,,,
 9dffce9513d10bb7,Residential - New Single Family Residence,S982122282558146704,issued,1,Design Review - DRB Design Review,2019-08-08,2019-08-08,2020-12-01,2021-08-23,746,746,
 4e7c9489c3585cd3,Residential - New Single Family Residence,S111415916916404666,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2020-11-12,2020-11-12,2021-01-26,2021-05-04,173,173,
-577edd833aa297ed,Residential - New Single Family Residence,S1082190841862531555,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2020-06-11,2020-06-11,2021-04-14,2022-01-31,599,599,
+577edd833aa297ed,Residential - New Single Family Residence,S1082190841862531555,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2020-06-11,2020-12-11,2021-04-14,2022-01-31,416,599,
 5a90345a796d0e7f,Residential - New Single Family Residence,S227289961638931407,no entitlement found,0,,,,2021-05-25,2022-02-03,,,
 640420b5ab7dc9e8,Residential - New Single Family Residence,S224212487514349153,issued,4,Coastal Development Permit - Design Review; Design Review - Administrative; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2018-10-25,2020-02-06,2021-06-03,2021-06-28,508,977,
 22aa191de0864a15,Residential - New Single Family Residence,S700319451342553143,no entitlement found,0,,,,2021-06-15,2022-06-28,,,
@@ -33,9 +33,9 @@ c3ead14ab027a43e,Residential - New Single Family Residence,S452834263552915852,i
 af130e0b5f3bed59,Residential - ADU Attached,S452834263552915852,issued,2,Design Review - DRB Design Review; Second Residential Unit,2019-06-13,2022-03-02,2022-03-02,2022-03-02,0,993,
 039fd132980b4c6d,Residential - New Single Family Residence,S743668461980564318,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2020-03-12,2021-10-28,2022-04-21,2022-12-22,420,1015,
 717e2d173b11cc08,Residential - New Single Family Residence,S354524974480408834,no entitlement found,0,,,,2022-06-15,2022-06-15,,,
-6978d770f1a0c380,Residential - ADU Attached,S1082190841862531555,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Second Residential Unit,2020-06-11,2022-06-21,2022-06-29,2022-10-26,127,867,
+6978d770f1a0c380,Residential - ADU Attached,S1082190841862531555,issued,5,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Second Residential Unit,2020-06-11,2022-06-21,2022-06-29,2022-10-26,127,867,
 27926d7568b4f4c0,Residential - ADU Attached,S1013568190647532764,issued,2,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2022-08-11,2022-08-11,2022-11-10,2023-05-24,286,286,
-5927b3fdd89fcb5c,Residential - ADU Detached,S4804257824931914,no entitlement found,0,,,,2022-12-22,2022-12-22,,,
+5927b3fdd89fcb5c,Residential - ADU Detached,S4804257824931914,issued,1,Residential Planning Entitlements ,2022-11-09,2022-11-09,2022-12-22,2022-12-22,43,43,
 e5c867ee94d71997,Residential - ADU Attached,S1010356058583872929,no entitlement found,0,,,,2022-12-22,2024-02-26,,,
 f47cdc219015b3a7,Residential - ADU Attached,S1010356058583872929,no entitlement found,0,,,,2022-12-22,2024-02-26,,,
 0211ac738fef959a,Residential - ADU Attached,S881260421459765723,no entitlement found,0,,,,2023-01-03,,,,
@@ -52,14 +52,14 @@ d263dfc619b2805d,Residential - ADU Attached,S26941331967983444,no entitlement fo
 7412e74affb2d856,Residential - ADU Attached,S961127641481515469,no entitlement found,0,,,,2023-02-27,2023-06-21,,,
 9c963f3e1aa10f63,Residential - ADU Attached,S364595711364048536,no entitlement found,0,,,,2023-02-28,2023-04-28,,,
 c97b1d269a042976,Residential - ADU Attached,S687533231213122979,no entitlement found,0,,,,2023-03-02,2023-03-02,,,
-8288cd1396b901c0,Residential - ADU Attached,S932722602942849677,no entitlement found,0,,,,2023-03-06,2023-07-07,,,
+8288cd1396b901c0,Residential - ADU Attached,S932722602942849677,issued,1,Residential Planning Entitlements ,2023-02-27,2023-02-27,2023-03-06,2023-07-07,130,130,
 e68a0675df168bf2,Residential - ADU Attached,S169327864783291273,no entitlement found,0,,,,2023-03-13,,,,
 ad3a47975a796d5d,Residential - ADU Attached,S1076069171086819276,no entitlement found,0,,,,2023-03-15,2023-06-28,,,
 ece1eaf64636e33f,Residential - ADU Attached,S311482487553890643,no entitlement found,0,,,,2023-03-15,2024-09-04,,,
 77b237c1a701e4de,Residential - ADU Attached,S472531193297792894,no entitlement found,0,,,,2023-03-16,,,,
 10ca82771ce61e3e,Residential - ADU Attached,S1123917619868410946,no entitlement found,0,,,,2023-03-29,,,,
 e771e55dd860c602,Residential - ADU Detached,S142135487094244116,no entitlement found,0,,,,2023-03-30,2023-05-26,,,
-24f027ba81a70cfa,Residential - ADU Attached,S1063835086335986153,no permit issued yet,1,Design Review - Administrative,2026-06-03,2026-06-03,2023-04-04,,,,167
+24f027ba81a70cfa,Residential - ADU Attached,S1063835086335986153,no permit issued yet,2,Design Review - Administrative; Residential Planning Entitlements ,2026-06-03,2026-09-16,2023-04-04,,,,86
 9077ffd8bbbbd7a1,Residential - ADU Detached,S68003044134671909,no entitlement found,0,,,,2023-04-06,2023-04-20,,,
 ff985249cbdba262,Commercial - ADU Attached,S327435331431045837,no entitlement found,0,,,,2023-04-14,2023-04-14,,,
 51f97292025245f0,Residential - ADU Attached,S1020152973333176229,issued,1,Design Review - Administrative,2023-03-22,2023-03-22,2023-04-17,2023-10-04,196,196,
@@ -67,8 +67,8 @@ ff985249cbdba262,Commercial - ADU Attached,S327435331431045837,no entitlement fo
 67088bd58d183f35,Residential - ADU Detached,S257148578105368720,no entitlement found,0,,,,2023-04-20,2023-12-12,,,
 ebc9a235394d0bc2,Residential - ADU Attached,S255102828458191311,no entitlement found,0,,,,2023-04-20,2023-07-13,,,
 980c84f3ca026d45,Residential - New Single Family Residence,S66886813993815545,no entitlement found,0,,,,2023-05-06,,,,
-102b464240cb0017,Residential - ADU Attached,S351551253249115608,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-06-13,2023-06-13,2023-05-09,2023-11-27,167,167,
-be783085991b818c,Residential - New Single Family Residence,S351551253249115608,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-06-13,2023-06-13,2023-05-09,2023-11-27,167,167,
+102b464240cb0017,Residential - ADU Attached,S351551253249115608,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2021-12-07,2023-06-13,2023-05-09,2023-11-27,167,720,
+be783085991b818c,Residential - New Single Family Residence,S351551253249115608,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2021-12-07,2023-06-13,2023-05-09,2023-11-27,167,720,
 3124317b5cf43265,Residential - ADU Attached,S688718034613401831,no entitlement found,0,,,,2023-05-11,2024-01-22,,,
 24dd9c503796d463,Residential - ADU Attached,S415887087555987844,issued,1,Design Review - Administrative,2023-04-05,2023-04-05,2023-05-12,2023-09-12,160,160,
 e53f7cc916f3402a,Residential - ADU Detached,S349924399424889165,no entitlement found,0,,,,2023-05-15,2024-10-02,,,
@@ -84,14 +84,14 @@ a3b66e7ce2f980eb,Residential - ADU Attached,S1116556989952550070,no entitlement 
 cd4a8cb01835cc63,Residential - New Single Family Residence,S1113869976678109876,no entitlement found,0,,,,2023-06-07,2023-06-29,,,
 045d12c48d08a32c,Residential - ADU Attached,S855839246708564597,no entitlement found,0,,,,2023-06-08,2023-06-09,,,
 6198331752f40be1,Residential - ADU Attached,S480910905527733662,no entitlement found,0,,,,2023-06-13,2023-12-19,,,
-407ee4efc3e22a76,Residential - ADU Detached,S1143114756459669572,no entitlement found,0,,,,2023-06-20,,,,
+407ee4efc3e22a76,Residential - ADU Detached,S1143114756459669572,no permit issued yet,1,Residential Planning Entitlements ,2023-02-09,2023-02-09,2023-06-20,,,,1401
 56ea7f25061d72ef,Residential - ADU Detached,S504804692216693872,no entitlement found,0,,,,2023-06-20,2023-12-04,,,
 b75b6daccc5a9ef2,Residential - New Single Family Residence,S539828994045097842,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-02-09,2023-02-09,2023-06-20,2024-01-23,348,348,
 e1dd2157468761d5,Commercial - ADU Attached,S1040883061454032354,issued,1,Design Review - Administrative,2024-09-11,2024-09-11,2023-06-20,2024-09-26,15,15,
 2e1b2ca305670826,Residential - ADU Detached,S1035966675473094041,no entitlement found,0,,,,2023-06-21,2024-10-30,,,
 2cd3542812d7749b,Building - Residential - Second Residential Unit,S883106686294463746,no entitlement found,0,,,,2023-06-22,2023-06-22,,,
 f4e8c32fcb684a0c,Residential - ADU Attached,S76626253792493743,no entitlement found,0,,,,2023-06-23,2023-06-23,,,
-294d347517b287fa,Residential - ADU Detached,S273292061052755588,no entitlement found,0,,,,2023-06-28,2023-10-13,,,
+294d347517b287fa,Residential - ADU Detached,S273292061052755588,issued,1,Residential Planning Entitlements ,2023-09-06,2023-09-06,2023-06-28,2023-10-13,37,37,
 9487a14262d619e1,Residential - New Single Family Residence,S1144963592837371903,no entitlement found,0,,,,2023-06-28,2024-03-28,,,
 e46978758fa5efaa,Residential - ADU Attached,S73439959291641686,no entitlement found,0,,,,2023-06-28,,,,
 8087513dc995444a,Residential - ADU Attached,S19046208367235560,no entitlement found,0,,,,2023-07-03,2023-07-03,,,
@@ -99,30 +99,30 @@ aedf68f841a6460b,Residential - ADU Attached,S696475820882819278,no entitlement f
 637fb2105b62644e,Residential - ADU Attached,S434264859435245601,no entitlement found,0,,,,2023-07-06,2024-06-20,,,
 c2c17252ac8d3867,Residential - New Single Family Residence,S1056456662855370221,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-02-23,2023-02-23,2023-07-18,2024-01-10,321,321,
 d1b92673d42d8f94,Residential - New Single Family Residence,S226403592481202023,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-13,2023-04-13,2023-07-21,2024-04-11,364,364,
-248694bcb75fc9c7,Residential - ADU Attached,S718797936017926326,no entitlement found,0,,,,2023-07-24,2024-05-14,,,
+248694bcb75fc9c7,Residential - ADU Attached,S718797936017926326,issued,1,Residential Planning Entitlements ,2023-11-27,2023-11-27,2023-07-24,2024-05-14,169,169,
 b87058306eb173b1,Residential - ADU Detached,S1112731941766417773,no entitlement found,0,,,,2023-07-26,2025-05-01,,,
 cd0eb2876c6ed171,Residential - ADU Detached,S120288736891870964,issued,2,Coastal Development Permit - Administrative/Emergency,2023-05-03,2023-10-11,2023-07-27,2023-12-21,71,232,
-d538c9b1f940aea0,Residential - ADU Attached,S904530640490606121,no entitlement found,0,,,,2023-07-27,2023-11-01,,,
+d538c9b1f940aea0,Residential - ADU Attached,S904530640490606121,issued,1,Residential Planning Entitlements ,2023-03-30,2023-03-30,2023-07-27,2023-11-01,216,216,
 e07eb1ef03a7aaee,Residential - ADU Detached,S947298291297286023,no entitlement found,0,,,,2023-08-02,2023-08-02,,,
 6e4f864ff89a244e,Residential - ADU Attached,S48583497568636052,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-27,2023-04-27,2023-08-04,2023-12-22,239,239,
 54e5321660d4ead6,Residential - ADU Detached,S804312835545082506,no entitlement found,0,,,,2023-08-07,2024-04-30,,,
 a9bb7a8afe424a43,Residential - ADU Detached,S206694682818026924,no entitlement found,0,,,,2023-08-07,2024-04-11,,,
-af8537edebf00609,Residential - ADU Attached,S1115591105300453974,issued,1,Second Residential Unit,2023-05-03,2023-05-03,2023-08-09,2024-01-04,246,246,
-a1a7a852ac8d334d,Residential - ADU Attached,S347703159011659667,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-27,2023-04-27,2023-08-10,2024-05-13,382,382,
-a88bc3b8c0645019,Residential - New Single Family Residence,S347703159011659667,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-27,2023-04-27,2023-08-10,2024-05-13,382,382,
+af8537edebf00609,Residential - ADU Attached,S1115591105300453974,issued,2,Residential Planning Entitlements ; Second Residential Unit,2023-05-03,2023-05-03,2023-08-09,2024-01-04,246,246,
+a1a7a852ac8d334d,Residential - ADU Attached,S347703159011659667,issued,2,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2023-03-31,2023-04-27,2023-08-10,2024-05-13,382,409,
+a88bc3b8c0645019,Residential - New Single Family Residence,S347703159011659667,issued,2,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2023-03-31,2023-04-27,2023-08-10,2024-05-13,382,409,
 f774d53966e36404,Residential - ADU Attached,S69243552490891541,no entitlement found,0,,,,2023-08-10,2023-09-01,,,
 0fe1eb2a593bdf48,Residential - ADU Attached,S1024009965987060332,no entitlement found,0,,,,2023-08-16,2024-04-10,,,
-3173eaf80aade926,Residential - ADU Attached,S63707819954827986,no entitlement found,0,,,,2023-08-17,2023-09-20,,,
+3173eaf80aade926,Residential - ADU Attached,S63707819954827986,issued,1,Residential Planning Entitlements ,2023-06-29,2023-06-29,2023-08-17,2023-09-20,83,83,
 4c78e8ed09377518,Residential - ADU Attached,S1142789482857237342,no entitlement found,0,,,,2023-08-18,2024-09-04,,,
 c70c1e6ff23bd74c,Commercial - ADU Attached,S197613648885197678,no entitlement found,0,,,,2023-08-18,2023-09-13,,,
 c15b6303120ddcea,Residential - ADU Detached,S323485580550290422,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-05-11,2023-05-11,2023-08-22,2023-11-02,175,175,
-807103d73372ee75,Residential - ADU Attached,S985803295645472483,no entitlement found,0,,,,2023-08-24,2024-02-02,,,
+807103d73372ee75,Residential - ADU Attached,S985803295645472483,issued,1,Residential Planning Entitlements ,2023-08-17,2023-08-17,2023-08-24,2024-02-02,169,169,
 957cad74ddb64f15,Residential - ADU Attached,S47200950378971532,no entitlement found,0,,,,2023-08-28,2024-07-18,,,
 c97ca7dd99ad4b87,Residential - ADU Attached,S93029514627572583,no entitlement found,0,,,,2023-08-28,2023-09-05,,,
 e6957e62577b7e3b,Residential - ADU Attached,S592730141781242699,no entitlement found,0,,,,2023-08-28,2024-10-21,,,
 09b7e429b1fd439f,Residential - New Single Family Residence,S10218652467043776,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-05-11,2023-05-11,2023-08-30,2026-06-24,1140,1140,
 a1585c1a63902a5d,Residential - ADU Detached,S498714514476606986,no entitlement found,0,,,,2023-08-31,2025-02-04,,,
-f706c3ced9590fef,Residential - ADU Attached,S946461976761438857,no entitlement found,0,,,,2023-08-31,2024-03-06,,,
+f706c3ced9590fef,Residential - ADU Attached,S946461976761438857,issued,1,Residential Planning Entitlements ,2023-03-06,2023-03-06,2023-08-31,2024-03-06,366,366,
 0f900d4e898563c0,Commercial - ADU Attached,S178826235474956482,no entitlement found,0,,,,2023-09-12,2024-01-02,,,
 20f46dc6efd8c440,Residential - New Single Family Residence,S612911416696728034,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-27,2023-04-27,2023-09-12,2024-03-20,328,328,
 36aa4231e0a733bd,Residential - ADU Attached,S612911416696728034,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-04-27,2023-04-27,2023-09-12,2024-03-20,328,328,
@@ -131,8 +131,8 @@ f706c3ced9590fef,Residential - ADU Attached,S946461976761438857,no entitlement f
 4a3ec790e77e8f4d,Residential - ADU Detached,S161477638468351227,no entitlement found,0,,,,2023-09-14,2023-09-14,,,
 4e37d37f52a11b71,Residential - ADU Attached,S880033979648847745,no entitlement found,0,,,,2023-09-20,,,,
 602318b5705decb4,Residential - New Single Family Residence,S1042415580214311130,issued,1,Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-07-13,2023-07-13,2023-09-20,2024-06-18,341,341,
-0707c9b6c9f74fb5,Residential - ADU Attached,S357766638765189492,issued,3,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-06-22,2023-10-12,2023-09-25,2024-07-02,264,376,
-c1fec3a819428383,Residential - New Single Family Residence,S357766638765189492,issued,3,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-06-22,2023-10-12,2023-09-25,2024-07-02,264,376,
+0707c9b6c9f74fb5,Residential - ADU Attached,S357766638765189492,issued,4,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2023-05-17,2023-10-12,2023-09-25,2024-07-02,264,412,
+c1fec3a819428383,Residential - New Single Family Residence,S357766638765189492,issued,4,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2023-05-17,2023-10-12,2023-09-25,2024-07-02,264,412,
 07e0ab1555261968,Residential - ADU Attached,S220551549486886499,no entitlement found,0,,,,2023-09-28,2024-04-03,,,
 5410d451073170ca,Residential - ADU Detached,S220551549486886499,no entitlement found,0,,,,2023-09-28,2024-04-03,,,
 594520cccb4b3f76,Residential - ADU Detached,S847537884504964285,no entitlement found,0,,,,2023-09-28,2023-10-26,,,
@@ -145,7 +145,7 @@ a7cd4e15ce2fe85d,Residential - ADU Detached,S282605537158112249,no entitlement f
 1cb9e7fe37966b54,Residential - New Single Family Residence,S657558142707750307,issued,2,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-02-23,2023-02-23,2023-10-12,2024-12-16,662,662,
 0fa21fd8422bb2c6,Residential - ADU Detached,S514287493186472213,no entitlement found,0,,,,2023-10-13,,,,
 6e5337dd34060d88,Residential - ADU Detached,S952926829848684164,no entitlement found,0,,,,2023-10-16,2025-12-10,,,
-5c506beea8a94080,Residential - ADU Attached,S377201921682491558,no entitlement found,0,,,,2023-10-19,2023-11-02,,,
+5c506beea8a94080,Residential - ADU Attached,S377201921682491558,issued,1,Residential Planning Entitlements ,2023-03-02,2023-03-02,2023-10-19,2023-11-02,245,245,
 bb76226bf1c0aa97,Residential - ADU Attached,S500210415269629020,no entitlement found,0,,,,2023-10-19,2023-10-19,,,
 0d3f1785f69a2a2e,Residential - ADU Attached,S195432713401836009,no entitlement found,0,,,,2023-10-24,2023-10-24,,,
 84464dee8cac778f,Residential - New Single Family Residence,S691156567772264,no entitlement found,0,,,,2023-10-27,2023-10-27,,,
@@ -159,10 +159,10 @@ e103d7564413732f,Residential - ADU Attached,S128833281883496339,no entitlement f
 ca2dfcf2191459eb,Residential - ADU Detached,S429266721847187140,no entitlement found,0,,,,2023-11-15,2023-11-15,,,
 0ca644c379f6b814,Commercial - ADU Detached,S284663787714271688,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2023-11-08,2023-11-08,2023-11-16,2024-06-27,232,232,
 a29ec86b6d073d1c,Residential - New Single Family Residence,S432719321361289062,no entitlement found,0,,,,2023-11-16,2023-11-16,,,
-1b36a23bc91e9880,Residential - ADU Attached,S1057765228176765710,no entitlement found,0,,,,2023-11-21,2024-06-27,,,
+1b36a23bc91e9880,Residential - ADU Attached,S1057765228176765710,issued,1,Residential Planning Entitlements ,2023-09-10,2023-09-10,2023-11-21,2024-06-27,291,291,
 41bb04d0b01b4581,Residential - ADU Attached,S1098020521976525052,no entitlement found,0,,,,2023-11-22,2023-11-22,,,
-43d5c6103d9682c2,Residential - New Single Family Residence,S431658069646272096,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-09-28,2023-09-28,2023-11-22,2024-08-07,314,314,
-8cf0c29196cb8693,Residential - ADU Attached,S431658069646272096,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-09-28,2023-09-28,2023-11-22,2024-08-07,314,314,
+43d5c6103d9682c2,Residential - New Single Family Residence,S431658069646272096,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2023-03-13,2023-09-28,2023-11-22,2024-08-07,314,513,
+8cf0c29196cb8693,Residential - ADU Attached,S431658069646272096,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ,2023-03-13,2023-09-28,2023-11-22,2024-08-07,314,513,
 8d4d375deb7368d6,Residential - ADU Attached,S1087584893274592104,issued,2,Design Review - DRB Design Review; Variance - Design Review,2023-11-09,2023-11-09,2023-11-29,2024-06-20,224,224,
 808ed1c272fd4342,Residential - ADU Attached,S239358819033961582,no entitlement found,0,,,,2023-12-07,2024-01-02,,,
 6dfa3ca7a79db24c,Residential - New Single Family Residence,S397673971758059061,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-05-11,2023-05-11,2023-12-11,2025-06-26,777,777,
@@ -175,7 +175,7 @@ c9d48e8ee31aa145,Residential - ADU Attached,S1114203577471161616,no entitlement 
 d6079abc57c01a0d,Residential - ADU Attached,S538731545876034097,issued,1,Design Review - DRB Design Review,2023-10-12,2023-10-12,2024-01-10,2024-01-29,109,109,
 4ac1d13d18ab5ecd,Residential - ADU Attached,S850018655427696830,no entitlement found,0,,,,2024-01-17,2024-01-17,,,
 acc02b19a454f334,Residential - New Single Family Residence,S1008164688264233844,no entitlement found,0,,,,2024-01-17,2025-01-27,,,
-4a158f61030d45f9,Residential - ADU Attached,S72647358379683463,no entitlement found,0,,,,2024-01-23,2024-05-01,,,
+4a158f61030d45f9,Residential - ADU Attached,S72647358379683463,issued,1,Residential Planning Entitlements ,2023-05-30,2023-05-30,2024-01-23,2024-05-01,337,337,
 5866576a817e284e,Residential - ADU Detached,S881449738962660652,issued,3,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative; Design Review - DRB Design Review,2023-07-13,2023-11-15,2024-01-23,2024-05-10,177,302,
 24d441b34da2bf9d,Residential - ADU Attached,S625354695290331574,issued,1,Design Review - Administrative,2023-11-22,2023-11-22,2024-01-24,2024-03-01,100,100,
 c0ca232a36129e66,Residential - ADU Attached,S171685392975063591,no entitlement found,0,,,,2024-01-24,2024-06-03,,,
@@ -185,58 +185,58 @@ f66810dc1d156fb1,Residential - ADU Attached,S709791245884787260,issued,1,Design 
 700f304489a12d6e,Residential - ADU Attached,S897268012746437057,issued,1,Design Review - DRB Design Review,2023-08-24,2023-08-24,2024-02-01,2024-09-19,392,392,
 abfef28217677fe4,Residential - ADU Attached,S158171077105296505,no entitlement found,0,,,,2024-02-01,,,,
 26867e176d9c97a9,Residential - ADU Attached,S100811751828089231,issued,4,Coastal Development Permit - Design Review; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2023-09-28,2023-12-07,2024-02-02,2025-06-26,567,637,
-d093fff4ef7d912d,Residential - ADU Detached,S781631599944842441,no entitlement found,0,,,,2024-02-05,2024-02-12,,,
+d093fff4ef7d912d,Residential - ADU Detached,S781631599944842441,issued,1,Residential Planning Entitlements ,2024-02-12,2024-02-12,2024-02-05,2024-02-12,0,0,
 802f57ef9cabca6e,Residential - New Single Family Residence,S705947647961775594,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2023-10-26,2023-10-26,2024-02-06,2024-08-20,299,299,
 8fbfaca360f5db9e,Residential - ADU Attached,S705947647961775594,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2023-10-26,2023-10-26,2024-02-06,2024-08-20,299,299,
 a19e01d7cc813a0a,Residential - ADU Detached,S376808124258438849,no entitlement found,0,,,,2024-02-07,,,,
 5c5ea5dd9a4cb3c4,Residential - ADU Detached,S7895975421278870,no entitlement found,0,,,,2024-02-12,2024-02-15,,,
-c87747db21b1d204,Residential - New Single Family Residence,S1072739107263262653,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC,2024-08-21,2026-08-14,2024-02-29,,,,95
+c87747db21b1d204,Residential - New Single Family Residence,S1072739107263262653,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC,2024-08-21,2026-08-14,2024-02-29,,,,119
 49837850b16d7ca2,Residential - New Single Family Residence,S124349751741320661,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-03-01,2025-02-26,447,447,
 54fa2c65467d7ad8,Residential - ADU Attached,S124349751741320661,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-03-01,2025-02-26,447,447,
 01c2b98b4f6a1193,Residential - New Single Family Residence,S945762122603565654,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2021-10-11,2022-05-24,2024-03-06,2024-03-06,652,877,
 554832e94c652b8b,Residential - ADU Attached,S215267072729851863,no entitlement found,0,,,,2024-03-14,2024-09-17,,,
-a1e49563af3925d4,Residential - ADU Attached,S834256813452602896,no entitlement found,0,,,,2024-03-14,2024-05-22,,,
+a1e49563af3925d4,Residential - ADU Attached,S834256813452602896,issued,1,Residential Planning Entitlements ,2023-12-28,2023-12-28,2024-03-14,2024-05-22,146,146,
 c38a2a8e7c27ab70,Residential - ADU Attached,S456279509317866982,issued,1,Design Review - Administrative,2023-04-26,2023-04-26,2024-03-25,2024-07-15,446,446,
 9f138d11d5428522,Residential - ADU Attached,S887863121099040668,no entitlement found,0,,,,2024-03-27,2024-06-20,,,
 c2a6a15b6a25daff,Residential - New Single Family Residence,S742169910120004538,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2023-11-09,2023-11-09,2024-03-28,2025-05-14,552,552,
 e8c21c1a83e52b8f,Residential - ADU Attached,S865802153798843917,issued,1,Design Review - DRB Design Review,2024-02-08,2024-02-08,2024-04-01,2024-10-28,263,263,
 950219a0f599b0db,Residential - ADU Attached,S3625177666907923,issued,1,Coastal Development Permit - Administrative/Emergency,2024-07-01,2024-07-01,2024-04-02,2024-09-23,84,84,
 aabe1b1121c75b79,Residential - New Single Family Residence,S58414186831533494,no entitlement found,0,,,,2024-04-03,2025-04-25,,,
-00915d370c230f0d,Residential - ADU Attached,S357766638765189492,issued,3,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-06-22,2023-10-12,2024-04-08,2025-05-06,572,684,
-02840b72954510e3,Residential - ADU Attached,S571309444852644852,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-06-12,2025-06-12,2024-04-08,,,,523
-d56ec5468790d5f7,Residential - New Single Family Residence,S357766638765189492,issued,3,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-06-22,2023-10-12,2024-04-08,2025-05-06,572,684,
-068d9e16b8642eac,Residential - ADU Attached,S484490816839822251,no permit issued yet,1,Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-04-09,,,,1076
-c708cff1ca6f95f9,Residential - New Single Family Residence,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2024-04-09,,,,418
-f3aa5e9894c082a6,Residential - New Single Family Residence,S484490816839822251,no permit issued yet,1,Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-04-09,,,,1076
-28956c0efd460773,Residential - ADU Attached,S532277273678367872,no entitlement found,0,,,,2024-04-11,2024-04-16,,,
-29629c9b97423795,Residential - ADU Detached,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2024-04-12,,,,418
-e427d0ee5ae462e3,Residential - ADU Attached,S1014125248146009545,no entitlement found,0,,,,2024-04-15,2024-09-24,,,
+00915d370c230f0d,Residential - ADU Attached,S357766638765189492,issued,4,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2023-05-17,2023-10-12,2024-04-08,2025-05-06,572,720,
+02840b72954510e3,Residential - ADU Attached,S571309444852644852,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-06-12,2025-06-12,2024-04-08,,,,547
+d56ec5468790d5f7,Residential - New Single Family Residence,S357766638765189492,issued,4,Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Residential Planning Entitlements ; Variance - Design Review,2023-05-17,2023-10-12,2024-04-08,2025-05-06,572,720,
+068d9e16b8642eac,Residential - ADU Attached,S484490816839822251,no permit issued yet,1,Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-04-09,,,,1100
+c708cff1ca6f95f9,Residential - New Single Family Residence,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2024-04-09,,,,442
+f3aa5e9894c082a6,Residential - New Single Family Residence,S484490816839822251,no permit issued yet,1,Design Review - DRB Design Review,2023-12-07,2023-12-07,2024-04-09,,,,1100
+28956c0efd460773,Residential - ADU Attached,S532277273678367872,issued,1,Residential Planning Entitlements ,2024-04-10,2024-04-10,2024-04-11,2024-04-16,6,6,
+29629c9b97423795,Residential - ADU Detached,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2024-04-12,,,,442
+e427d0ee5ae462e3,Residential - ADU Attached,S1014125248146009545,issued,1,Residential Planning Entitlements ,2023-12-22,2023-12-22,2024-04-15,2024-09-24,277,277,
 278f4fbf49ce3d00,Residential - ADU Attached,S51196802216468955,no entitlement found,0,,,,2024-04-18,2024-11-08,,,
 67d83b6505d95f88,Commercial - ADU Detached,S562107311269263407,issued,1,Coastal Development Permit - Administrative/Emergency,2023-11-09,2023-11-09,2024-04-18,2025-05-29,567,567,
-ec079a2a2b6e3ba6,Residential - ADU Attached,S120288736891870964,no permit issued yet,7,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2023-05-03,2026-05-28,2024-04-22,,,,173
+ec079a2a2b6e3ba6,Residential - ADU Attached,S120288736891870964,no permit issued yet,8,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2023-05-03,2026-05-28,2024-04-22,,,,197
 fac32faec12747cc,Residential - ADU Attached,S199632442160133153,issued,1,Design Review - DRB Design Review,2024-02-08,2024-02-08,2024-04-23,2024-08-29,203,203,
 54c702b8b5537e28,Residential - ADU Attached,S31551229863190738,no entitlement found,0,,,,2024-04-25,2024-05-13,,,
-851965c1a8c1ea40,Residential - ADU Attached,S1145293191130501298,no entitlement found,0,,,,2024-04-25,2024-10-25,,,
+851965c1a8c1ea40,Residential - ADU Attached,S1145293191130501298,issued,1,Residential Planning Entitlements ,2024-08-06,2024-08-06,2024-04-25,2024-10-25,80,80,
 42b6335935ced451,Residential - ADU Attached,S658688627456889633,no entitlement found,0,,,,2024-04-29,,,,
 62b3eaff20342a52,Residential - ADU Attached,S74421645417991759,no entitlement found,0,,,,2024-04-29,2024-06-24,,,
-330c6014899f80cb,Residential - ADU Attached,S99969956730186538,no entitlement found,0,,,,2024-04-30,2024-10-17,,,
+330c6014899f80cb,Residential - ADU Attached,S99969956730186538,issued,1,Residential Planning Entitlements ,2024-04-30,2024-04-30,2024-04-30,2024-10-17,170,170,
 7e4b5f1ce888ec6d,Residential - ADU Attached,S325664559434609966,issued,2,Design Review - Administrative,2024-03-20,2025-02-05,2024-05-06,2025-03-11,34,356,
-2afdb3077327906b,Residential - ADU Attached,S888652426853059316,no entitlement found,0,,,,2024-05-09,2025-01-14,,,
+2afdb3077327906b,Residential - ADU Attached,S888652426853059316,issued,1,Residential Planning Entitlements ,2024-05-05,2024-05-05,2024-05-09,2025-01-14,254,254,
 f7b53870194db09f,Residential - ADU Detached,S97835207600771482,no entitlement found,0,,,,2024-05-10,2024-05-24,,,
 01eb19fbda4883eb,Residential - New Single Family Residence,S989855448792070430,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2023-11-09,2023-11-09,2024-05-14,2025-04-03,511,511,
 b54f7e30bee3c089,Residential - New Single Family Residence,S381446428027763844,no entitlement found,0,,,,2024-05-14,2024-06-05,,,
 038e3dfeeaa2269c,Residential - ADU Detached,S826949185738570781,no entitlement found,0,,,,2024-05-16,2024-09-09,,,
 65f887300517bb40,Residential - New Single Family Residence,S1148566272354134651,no entitlement found,0,,,,2024-05-16,2024-05-22,,,
-20b33368e0e190b5,Residential - ADU Attached,S875381675047175136,no entitlement found,0,,,,2024-05-28,2024-07-08,,,
-217afb195444725b,Residential - ADU Attached,S462692467409409786,no entitlement found,0,,,,2024-05-28,2025-05-13,,,
-5fb3f9e8b31c3a1e,Residential - ADU Attached,S444143351643981862,no entitlement found,0,,,,2024-05-28,2025-01-08,,,
+20b33368e0e190b5,Residential - ADU Attached,S875381675047175136,issued,1,Residential Planning Entitlements ,2024-05-16,2024-05-16,2024-05-28,2024-07-08,53,53,
+217afb195444725b,Residential - ADU Attached,S462692467409409786,issued,1,Residential Planning Entitlements ,2023-08-02,2023-08-02,2024-05-28,2025-05-13,650,650,
+5fb3f9e8b31c3a1e,Residential - ADU Attached,S444143351643981862,issued,1,Residential Planning Entitlements ,2024-10-28,2024-10-28,2024-05-28,2025-01-08,72,72,
 eaf5c0fa1dfcfa46,Residential - ADU Attached,S949307250015417969,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2023-11-15,2024-04-04,2024-05-28,2024-07-10,97,238,
 8de186a8b1fd48eb,Residential - ADU Attached,S77082158144489469,issued,1,Design Review - Administrative,2023-05-31,2023-05-31,2024-06-05,2024-06-05,371,371,
-c2720f97ae0f56d7,Residential - ADU Attached,S1058083261031763312,no entitlement found,0,,,,2024-06-05,2024-06-10,,,
+c2720f97ae0f56d7,Residential - ADU Attached,S1058083261031763312,issued,1,Residential Planning Entitlements ,2024-05-05,2024-05-05,2024-06-05,2024-06-10,36,36,
 0290ee3eac8dc56e,Residential - New Single Family Residence,S902098072940043633,issued,1,Design Review - DRB Design Review,2022-09-08,2022-09-08,2024-06-07,2024-06-20,651,651,
-811dda4676f58f96,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2024-06-11,,,,341
-cbc61921f4e437ed,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2024-06-11,,,,341
-23a1be077dacda56,Residential - ADU Attached,S93706747913928145,no entitlement found,0,,,,2024-06-12,2024-08-21,,,
+811dda4676f58f96,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2024-06-11,,,,365
+cbc61921f4e437ed,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2024-06-11,,,,365
+23a1be077dacda56,Residential - ADU Attached,S93706747913928145,issued,1,Residential Planning Entitlements ,2024-04-09,2024-04-09,2024-06-12,2024-08-21,134,134,
 9d92850f207ab2b7,Residential - ADU Attached,S38784899306192798,issued,1,Coastal Development Permit - Administrative/Emergency,2024-03-06,2024-03-06,2024-06-17,2024-09-30,208,208,
 b56929cd6d85861a,Residential - ADU Detached,S634690386677478,issued,1,Coastal Development Permit - Administrative/Emergency,2024-06-14,2024-06-14,2024-06-17,2024-08-16,63,63,
 c111946e234c9fcd,Residential - ADU Attached,S803767811594520051,issued,1,Coastal Development Permit - Administrative/Emergency,2024-04-25,2024-04-25,2024-06-18,2025-01-08,258,258,
@@ -245,135 +245,135 @@ c111946e234c9fcd,Residential - ADU Attached,S803767811594520051,issued,1,Coastal
 9fc040c56fe04f63,Commercial - ADU Attached,S593764320311073246,no entitlement found,0,,,,2024-06-25,2024-07-29,,,
 1100beb77bf6b0f8,Residential - ADU Detached,S451962190831301952,no entitlement found,0,,,,2024-07-08,2024-07-08,,,
 ff6ee9e232a97470,Residential - ADU Attached,S417644221806807153,issued,1,Design Review - DRB Design Review,2024-03-14,2024-03-14,2024-07-15,2024-09-23,193,193,
-38cf3614f327c5ba,Residential - ADU Detached,S961268317840352528,no entitlement found,0,,,,2024-07-16,,,,
+38cf3614f327c5ba,Residential - ADU Detached,S961268317840352528,no permit issued yet,1,Residential Planning Entitlements ,2023-01-28,2023-01-28,2024-07-16,,,,1413
 3db3c6d242c29010,Residential - ADU Attached,S655580793163770099,no entitlement found,0,,,,2024-07-16,2025-05-12,,,
 694cdaacc8dfc5de,Residential - ADU Detached,S411307259132859212,issued,1,Design Review - Administrative,2023-05-03,2023-05-03,2024-07-22,2025-05-05,733,733,
 0da3dab485284f1f,Residential - ADU Attached,S133440302200111383,no entitlement found,0,,,,2024-08-05,2024-08-05,,,
 535d1e71f53ed7e3,Residential - ADU Attached,S133440302200111383,no entitlement found,0,,,,2024-08-05,2024-08-05,,,
 d9b8c77832873349,Residential - ADU Attached,S611710557231644907,no entitlement found,0,,,,2024-08-07,2024-12-20,,,
 6e40ec421fc5c4ce,Residential - ADU Attached,S572297927475506030,no entitlement found,0,,,,2024-08-08,2024-08-08,,,
-6bbb646f3e84614e,Residential - ADU Detached,S32618941036214709,issued,1,Design Review - Administrative,2024-03-15,2024-03-15,2024-08-12,2024-08-27,165,165,
+6bbb646f3e84614e,Residential - ADU Detached,S32618941036214709,issued,2,Design Review - Administrative; Residential Planning Entitlements ,2024-03-15,2024-08-07,2024-08-12,2024-08-27,20,165,
 8bed530d6c82d455,Residential - ADU Attached,S982952816634954939,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2024-09-11,2024-09-24,2024-08-13,2026-05-27,610,623,
-db5696e805c975cf,Residential - ADU Detached,S26310219911215172,no entitlement found,0,,,,2024-08-19,2025-04-28,,,
+db5696e805c975cf,Residential - ADU Detached,S26310219911215172,issued,1,Residential Planning Entitlements ,2024-10-08,2024-10-08,2024-08-19,2025-04-28,202,202,
 7ae5d4b5dc9319e0,Residential - ADU Attached,S379912667010313323,no entitlement found,0,,,,2024-08-28,,,,
 7744847ce9d50986,Residential - ADU Attached,S546276893191602222,no entitlement found,0,,,,2024-08-30,2025-04-08,,,
 1bcb5f84b1d7dd45,Residential - ADU Detached,S942163421276918586,issued,2,Design Review - Administrative; Design Review - DRB Design Review,2025-10-09,2025-10-09,2024-09-11,2025-12-15,67,67,
-40256c5f7fb73daf,Residential - ADU Attached,S1131445066800558434,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-01-11,2024-01-11,2024-09-13,,,,1041
-920a76dbeb3b447e,Residential - ADU Attached,S1131445066800558434,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-01-11,2024-01-11,2024-09-13,,,,1041
+40256c5f7fb73daf,Residential - ADU Attached,S1131445066800558434,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-01-11,2024-01-11,2024-09-13,,,,1065
+920a76dbeb3b447e,Residential - ADU Attached,S1131445066800558434,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-01-11,2024-01-11,2024-09-13,,,,1065
 8316baf9b002d0f1,Residential - ADU Attached,S131306973705414048,issued,1,Design Review - DRB Design Review,2023-10-26,2023-10-26,2024-09-16,2025-09-10,685,685,
 c96616853b01d786,Residential - ADU Attached,S131306973705414048,issued,1,Design Review - DRB Design Review,2023-10-26,2023-10-26,2024-09-16,2025-09-10,685,685,
 626fe82cbf373cd3,Residential - ADU Attached,S80578472280974904,no entitlement found,0,,,,2024-09-19,2025-01-30,,,
 aaa1544069e0cd30,Residential - ADU Attached,S290367011135348678,issued,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review; Variance - Design Review,2023-07-13,2025-08-06,2024-09-23,2025-10-16,71,826,
 f24c6284b84ff77a,Residential - ADU Attached,S883106686294463746,no entitlement found,0,,,,2024-09-30,2024-09-30,,,
 aceebbf0cec6720d,Residential - ADU Detached,S700319451342553143,no entitlement found,0,,,,2024-10-01,2025-01-14,,,
-484b284e69d2f2ba,Residential - ADU Detached,S730926765903349880,no entitlement found,0,,,,2024-10-02,2025-04-22,,,
+484b284e69d2f2ba,Residential - ADU Detached,S730926765903349880,issued,1,Residential Planning Entitlements ,2024-06-17,2024-06-17,2024-10-02,2025-04-22,309,309,
 552cc6c96a3c75ef,Residential - New Single Family Residence,S552081760483371751,no entitlement found,0,,,,2024-10-09,2024-12-19,,,
-ba49133fe7f9b795,Residential - ADU Attached,S562528897785813828,no entitlement found,0,,,,2024-10-09,2025-01-23,,,
+ba49133fe7f9b795,Residential - ADU Attached,S562528897785813828,issued,1,Residential Planning Entitlements ,2024-10-09,2024-10-09,2024-10-09,2025-01-23,106,106,
 92c0b746ebe9545e,Residential - ADU Attached,S344089255862262349,no entitlement found,0,,,,2024-10-14,2025-05-08,,,
 a752cce086edea53,Residential - ADU Attached,S564506189855446256,no entitlement found,0,,,,2024-10-14,2024-10-14,,,
-80526d3bb51779ab,Residential - New Single Family Residence,S311987503651376884,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-04-25,2024-04-25,2024-10-21,2025-05-14,384,384,
-0cfc656ff7d52fd5,Residential - ADU Attached,S238118098974227927,no entitlement found,0,,,,2024-10-28,2025-03-25,,,
+80526d3bb51779ab,Residential - New Single Family Residence,S311987503651376884,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-04-25,2024-10-17,2024-10-21,2025-05-14,209,384,
+0cfc656ff7d52fd5,Residential - ADU Attached,S238118098974227927,issued,1,Residential Planning Entitlements ,2024-05-07,2024-05-07,2024-10-28,2025-03-25,322,322,
 6c3b079ff639b3e3,Residential - New Single Family Residence,S681732727331252014,issued,1,Design Review - DRB Design Review,2024-09-26,2024-09-26,2024-10-29,2025-03-03,158,158,
 8d9e21b12a775309,Residential - ADU Attached,S1028185531594130687,issued,1,Design Review - Administrative,2023-07-26,2023-07-26,2024-11-04,2025-04-11,625,625,
 b1c8cabf8adeea34,Residential - New Single Family Residence,S71897758651085234,no entitlement found,0,,,,2024-11-04,2024-11-14,,,
 593d659cb14643d8,Residential - ADU Attached,S751840288727639944,issued,2,Design Review - DRB Design Review; Variance - Design Review,2024-09-26,2024-09-26,2024-11-14,2025-05-08,224,224,
 cdb3772cbaa7a66f,Residential - ADU Attached,S751840288727639944,issued,2,Design Review - DRB Design Review; Variance - Design Review,2024-09-26,2024-09-26,2024-11-14,2025-05-08,224,224,
-95c31fe6e6381012,Residential - ADU Detached,S100500960072840173,no entitlement found,0,,,,2024-11-18,2025-10-20,,,
+95c31fe6e6381012,Residential - ADU Detached,S100500960072840173,issued,1,Residential Planning Entitlements ,2024-11-18,2024-11-18,2024-11-18,2025-10-20,336,336,
 7e4d792f8bb806a9,Residential - ADU Attached,S931559944325236982,no entitlement found,0,,,,2024-11-19,,,,
 e8cb023644f43716,Residential - ADU Detached,S1137318765636679368,no entitlement found,0,,,,2024-11-20,2025-03-10,,,
 a9bfbf8ecd960059,Residential - ADU Attached,S871442862458909935,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Second Residential Unit,2024-01-25,2024-08-22,2024-12-02,2025-10-29,433,643,
 e281a6e24ee42425,Residential - New Single Family Residence,S871442862458909935,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Second Residential Unit,2024-01-25,2024-08-22,2024-12-02,2025-10-29,433,643,
-585a84ed73630fb7,Residential - ADU Attached,S253210657348051658,no entitlement found,0,,,,2024-12-03,2025-06-23,,,
-0046c5b181ed22e4,Residential - ADU Detached,S311987503651376884,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-04-25,2024-04-25,2024-12-09,,,,936
-ddf4e3cf3ee40542,Residential - ADU Attached,S743668461980564318,no entitlement found,0,,,,2024-12-12,2024-12-18,,,
-8506d8ef712e1881,Residential - ADU Detached,S108326840067558973,no entitlement found,0,,,,2025-01-09,2025-04-08,,,
-32e658f8567c27e2,Residential - ADU Detached,S1099695908241878062,no entitlement found,0,,,,2025-01-14,2025-03-14,,,
-ab456d690fe89802,Residential - ADU Attached,S1072739107263262653,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC,2024-08-21,2026-08-14,2025-01-14,,,,95
+585a84ed73630fb7,Residential - ADU Attached,S253210657348051658,issued,1,Residential Planning Entitlements ,2024-07-16,2024-07-16,2024-12-03,2025-06-23,342,342,
+0046c5b181ed22e4,Residential - ADU Detached,S311987503651376884,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-04-25,2024-10-17,2024-12-09,,,,785
+ddf4e3cf3ee40542,Residential - ADU Attached,S743668461980564318,issued,1,Residential Planning Entitlements ,2024-10-20,2024-10-20,2024-12-12,2024-12-18,59,59,
+8506d8ef712e1881,Residential - ADU Detached,S108326840067558973,issued,1,Residential Planning Entitlements ,2024-09-24,2024-09-24,2025-01-09,2025-04-08,196,196,
+32e658f8567c27e2,Residential - ADU Detached,S1099695908241878062,issued,1,Residential Planning Entitlements ,2024-11-15,2024-11-15,2025-01-14,2025-03-14,119,119,
+ab456d690fe89802,Residential - ADU Attached,S1072739107263262653,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC,2024-08-21,2026-08-14,2025-01-14,,,,119
 e958a83e1258cdf1,Residential - ADU Attached,S422611315271163840,issued,1,Coastal Development Permit - Administrative/Emergency,2025-01-03,2025-01-03,2025-01-15,2025-06-24,172,172,
 01d52c3aed5f366d,Residential - New Single Family Residence,S541660681827394299,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-10-24,2024-10-24,2025-01-22,2025-12-23,425,425,
-5f27758e25543dbf,Residential - ADU Detached,S358308897195789347,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-03,2026-02-26,2025-01-28,,,,264
+5f27758e25543dbf,Residential - ADU Detached,S358308897195789347,no permit issued yet,4,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-12-19,2026-02-26,2025-01-28,,,,288
 3b6714e66d35ec05,Residential - ADU Attached,S949372786741170379,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-11-19,2025-11-19,2025-02-06,2026-05-04,166,166,
 9f6d582833bc424e,Residential - ADU Attached,S949372786741170379,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-11-19,2025-11-19,2025-02-06,2026-05-04,166,166,
-64e3eb235a6eef22,Residential - ADU Attached,S951611726257494539,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2024-10-10,2024-10-10,2025-02-07,,,,768
+64e3eb235a6eef22,Residential - ADU Attached,S951611726257494539,no permit issued yet,3,Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2023-11-29,2024-10-10,2025-02-07,,,,792
 ed4c0a0e9193d7cd,Residential - ADU Detached,S878044688938304450,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-04-10,2025-04-10,2025-02-14,2025-11-12,216,216,
 95110bc994de81ec,Residential - ADU Detached,S99164003698234633,issued,1,Coastal Development Permit - Administrative/Emergency,2025-01-02,2025-01-02,2025-02-25,2025-07-23,202,202,
-f66d8975dce234f5,Residential - ADU Attached,S60747218214022736,no entitlement found,0,,,,2025-02-26,,,,
-5fc9c8158e53ae63,Residential - ADU Detached,S81521613755725517,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-12-12,2024-12-12,2025-03-03,,,,705
+f66d8975dce234f5,Residential - ADU Attached,S60747218214022736,no permit issued yet,1,Residential Planning Entitlements ,2025-02-25,2025-02-25,2025-02-26,,,,654
+5fc9c8158e53ae63,Residential - ADU Detached,S81521613755725517,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-12-12,2024-12-12,2025-03-03,,,,729
 64c35a8667b2edd0,Residential - ADU Attached,S813442915551770629,no entitlement found,0,,,,2025-03-03,2025-03-10,,,
 a0f1ce55e41fb717,Residential - New Single Family Residence,S563682932660551155,issued,2,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2024-03-14,2024-03-14,2025-03-04,2026-07-14,852,852,
 55f0b56ff5af1d9d,Residential - ADU Attached,S75569109240641032,no entitlement found,0,,,,2025-03-05,,,,
 75f16a33f0ce8376,Residential - ADU Attached,S1148566272354134651,no entitlement found,0,,,,2025-03-12,2025-04-28,,,
-f97f746f57a9ba63,Residential - New Single Family Residence,S1007444272004539906,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2025-01-09,2025-12-09,2025-03-19,,,,343
+f97f746f57a9ba63,Residential - New Single Family Residence,S1007444272004539906,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2025-01-09,2025-12-09,2025-03-19,,,,367
 03aa54b567237cfc,Residential - ADU Detached,S143639800545715345,no entitlement found,0,,,,2025-03-26,2025-03-26,,,
-568abce2ce8cc0a3,Residential - New Single Family Residence,S158429431501955741,no permit issued yet,1,Design Review - DRB Design Review,2025-01-09,2025-01-09,2025-03-26,,,,677
+568abce2ce8cc0a3,Residential - New Single Family Residence,S158429431501955741,no permit issued yet,1,Design Review - DRB Design Review,2025-01-09,2025-01-09,2025-03-26,,,,701
 5d156233c51715c2,Residential - ADU Attached,S135913641089459658,issued,1,Variance - Design Review,2024-08-22,2024-08-22,2025-03-26,2025-12-15,480,480,
-a5ba5daef9732ebb,Residential - ADU Detached,S884267368541702269,no entitlement found,0,,,,2025-03-26,2025-03-26,,,
-bf599a89d97795fd,Residential - New Single Family Residence,S855298279866199924,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-01-23,2025-01-23,2025-03-27,2025-10-06,256,256,
-05384cd1366e3359,Residential - ADU Attached,S595314852076251502,issued,1,Design Review - Administrative,2024-10-02,2024-10-02,2025-04-01,2025-04-03,183,183,
+a5ba5daef9732ebb,Residential - ADU Detached,S884267368541702269,issued,1,Residential Planning Entitlements ,2024-12-18,2024-12-18,2025-03-26,2025-03-26,98,98,
+bf599a89d97795fd,Residential - New Single Family Residence,S855298279866199924,issued,4,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2023-10-04,2025-01-23,2025-03-27,2025-10-06,256,733,
+05384cd1366e3359,Residential - ADU Attached,S595314852076251502,issued,2,Design Review - Administrative; Residential Planning Entitlements ,2024-10-02,2024-12-06,2025-04-01,2025-04-03,118,183,
 7675e59fa5955e15,Residential - ADU Attached,S559806558412470045,no entitlement found,0,,,,2025-04-10,,,,
 7e6a78753627d6d3,Residential - New Single Family Residence,S878824161559103901,no entitlement found,0,,,,2025-04-15,2025-07-22,,,
-e8680ce3f623ae33,Residential - ADU Attached,S73771449355432459,no entitlement found,0,,,,2025-04-23,2025-09-25,,,
-a29549ba7f4afc9f,Residential - New Single Family Residence,S541183962398398257,no entitlement found,0,,,,2025-04-28,2025-12-15,,,
-c03a83645e569ed4,Residential - ADU Attached,S541183962398398257,no entitlement found,0,,,,2025-04-28,2025-12-15,,,
+e8680ce3f623ae33,Residential - ADU Attached,S73771449355432459,issued,1,Residential Planning Entitlements ,2025-04-10,2025-04-10,2025-04-23,2025-09-25,168,168,
+a29549ba7f4afc9f,Residential - New Single Family Residence,S541183962398398257,issued,1,Residential Planning Entitlements ,2025-02-28,2025-02-28,2025-04-28,2025-12-15,290,290,
+c03a83645e569ed4,Residential - ADU Attached,S541183962398398257,issued,1,Residential Planning Entitlements ,2025-02-28,2025-02-28,2025-04-28,2025-12-15,290,290,
 a309e190ae925edc,Residential - ADU Attached,S506129277593668820,issued,1,Coastal Development Permit - Administrative/Emergency,2025-01-17,2025-01-17,2025-04-29,2025-08-07,202,202,
-3127a72f5a0aed8d,Residential - New Single Family Residence,S674740323753313355,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - Administrative; Design Review - DRB Design Review,2024-12-12,2026-04-08,2025-05-01,,,,223
-5d15d03d65302f5c,Residential - ADU Detached,S699068187626381970,issued,1,Design Review - DRB Design Review,2024-03-14,2024-03-14,2025-05-05,2025-06-23,466,466,
+3127a72f5a0aed8d,Residential - New Single Family Residence,S674740323753313355,no permit issued yet,4,Coastal Development Permit - Design Review; Design Review - Administrative; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-03-29,2026-04-08,2025-05-01,,,,247
+5d15d03d65302f5c,Residential - ADU Detached,S699068187626381970,issued,3,Design Review - DRB Design Review; Residential Planning Entitlements ,2024-03-14,2025-05-01,2025-05-05,2025-06-23,53,466,
 a08a4ece9350c6b4,Residential - New Single Family Residence,S899416572168079908,issued,2,Coastal Development Permit - Major - Appealable Zone; Design Review - DRB Design Review,2024-10-24,2024-10-24,2025-05-06,2025-12-23,425,425,
-85dd30a1d9f343b0,Residential - ADU Attached,S945762122603565654,issued,1,Coastal Development Permit - Design Review,2022-05-24,2022-05-24,2025-05-08,2025-07-10,1143,1143,
+85dd30a1d9f343b0,Residential - ADU Attached,S945762122603565654,issued,2,Coastal Development Permit - Design Review; Residential Planning Entitlements ,2022-05-24,2024-12-17,2025-05-08,2025-07-10,205,1143,
 bc353f75a51dfc03,Residential - ADU Attached,S880779782474783727,issued,1,Coastal Development Permit - Administrative/Emergency,2025-03-31,2025-03-31,2025-05-14,2025-07-22,113,113,
-9398cb96f8a7a30a,Residential - ADU Detached,S79324715019404437,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-05-07,2025-05-07,2025-05-20,,,,559
-c34dddf95dbeff5a,Residential - ADU Detached,S593773447588604539,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-04-28,2025-04-28,2025-05-21,,,,568
+9398cb96f8a7a30a,Residential - ADU Detached,S79324715019404437,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-05-07,2025-05-07,2025-05-20,,,,583
+c34dddf95dbeff5a,Residential - ADU Detached,S593773447588604539,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-04-28,2025-04-28,2025-05-21,,,,592
 e4c228e8e2e5c605,Residential - ADU Detached,S192909890172913606,issued,3,Coastal Development Permit - Administrative/Emergency; Conditional Use Permit - Minor Design Review; Design Review - Planning Commission Design Review,2023-01-18,2025-05-28,2025-05-21,2025-06-16,19,880,
 fd3e81169bb47d71,Residential - ADU Attached,S375805823703896762,issued,2,Design Review - DRB Design Review; Variance - Design Review,2024-04-25,2024-04-25,2025-06-03,2025-07-10,441,441,
-a7879d257e67451a,Residential - ADU Detached,S693891110589354349,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2023-09-14,2024-10-08,2025-06-06,,,,770
+a7879d257e67451a,Residential - ADU Detached,S693891110589354349,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2023-09-14,2024-10-08,2025-06-06,,,,794
 f71420a96b41dc8f,Residential - ADU Attached,S1113869976678109876,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2025-05-22,2025-05-22,2025-06-10,2026-03-30,312,312,
 ae3062094ce08e2a,Residential - ADU Detached,S1093192464413792113,issued,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2025-03-04,2025-04-28,2025-06-16,2026-01-22,269,324,
-6aab707bb42796e0,Residential - ADU Attached,S393144907599732042,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-10-10,2025-03-17,2025-06-24,,,,610
+6aab707bb42796e0,Residential - ADU Attached,S393144907599732042,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-10-10,2025-03-17,2025-06-24,,,,634
 75340e4fba0092fc,Residential - New Single Family Residence,S907076168462198624,no entitlement found,0,,,,2025-06-26,2026-05-11,,,
 4c45c4c07db27383,Residential - New Single Family Residence,S44821469978631280,no entitlement found,0,,,,2025-07-01,,,,
 d2ac38ff1d59804e,Residential - New Single Family Residence,S150290093850898771,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-09,2025-01-09,2025-07-01,2026-02-11,398,398,
 5309fa045922cabf,Residential - ADU Detached,S899355575648986744,issued,1,Design Review - DRB Design Review,2023-10-12,2023-10-12,2025-07-02,2026-02-18,860,860,
 33e707d02a0bf0b5,Residential - New Single Family Residence,S425304360046104617,no entitlement found,0,,,,2025-07-03,,,,
-7a36423d780533ed,Residential - ADU Attached,S964131572761331047,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-07-25,2024-07-25,2025-07-03,,,,845
+7a36423d780533ed,Residential - ADU Attached,S964131572761331047,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2024-07-25,2024-07-25,2025-07-03,,,,869
 879a62fed09439b6,Residential - ADU Attached,S1089007848791954776,no entitlement found,0,,,,2025-07-03,2025-07-14,,,
-51f24502c69fed1a,Residential - New Single Family Residence,S161370139771624389,no entitlement found,0,,,,2025-07-09,,,,
+51f24502c69fed1a,Residential - New Single Family Residence,S161370139771624389,no permit issued yet,1,Residential Planning Entitlements ,2023-10-17,2023-10-17,2025-07-09,,,,1151
 6eb3719354d45c4d,Residential - ADU Attached,S591257395243987855,no entitlement found,0,,,,2025-07-10,2025-10-07,,,
 6427760f2ba5d018,Residential - ADU Attached,S289974627884956357,no entitlement found,0,,,,2025-07-14,2025-08-14,,,
-11da72adddd36346,Residential - ADU Detached,S965575752805978262,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-06-30,2025-07-03,2025-07-23,,,,502
+11da72adddd36346,Residential - ADU Detached,S965575752805978262,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-06-30,2025-07-03,2025-07-23,,,,526
 d09eca50eca35ea1,Residential - ADU Attached,S431671747322700593,issued,1,Coastal Development Permit - Administrative/Emergency,2025-07-08,2025-07-08,2025-07-23,2026-03-09,244,244,
-a116d2a237b748bb,Residential - ADU Attached,S238118098974227927,no entitlement found,0,,,,2025-07-29,2025-09-29,,,
-8290a8c838d49ce1,Residential - ADU Attached,S272534611384246790,no entitlement found,0,,,,2025-08-06,,,,
-8781c9cc8ce5e13e,Residential - ADU Detached,S1081856636452453871,issued,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-06-03,2025-06-03,2025-08-08,2025-11-24,174,174,
-6164207450e464df,Residential - New Single Family Residence,S996721102384378105,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-02-13,2025-02-13,2025-08-11,,,,642
+a116d2a237b748bb,Residential - ADU Attached,S238118098974227927,issued,1,Residential Planning Entitlements ,2024-05-07,2024-05-07,2025-07-29,2025-09-29,510,510,
+8290a8c838d49ce1,Residential - ADU Attached,S272534611384246790,no permit issued yet,1,Residential Planning Entitlements ,2025-05-28,2025-05-28,2025-08-06,,,,562
+8781c9cc8ce5e13e,Residential - ADU Detached,S1081856636452453871,issued,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Residential Planning Entitlements ,2025-03-14,2025-06-03,2025-08-08,2025-11-24,174,255,
+6164207450e464df,Residential - New Single Family Residence,S996721102384378105,no permit issued yet,4,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2025-01-15,2025-02-13,2025-08-11,,,,666
 beeef3d23841fca8,Residential - New Single Family Residence,S940396956841622943,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-05-22,2025-05-22,2025-08-12,2026-03-18,300,300,
 709fa36f1adb466a,Residential - ADU Attached,S105943962011871009,no entitlement found,0,,,,2025-08-13,2025-09-15,,,
-356a338dc9453fc4,Residential - ADU Attached,S1098529468946389222,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2023-08-24,2025-03-11,2025-08-14,2026-11-03,602,1167,
+356a338dc9453fc4,Residential - ADU Attached,S1098529468946389222,issued,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review; Residential Planning Entitlements ,2023-08-24,2025-12-08,2025-08-14,2026-11-03,330,1167,
 9952245964d5f6f8,Residential - ADU Attached,S481846534950022023,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2025-06-26,2025-06-26,2025-08-21,2026-03-30,277,277,
-663a9e6a95ce0a5a,Residential - New Single Family Residence,S657356968243752327,issued,1,Design Review - DRB Design Review,2025-05-22,2025-05-22,2025-08-28,2026-09-09,475,475,
-c2700585219e87b0,Residential - ADU Attached,S657356968243752327,issued,1,Design Review - DRB Design Review,2025-05-22,2025-05-22,2025-08-29,2026-09-09,475,475,
-b419acc94ad9fdb5,Residential - ADU Attached,S188281914724273341,no entitlement found,0,,,,2025-09-08,2025-10-27,,,
+663a9e6a95ce0a5a,Residential - New Single Family Residence,S657356968243752327,issued,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2025-04-23,2025-05-22,2025-08-28,2026-09-09,475,504,
+c2700585219e87b0,Residential - ADU Attached,S657356968243752327,issued,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2025-04-23,2025-05-22,2025-08-29,2026-09-09,475,504,
+b419acc94ad9fdb5,Residential - ADU Attached,S188281914724273341,issued,1,Residential Planning Entitlements ,2025-07-22,2025-07-22,2025-09-08,2025-10-27,97,97,
 bf7e8a70259fb08f,Residential - ADU Attached,S293620651968521376,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-10,2025-07-10,2025-09-10,2026-04-13,277,277,
 826e7bbe2fb18680,Residential - ADU Attached,S112709340535239739,issued,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2025-08-13,2025-10-17,2025-09-19,2026-03-03,137,202,
-a1b724940e0a0d8e,Residential - New Single Family Residence,S4804257824931914,no permit issued yet,1,Design Review - DRB Design Review,2025-04-24,2025-04-24,2025-09-22,,,,572
+a1b724940e0a0d8e,Residential - New Single Family Residence,S4804257824931914,no permit issued yet,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2022-11-09,2025-04-24,2025-09-22,,,,596
 556b107ffc3b72eb,Residential - ADU Attached,S432678306882659233,issued,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Design Review - Administrative,2025-08-06,2025-08-18,2025-09-29,2026-02-05,171,183,
 ac06460d28b55aeb,Residential - ADU Attached,S214425680254892245,no entitlement found,0,,,,2025-09-29,2026-03-30,,,
-3dd631cdb9625458,Residential - ADU Detached,S688990776591419765,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative,2025-09-10,2025-09-10,2025-10-02,2025-12-04,85,85,
+3dd631cdb9625458,Residential - ADU Detached,S688990776591419765,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Residential Planning Entitlements ,2025-09-10,2025-09-10,2025-10-02,2025-12-04,85,85,
 0739762af6bda5df,Residential - ADU Detached,S487625856214206292,no entitlement found,0,,,,2025-10-06,,,,
-ac4d5474c6bf6fad,Residential - ADU Attached,S438615180464759400,no permit issued yet,1,Design Review - Administrative,2023-07-12,2023-07-12,2025-10-07,,,,1224
-be360c4d6cdb6414,Residential - ADU Attached,S438615180464759400,no permit issued yet,1,Design Review - Administrative,2023-07-12,2023-07-12,2025-10-07,,,,1224
+ac4d5474c6bf6fad,Residential - ADU Attached,S438615180464759400,no permit issued yet,1,Design Review - Administrative,2023-07-12,2023-07-12,2025-10-07,,,,1248
+be360c4d6cdb6414,Residential - ADU Attached,S438615180464759400,no permit issued yet,1,Design Review - Administrative,2023-07-12,2023-07-12,2025-10-07,,,,1248
 60e2f9d37d242696,Residential - ADU Attached,S299004926821725858,issued,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2025-08-22,2025-10-17,2025-10-20,2026-05-06,201,257,
 7cfcf8ed2217131a,Residential - ADU Attached,S227602596691299265,issued,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-07-30,2025-07-30,2025-10-21,2026-10-28,455,455,
-17e8d4b9ba24fef5,Residential - New Single Family Residence,S430960618130915109,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-06-12,2025-06-12,2025-10-29,,,,523
+17e8d4b9ba24fef5,Residential - New Single Family Residence,S430960618130915109,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-05-23,2025-06-12,2025-10-29,,,,547
 73d525e8e75a1ee0,Residential - ADU Attached,S780252227156163641,issued,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Design Review - Administrative,2025-07-28,2025-09-24,2025-11-03,2025-11-03,40,98,
-57d6cc0285bd893f,Residential - ADU Detached,S700713753481945036,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-04-14,2026-04-14,2025-11-11,,,,217
-45d20b9601a79adc,Residential - ADU Attached,S118124389103203291,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-19,2025-08-19,2025-11-12,,,,455
-e05e6aea8f120324,Residential - ADU Attached,S118124389103203291,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-19,2025-08-19,2025-11-13,,,,455
-e5d6a55932e34959,Residential - ADU Detached,S118014116104998381,issued,5,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Design Review; Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Design Review - DRB Design Review,2024-02-08,2025-10-08,2025-11-18,2026-08-19,315,923,
-27a21b929b383245,Residential - ADU Detached,S678953571633752790,no entitlement found,0,,,,2025-11-25,,,,
-62b2d6bc0945b05a,Residential - ADU Detached,S678953571633752790,no entitlement found,0,,,,2025-11-25,,,,
-b0a0bcb3c1f25691,Residential - ADU Detached,S1058558983392364091,no permit issued yet,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2025-09-05,2025-10-17,2025-11-25,,,,396
+57d6cc0285bd893f,Residential - ADU Detached,S700713753481945036,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-04-14,2026-04-14,2025-11-11,,,,241
+45d20b9601a79adc,Residential - ADU Attached,S118124389103203291,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-19,2025-08-19,2025-11-12,,,,479
+e05e6aea8f120324,Residential - ADU Attached,S118124389103203291,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-19,2025-08-19,2025-11-13,,,,479
+e5d6a55932e34959,Residential - ADU Detached,S118014116104998381,issued,6,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Design Review; Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Design Review - DRB Design Review; Residential Planning Entitlements ,2023-07-11,2025-10-08,2025-11-18,2026-08-19,315,1135,
+27a21b929b383245,Residential - ADU Detached,S678953571633752790,no permit issued yet,1,Residential Planning Entitlements ,2026-01-30,2026-01-30,2025-11-25,,,,315
+62b2d6bc0945b05a,Residential - ADU Detached,S678953571633752790,no permit issued yet,1,Residential Planning Entitlements ,2026-01-30,2026-01-30,2025-11-25,,,,315
+b0a0bcb3c1f25691,Residential - ADU Detached,S1058558983392364091,no permit issued yet,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2025-09-05,2025-10-17,2025-11-25,,,,420
 76be6c9e7b770471,Residential - New Single Family Residence,S206449213828823994,no entitlement found,0,,,,2025-12-02,,,,
-fccf567469f15833,Residential - ADU Attached,S948884665242764087,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-04,2025-08-04,2025-12-02,,,,470
+fccf567469f15833,Residential - ADU Attached,S948884665242764087,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-08-04,2025-08-04,2025-12-02,,,,494
 7cd6d8257b721e1d,Residential - New Single Family Residence,S811865302994435583,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-10,2025-07-10,2025-12-03,2026-07-22,377,377,
 dcb6205c756996cc,Residential - ADU Attached,S775646172418074374,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-11-06,2025-11-06,2025-12-03,2026-07-13,249,249,
 15d2c8df9a4b8d5e,Residential - ADU Attached,S1039401284875716241,issued,2,Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-10-09,2025-10-09,2025-12-08,2026-05-12,215,215,
@@ -383,112 +383,112 @@ a12aee955760eb9e,Commercial - ADU Attached,S504442880102499706,issued,1,Design R
 0ea2eaaad8605b9c,Residential - ADU Detached,S396811055121999881,issued,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-12-10,2025-12-10,2025-12-11,2026-08-11,244,244,
 ef06113a85654707,Commercial - New Mixed Use,S63505662560121010,issued,4,Coastal Development Permit - PC/DRB/CC; Coastal Development Permit - Planning Commission; Conditional Use Permit - Amendment; Design Review - Planning Commission Design Review,2023-09-20,2026-03-24,2025-12-11,2026-07-02,100,1016,
 18c8f28ad0257a52,Residential - New Single Family Residence,S284196436116244226,no entitlement found,0,,,,2025-12-15,,,,
-bd221a641f6026cb,Residential - ADU Detached,S869431510399763281,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-06-24,2025-06-24,2025-12-15,,,,511
-ae927ecb10e6fb64,Residential - New Single Family Residence,S266012630353380491,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-09,2025-10-09,2025-12-16,,,,404
-bac792d6316e0cbb,Residential - ADU Attached,S345926289004787882,no permit issued yet,1,Coastal Development Permit - PC/DRB/CC,2025-09-11,2025-09-11,2025-12-17,,,,432
+bd221a641f6026cb,Residential - ADU Detached,S869431510399763281,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-06-24,2025-06-24,2025-12-15,,,,535
+ae927ecb10e6fb64,Residential - New Single Family Residence,S266012630353380491,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-09,2025-10-09,2025-12-16,,,,428
+bac792d6316e0cbb,Residential - ADU Attached,S345926289004787882,no permit issued yet,1,Coastal Development Permit - PC/DRB/CC,2025-09-11,2025-09-11,2025-12-17,,,,456
 26815ef9c557cd2e,Residential - New Single Family Residence,S1051860123893539134,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-23,2025-01-23,2025-12-18,2026-09-21,606,606,
-a4bb0647ea6b7f85,Residential - ADU Detached,S132010305129590755,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-09-11,2025-09-11,2025-12-22,,,,432
-e9d81e2d744c818e,Residential - New Single Family Residence,S764682530657811328,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2025-06-12,2025-06-12,2025-12-22,,,,523
-0f24d1c7d81ad2a4,Residential - ADU Attached,S229018794198931828,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-11-06,2025-11-06,2025-12-23,,,,376
+a4bb0647ea6b7f85,Residential - ADU Detached,S132010305129590755,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-09-11,2025-09-11,2025-12-22,,,,456
+e9d81e2d744c818e,Residential - New Single Family Residence,S764682530657811328,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE); Variance - Design Review,2025-06-12,2025-06-12,2025-12-22,,,,547
+0f24d1c7d81ad2a4,Residential - ADU Attached,S229018794198931828,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-11-06,2025-11-06,2025-12-23,,,,400
 71d804bc596f9a5f,Residential - New Single Family Residence,S1065697128169255409,no entitlement found,0,,,,2025-12-23,,,,
-743e609c9c67b27b,Residential - New Single Family Residence,S229018794198931828,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-11-06,2025-11-06,2025-12-23,,,,376
-f5fdd8d422d4a083,Residential - New Single Family Residence,S1113942675617176105,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-11-13,2025-11-13,2025-12-23,,,,369
+743e609c9c67b27b,Residential - New Single Family Residence,S229018794198931828,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-11-06,2025-11-06,2025-12-23,,,,400
+f5fdd8d422d4a083,Residential - New Single Family Residence,S1113942675617176105,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-11-13,2025-11-13,2025-12-23,,,,393
 0bfd36bf7590ff1a,Residential - ADU Detached,S817904303945490706,no entitlement found,0,,,,2025-12-24,2026-01-27,,,
 2a42bed6fc2c9393,Residential - ADU Detached,S1000984973329634349,no entitlement found,0,,,,2025-12-24,,,,
-6fe37fb04d209b5a,Residential - ADU Attached,S1107289432841276957,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-09-10,2025-09-10,2025-12-24,,,,433
+6fe37fb04d209b5a,Residential - ADU Attached,S1107289432841276957,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-09-10,2025-09-10,2025-12-24,,,,457
 b3336f1778909064,Residential - New Single Family Residence,S374289071916206272,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2025-12-24,2026-08-03,312,970,
-e7af862ad322ab87,Residential - ADU Detached,S407109497586465328,no entitlement found,0,,,,2025-12-24,2026-01-27,,,
-499e28cb910a929f,Residential - ADU Detached,S685591939228253832,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-24,2025-07-24,2026-01-07,,,,481
-a9cbced8af866ff8,Residential - ADU Attached,S266012630353380491,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-09,2025-10-09,2026-01-14,,,,404
+e7af862ad322ab87,Residential - ADU Detached,S407109497586465328,issued,1,Residential Planning Entitlements ,2025-04-04,2025-04-04,2025-12-24,2026-01-27,298,298,
+499e28cb910a929f,Residential - ADU Detached,S685591939228253832,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-24,2025-07-24,2026-01-07,,,,505
+a9cbced8af866ff8,Residential - ADU Attached,S266012630353380491,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-09,2025-10-09,2026-01-14,,,,428
 1b1c750db64d7ea1,Residential - ADU Attached,S284196436116244226,no entitlement found,0,,,,2026-01-16,,,,
-e3a6409667d3e8f2,Residential - ADU Detached,S724658343165184767,issued,1,Design Review - DRB Design Review,2025-02-27,2025-02-27,2026-01-22,2026-01-29,336,336,
+e3a6409667d3e8f2,Residential - ADU Detached,S724658343165184767,issued,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2025-02-27,2025-06-18,2026-01-22,2026-01-29,225,336,
 7705ddd2c79c8458,Residential - ADU Attached,S84898310024714565,issued,2,Coastal Development Permit - Non-Appealable Zone; Design Review - Administrative,2025-08-13,2025-08-13,2026-01-26,2026-04-30,260,260,
 716eb1fe27917b18,Residential - ADU Detached,S782383610644788583,no entitlement found,0,,,,2026-01-29,,,,
 ee2bc0f8276d09a7,Residential - ADU Attached,S1051860123893539134,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-23,2025-01-23,2026-01-30,2026-09-21,606,606,
-f4dc7ac3517a1f2c,Residential - ADU Attached,S841675103758535048,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-08-14,2025-08-14,2026-01-30,,,,460
+f4dc7ac3517a1f2c,Residential - ADU Attached,S841675103758535048,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-08-14,2025-08-14,2026-01-30,,,,484
 568942b5339a4e55,Residential - New Single Family Residence,S775767198356758137,no entitlement found,0,,,,2026-02-07,2026-02-07,,,
 6820afa0fe96e4b4,Residential - ADU Attached,S404922414324132879,no entitlement found,0,,,,2026-02-09,2026-03-02,,,
 e8e679f65e7751d9,Residential - ADU Attached,S580822083042303812,issued,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-11-24,2025-11-24,2026-02-10,2026-02-26,94,94,
-a896b84ba1b59a20,Residential - ADU Attached,S72523226409811966,no entitlement found,0,,,,2026-02-12,2026-07-27,,,
-4d051ead6d7b4f74,Residential - ADU Detached,S880779782474783727,issued,1,Coastal Development Permit - Administrative/Emergency,2025-03-31,2025-03-31,2026-02-23,2026-09-14,532,532,
-4413230692726099,Residential - New Single Family Residence,S962753738773530717,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2023-08-24,2025-12-03,2026-02-26,,,,349
+a896b84ba1b59a20,Residential - ADU Attached,S72523226409811966,issued,1,Residential Planning Entitlements ,2025-12-10,2025-12-10,2026-02-12,2026-07-27,229,229,
+4d051ead6d7b4f74,Residential - ADU Detached,S880779782474783727,issued,3,Coastal Development Permit - Administrative/Emergency; Residential Planning Entitlements ,2025-03-31,2026-08-19,2026-02-23,2026-09-14,26,532,
+4413230692726099,Residential - New Single Family Residence,S962753738773530717,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2023-08-24,2025-12-03,2026-02-26,,,,373
 07cc1816fced2a4d,Residential - ADU Attached,S732177481629356514,no entitlement found,0,,,,2026-03-11,,,,
-e3b92cc24c0a5450,Residential - New Single Family Residence,S249477524227520129,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2025-01-23,2025-01-23,2026-03-11,,,,663
-4344577e10d8c518,Residential - ADU Attached,S1050337680209342495,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-07-08,2026-07-08,2026-03-14,,,,132
-7f286e870f86537b,Residential - ADU Attached,S757974500326260674,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-04-07,2025-04-07,2026-03-16,,,,589
-023f5e6b26f0524a,Residential - ADU Detached,S995701546859458984,no entitlement found,0,,,,2026-03-18,,,,
-971d73d0ab864ace,Residential - New Single Family Residence,S974913310402488840,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-06,2025-01-06,2026-03-24,,,,680
-edfef2e319c7fadf,Residential - ADU Attached,S974913310402488840,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-06,2025-01-06,2026-03-24,,,,680
-2fa2a82a18a65e0a,Residential - ADU Detached,S155908587940555001,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-12-03,2025-12-03,2026-03-25,,,,349
-21f11b0888b0dc05,Residential - ADU Detached,S887559739207281353,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2024-11-14,2024-11-14,2026-03-27,,,,733
-c8931e83ffec854d,Residential - ADU Attached,S887559739207281353,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2024-11-14,2024-11-14,2026-03-27,,,,733
-b5b4de189d7050b8,Residential - ADU Attached,S601574686302194738,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-11-06,2025-11-06,2026-03-30,,,,376
+e3b92cc24c0a5450,Residential - New Single Family Residence,S249477524227520129,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2025-01-23,2025-01-23,2026-03-11,,,,687
+4344577e10d8c518,Residential - ADU Attached,S1050337680209342495,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-07-08,2026-07-08,2026-03-14,,,,156
+7f286e870f86537b,Residential - ADU Attached,S757974500326260674,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-04-07,2025-04-07,2026-03-16,,,,613
+023f5e6b26f0524a,Residential - ADU Detached,S995701546859458984,no permit issued yet,1,Residential Planning Entitlements ,2024-06-04,2024-06-04,2026-03-18,,,,920
+971d73d0ab864ace,Residential - New Single Family Residence,S974913310402488840,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-06,2025-01-06,2026-03-24,,,,704
+edfef2e319c7fadf,Residential - ADU Attached,S974913310402488840,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-01-06,2025-01-06,2026-03-24,,,,704
+2fa2a82a18a65e0a,Residential - ADU Detached,S155908587940555001,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2025-12-03,2025-12-03,2026-03-25,,,,373
+21f11b0888b0dc05,Residential - ADU Detached,S887559739207281353,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2024-11-14,2024-11-14,2026-03-27,,,,757
+c8931e83ffec854d,Residential - ADU Attached,S887559739207281353,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2024-11-14,2024-11-14,2026-03-27,,,,757
+b5b4de189d7050b8,Residential - ADU Attached,S601574686302194738,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ,2025-07-30,2025-11-06,2026-03-30,,,,400
 f03057852eaa8c98,Residential - ADU Attached,S981913695023543876,issued,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-01-28,2026-01-28,2026-03-30,2026-04-08,70,70,
-612e051f03353979,Residential - New Single Family Residence,S860067199941807878,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Parcel Map,2024-06-13,2025-01-06,2026-03-31,,,,680
-263050e113379078,Residential - ADU Detached,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2026-04-01,,,,418
-190881c3f35f05b7,Residential - ADU Detached,S496633333438483711,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative,2026-01-27,2026-01-28,2026-04-02,,,,293
-dbe870754ce2314d,Residential - ADU Detached,S496633333438483711,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative,2026-01-27,2026-01-28,2026-04-02,,,,293
-b90ade7695d9a0e4,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-04-06,,,,341
-bc7c31b3b49ff978,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-04-06,,,,341
-c6cefad6062e3cd9,Residential - ADU Attached,S146271022238528824,no permit issued yet,2,Coastal Development Permit - Non-Appealable Zone; Design Review - DRB Design Review,2025-12-11,2025-12-11,2026-04-06,,,,341
-83194b873e57c19f,Residential - ADU Attached,S411641741726473527,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-03-13,2025-03-13,2026-04-07,,,,614
+612e051f03353979,Residential - New Single Family Residence,S860067199941807878,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Parcel Map,2024-06-13,2025-01-06,2026-03-31,,,,704
+263050e113379078,Residential - ADU Detached,S374289071916206272,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-12-07,2025-09-25,2026-04-01,,,,442
+190881c3f35f05b7,Residential - ADU Detached,S496633333438483711,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Residential Planning Entitlements ,2025-07-18,2026-01-28,2026-04-02,,,,317
+dbe870754ce2314d,Residential - ADU Detached,S496633333438483711,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Residential Planning Entitlements ,2025-07-18,2026-01-28,2026-04-02,,,,317
+b90ade7695d9a0e4,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-04-06,,,,365
+bc7c31b3b49ff978,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-04-06,,,,365
+c6cefad6062e3cd9,Residential - ADU Attached,S146271022238528824,no permit issued yet,2,Coastal Development Permit - Non-Appealable Zone; Design Review - DRB Design Review,2025-12-11,2025-12-11,2026-04-06,,,,365
+83194b873e57c19f,Residential - ADU Attached,S411641741726473527,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2025-03-13,2025-03-13,2026-04-07,,,,638
 ccfaf7835dae53bf,Residential - ADU Attached,S1076183454951662878,issued,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-02-26,2026-02-26,2026-04-16,2026-10-27,243,243,
-e7affe273d659577,Residential - ADU Detached,S671387874394875235,no entitlement found,0,,,,2026-04-16,2026-04-16,,,
+e7affe273d659577,Residential - ADU Detached,S671387874394875235,issued,1,Residential Planning Entitlements ,2026-01-21,2026-01-21,2026-04-16,2026-04-16,85,85,
 4adf4b7ee0bd7eaa,Residential - ADU Attached,S466784836901594890,no entitlement found,0,,,,2026-04-21,2026-04-21,,,
 cc6561ab61919e6f,Residential - ADU Detached,S700713753481945036,issued,1,Coastal Development Permit - Administrative/Emergency,2026-04-14,2026-04-14,2026-04-22,2026-09-30,169,169,
 f55cb2aa307c8b79,Residential - ADU Detached,S1149816420713291617,no entitlement found,0,,,,2026-04-22,2026-10-01,,,
 b50ec5aa2fb41f6e,Residential - ADU Attached,S33919033398935697,issued,4,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2023-09-28,2026-02-26,2026-04-28,2026-09-29,215,1097,
 5b3a8c74a920e8cd,Residential - ADU Detached,S535559641150811964,issued,1,Coastal Development Permit - Administrative/Emergency,2025-03-18,2025-03-18,2026-05-04,2026-05-06,414,414,
 23f13815069e743d,Multifamily - ADU - Detached,S460219004332965417,issued,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Design Review - Administrative,2025-06-30,2025-08-20,2026-05-08,2026-05-21,274,325,
-5fea6f502806226f,Residential - ADU Detached,S890514017465695136,no permit issued yet,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2026-03-12,2026-04-27,2026-05-18,,,,204
+5fea6f502806226f,Residential - ADU Detached,S890514017465695136,no permit issued yet,2,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency,2026-03-12,2026-04-27,2026-05-18,,,,228
 24a909d51418a147,Residential - ADU Attached,S590684291848551425,issued,1,Coastal Development Permit - PC/DRB/CC,2026-04-14,2026-04-14,2026-05-21,2026-06-17,64,64,
-1ecb24a2c6bda1ba,Residential - New Single Family Residence,S6270195154208655,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2026-03-20,2026-03-26,2026-05-27,,,,236
-548120e1d984c982,Residential - ADU Attached,S1151973063019575686,issued,1,Design Review - DRB Design Review,2026-04-23,2026-04-23,2026-05-31,2026-10-06,166,166,
-b9161be20feeab90,Residential - New Single Family Residence,S437991890368086031,no permit issued yet,3,Coastal Development Permit - Design Review; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-04-10,2025-10-09,2026-05-31,,,,404
-f396bb059c663e61,Residential - ADU Attached,S1151973063019575686,issued,1,Design Review - DRB Design Review,2026-04-23,2026-04-23,2026-05-31,2026-10-06,166,166,
+1ecb24a2c6bda1ba,Residential - New Single Family Residence,S6270195154208655,no permit issued yet,3,Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2026-01-04,2026-03-26,2026-05-27,,,,260
+548120e1d984c982,Residential - ADU Attached,S1151973063019575686,issued,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2025-07-24,2026-04-23,2026-05-31,2026-10-06,166,439,
+b9161be20feeab90,Residential - New Single Family Residence,S437991890368086031,no permit issued yet,3,Coastal Development Permit - Design Review; Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-04-10,2025-10-09,2026-05-31,,,,428
+f396bb059c663e61,Residential - ADU Attached,S1151973063019575686,issued,2,Design Review - DRB Design Review; Residential Planning Entitlements ,2025-07-24,2026-04-23,2026-05-31,2026-10-06,166,439,
 b0cf178064face43,Residential - ADU Detached,S746686552527545315,issued,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2023-07-27,2025-12-11,2026-06-01,2026-06-17,188,1056,
 46c4a85fc9c77dec,Mixed Use - New Mixed Use,S496343182930717805,no entitlement found,0,,,,2026-06-02,,,,
-2cf92b2538276f59,Residential - ADU Detached,S1007444272004539906,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2025-01-09,2025-12-09,2026-06-04,,,,343
-ee5aa2a32947022b,Residential - ADU Attached,S514238842733449756,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-10,2025-07-10,2026-06-08,,,,495
-70834b8a09066087,Residential - ADU Attached,S430960618130915109,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-06-12,2025-06-12,2026-06-10,,,,523
-043156ece1418ecb,Residential - ADU Detached,S710705212408014697,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-12-09,2025-12-09,2026-06-15,,,,343
+2cf92b2538276f59,Residential - ADU Detached,S1007444272004539906,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - Administrative/Emergency; Design Review - DRB Staff-Assisted Design Review (DO NOT USE),2025-01-09,2025-12-09,2026-06-04,,,,367
+ee5aa2a32947022b,Residential - ADU Attached,S514238842733449756,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-07-10,2025-07-10,2026-06-08,,,,519
+70834b8a09066087,Residential - ADU Attached,S430960618130915109,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-05-23,2025-06-12,2026-06-10,,,,547
+043156ece1418ecb,Residential - ADU Detached,S710705212408014697,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-12-09,2025-12-09,2026-06-15,,,,367
 992f5981291d92a5,Multifamily - ADU - Attached,S346276243409119871,no entitlement found,0,,,,2026-06-15,,,,
-e37f79898d0589a8,Residential - ADU Attached,S566294924344935507,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-03-13,2025-03-13,2026-06-16,,,,614
+e37f79898d0589a8,Residential - ADU Attached,S566294924344935507,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2025-03-13,2025-03-13,2026-06-16,,,,638
 3bc099d2f8eec184,Residential - ADU Detached,S517489887613496166,no entitlement found,0,,,,2026-06-17,,,,
-1e93c18c424422c2,Residential - ADU Detached,S6270195154208655,no permit issued yet,2,Design Review - DRB Design Review; Variance - Design Review,2026-03-20,2026-03-26,2026-06-18,,,,236
-8450fa091b8713e0,Residential - ADU Attached,S861231748338551660,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-04-09,2026-04-24,2026-06-18,,,,207
-21d224aa650cc63f,Residential - New Single Family Residence,S826113480639004345,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2026-04-09,2026-04-09,2026-06-23,,,,222
-b900d2a8e42b462f,Residential - ADU Attached,S1096693001241708769,no permit issued yet,1,Design Review - Administrative,2026-11-05,2026-11-05,2026-06-24,,,,12
-d2dcd2217dbe32ee,Residential - New Single Family Residence,S666747898831826282,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2025-01-09,2025-01-09,2026-06-24,,,,677
-54be55d33d490531,Residential - New Single Family Residence,S658445339354594813,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-04-10,2025-04-10,2026-06-29,,,,586
+1e93c18c424422c2,Residential - ADU Detached,S6270195154208655,no permit issued yet,3,Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2026-01-04,2026-03-26,2026-06-18,,,,260
+8450fa091b8713e0,Residential - ADU Attached,S861231748338551660,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-04-09,2026-04-24,2026-06-18,,,,231
+21d224aa650cc63f,Residential - New Single Family Residence,S826113480639004345,no permit issued yet,4,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2025-02-26,2026-04-09,2026-06-23,,,,246
+b900d2a8e42b462f,Residential - ADU Attached,S1096693001241708769,no permit issued yet,1,Design Review - Administrative,2026-11-05,2026-11-05,2026-06-24,,,,36
+d2dcd2217dbe32ee,Residential - New Single Family Residence,S666747898831826282,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2025-01-09,2025-01-09,2026-06-24,,,,701
+54be55d33d490531,Residential - New Single Family Residence,S658445339354594813,no permit issued yet,4,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2023-06-29,2025-04-10,2026-06-29,,,,610
 88c58bf420e05e6b,Mixed Use - New Mixed Use,S346895667868316843,issued,3,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Design Review - Planning Commission Design Review,2026-06-03,2026-06-03,2026-06-30,2026-09-29,118,118,
 90bdf5fe58ce753e,Residential - ADU Attached,S725951497730656152,no entitlement found,0,,,,2026-06-30,,,,
-a2a50d3bbe2f1b14,Residential - ADU Attached,S666747898831826282,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2025-01-09,2025-01-09,2026-07-08,,,,677
-e16520c0c6aacc69,Residential - ADU Detached,S658445339354594813,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-04-10,2025-04-10,2026-07-08,,,,586
+a2a50d3bbe2f1b14,Residential - ADU Attached,S666747898831826282,no permit issued yet,3,Coastal Development Permit - Design Review; Design Review - DRB Design Review; Variance - Design Review,2025-01-09,2025-01-09,2026-07-08,,,,701
+e16520c0c6aacc69,Residential - ADU Detached,S658445339354594813,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-04-10,2025-04-10,2026-07-08,,,,610
 1cce1e9916e7081b,Residential - ADU Attached,S586098172725951305,issued,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-04-29,2026-04-29,2026-07-09,2026-09-10,134,134,
-2b01f2be1076c2fa,Residential - ADU Attached,S606952740278344084,no permit issued yet,3,Design Review - Administrative; Design Review - DRB Design Review; Variance - Design Review,2023-12-13,2024-12-12,2026-07-09,,,,705
-6780370e02ca42c5,Residential - ADU Attached,S835746580576905992,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2026-06-17,2026-06-17,2026-07-09,,,,153
-48acaf7bbbe69d42,Residential - ADU Detached,S779259119085241966,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-11-19,2025-11-19,2026-07-13,,,,363
-216babf31a6604d4,Residential - ADU Detached,S557499424451971925,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-06-09,2026-06-09,2026-08-03,,,,161
-cd4016086fe00548,Residential - New Single Family Residence,S557499424451971925,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-06-09,2026-06-09,2026-08-03,,,,161
-2918736442a8240f,Residential - New Single Family Residence,S589385029919359042,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-11-13,2025-11-13,2026-08-05,,,,369
-d34ceeb973d93753,Residential - ADU Detached,S426898927025108468,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-06-08,2026-06-08,2026-08-12,,,,162
+2b01f2be1076c2fa,Residential - ADU Attached,S606952740278344084,no permit issued yet,4,Design Review - Administrative; Design Review - DRB Design Review; Residential Planning Entitlements ; Variance - Design Review,2023-12-13,2024-12-12,2026-07-09,,,,729
+6780370e02ca42c5,Residential - ADU Attached,S835746580576905992,no permit issued yet,2,Coastal Development Permit - Administrative/Emergency; Design Review - Administrative,2026-06-17,2026-06-17,2026-07-09,,,,177
+48acaf7bbbe69d42,Residential - ADU Detached,S779259119085241966,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2025-11-19,2025-11-19,2026-07-13,,,,387
+216babf31a6604d4,Residential - ADU Detached,S557499424451971925,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-06-09,2026-06-09,2026-08-03,,,,185
+cd4016086fe00548,Residential - New Single Family Residence,S557499424451971925,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-06-09,2026-06-09,2026-08-03,,,,185
+2918736442a8240f,Residential - New Single Family Residence,S589385029919359042,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-11-13,2025-11-13,2026-08-05,,,,393
+d34ceeb973d93753,Residential - ADU Detached,S426898927025108468,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-06-08,2026-06-08,2026-08-12,,,,186
 e68ee2dfe7a67b86,Residential - ADU Attached,S880033979648847745,no entitlement found,0,,,,2026-08-12,,,,
-b22d422d3ce75384,Mixed Use - New Mixed Use,S1066926327320950950,no permit issued yet,4,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Conditional Use Permit - Change of Use; Design Review - Planning Commission Design Review,2025-05-21,2025-05-21,2026-08-17,,,,545
-7fb97e3d424acf13,Residential - New Single Family Residence,S530300643094262328,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-04-23,2026-04-23,2026-08-18,,,,208
-59d811b9d471ad7a,Residential - ADU Attached,S884311519081630878,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-02-12,2026-02-12,2026-08-24,,,,278
-eb8ad376f472db05,Residential - ADU Attached,S217243972834089699,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-12-11,2025-12-11,2026-08-24,,,,341
-f3cc0599ee244748,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-09-01,,,,341
-43241ae4eb8a470f,Residential - New Single Family Residence,S694550963432126993,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-12-11,2025-12-11,2026-09-02,,,,341
-c24b6efc9b4e41e7,Residential - ADU Detached,S147395719059225527,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-23,2025-10-23,2026-09-07,,,,390
-363653986941f5d6,Residential - ADU Attached,S49729374079431203,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2026-06-11,2026-06-11,2026-09-09,,,,159
-6743f94618f023a2,Residential - ADU Attached,S93029514627572583,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-11-10,2026-11-10,2026-09-09,,,,7
-2ba2016a7c0181c7,Residential - ADU Attached,S113479512282968205,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Design Review - DRB Design Review,2024-01-03,2026-03-26,2026-09-12,,,,236
-39324a2afc0c8deb,Residential - New Single Family Residence,S1130766239523451951,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-08-13,2026-08-13,2026-09-14,,,,96
-49711044979d1ab5,Residential - ADU Attached,S418632303236255546,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-08-27,2026-08-27,2026-09-21,,,,82
-63ebd3b3ba835906,Residential - New Single Family Residence,S292198173592587527,no entitlement found,0,,,,2026-09-29,,,,
-0988d3f336c3d469,Residential - ADU Attached,S316860139132474141,no entitlement found,0,,,,2026-10-03,2026-10-22,,,
-bc891613a8fe1288,Residential - New Single Family Residence,S295602878435637085,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-07-11,2024-07-11,2026-10-15,,,,859
-279295e1d265d1c2,Residential - ADU Attached,S295602878435637085,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-07-11,2024-07-11,2026-10-19,,,,859
-387ce1b6f6bc5918,Residential - ADU Attached,S408965473376526750,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2024-03-28,2026-07-28,2026-11-06,,,,112
-98b0c6b6c1b9c4fd,Residential - New Single Family Residence,S408965473376526750,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2024-03-28,2026-07-28,2026-11-06,,,,112
+b22d422d3ce75384,Mixed Use - New Mixed Use,S1066926327320950950,no permit issued yet,4,Coastal Development Permit - Administrative/Emergency; Coastal Development Permit - PC/DRB/CC; Conditional Use Permit - Change of Use; Design Review - Planning Commission Design Review,2025-05-21,2025-05-21,2026-08-17,,,,569
+7fb97e3d424acf13,Residential - New Single Family Residence,S530300643094262328,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-04-23,2026-04-23,2026-08-18,,,,232
+59d811b9d471ad7a,Residential - ADU Attached,S884311519081630878,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-02-12,2026-02-12,2026-08-24,,,,302
+eb8ad376f472db05,Residential - ADU Attached,S217243972834089699,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-12-11,2025-12-11,2026-08-24,,,,365
+f3cc0599ee244748,Residential - ADU Attached,S912983367297432520,no permit issued yet,3,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs); Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2025-09-08,2025-12-11,2026-09-01,,,,365
+43241ae4eb8a470f,Residential - New Single Family Residence,S694550963432126993,no permit issued yet,3,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review; Variance - Design Review,2025-12-11,2025-12-11,2026-09-02,,,,365
+c24b6efc9b4e41e7,Residential - ADU Detached,S147395719059225527,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2025-10-23,2025-10-23,2026-09-07,,,,414
+363653986941f5d6,Residential - ADU Attached,S49729374079431203,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Variance - Design Review,2026-06-11,2026-06-11,2026-09-09,,,,183
+6743f94618f023a2,Residential - ADU Attached,S93029514627572583,no permit issued yet,1,Coastal Development Permit - Administrative/Emergency,2026-11-10,2026-11-10,2026-09-09,,,,31
+2ba2016a7c0181c7,Residential - ADU Attached,S113479512282968205,no permit issued yet,4,Coastal Development Permit - PC/DRB/CC; Design Review - Administrative; Design Review - DRB Design Review; Residential Planning Entitlements ,2024-01-03,2026-03-26,2026-09-12,,,,260
+39324a2afc0c8deb,Residential - New Single Family Residence,S1130766239523451951,no permit issued yet,2,Coastal Development Permit - PC/DRB/CC; Design Review - DRB Design Review,2026-08-13,2026-08-13,2026-09-14,,,,120
+49711044979d1ab5,Residential - ADU Attached,S418632303236255546,no permit issued yet,1,Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs),2026-08-27,2026-08-27,2026-09-21,,,,106
+63ebd3b3ba835906,Residential - New Single Family Residence,S292198173592587527,no permit issued yet,1,Residential Planning Entitlements ,2024-12-02,2024-12-02,2026-09-29,,,,739
+0988d3f336c3d469,Residential - ADU Attached,S316860139132474141,issued,1,Residential Planning Entitlements ,2026-09-28,2026-09-28,2026-10-03,2026-10-22,24,24,
+bc891613a8fe1288,Residential - New Single Family Residence,S295602878435637085,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-07-11,2024-07-11,2026-10-15,,,,883
+279295e1d265d1c2,Residential - ADU Attached,S295602878435637085,no permit issued yet,2,Coastal Development Permit - Design Review; Design Review - DRB Design Review,2024-07-11,2024-07-11,2026-10-19,,,,883
+387ce1b6f6bc5918,Residential - ADU Attached,S408965473376526750,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2024-03-28,2026-07-28,2026-11-06,,,,136
+98b0c6b6c1b9c4fd,Residential - New Single Family Residence,S408965473376526750,no permit issued yet,3,Coastal Development Permit - Administrative/Emergency; Design Review - DRB Design Review,2024-03-28,2026-07-28,2026-11-06,,,,136

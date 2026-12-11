@@ -95,6 +95,49 @@ def is_entitlement(r: dict, city: dict) -> bool:
             and bool(r["completed"]))
 
 
+def is_zpc(r: dict, city: dict) -> bool:
+    z = city.get("zpc_rule")
+    return bool(z) and r["case_type"].startswith(z["case_type_prefix"]) and r["work_class"].strip() == z["work_class"]
+
+
+def zpc_roles(plans: list[dict], city: dict, root: dict | None = None) -> dict:
+    """Planner checklist rows 23 and 27 (adopted 2026-12-11; plan step 16): an approved zoning plan
+    check (ZPC) is the APPROVAL when no discretionary case (`zpc_rule.followup_prefixes`, excluded
+    work classes left out, as row 24) is applied for at the same site within
+    `zpc_rule.followup_window_days` after the ZPC was applied for; otherwise it is the START of that
+    case's approval wait. Returns {record_key: "approval" | "start"} for approved ZPCs.
+    ASSUMPTION: the window (365 days, team 2026-12-11) and the follow-on types."""
+    z = city.get("zpc_rule")
+    if not z:
+        return {}
+    root = root if root is not None else site_keys(plans)
+    window = dt.timedelta(days=int(z["followup_window_days"]))
+    skip = set(city.get("entitlement_exclude_work_classes", []))
+    follow = defaultdict(list)
+    for r in plans:
+        if (r["case_type"].startswith(tuple(z["followup_prefixes"])) and r["work_class"] not in skip
+                and r["applied"] and site_of(r, root)):
+            follow[site_of(r, root)].append(_d(r["applied"]))
+    roles = {}
+    for r in plans:
+        if not (is_zpc(r, city) and r["status"] in city["entitlement_approved_statuses"]
+                and r["applied"] and site_of(r, root)):
+            continue
+        a = _d(r["applied"])
+        if any(a <= f <= a + window for f in follow[site_of(r, root)]):
+            roles[r["record_key"]] = "start"
+        elif r["completed"]:
+            roles[r["record_key"]] = "approval"
+    return roles
+
+
+def approval_keys(plans: list[dict], city: dict, root: dict | None = None) -> set:
+    """Record keys of every plan counted as an approved entitlement: is_entitlement(), plus ZPCs
+    whose role is "approval" (zpc_roles)."""
+    keys = {r["record_key"] for r in plans if is_entitlement(r, city)}
+    return keys | {k for k, v in zpc_roles(plans, city, root).items() if v == "approval"}
+
+
 def is_dead_permit(r: dict, city: dict) -> bool:
     """A permit that never counts: a status in `permit_dead_statuses`, or a status in
     `permit_dead_unless_issued_statuses` (Expired) with no issue date. An Expired permit that was
@@ -107,9 +150,10 @@ def is_dead_permit(r: dict, city: dict) -> bool:
 
 def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> list[dict]:
     root = site_keys(plans + permits)
+    approved = approval_keys(plans, city, root)
     ents = defaultdict(list)
     for r in plans:
-        if is_entitlement(r, city) and site_of(r, root):
+        if r["record_key"] in approved and site_of(r, root):
             ents[site_of(r, root)].append(r["completed"])
     out = []
     for p in permits:
@@ -125,7 +169,7 @@ def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> 
             row["outcome"] = "no entitlement found"
         else:
             first, last = _d(found[0]), _d(found[-1])
-            types = {e["case_type"] for e in plans if is_entitlement(e, city)
+            types = {e["case_type"] for e in plans if e["record_key"] in approved
                      and site_of(e, root) == site and e["completed"] in found}
             row.update(ent_first=first.isoformat(), ent_last=last.isoformat(),
                        entitlement_types="; ".join(sorted(types)))

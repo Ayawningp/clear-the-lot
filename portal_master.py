@@ -28,6 +28,11 @@ an address nor a parcel keep a blank site key and sort last.
 Durations (days; blank when a date is missing or the row is the wrong kind):
   * `days_apply_to_approval`: plans only, applied -> completed. `is_entitlement` says whether
     the plan counts as an approved entitlement under the lists in data/portal/cities.json.
+  * `zpc_role`: for an approved zoning plan check, "approval" or "start" (portal_link.zpc_roles,
+    planner checklist rows 23 and 27). A ZPC that is an approval counts as an approved entitlement.
+  * `days_start_to_approval`: approved entitlements only, `approval_wait_start` -> completed. The
+    start is the latest ZPC "start" on the site applied for at most the rule's window before the
+    case, else the case's own application date.
   * `days_apply_to_issue`: permits only, applied -> issued.
   * `days_approval_to_permit`: housing permits only (`is_housing_permit`), from
     `approval_date` -> issued. `approval_date` is the LAST approved entitlement completed at
@@ -44,11 +49,12 @@ import datetime as dt
 from collections import Counter, defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
-from portal_link import is_dead_permit, is_entitlement, linkable, site_keys
+from portal_link import approval_keys, is_dead_permit, linkable, site_keys, zpc_roles
 
 FIELDS = ["site_key", "site_seq", "site_records", "site_addresses", "site_parcels", "addr_key",
           "apn_key", "module", "case_type", "work_class", "status", "applied", "completed",
           "issued", "finaled", "expires", "is_entitlement", "days_apply_to_approval",
+          "zpc_role", "approval_wait_start", "days_start_to_approval",
           "is_housing_permit", "days_apply_to_issue", "approval_date",
           "days_approval_to_permit", "record_key"]
 
@@ -62,11 +68,34 @@ def _days(start: str, end: str):
 def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
     """Fill the duration columns in place. Rows must already carry `site_key`."""
     approvals = defaultdict(list)  # site -> completed dates of approved entitlements
+    plans = [r for r in rows if r["module"] == "plans"]
+    root = site_keys(rows)
+    roles = zpc_roles(plans, city, root)
+    approved = approval_keys(plans, city, root)
+    # ZPC starts by site, for the approval wait of the discretionary case that follows (rows 23, 27)
+    starts = defaultdict(list)
+    for r in plans:
+        if roles.get(r["record_key"]) == "start" and r["site_key"]:
+            starts[r["site_key"]].append(r["applied"])
+    window = int(city.get("zpc_rule", {}).get("followup_window_days", 0))
     for r in rows:
         plan = r["module"] == "plans"
-        ent = plan and is_entitlement(r, city)
+        ent = plan and r["record_key"] in approved
         r["is_entitlement"] = ("yes" if ent else "no") if plan else ""
+        r["zpc_role"] = roles.get(r["record_key"], "") if plan else ""
         r["days_apply_to_approval"] = _days(r["applied"], r["completed"]) if plan else ""
+        # Approval wait start: the latest ZPC start on the site applied for at most `window` days
+        # before this case, else the case's own application date.
+        r["approval_wait_start"] = r["days_start_to_approval"] = ""
+        if ent and roles.get(r["record_key"]) != "approval" and r["applied"]:
+            a = dt.date.fromisoformat(r["applied"])
+            prior = [s for s in starts.get(r["site_key"], [])
+                     if a - dt.timedelta(days=window) <= dt.date.fromisoformat(s) <= a]
+            r["approval_wait_start"] = max(prior) if prior else r["applied"]
+            r["days_start_to_approval"] = _days(r["approval_wait_start"], r["completed"])
+        elif ent:
+            r["approval_wait_start"] = r["applied"]
+            r["days_start_to_approval"] = _days(r["applied"], r["completed"])
         r["days_apply_to_issue"] = "" if plan else _days(r["applied"], r["issued"])
         housing = not plan and r["case_type"] in city["housing_permit_types"] and not is_dead_permit(r, city)
         r["is_housing_permit"] = "" if plan else ("yes" if housing else "no")
@@ -97,6 +126,8 @@ def housing_only(rows: list[dict], city: dict) -> list[dict]:
     def keep(r):
         if r["module"] == "permits":
             return r["case_type"] in permit_types
+        if r.get("zpc_role"):   # a ZPC that is an approval or a start (rows 23, 27)
+            return True
         return r["case_type"].startswith(ent_prefixes) and r["work_class"] not in skip_classes
 
     sites = {r["site_key"] for r in rows if r["site_key"] and housing_record(r)}

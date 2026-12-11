@@ -64,6 +64,13 @@
       "Expired"
     ],
     "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
+    "zpc_rule": {
+      "case_type_prefix": "Residential Planning Entitlements",
+      "work_class": "Zoning Plan Check",
+      "followup_prefixes": ["Design Review - ", "Coastal Development Permit - ", "Plan - Coastal Development Permit", "Variance - ", "Conditional Use Permit - "],
+      "followup_window_days": 365
+    },
+    "zpc_rule_note": "Planner checklist rows 23 and 27 and plan step 16 (team decision 2026-12-11, the recommendation): an approved ZPC counts as the approval when no discretionary case (the follow-up types, excluded work classes such as coastal exemptions and waivers left out, per row 24) is applied for at the same site within followup_window_days after the ZPC was applied for; otherwise it is the start of that case's approval wait. ASSUMPTION: the 365-day window and the follow-up types. In our pull, 611 of 963 approved ZPCs with a parcel (63%) are followed within 365 days, 686 (71%) within 730; counting exemptions and waivers as follow-ups gives 68% and 76%, the December 2 figures. Ord. 1732, which the checklist cites, is unverified.",
     "completed_date_meaning": "Planner checklist row 20, answer received 2026-12-11 (not from the City; reads as from the December 1 checklist source, CrossBeam): 'completed' is the decision date (hearing, or the staff approval day for counter checks); 54 of 55 heard cases checked fall on a hearing date. Not the end of the appeal period (effective 14 days later, LBMC 25.05.040(K)(1), unverified). Staff may close cases late but backdate to the hearing. Some decided cases still show 'In Process' with no date: a blank does not mean undecided. 'Approved' and 'Completed' mean the same; key on the date. Unverified by us; the City can confirm.",
     "record_number_formats": "Seen 2026-11-20 (4 requests): building permits 'R<yy>-<4 digits>' for every residential permit type (new homes, ADUs, reroofs, fences...), 'MF' multifamily, 'C' commercial, 'E','M','P' trades; planning 'ZPC-<yyyy>-<4 digits>' for Zoning Plan Check (incl. 'Residential Planning Entitlements' and ADU/JADU), 'CDP-', 'DR-' and others. Record numbers are never saved; the date search already returns every record.",
     "publish_rows": true
@@ -77,6 +84,7 @@
     "source_notes": "The city's Building page links to this portal as the 'Accela Citizen Access online portal' (read 2026-11-15). Public record search, no login. No robots.txt on aca-prod.accela.com (404) and no terms on the portal page, 2026-11-15.",
     "terms_checked": "2026-11-15",
     "terms_url": "https://www.yorbalindaca.gov/124/Terms-and-Conditions",
+    "portal_check_label": "ADUs and houses together. The checked type, Residential New Building, may hold ADUs as well as houses (planner checklist row 35 says it does; not checked by us). Splitting them would need the record descriptions, which are never saved, so the check is not split (decided 2026-12-11). The ranking itself uses the APR, which separates ADUs.",
     "terms_notes": "NOT CLEARED TO PUBLISH. The city website's Terms and Conditions say nothing about automated access, but prohibit, without the City's prior written permission, 'modifying and/or re-using text, images or other web content from the City's server', 'distributing the City's web content' and 'mirroring' it. Whether that reaches permit records on Accela's server is unknown and is a person's call. Until then the pulled Yorba Linda rows stay out of git (see .gitignore); only aggregate medians are reported.",
     "delay_seconds": 8,
     "plans_record_types": [

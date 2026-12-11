@@ -711,6 +711,41 @@ status unknown, 1 contradicted) and the stale cut-offs (17.7 and 9.2 months). Th
 → move-in 13.54 → 13.78. Checked with a headless app run on San Juan Capistrano: no errors, reason
 shown. Tests: 1 new in `tests/test_pipeline.py`; 95 passed.
 
+## December 11, 2026: Laguna Beach zoning plan checks (checklist rows 23 and 27, plan step 16)
+
+The owner adopted the recommendations for the held rows. Rows 5, 18/21, 32 and 16 closed with no
+code. Row 35: Yorba Linda's portal check now prints "ADUs and houses together"
+(`portal_check_label` in `cities.json`).
+
+Rows 23 and 27 are coded in `portal_link.zpc_roles()` with the rule in `cities.json` (`zpc_rule`).
+A Laguna Beach "Residential Planning Entitlements" record with work class "Zoning Plan Check" (ZPC),
+approved, is:
+- **the approval**, when no discretionary case is filed on the parcel within 365 days after it
+  (`ASSUMPTION`: the window is the team's choice; 76% are followed within 730 days). The cases that
+  count are Design Review, coastal development permit, variance and use permit. Coastal exemptions
+  and waivers do not count (row 24).
+- **the start**, otherwise: the master file gives the case `approval_wait_start` = the ZPC's applied
+  date and `days_start_to_approval`.
+
+`approval_keys()` is now the one list of approvals in `portal_link.py`, `portal_master.py` and
+`apr_compare.py`. `pending_check.py` and `same_day_check.py` are unchanged: they are the December 1
+checks as run.
+
+| Laguna Beach portal | Before | After |
+|---|---|---|
+| Housing permits with no approval found | 220 | 168 |
+| Issued and linked to an approval | 167 | 210 |
+| Median approval → permit, portal dates | 9.9 months | 8.4 months |
+| Master file rows | 1,343 | 1,716 (ZPCs: 259 starts, 114 approvals) |
+| Approvals whose wait starts at a ZPC | 0 | 317; their approval wait median 2.8 → 4.9 months |
+| APR approval dates matched to an approved portal record | 168 (71 same day) | 177 (73 same day) |
+
+64 permits changed the approval they link to. Of the approved ZPCs, 611 (63%) are followed within
+365 days, not the 68% of December 2, which counted exemptions and waivers as follow-ups. The APR
+rankings do not change: they do not use the portal. The APR-to-portal permit check
+(`verification.csv`) is unchanged except the approvals columns. Tests: 4 new in
+`tests/test_portal_link.py`; 99 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

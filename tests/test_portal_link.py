@@ -77,3 +77,52 @@ def test_expired_counts_only_when_issued():
     master = [r["record_key"] for r in portal_master.build(plans, permits, city, TODAY)
               if r["is_housing_permit"] == "yes"]
     assert master == ["b1"]
+
+
+# Planner checklist rows 23 and 27: Laguna-style zoning plan checks (ZPCs). Made-up rows.
+ZCITY = {**CITY, "entitlement_plan_type_prefixes": ["Design Review - "],
+         "entitlement_exclude_work_classes": ["Exemption"],
+         "zpc_rule": {"case_type_prefix": "Residential Planning Entitlements", "work_class": "Zoning Plan Check",
+                      "followup_prefixes": ["Design Review - "], "followup_window_days": 365}}
+
+
+def zpc(key, site, applied, completed="2024-02-01"):
+    r = rec("plans", key, site, "", applied, completed=completed, case="Residential Planning Entitlements ")
+    r["work_class"] = "Zoning Plan Check "
+    return r
+
+
+def dr(key, site, applied, completed="", work_class=""):
+    r = rec("plans", key, site, "", applied, completed=completed, case="Design Review - Administrative")
+    r["work_class"] = work_class
+    return r
+
+
+def test_zpc_with_no_discretionary_case_after_it_is_the_approval():
+    roles = portal_link.zpc_roles([zpc("z1", "HA", "2024-01-01")], ZCITY)
+    assert roles == {"z1": "approval"}
+    permits = [rec("permits", "b1", "HA", "", "2024-03-01", issued="2024-06-01")]
+    (row,) = portal_link.link([zpc("z1", "HA", "2024-01-01")], permits, ZCITY, TODAY)
+    assert row["outcome"] == "issued" and row["ent_last"] == "2024-02-01"
+
+
+def test_zpc_followed_by_a_case_within_the_window_is_the_start():
+    plans = [zpc("z1", "HA", "2024-01-01"), dr("d1", "HA", "2024-04-01", completed="2024-07-01")]
+    assert portal_link.zpc_roles(plans, ZCITY) == {"z1": "start"}
+    assert portal_link.approval_keys(plans, ZCITY) == {"d1"}     # the ZPC is not an approval
+    rows = portal_master.build(plans, [rec("permits", "b1", "HA", "", "2024-08-01", issued="2024-09-01")], ZCITY, TODAY)
+    d1 = next(r for r in rows if r["record_key"] == "d1")
+    assert d1["approval_wait_start"] == "2024-01-01" and d1["days_start_to_approval"] == 182
+
+
+def test_case_after_the_window_or_an_excluded_class_does_not_make_a_start():
+    late = [zpc("z1", "HA", "2024-01-01"), dr("d1", "HA", "2025-06-01")]
+    excluded = [zpc("z1", "HA", "2024-01-01"), dr("d1", "HA", "2024-03-01", work_class="Exemption")]
+    assert portal_link.zpc_roles(late, ZCITY) == {"z1": "approval"}
+    assert portal_link.zpc_roles(excluded, ZCITY) == {"z1": "approval"}
+
+
+def test_unapproved_zpc_and_cities_without_the_rule_have_no_role():
+    z = zpc("z1", "HA", "2024-01-01"); z["status"] = "Under Review"
+    assert portal_link.zpc_roles([z], ZCITY) == {}
+    assert portal_link.zpc_roles([zpc("z2", "HA", "2024-01-01")], CITY) == {}
