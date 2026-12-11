@@ -51,7 +51,7 @@ gives it as `project_type`.
 | Building permit date | (none) | `BP_ISSUE_DT1` | ISO date. |
 | Units permitted | (none) | `NO_BUILDING_PERMITS` | |
 | Certificate of occupancy date | (none) | `CO_ISSUE_DT1` | ISO date. |
-| Units completed | (none) | `NO_OTHER_FORMS_OF_READINESS` | INFERRED, not confirmed: it sits right after `CO_ISSUE_DT1`, the way `NO_BUILDING_PERMITS` follows `BP_ISSUE_DT1`, so it looks like the CO unit count. Check the HCD APR instructions before relying on it. We do not use it in any calculation. |
+| Units completed | (none) | `NO_OTHER_FORMS_OF_READINESS` | Confirmed by the [Table A2 data dictionary](https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/354a375a-821d-4d4e-97ab-4d79c2925fce/download/annualprogressreport_tablea2_datadictionary-2.docx) (last updated October 1, 2026; plan source [4], noted November 15, 2026): the number of units issued certificates of occupancy or other forms of readiness. We do not use it in any calculation. |
 
 ## How the data is shaped (observed, 2026-11-07)
 
