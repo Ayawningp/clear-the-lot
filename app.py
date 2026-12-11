@@ -12,7 +12,7 @@ import streamlit as st
 from memo import LIMITATIONS, build_memo_input, generate_memo, load_backup
 from pipeline import DATA_PULLED, build
 from receipt import DEFAULTS, SUMMABLE, city_difference, receipt
-from timelines import STAGE_LABELS
+from timelines import HCD_INSTRUCTIONS_2026, STAGE_LABELS, STAGE_NOTES
 
 st.set_page_config(page_title="Delay Receipt", page_icon="🏠", layout="wide")
 
@@ -22,11 +22,10 @@ HCD_URL = ("https://www.hcd.ca.gov/sites/default/files/docs/planning-and-communi
 DEAL = "claude-impact-lab-uci/lanes/3-fund-it/data/synthetic-example-deal.json"
 EVENT_REPO = "https://github.com/travcjohnson/claude-impact-lab-uci"
 BACKGROUND_URL = EVENT_REPO + "/blob/main/docs/background.md"
-SAME_DAY_WARN = 0.5
 
 # Plain-language stage names used on screen (the data's own labels stay in STAGE_LABELS).
 FRIENDLY = {
-    "app_ent": "Application to approval",
+    "app_ent": "Complete application to approval",
     "ent_bp": "Approval to building permit",
     "bp_co": "Building permit to move-in",
     "ent_co": "Approval to move-in (whole path)",
@@ -143,16 +142,20 @@ def badge(label: str) -> str:
 
 
 @st.cache_data(show_spinner="Stitching the state's yearly reports into projects...")
-def load(min_units, max_units):
-    return build(min_units=min_units, max_units=max_units)
+def load(min_units, max_units, include_adus):
+    return build(min_units=min_units, max_units=max_units, include_adus=include_adus)
 
 
 # ---------------- sidebar: your project ----------------
 st.sidebar.markdown("## Your project")
 st.sidebar.caption("Starting numbers come from the event's example home. Change them to match yours.")
 unit_range = st.sidebar.slider("Units per project to compare (like-for-like)", 1, 200, (1, 200))
-r = load(*unit_range)
+include_adus = st.sidebar.toggle("Count ADUs", value=True,
+                                 help="Team decision, November 20, 2026: ADUs count because they add homes. "
+                                      "Turn off for full homes only (owner-occupied).")
+r = load(*unit_range, include_adus)
 summary, match = r["summary"], r["match"]
+no_adu = r["summary_no_adu"].set_index(["city", "stage"])
 data_end = r["data_end"].date().isoformat()
 cities = sorted(summary["city"].unique())
 
@@ -175,7 +178,8 @@ with st.sidebar.expander("Change the cost assumptions"):
                          min_value=0, disabled=not loan_not_drawn)
     include_build = st.toggle("Include permit to move-in (mostly construction)", value=False,
                               help="Off by default: this step depends mostly on the builder, not the city.")
-st.sidebar.caption("Owner-occupied homes only. ADUs and rentals are always left out.")
+st.sidebar.caption("Owner-occupied homes, plus every ADU (most ADUs are reported as rentals)." if include_adus
+                   else "Owner-occupied homes only. ADUs and rentals are left out.")
 STAGES_USED = ["app_ent", "ent_bp"] + (["bp_co"] if include_build else [])
 FOOTNOTE = (f"† ASSUMPTION. Estimated at &#36;{c:,.0f} a month per home and a &#36;{g0:,.0f} starting gap, "
             "both derived from the event's example home, not a real project.")
@@ -189,8 +193,8 @@ def stage_months(city):
             continue
         if row["n"] < 10:
             notes[row["stage"]] = "not enough data"
-        elif row["same_day_share"] >= SAME_DAY_WARN:
-            notes[row["stage"]] = "mostly same-day dates, not used"
+        elif row["flagged"]:
+            notes[row["stage"]] = f"reporting flag ({row['flags']}), not used"
         else:
             out[row["stage"]] = float(row["median"])
     return out, notes
@@ -259,19 +263,27 @@ with tab_t:
             med = f"{row['median']:.1f}" if ok else "unknown"
             rng = f"{row['ci_low']:.1f} to {row['ci_high']:.1f}" if ok else "—"
             note = ""
-            if ok and row["same_day_share"] >= SAME_DAY_WARN:
-                note = f' <span class="muted">⚠ {row["same_day_share"]:.0%} same-day dates</span>'
+            if row["flagged"]:   # shown even when too few batches: the reason may be why (row 12)
+                note = f' <span class="muted">⚠ {esc(row["flags"])}</span>'
+            na = no_adu.loc[(city, row["stage"])] if (city, row["stage"]) in no_adu.index else None
+            na_med = f"{na['median']:.1f}" if na is not None and na["n"] >= 10 else "unknown"
             body += (f'<tr><td>{FRIENDLY.get(row["stage"], esc(row["stage_label"]))}{note}</td>'
-                     f'<td class="r"><strong>{med}</strong></td><td>{rng}</td><td class="r">{int(row["n"])}</td>'
-                     f'<td class="r">{int(row["still_waiting"])}</td><td>{badge(row["label"])}</td></tr>')
+                     f'<td class="r"><strong>{med}</strong></td><td>{rng}</td>'
+                     + (f'<td class="r">{na_med}</td>' if include_adus else '')
+                     + f'<td class="r">{int(row["n"])}</td>'
+                     f'<td class="r">{int(row["still_waiting"])}</td><td class="r">{int(row.get("status_unknown", 0))}</td>'
+                     f'<td>{badge(row["label"])}</td></tr>')
         if not body:
-            body = '<tr><td colspan="6">No ownership projects with stage dates.</td></tr>'
+            body = '<tr><td colspan="8">No projects with stage dates.</td></tr>'
+        na_head = '<th class="r">Without ADUs</th>' if include_adus else ''
         show(f"""<h3 class="dr-h2">{city_name(city)}, step by step</h3><div class="card" style="overflow-x:auto;padding:6px 10px">
-        <table class="dr"><thead><tr><th>Step</th><th class="r">Typical months</th><th>Likely range (90%)</th>
-        <th class="r">Finished</th><th class="r">Still waiting</th><th>How sure</th></tr></thead><tbody>{body}</tbody></table></div>""")
+        <table class="dr"><thead><tr><th>Step</th><th class="r">Typical months</th><th>Likely range (90%)</th>{na_head}
+        <th class="r">Finished</th><th class="r">Still waiting</th><th class="r">Status unknown</th><th>How sure</th></tr></thead><tbody>{body}</tbody></table></div>""")
 
     city_table(city_a)
     city_table(city_b)
+    st.caption(" ".join(f"**{FRIENDLY[s]}.** {STAGE_NOTES[s]}" for s in ("app_ent", "ent_bp"))
+               + f" [HCD APR Instructions 2026]({HCD_INSTRUCTIONS_2026}), read December 2, 2026.")
 
     with st.expander("All Orange County cities"):
         allv = summary[summary["stage"].isin(STAGES_USED)].copy()
@@ -281,9 +293,53 @@ with tab_t:
         allv["Step"] = allv["stage"].map(FRIENDLY)
         st.dataframe(allv[["City", "Step", "Median months", "Finished", "Still waiting", "How sure"]],
                      hide_index=True, width="stretch")
-    st.caption(f"{match['projects']:,} ownership projects; {match['cross_year_rate']:.0%} linked across two or more "
+    with st.expander("ADUs with no approval step: application to building permit (not ranked)"):
+        # Planner checklist row 14, December 11, 2026: an extra figure, not the ranking.
+        ad = r["summary_adu_no_approval"].copy()
+        ad = ad[ad["n"] >= 10].sort_values("median")
+        ad["City"] = ad["city"].str.title()
+        ad["Median months"] = ad["median"].round(1)
+        ad["Likely range (90%)"] = ad.apply(lambda x: f"{x['ci_low']:.1f} to {x['ci_high']:.1f}", axis=1)
+        ad = ad.rename(columns={"n": "Finished", "flags": "Flags"})
+        for adu_city in (city_a, city_b):
+            if adu_city not in set(r["summary_adu_no_approval"].query("n >= 10")["city"]):
+                st.caption(f"{city_name(adu_city)}: fewer than 10 such ADU batches, so unknown.")
+        st.dataframe(ad[["City", "Median months", "Likely range (90%)", "Finished", "Flags"]],
+                     hide_index=True, width="stretch")
+        st.caption("ADUs that report a building permit and no approval date: either the approval and "
+                   "permit were reported on the same day (counted as no approval step, HCD APR FAQ "
+                   "section E question 1) or no approval date was reported. Finished projects only: an "
+                   "ADU still waiting cannot be told apart from one that has an approval step. ADUs with "
+                   "no application date in the reports are left out. "
+                   "**Reference, not a pass/fail line:** Gov. Code § 66317(a)(3) gives the permitting agency "
+                   "60 days (about 2.0 months) from a completed application to approve or deny an ADU when "
+                   "there is already a home on the lot; it may wait for the house's decision when the ADU is "
+                   "filed with a new house, and the time is tolled if the applicant asks for a delay. This "
+                   "figure ends at permit issue, which can come after approval (for example, fees), so a city "
+                   "above 2 months has not necessarily missed the deadline. Statute text as given on Justia, "
+                   "December 11, 2026 (not fetched by us; code edition not confirmed).")
+    with st.expander("Ministerial and discretionary apart (2023 to 2025 reports only)"):
+        # Planner checklist rows 6 and 11, decided December 11, 2026: an extra figure, not the ranking.
+        pt = r["summary_project_type"]
+        pt = pt[pt["city"].isin([city_a, city_b]) & pt["stage"].isin(["app_ent", "ent_bp"])].copy()
+        pt["Median months"] = pt.apply(lambda x: round(x["median"], 1) if x["n"] >= 10 else None, axis=1)
+        pt["City"] = pt["city"].str.title()
+        pt["Step"] = pt["stage"].map(FRIENDLY)
+        pt = pt.rename(columns={"project_type": "Review", "n": "Finished", "flags": "Flags"})
+        st.dataframe(pt[["City", "Step", "Review", "Median months", "Finished", "Flags"]],
+                     hide_index=True, width="stretch")
+        st.caption("Ministerial: if the project meets the written rules, the city must say yes, with no "
+                   "hearing. Discretionary: officials can weigh the project and may say no or add conditions, "
+                   "often after a hearing (see docs/glossary.md). The type is the report's Table A "
+                   "field 14 (PROJECT_TYPE), filled only from the 2023 reports on, so older projects are left "
+                   "out; a project whose reports disagree is left out too. Not used in the ranking. "
+                   "Median shown only with 10 or more finished batches.")
+    st.caption(f"{match['projects']:,} projects; {match['cross_year_rate']:.0%} linked across two or more "
                "yearly reports. \"Still waiting\" means a step started with no next date reported; the reports "
-               "don't record cancellations.")
+               "don't record cancellations. \"Status unknown\" (ASSUMPTION): an application the report calls "
+               "Pending that was filed longer ago than 9 in 10 finished approvals took "
+               f"({', '.join(f'{k} {v} months' for k, v in r['stale_pending_months'].items())}), or that the "
+               "city's own portal shows as approved or permitted. \"Pending\" may only mean no one updated the record.")
 
 # ---------------- 2. Receipt ----------------
 with tab_r:
@@ -450,6 +506,7 @@ with tab_l:
     <div class="card"><h2>Where the numbers come from</h2><ul style="margin:0;padding-left:22px">
     <li><a href="{APR_URL}">Housing Element Annual Progress Reports (Tables A and A2), California Department of Housing and Community Development</a>, downloaded {DATA_PULLED}, data through {data_end}</li>
     <li><a href="{HCD_URL}">How cities fill in those reports (HCD instructions)</a>: dates are reported only in the year they happen</li>
+    <li><a href="{HCD_INSTRUCTIONS_2026}">HCD APR Instructions, 2026</a>, read December 2, 2026: Definition 4, an application counts as submitted once the city has found it complete, so the approval wait starts there</li>
     <li><a href="{BACKGROUND_URL}">The event's example home</a>: a &#36;95k gap after a 10-month slip, about 7 times larger (synthetic, ASSUMPTION)</li>
     </ul><p class="muted" style="margin:10px 0 0">Prototype, not legal or financial advice.</p></div>""")
     with st.expander("Full list of limitations"):

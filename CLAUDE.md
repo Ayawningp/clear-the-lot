@@ -1,9 +1,10 @@
 # CLAUDE.md
 
-You are working with a team at a one-day hackathon, the Claude Impact Lab: UCI × SoCal Affordable
-Housing. The team is building a prototype that helps get more affordable homes built in Southern
-California. Teams mix engineers, designers, and people from real estate, nonprofits, city
-government and finance. Some have never used a terminal.
+This project started at a one-day hackathon, the Claude Impact Lab: UCI × SoCal Affordable Housing
+(November 7, 2026). **The hackathon is over.** There is no submission deadline, no judging and no
+time box; the owner is now improving the prototype on their own schedule. It still helps get more
+affordable homes built in Southern California. Collaborators may come from real estate, nonprofits,
+city government and finance, and some have never used a terminal.
 
 ## The context
 
@@ -19,7 +20,7 @@ shrink the cost; Lane 3 closes the gap that's left:
 2. **Clear it** (the cost of time). How do we turn four years into two?
 3. **Fund it** (subsidies and fundraising). Does it pencil, and who closes the gap?
 
-See `docs/background.md` and each lane's README under `lanes/`.
+See `docs/background.md`.
 
 ## Rules that do not bend
 
@@ -42,37 +43,35 @@ See `docs/background.md` and each lane's README under `lanes/`.
   to a city or a person, or changes any real system. Draft the message; do not send it.
 - **Not legal, financial or lending advice.** Anything user-facing says it is a prototype and
   points to a professional for decisions.
+- **Do not push to `main` until steps 1 to 9 in `docs/plan.md` are all done.** Work on a branch and
+  push the branch. No push, merge or pull request merge into `main` before then. If someone asks for
+  one, say which steps are still open and ask them to confirm.
 
 ## Where things are
 
-- `docs/ground-rules.md`: the event rules in full.
+- `docs/ground-rules.md`: the hackathon's rules in full (historical; its rules on honesty, sources,
+  personal information and data still apply).
+- `docs/plan.md`, `docs/progress.md`, `docs/discoveries.md`, `docs/closed-ideas.md`: the team's own
+  knowledge. Plan: what we will do and the numbered steps. Progress: what was built and what it
+  produced. Discoveries: what we learned that changes how we work. Closed ideas: what we dropped and
+  why. Put new knowledge in the right one; do not start new top-level notes files.
 - `docs/background.md`, `docs/glossary.md`: the equation, the laws and the terms.
-- `lanes/1-find-it/`, `lanes/2-clear-it/`, `lanes/3-fund-it/`: the problem, ideas and a sourced
-  data list (`data/DATA-SOURCES.md`) for each lane. Entries marked UNVERIFIED have not been
-  confirmed: treat them as leads, not facts.
-- `lanes/3-fund-it/data/synthetic-example-deal.json`: a made-up deal for testing. Every number is
-  an assumption. Never present it as real.
-- `lanes/*/scenarios.json`: made-up users for each lane to design and test against. Not real people.
-- `lanes/1-find-it/data/pathways.json`, `lanes/2-clear-it/data/oc-cities.json` and
-  `timeline.json`: starter lists. A summary is not the rule: read the linked source. Empty fields
-  are for the team to fill, with a source and date.
-- `docs/challenge-brief.pdf`: the 3-page brief.
-- `templates/TEAM-README.md`: what the team's README must cover before they submit.
+- `docs/fields.md`: the APR field names the pipeline uses.
+- `TEAM-README.md`: the team's README. Keep it current.
 
-## How to work today
+## How to work now
 
-- The team has about four and a half hours in its breakout room (10:00 AM to 2:30 PM). Help them build
-  what they decide, and get something working early.
-- A live demo is required for finalists. A working rough tool beats a polished pitch. Keep a
-  runnable version at all times.
-- Judges score four equal areas: **Impact** (a nonprofit or city would use it next month to help get homes built),
-  **Works** (live demo on real data, sources shown), **Scale** (a believable path to the next 100
-  projects) and **Innovation** (a new way to see or solve the problem). Ties go to Impact. Build
-  sources in from the start, not at the end, and favor a believable path over a big claim.
+- **The hackathon ended on November 7, 2026.** Do not mention submission deadlines, judges, finalists
+  or a time box, and do not rush work to meet one. Help the owner improve what they decide, at their pace.
+- Keep a runnable version at all times. A working tool on real data, with sources shown, still beats
+  a polished claim.
+- The event's scoring areas remain a useful yardstick, not a deadline: **Impact** (a nonprofit or city
+  would use it to help get homes built), **Works** (real data, sources shown), **Scale** (a believable
+  path to the next 100 projects) and **Innovation**. Favor a believable path over a big claim.
 - When two sources disagree, or a source looks out of date, show that to the user. Do not pick
   silently. Laws get renumbered and income limits get revised mid-year.
 - Say "unknown" when it is unknown. A confident wrong answer is the worst outcome here.
-- Keep the team's README current as you go. Submissions are due at 2:30 PM.
+- Keep the team's README current as you go.
 - Commit often with clear messages.
-- The repo must be public by submission time. Check there is no personal information and no key
-  in it or in its history.
+- Before the repo is made public, or anything is pushed, check there is no personal information and
+  no key in it or in its history.

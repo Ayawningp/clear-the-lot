@@ -1,0 +1,19 @@
+city,is_adu,label,outcome,n,median_months_to_portal,checked_on
+Laguna Beach,False,status_unknown,moved_on,1,75.40041067761807,2026-12-01
+Laguna Beach,False,status_unknown,no_record,1,,2026-12-01
+Laguna Beach,True,status_unknown,in_process,4,,2026-12-01
+Laguna Beach,True,status_unknown,moved_on,3,12.02464065708419,2026-12-01
+Laguna Beach,True,status_unknown,no_record,11,,2026-12-01
+Seal Beach,False,status_unknown,in_process,2,,2026-12-01
+Seal Beach,False,status_unknown,moved_on,1,9.396303901437372,2026-12-01
+Seal Beach,False,status_unknown,no_record,4,,2026-12-01
+Seal Beach,False,waiting,in_process,3,,2026-12-01
+Seal Beach,False,waiting,moved_on,1,6.012320328542095,2026-12-01
+Seal Beach,True,status_unknown,in_process,5,,2026-12-01
+Seal Beach,True,status_unknown,moved_on,2,22.48870636550308,2026-12-01
+Seal Beach,True,status_unknown,no_record,3,,2026-12-01
+Yorba Linda,False,status_unknown,no_record,1,,2026-12-01
+Yorba Linda,False,waiting,in_process,1,,2026-12-01
+Yorba Linda,False,waiting,no_record,7,,2026-12-01
+Yorba Linda,True,status_unknown,no_record,6,,2026-12-01
+Yorba Linda,True,waiting,no_record,4,,2026-12-01

@@ -1,5 +1,9 @@
 # Ground rules
 
+> **Historical note (November 20, 2026):** these are the hackathon's rules from November 7, 2026. The
+> event is over, so the parts about judges, finalists and making the repo public for judging no longer
+> apply. The rules about honesty, sources, personal information and data use still do.
+
 Affordable housing decisions change real families' lives. These rules keep your work honest and
 keep people safe.
 
@@ -13,7 +17,7 @@ keep people safe.
 3. **Play fair with data.** Public or provided data only. Don't overload or abuse city websites.
    No private plans or blueprints without permission, and no personal information.
 
-Live demos and sources are part of how judges score (see [judging](judging.md)): finalists must
+Live demos and sources are part of how judges score: finalists must
 demo live, and every law, dataset and assumption should be shown.
 
 ## More detail

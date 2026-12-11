@@ -162,3 +162,71 @@ def test_renter_and_adu_never_in_ownership(make_a2):
     p = stitch(owned)
     assert len(p) == 1
     assert pd.isna(p.iloc[0]["co_date"])   # CO came only from ADU / renter rows
+
+
+def test_project_type_is_kept_and_blank_means_unknown():
+    # Table A field 14 (checklist rows 6, 11, 14). Made-up rows; old extracts without the column still load.
+    from clean import clean_a
+    base = {"JURIS_NAME": "TESTVILLE", "CNTY_NAME": "Orange", "YEAR": "2023", "PRIOR_APN": "", "APN": "1",
+            "STREET_ADDRESS": "", "UNIT_CAT": "SFD", "TENURE": "Owner", "APP_SUBMIT_DT": "2023-01-01",
+            "TOT_PROPOSED_UNITS": "1", "TOT_APPROVED_UNITS": "0", "TOT_DISAPPROVED_UNITS": "0",
+            "APP_SUBMITTED_SB35": "No", "APPLICATION_STATUS": "Pending"}
+    a = clean_a(pd.DataFrame([{**base, "PROJECT_TYPE": "Ministerial"}, {**base, "PROJECT_TYPE": ""}]))
+    assert list(a["project_type"]) == ["Ministerial", ""]
+    assert (clean_a(pd.DataFrame([base]))["project_type"] == "").all()
+
+
+def test_committed_sample_has_project_type_from_2023():
+    from pipeline import load_raw
+    a, _ = load_raw()
+    filled = a["PROJECT_TYPE"].str.strip().ne("").groupby(a["YEAR"]).mean()
+    assert set(a["PROJECT_TYPE"].unique()) <= {"", "Ministerial", "Discretionary"}
+    # 1 of 991 rows in the 2018 reports is filled; none in 2019 or 2020 (checked 2026-12-08)
+    assert (filled[["2023", "2024", "2025"]] == 1).all() and (filled[["2018", "2019", "2020"]] < 0.01).all()
+
+
+def test_city_whose_approval_dates_are_not_entitlements_shows_unknown_with_the_reason():
+    # Checklist row 12 (option a, 2026-12-11): San Juan Capistrano's APR approval dates are not used.
+    from pipeline import APPROVAL_STAGES, APR_APPROVALS_NOT_ENTITLEMENTS, build
+    r = build(1, 200)
+    for name in ("summary", "summary_no_adu"):
+        s = r[name]
+        sjc = s[(s["city"] == "SAN JUAN CAPISTRANO") & s["stage"].isin(APPROVAL_STAGES)]
+        assert set(sjc["stage"]) == set(APPROVAL_STAGES)          # a row for every approval stage
+        assert (sjc["n"] == 0).all() and sjc["median"].isna().all() and sjc["flagged"].all()
+        assert sjc["flags"].str.contains(APR_APPROVALS_NOT_ENTITLEMENTS["SAN JUAN CAPISTRANO"]).all()
+    p = r["projects"]
+    assert p.loc[p["city"] == "SAN JUAN CAPISTRANO", "ent_date"].isna().all()
+    s = r["summary"]   # other stages and cities are untouched
+    assert s[(s["city"] == "SAN JUAN CAPISTRANO") & (s["stage"] == "bp_co")]["n"].iloc[0] > 0
+
+
+def test_project_type_comes_from_2023_reports_and_disagreement_is_both():
+    # Checklist rows 6 and 11 (decided 2026-12-11). Made-up rows.
+    from stitch import project_types
+    a = pd.DataFrame({"city": ["T"] * 5, "apn_norm": ["1", "1", "2", "2", "3"],
+                      "year": [2022, 2023, 2023, 2024, 2022],
+                      "project_type": ["Discretionary", "Ministerial", "Ministerial", "Discretionary", "Ministerial"]})
+    t = project_types(a, ["city", "apn_norm"])
+    assert t[("T", "1")] == "Ministerial"     # the 2022 row is not used
+    assert t[("T", "2")] == "both"
+    assert ("T", "3") not in t.index           # only a 2022 row
+
+
+def test_project_type_split_is_extra_and_leaves_the_ranking_alone():
+    from pipeline import build
+    r = build(1, 200)
+    s = r["summary_project_type"]
+    assert set(s["project_type"]) <= {"Ministerial", "Discretionary"}
+    assert {"none", "Ministerial", "Discretionary"} <= set(r["project_type_counts"])
+    assert "project_type" not in r["summary"].columns
+
+
+def test_adu_no_approval_figure_is_extra_and_only_application_to_permit():
+    # Checklist row 14 (2026-12-11): an extra figure, not ranked.
+    from pipeline import build
+    r = build(1, 200)
+    s = r["summary_adu_no_approval"]
+    assert set(s["stage"]) == {"app_bp"} and (s["still_waiting"] == 0).all()
+    assert "app_bp" not in set(r["summary"]["stage"])
+    assert (s.loc[s["n"] >= 10, "median"] >= 0).all()

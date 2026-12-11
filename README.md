@@ -252,4 +252,3 @@ This project uses only public data. It contains no personal information about re
 ## License
 
 MIT, see the [LICENSE](LICENSE) file in this repo.
-

@@ -1,0 +1,626 @@
+{
+  "_readme": "One entry per city permit portal. platform 'energov' is pulled by energov.py, 'accela' by accela.py. To add a Tyler EnerGov city: copy an entry, change base_url, pull one month with --list-types, then fill the type lists. To add an Accela city: copy the yorba_linda entry, change base_url, list the record types its search form offers, pull, then fill the *_steps lists from --list-types. Every type list here is an ASSUMPTION made by the team, not a city or HCD definition; have a planner review it. Plan step 11 (2026-11-20): every Orange County jurisdiction has an entry. Entries with 'inventory_only': true are the portal inventory only: the fetchers refuse them until a person confirms an anonymous public search and reads the terms (terms_checked), then removes 'inventory_only' and fills the type lists. platform values: energov, accela, etrakit, citytech, opengov, other, unknown; fetchers exist for energov and accela only. OUR RULES for every city (team decision 2026-11-20; not any city's terms): (1) credit the city as the source of public data (attribution); (2) no server overload or bot-driven traffic spikes (one request every delay_seconds, cache, stop on a block); (3) no re-use of restricted assets: logos, seals, proprietary GIS software or personal records. These apply on top of each city's own terms_notes.",
+  "laguna_beach": {
+    "name": "Laguna Beach",
+    "platform": "energov",
+    "base_url": "https://lagunabeachca-energovweb.tylerhost.net/apps/selfservice",
+    "source_checked": "2026-11-10",
+    "source_notes": "Public Citizen Self Service search, no login. No robots.txt (404) and no terms of use found on the portal on 2026-11-10. Portal link from the city's own website: PARTLY CONFIRMED 2026-11-15. Search-engine copies of the city's Building & Permits page (https://www.lagunabeachcity.net/government/departments/community-development/building-permits) describe a 'Public Permit Portal' with a 'Search Public Records' link, but the city website answers HTTP 403 to automated requests, so we have not read the page itself or seen the link's target address. A person should open it in a browser. Update 2026-11-20: a team member opened the portal link in a browser and confirmed it works.",
+    "terms_checked": "2026-11-20",
+    "terms_url": "https://www.lagunabeachcity.net/government/departments/city-attorney/legal-website-notices",
+    "terms_notes": "Read 2026-11-20 by a team member in a browser (saved as PDF): the city's 'Legal Notices About this Website' (terms_url). It says the site's information 'is provided as a convenience and does not replace official notices', 'Official copies of city records and documents may be obtained from the City Clerk', and for linked sites 'Once you link to another site, you are subject to the policies of that site.' It says nothing about automated access, re-use, publishing or attribution: nothing on it forbids our use. The permit portal is a separate Tyler-hosted site with no terms or robots.txt found (2026-11-10). An attorney based in Laguna Beach (personal injury practice; experience of construction permits and web scraping) reviewed our approach on 2026-11-20 and said it was correct; not a formal legal opinion. History: three conditions (credit, no overload, no restricted assets) were reported on 2026-11-15 as this city's terms, but no source was found and they are not on the legal notices page; since 2026-11-20 they are the team's own rules for every city (see _readme), not the city's terms.",
+    "attribution": "Source: City of Laguna Beach, Public Permit Portal (Tyler EnerGov Citizen Self Service).",
+    "applied_definition": "ASSUMPTION (team, 2026-11-15): 'applied' is the date the application was logged in the portal (submittal), not the date the city deemed it complete. No city definition found. A proposed wording ('application, plans, and initial plan check fees have been electronically logged into the Community Development Department's queue') could NOT be confirmed: both pages offered as its source refused automated requests (HTTP 403) and no search result contains it. Supporting but indirect: search-engine copies of the city's Design Review Process page (https://www.lagunabeachcity.net/government/departments/community-development/planning/design-review-process) say a planner reviews a submitted application for completeness and sends a complete/incomplete status letter within approximately 30 days, i.e. completeness is decided after submittal. Not read on the page itself.",
+    "delay_seconds": 8,
+    "entitlement_plan_type_prefixes": [
+      "Design Review - ",
+      "Coastal Development Permit - ",
+      "Plan - Coastal Development Permit",
+      "Variance - ",
+      "Conditional Use Permit - ",
+      "Accessory Dwelling Units (ADUs)",
+      "Second Residential Unit",
+      "Senate Bill 9 Parcel Map",
+      "Parcel Map"
+    ],
+    "entitlement_exclude_work_classes": [
+      "Exemption",
+      "CDP Waiver",
+      "De Minimis Waiver ",
+      "N/A (DO NOT USE)"
+    ],
+    "entitlement_approved_statuses": [
+      "Approved",
+      "Completed",
+      "Cleared",
+      "Cleared, subject to requirements"
+    ],
+    "housing_permit_types": [
+      "Residential - New Single Family Residence",
+      "Residential - ADU Attached",
+      "Residential - ADU Detached",
+      "Multifamily - ADU - Attached",
+      "Multifamily - ADU - Detached",
+      "Commercial - ADU Attached",
+      "Commercial - ADU Detached",
+      "Mixed Use - New Mixed Use",
+      "Commercial - New Mixed Use",
+      "Building - Residential - Second Residential Unit"
+    ],
+    "housing_plan_type_prefixes": [
+      "Accessory Dwelling Units (ADUs)",
+      "Second Residential Unit",
+      "Senate Bill 9 Parcel Map"
+    ],
+    "assumption_note": "ASSUMPTION (team, 2026-11-10, not reviewed by a planner): the lists below were chosen from the type and status names the portal returned for 2023-01 to 2026-10. 'Residential Planning Entitlements' is left out because its only work class is 'Zoning Plan Check', which looks like a review step inside the building permit, not a land use approval; that reading is unconfirmed.",
+    "permit_dead_statuses": [
+      "Void",
+      "Cancelled",
+      "Withdrawn",
+      "Reference Only",
+      "Revoked"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired"
+    ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
+    "zpc_rule": {
+      "case_type_prefix": "Residential Planning Entitlements",
+      "work_class": "Zoning Plan Check",
+      "followup_prefixes": ["Design Review - ", "Coastal Development Permit - ", "Plan - Coastal Development Permit", "Variance - ", "Conditional Use Permit - "],
+      "followup_window_days": 365
+    },
+    "zpc_rule_note": "Planner checklist rows 23 and 27 and plan step 16 (team decision 2026-12-11, the recommendation): an approved ZPC counts as the approval when no discretionary case (the follow-up types, excluded work classes such as coastal exemptions and waivers left out, per row 24) is applied for at the same site within followup_window_days after the ZPC was applied for; otherwise it is the start of that case's approval wait. ASSUMPTION: the 365-day window and the follow-up types. In our pull, 611 of 963 approved ZPCs with a parcel (63%) are followed within 365 days, 686 (71%) within 730; counting exemptions and waivers as follow-ups gives 68% and 76%, the December 2 figures. Ord. 1732, which the checklist cites, is unverified.",
+    "completed_date_meaning": "Planner checklist row 20, answer received 2026-12-11 (not from the City; reads as from the December 1 checklist source, CrossBeam): 'completed' is the decision date (hearing, or the staff approval day for counter checks); 54 of 55 heard cases checked fall on a hearing date. Not the end of the appeal period (effective 14 days later, LBMC 25.05.040(K)(1), unverified). Staff may close cases late but backdate to the hearing. Some decided cases still show 'In Process' with no date: a blank does not mean undecided. 'Approved' and 'Completed' mean the same; key on the date. Unverified by us; the City can confirm.",
+    "record_number_formats": "Seen 2026-11-20 (4 requests): building permits 'R<yy>-<4 digits>' for every residential permit type (new homes, ADUs, reroofs, fences...), 'MF' multifamily, 'C' commercial, 'E','M','P' trades; planning 'ZPC-<yyyy>-<4 digits>' for Zoning Plan Check (incl. 'Residential Planning Entitlements' and ADU/JADU), 'CDP-', 'DR-' and others. Record numbers are never saved; the date search already returns every record.",
+    "publish_rows": true
+  },
+  "yorba_linda": {
+    "name": "Yorba Linda",
+    "platform": "accela",
+    "base_url": "https://aca-prod.accela.com/YORBALINDA",
+    "source_checked": "2026-11-15",
+    "portal_linked_from": "https://www.yorbalindaca.gov/186/Building",
+    "source_notes": "The city's Building page links to this portal as the 'Accela Citizen Access online portal' (read 2026-11-15). Public record search, no login. No robots.txt on aca-prod.accela.com (404) and no terms on the portal page, 2026-11-15.",
+    "terms_checked": "2026-11-15",
+    "terms_url": "https://www.yorbalindaca.gov/124/Terms-and-Conditions",
+    "portal_check_label": "ADUs and houses together. The checked type, Residential New Building, may hold ADUs as well as houses (planner checklist row 35 says it does; not checked by us). Splitting them would need the record descriptions, which are never saved, so the check is not split (decided 2026-12-11). The ranking itself uses the APR, which separates ADUs.",
+    "terms_notes": "NOT CLEARED TO PUBLISH. The city website's Terms and Conditions say nothing about automated access, but prohibit, without the City's prior written permission, 'modifying and/or re-using text, images or other web content from the City's server', 'distributing the City's web content' and 'mirroring' it. Whether that reaches permit records on Accela's server is unknown and is a person's call. Until then the pulled Yorba Linda rows stay out of git (see .gitignore); only aggregate medians are reported.",
+    "delay_seconds": 8,
+    "plans_record_types": [
+      [
+        "Planning",
+        "Planning/Application/Design Review/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Conditional Use/Planning Commission"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Conditional Use/Zoning Administrator"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Variance/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Admin Adjustment/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/2nd Unit Request/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Parcel Map/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Tract Map/NA"
+      ]
+    ],
+    "permits_record_types": [
+      [
+        "Building",
+        "Building/Residential/New/NA"
+      ]
+    ],
+    "plan_approved_steps": [],
+    "permit_issued_steps": [
+      [
+        "Permit Issuance",
+        "Issued"
+      ],
+      [
+        "Permit Issuance",
+        "Permit Issued"
+      ]
+    ],
+    "permit_finaled_steps": [
+      [
+        "Inspections",
+        "Final Inspection Complete"
+      ]
+    ],
+    "assumption_note": "ASSUMPTION (team, 2026-11-15, not reviewed by a planner): the record types above were chosen from the names on the portal's search form. 'Residential New Building' is taken as the housing permit; whether it includes ADUs is unknown. The *_steps lists name the Processing Status entries we read as approval and issuance.",
+    "permit_dead_statuses": [
+      "Void",
+      "Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Exp Plancheck",
+      "Exp Permit"
+    ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead. Row 38's rest, December 8, 2026: Withdrawn is used (6 housing permits, none issued) and is dead; Cancelled is not used. 'Exp Plancheck' (3, none issued) and 'Exp Permit' (1, issued) are treated as Expired (ASSUMPTION from their names). 'Transfer', 'Code Enforcement' and 'Renewed' all carry an issue date and count.",
+    "housing_permit_types": [
+      "Residential New Building"
+    ],
+    "publish_rows": false
+  },
+  "seal_beach": {
+    "name": "Seal Beach",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on sealbeachca.gov PDFs",
+    "base_url": "https://sealbeachca-energovpub.tylerhost.net/apps/selfservice",
+    "public_search": "yes: the EnerGov API answered without login (tenant list and blank search form, 2 requests, 2026-11-20); the search form has the applied-date filter, as in Laguna Beach. No records requested.",
+    "terms_checked": "2026-11-20",
+    "inventory_notes": "Registration required to apply. Test anonymous search as for Laguna Beach. Same URL pattern as Laguna Beach: best next EnerGov city (plan step 8).",
+    "robots_txt": "none (HTTP 404 on the portal, 2026-11-20)",
+    "terms_url": "https://web.archive.org/web/20260814194443/https://www.sealbeachca.gov/Terms",
+    "terms_notes": "Read 2026-11-20 from the Internet Archive copy of 2026-08-14 (saved as PDF by a team member); the live page https://www.sealbeachca.gov/Terms answers HTTP 404 and the site search finds no terms, so whether these terms are still in force is unknown. Scope: 'The City of Seal Beach Web Site (\"the Web Site\") is comprised of various Web pages operated by the City of Seal Beach.' Whether that covers the Tyler-hosted permit portal is unknown. Relevant clauses, verbatim: (1) 'You may not use the City of Seal Beach Web Site in any manner which could damage, disable, overburden, or impair the Web Site'; (2) 'You may not obtain or attempt to obtain any materials or information through any means not intentionally made available or provided for through the Web Site.'; (3) 'All contents of the City of Seal Beach Web Site are: Copyright 2014 City of Seal Beach, CA and/or its suppliers. All rights reserved.' and 'Any rights not expressly granted herein are reserved.' Not mentioned: automated access, robots, scraping, attribution. A person must decide whether calling the portal's public search directly (the same requests its search page sends) is a means 'intentionally made available'. Until then: no pull; rows, if pulled, stay out of git because of (3). DECISION (team, 2026-11-20): pull, treating the portal's public search as a means the city provides: same requests as its search page, one every 8 seconds, stop on any block. Rows stay out of git (.gitignore) because of the copyright clause; only our computed medians and counts are committed.",
+    "delay_seconds": 8,
+    "source_checked": "2026-11-20",
+    "portal_linked_from": "https://sealbeachca.gov/Portals/0/Building%20Instructions.pdf",
+    "attribution": "Source: City of Seal Beach, public permit portal (Tyler EnerGov Citizen Self Service).",
+    "publish_rows": false,
+    "assumption_note": "ASSUMPTION (team, 2026-11-20, not reviewed by a planner): chosen from the type and status names the portal returned for 2023-01 to 2026-10. Housing permits: new residential construction and ADUs only. Left out, for a planner to decide: 'Development Permit, Residential' (35 records, meaning unknown), 'Building (Residential) - Seal Beach Mobile Home Park' (2), and the trade permits for new construction (electrical, mechanical, plumbing), which follow a building permit. Approvals: the discretionary planning types that can come before a home. 'Coastal In-Concept Review' is the city's sign-off before a Coastal Commission permit, not the final coastal approval (ASSUMPTION). 'Other - Planning Applications' (940 records) is left out because its meaning is unknown. Planning records start August 2024 (the portal's launch); building permits go back to 2023.",
+    "housing_permit_types": [
+      "Building (Residential) - New Construction",
+      "Building (Residential) - ADU"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Site Plan Review",
+      "Major Site Plan Review",
+      "Minor Use Permit",
+      "Conditional Use Permit",
+      "Variance",
+      "Coastal In-Concept Review",
+      "Tentative Parcel Map",
+      "Zone Change",
+      "Specific Plan"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Canceled",
+      "Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired"
+    ],
+    "permit_dead_unless_issued_note": "Planner checklist rows 26, 34 and 38 (CrossBeam answers, December 1, 2026; adopted by the team December 2, 2026): an Expired permit that was issued keeps its issue date and counts in the permit wait; one never issued is dead.",
+    "completed_date_meaning": "Planner checklist row 20, answer received 2026-12-11 (not from the City; reads as from the December 1 checklist source, CrossBeam): 'completed' is when staff closed the record, not the decision. Against 11 Planning Commission decisions it runs from 41 days before to 56 days after the hearing (median +21). Planning cases have no 'Completed' status (confirmed in our pull); 'Approved' means approved with the appeal period passed (appeal window 10 days, SBMC 11.5.10.050.A, inferred by the source, unverified). So portal approval dates here run late by weeks; for hearing cases the decision date is in the Planning Commission agendas (sealbeach.primegov.com, not read). Unverified by us; the City can confirm when it stamps the date.",
+    "excluded_types_note": "Checklist rows 29 and 33, answer received 2026-12-11 (same source): 'Development Permit, Residential' is a Public Works grading/drainage permit at the building stage (35 records, permits module), not an entitlement and not a home. 'Other - Planning Applications' is a plot-plan / zoning sign-off for minor work (AC condensers, solar, walls, signs, EV chargers); in our pull 940 records, 80% followed by a building permit application on the parcel (median 19 days), none of 746 by a housing permit. Both stay out of the approval and housing lists. Unverified with the City.",
+    "earliest_records": {
+      "permits": "2023-01 (applied)",
+      "plans": "2024-08 (applied; portal launched 2024-08-19)"
+    }
+  },
+  "mission_viejo": {
+    "name": "Mission Viejo",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityofmissionviejo.org",
+    "city_page": "https://www.cityofmissionviejo.org/departments/community-development/client-self-service",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Portal URL not recorded: take the tylerhost.net address behind the Client Self Service button."
+  },
+  "fullerton": {
+    "name": "Fullerton",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityoffullerton.com ('EasyDev')",
+    "base_url": "https://easydev.cityoffullerton.com/energov_prod/selfservice",
+    "city_page": "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Path is /energov_prod/selfservice, not /apps/selfservice: energov.py derives Origin from '/apps/', so check its headers before pulling."
+  },
+  "costa_mesa": {
+    "name": "Costa Mesa",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on costamesaca.gov ('TESSA')",
+    "base_url": "https://permits.costamesaca.gov/energov_prod/selfservice",
+    "city_page": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/building-safety/permit-types-submittal-requirements/building-permits",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Path is /energov_prod/selfservice: check energov.py headers as for Fullerton."
+  },
+  "laguna_niguel": {
+    "name": "Laguna Niguel",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityoflagunaniguel.org",
+    "city_page": "https://www.cityoflagunaniguel.org/1266/New-Permit-System",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Also referenced as cityoflagunaniguel.org/CSS. Portal address not recorded."
+  },
+  "tustin": {
+    "name": "Tustin",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on tustinca.org CSS guide",
+    "base_url": "https://energovcitizenaccess.tylertech.com/TustinCa/SelfService",
+    "city_page": "https://www.tustinca.org/409/Permits-Process",
+    "public_search": "yes (team: guest browsing without registration)",
+    "terms_checked": "unknown",
+    "inventory_notes": "Tyler-hosted on a different domain from Laguna Beach; API path unknown."
+  },
+  "lake_forest": {
+    "name": "Lake Forest",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on a Lake Forest city handout ('eLakeForest')",
+    "base_url": "https://cityoflakeforestca-energovweb.tylerhost.net/apps/selfservice",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Same -energovweb.tylerhost.net pattern as Laguna Beach."
+  },
+  "westminster": {
+    "name": "Westminster",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on westminster-ca.gov ('Westminster Build')",
+    "base_url": "https://energovweb.westminster-ca.gov/energovprod/selfservice",
+    "city_page": "https://www.westminster-ca.gov/services/building-planning/westminster-build",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Path is /energovprod/selfservice: check energov.py headers."
+  },
+  "aliso_viejo": {
+    "name": "Aliso Viejo",
+    "platform": "energov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on avcity.org",
+    "city_page": "https://avcity.org/154/Building-Safety",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "City page confirms a CSS portal; portal address not recorded."
+  },
+  "laguna_hills": {
+    "name": "Laguna Hills",
+    "platform": "energov",
+    "platform_confirmed": false,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Partially confirmed on lagunahillsca.gov",
+    "city_page": "https://lagunahillsca.gov/173/BuildingSafety-Division",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Likely EnerGov: confirm from the Self-Service Permit Portal link."
+  },
+  "la_habra": {
+    "name": "La Habra",
+    "platform": "energov",
+    "platform_confirmed": false,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Partially confirmed on lahabraca.gov",
+    "city_page": "https://www.lahabraca.gov/205/Building-Safety",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "City page names a Customer Self Service Online Portal; vendor URL not recorded."
+  },
+  "anaheim": {
+    "name": "Anaheim",
+    "platform": "accela",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on anaheim.net",
+    "base_url": "https://aca-prod.accela.com/ANAHEIM",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Standard Accela Citizen Access."
+  },
+  "huntington_beach": {
+    "name": "Huntington Beach",
+    "platform": "accela",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on huntingtonbeachca.gov",
+    "base_url": "https://aca-prod.accela.com/cohb",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "engage.huntingtonbeachca.gov/CitizenAccess resolves here."
+  },
+  "santa_ana": {
+    "name": "Santa Ana",
+    "platform": "accela",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed live production portal",
+    "base_url": "https://aca-prod.accela.com/SANTAANA",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Moved from its legacy system on 2026-07-01, so records from before then may sit only in the old system (unknown)."
+  },
+  "brea": {
+    "name": "Brea",
+    "platform": "accela",
+    "platform_confirmed": false,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "cityofbrea.gov confirms an Online Permit Center that searches records",
+    "city_page": "https://www.cityofbrea.gov/124/Building-Safety-Division",
+    "public_search": "yes (city page, per team)",
+    "terms_checked": "unknown",
+    "inventory_notes": "Likely Accela; take the URL behind the button."
+  },
+  "san_juan_capistrano": {
+    "name": "San Juan Capistrano",
+    "platform": "etrakit",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed live portal",
+    "base_url": "https://etrakit.sanjuancapistrano.org/etrakit",
+    "public_search": "yes (team: /Search/permit.aspx active)",
+    "terms_checked": "unknown",
+    "inventory_notes": "No eTRAKiT fetcher yet."
+  },
+  "san_clemente": {
+    "name": "San Clemente",
+    "platform": "etrakit",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on san-clemente.org",
+    "base_url": "https://cdweb.san-clemente.org/etrakit",
+    "public_search": "yes (team: general property search without login)",
+    "terms_checked": "unknown",
+    "inventory_notes": "No eTRAKiT fetcher yet."
+  },
+  "dana_point": {
+    "name": "Dana Point",
+    "platform": "etrakit",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on danapoint.org",
+    "city_page": "https://www.danapoint.org/Services/Permit-Center",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Exact eTRAKiT subdomain not recorded."
+  },
+  "fountain_valley": {
+    "name": "Fountain Valley",
+    "platform": "citytech",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on fountainvalley.gov",
+    "base_url": "https://fountainvalley.cts.city",
+    "city_page": "https://www.fountainvalley.gov/398/Plan-Check-Center",
+    "public_search": "likely no (team: login/submittal only)",
+    "terms_checked": "unknown"
+  },
+  "stanton": {
+    "name": "Stanton",
+    "platform": "citytech",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on stantonca.gov",
+    "base_url": "https://stanton.cts.city",
+    "public_search": "likely no (team: account required)",
+    "terms_checked": "unknown"
+  },
+  "los_alamitos": {
+    "name": "Los Alamitos",
+    "platform": "citytech",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityoflosalamitos.org",
+    "city_page": "https://cityoflosalamitos.org/561/Permit-Center",
+    "public_search": "likely no (same system as Fountain Valley)",
+    "terms_checked": "unknown",
+    "inventory_notes": "cts.city URL not recorded."
+  },
+  "rancho_santa_margarita": {
+    "name": "Rancho Santa Margarita",
+    "platform": "citytech",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityofrsm.org",
+    "city_page": "https://www.cityofrsm.org/196/Building-Safety",
+    "public_search": "likely no (same system as Fountain Valley)",
+    "terms_checked": "unknown",
+    "inventory_notes": "cts.city URL not recorded."
+  },
+  "la_palma": {
+    "name": "La Palma",
+    "platform": "opengov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on lapalmaca.gov",
+    "city_page": "https://www.lapalmaca.gov/127/Building-Safety",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "opengov.com URL not recorded."
+  },
+  "cypress": {
+    "name": "Cypress",
+    "platform": "opengov",
+    "platform_confirmed": false,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "NOT verified on the city site (cypressca.org)",
+    "city_page": "https://www.cypressca.org/business/forms-documents",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "OpenGov per a vendor case study only; may still use PDF, email or appointments."
+  },
+  "garden_grove": {
+    "name": "Garden Grove",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on ggcity.org: Vivasoft ('GG READY') for applications, PermitSoft for records",
+    "base_url": "https://ggcity.org/buildingpermit/start/index",
+    "city_page": "https://ggcity.org/development-access",
+    "public_search": "yes (team: legacy PermitSoft search)",
+    "terms_checked": "unknown",
+    "inventory_notes": "Two systems; the record search is the legacy one."
+  },
+  "placentia": {
+    "name": "Placentia",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on placentia.org (SmartGov Citizens Portal)",
+    "city_page": "https://www.placentia.org/sitemap",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "SmartGov URL not recorded by the team. A web search on 2026-11-20 showed ci-placentia-ca.smartgovcommunity.com; the city labelled it beta for building permits. Not checked by us."
+  },
+  "newport_beach": {
+    "name": "Newport Beach",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on newportbeachca.gov ('CiViC')",
+    "city_page": "https://www.newportbeachca.gov",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Vendor unknown: one third-party page called it EnerGov, the city says only CiViC. Its 'Permit Search by Address' covers only activity since the city started the software."
+  },
+  "orange": {
+    "name": "Orange",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on cityoforange.org ('Civic Portal', launched February 2025)",
+    "city_page": "https://www.cityoforange.org/our-city/departments/community-development",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Vendor unknown. Records before February 2025 may sit elsewhere (unknown)."
+  },
+  "irvine": {
+    "name": "Irvine",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on permits.cityofirvine.org: legacy custom system plus Symbium",
+    "base_url": "https://permits.cityofirvine.org",
+    "public_search": "yes (team: legacy portal)",
+    "terms_checked": "unknown",
+    "inventory_notes": "No-plan-check applications moved to Symbium on 2026-09-14 (team), so the legacy portal may stop getting new permits of that kind."
+  },
+  "orange_county": {
+    "name": "Orange County (unincorporated)",
+    "platform": "other",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed on ocgov.com (myOCeServices)",
+    "base_url": "https://myoceservices.ocgov.com",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Covers unincorporated areas only. A Clariti webinar deck mentions Orange County; vendor not confirmed."
+  },
+  "buena_park": {
+    "name": "Buena Park",
+    "platform": "opengov",
+    "platform_confirmed": true,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "Confirmed via buenapark.com GIS metadata (ViewPoint Cloud, now OpenGov)",
+    "city_page": "https://maps.buenapark.com/portal/home/item.html?id=8acb8a73249a47268fa307e03a09ee7f",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "The URL is a GIS item page, not the portal. Earlier sources also named EdgeSoft; the team's check found ViewPoint Cloud."
+  },
+  "villa_park": {
+    "name": "Villa Park",
+    "platform": "unknown",
+    "platform_confirmed": false,
+    "inventory_only": true,
+    "inventory_checked": "2026-11-20",
+    "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
+    "inventory_status": "villapark.org shows a portal banner; vendor not identified",
+    "city_page": "https://villapark.org/Departments/Building-and-Safety",
+    "public_search": "unknown",
+    "terms_checked": "unknown",
+    "inventory_notes": "Building services contracted to VCA Code (city page)."
+  }
+}

@@ -13,6 +13,21 @@ Files downloaded by the team on 2026-11-07. Header read 2026-11-07.
 (The event's data list said 358,215 and 927,006 rows; our download is slightly larger,
 consistent with the dataset being updated on 2026-10-30.)
 
+**Update, December 8, 2026.** data.ca.gov shows both resources modified on 2026-12-04
+(`package_show`, read 2026-12-08). Orange County's rows fetched again through the datastore API
+(`python extract.py --from-api`, sorted by record id): Table A has the same 14,348 rows, value for
+value; Table A2 has 53,579, one more than our 53,578, a second copy of an existing Garden Grove 2023
+row identical in every kept column. The committed Table A2 sample was **kept at the November 7
+version**; only Table A was rewritten, in its committed row order, to add `PROJECT_TYPE`. Every Table
+A line is the old line plus that one column (checked).
+
+**`PROJECT_TYPE` (Table A)** is Table A field 14, ministerial or discretionary (HCD APR Instructions
+2026, read 2026-12-02; the column name is not in the Instructions, but its values match the field).
+Orange County values: `Ministerial` 7,125, `Discretionary` 614, blank 6,609. Share filled by report
+year: 2018 0.1% (1 row), 2019 and 2020 0%, 2021 2%, 2022 10%, 2023 to 2025 100%. A blank means not
+reported, not ministerial. Kept in `data/sample/oc_tablea.csv` since December 8, 2026; `clean_a`
+gives it as `project_type`.
+
 ## Fields we use
 
 | What the spec needs | Table A field | Table A2 field | Notes |
