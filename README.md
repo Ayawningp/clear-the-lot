@@ -27,7 +27,7 @@ A nonprofit project manager with a small affordable *ownership* project that cou
 
 > **Open for the team:** which version the pitch leads with.
 
-> **How the figures were checked (November 17 and 20, 2026).** Both cities' permit waits were checked against each city's own permit portal (`data/portal/verification.csv`). Counting ADUs: Laguna Beach 92 of 182 permits found, 64 with the same date, 8.0 months on APR dates and 8.6 with the city's; Yorba Linda 89 of 131 found, 77 with the same date, 6.5 and 6.9. Full homes only: Laguna Beach 44 of 54 permits found, 38 with the same date; 12.5 months on APR dates, 12.9 on the city's. Yorba Linda: 16 of 20 found, 14 with the same date; 7.9 months as ranked, 8.8 on the found permits (APR dates) and 11.7 (city dates). Yorba Linda's figure was 5.2 months until the same-day report flag (plan step 15) dropped 11 rows from its 2020 report that gave approval, permit and occupancy on the same day. **The team decided on November 17, 2026 to keep Yorba Linda as the demo's fast city.** Full comparison: [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md) (`python eda.py`; its tables predate the flag).
+> **How the figures were checked (November 17 and 20, 2026).** Both cities' permit waits were checked against each city's own permit portal (`data/portal/verification.csv`). Counting ADUs: Laguna Beach 92 of 182 permits found, 64 with the same date, 8.0 months on APR dates and 8.6 with the city's; Yorba Linda 89 of 131 found, 77 with the same date, 6.5 and 6.9. Full homes only: Laguna Beach 44 of 54 permits found, 38 with the same date; 12.5 months on APR dates, 12.9 on the city's. Yorba Linda: 16 of 20 found, 14 with the same date; 7.9 months as ranked, 8.8 on the found permits (APR dates) and 11.7 (city dates). Yorba Linda's figure was 5.2 months until the same-day report flag (plan step 15) dropped 11 rows from its 2020 report that gave approval, permit and occupancy on the same day. **The team decided on November 17, 2026 to keep Yorba Linda as the demo's fast city.** Full comparison, historical (November 17, 2026): [docs/eda-yorba-linda-laguna-beach.md](docs/eda-yorba-linda-laguna-beach.md). Its tables predate the flag and later rules; `python eda.py` prints current figures.
 
 Why it matters: in the event's worked example, a 10-month slip raised total cost about 18% ($454k → $535k) but grew the gap about **7x** (about $13.6k → about $95k). Figures from the event's synthetic example deal. **ASSUMPTION.**
 
@@ -156,7 +156,7 @@ portal_master.py  one file per city: every housing record grouped by site
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
 sensitivity.py    reruns the rankings with one checklist rule off at a time and compares the city order
-sensitivity_check.ipynb  the same check with its gates, results and notes
+sensitivity_check.ipynb  the same check (imports sensitivity.py) with its gates, results and notes; last run December 11, 2026
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)
 same_day_check.py APR same-day rows checked against the portals (checklist row 14)
 tests/            75 offline tests with hand-made fixtures
@@ -166,7 +166,7 @@ data/portal/verification.csv   APR vs portal checks per city (aggregates only)
 data/portal/pending_check.csv  Pending label vs portal outcome per city (aggregates only)
 data/portal/same_day_check.csv same-day rows vs portal dates per city (aggregates only)
 docs/fields.md    exact APR field names and how the data is shaped
-docs/eda-yorba-linda-laguna-beach.md   the two demo cities compared, with outliers
+docs/eda-yorba-linda-laguna-beach.md   historical (November 17, 2026): the two demo cities compared, with outliers; its tables predate later rules (python eda.py prints current figures)
 .env.example      ANTHROPIC_API_KEY= (name only)
 ```
 

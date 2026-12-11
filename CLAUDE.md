@@ -43,9 +43,9 @@ See `docs/background.md`.
   to a city or a person, or changes any real system. Draft the message; do not send it.
 - **Not legal, financial or lending advice.** Anything user-facing says it is a prototype and
   points to a professional for decisions.
-- **Do not push to `main` until steps 1 to 9 in `docs/plan.md` are all done.** Work on a branch and
-  push the branch. No push, merge or pull request merge into `main` before then. If someone asks for
-  one, say which steps are still open and ask them to confirm.
+- **Change `main` only by pull request.** Steps 1 to 9 in `docs/plan.md` were done on December 11,
+  2026 and the branch was merged. Work on a branch, push the branch and open a pull request. Do not
+  push to `main` directly, and do not merge a pull request yourself: the owner or a reviewer merges.
 
 ## Where things are
 
@@ -57,7 +57,7 @@ See `docs/background.md`.
   why. Put new knowledge in the right one; do not start new top-level notes files.
 - `docs/background.md`, `docs/glossary.md`: the equation, the laws and the terms.
 - `docs/fields.md`: the APR field names the pipeline uses.
-- `TEAM-README.md`: the team's README. Keep it current.
+- `README.md`: the team's README (renamed from `TEAM-README.md`). Keep it current.
 
 ## How to work now
 
