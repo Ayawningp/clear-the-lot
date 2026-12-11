@@ -1,8 +1,9 @@
 # Plan: Orange County approval and permit wait rankings
 
 **Status:** steps 1 to 16 done; the planner checklist's 38 rows decided (December 11, 2026).
-Next: counting open applications and tiers (Phase 3), more portal coverage (Phase 2), then the site
-and real users. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December
+**Goal set December 11:** quarterly rankings from the cities' own permit data, checked against the
+APR. Next: a portal-based ranking for the cities already pulled, a quarterly refresh, more cities,
+then counting open applications and tiers. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December
 11, 2026.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
@@ -21,11 +22,11 @@ State on **December 11, 2026**, for whoever opens this next. The hackathon ended
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:
   if the project folder moves, delete `.venv` and make it again.
 
-**The goal is unchanged** (see [Goal](#goal)): rank Orange County's 34 jurisdictions on the approval
-wait and the permit wait, from the state's APR data, checked against city permit portals. **Phase 1
-is done** and the **planner review is done** (steps 1 to 16, the checklist's 38 rows decided). What
-is left is Phase 3's method (counting open applications, tiers), more portal coverage (Phase 2), and
-then the public site and real users (Phases 4 and 5). See [Phases](#phases).
+**The goal** (set by the owner, December 11, 2026; see [Goal](#goal)): rank Orange County's 34
+jurisdictions on the approval wait and the permit wait, **updated every quarter from the cities' own
+permit data, and checked against the state's APR data**. Today it is the other way round: the
+rankings are built from the APR, and three city portals check them. The planner review (steps 1 to 16,
+the checklist's 38 rows) applies to the APR rules and to the three portal cities' type lists.
 
 **Where things stand** (December 11, 2026; ADUs counted unless noted):
 
@@ -49,36 +50,41 @@ then the public site and real users (Phases 4 and 5). See [Phases](#phases).
 - **Our rules for every city** (step 1): credit the city, no overload, no restricted assets. They are
   the team's rules, not any city's terms.
 
-**Next, in recommended order** (the owner decides; none is started):
+**Next, in recommended order** (revised for the goal, December 11; the owner decides; none is
+started):
 
-1. **Decide how to treat approved projects that never got a permit** (599 in the APR, 244 approved
-   more than 36 months before the data end; old unissued portal permits too). They count as still
-   waiting with no age limit. A stale rule like the Pending one (step 4) is needed before step 2.
-   `docs/discoveries.md`, December 8. Team decision, then code in `timelines.durations` and
-   `portal_link.py`.
-2. **Count open applications in the ranking** (Kaplan-Meier, Phase 3). `sensitivity.py` already has
-   a tested version: it reorders the approval wait (rank correlation 0.85 with only "waiting" cases
-   open, 0.35 with stale ones too). Adopt it with censored counts and intervals shown, as checklist
-   row 16 asks, once step 1 is decided.
-3. **Rank in tiers** (Phase 3): separate cities only where their intervals do. Choose the method.
-4. **Team decisions on presentation:** which demo version the pitch leads with; and whether ADU-heavy
-   cities (Westminster 91% ADUs, Santa Ana 92%) show the without-ADU figure first. Table below.
-5. **Questions for the cities** (draft the messages; do not send from code). Table below.
-6. **More portal coverage** (Phase 2): finish step 14 for Laguna Beach and Yorba Linda; the next
-   EnerGov city with a public search (Lake Forest has the same portal pattern; read its terms
-   first); pull Laguna Beach records from before 2023 to explain some of its 168 permits with no
-   approval found; show `verification.csv` in the app.
-7. **Data refresh:** the APR dataset was updated on data.ca.gov on December 4, 2026. A pull of it is
-   kept locally in `needs-review/` (not used). Moving the sample to it means re-running the hashing
-   in `extract.py`, deciding what to do with its one duplicate Garden Grove row, and rerunning
-   everything.
-8. **Phase 4 and 5:** the public site (two tables, a methods page, a dispute page, a change log) and
-   showing it to a nonprofit and a city.
+1. **Decide what the portal-based ranking does where the portal falls short** (table below): cities
+   with no public portal or a login-only one (4 CityTech, likely), cities whose portal has no dated
+   approvals (Yorba Linda) or starts late (Seal Beach's planning records start August 2024).
+2. **A portal-based ranking for the cities already pulled.** Compute both waits per city from the
+   portal link and master files with the same rules as the APR ranking (batches, flags, 10 or more,
+   still waiting), label it `City portal`, and check it against the APR by parcel. Laguna Beach is the
+   only city with both waits today; Yorba Linda has the permit wait only, and Seal Beach too little.
+3. **A quarterly refresh.** Re-pull each city's recent months (EnerGov) or parcels (Accela) at one
+   request every 8 seconds, rebuild the link and master files, rerun the checks, and record "last
+   checked" and "data last changed". A person runs it, or a schedule does; it only reads public
+   pages. See [Keeping it current](#keeping-it-current).
+4. **More cities, platform by platform:** the 15 other EnerGov and Accela cities first (for each:
+   read its terms, confirm a public search, choose and review its type lists, then steps 12 to 14),
+   starting with Lake Forest; then a fetcher for eTRAKiT (3 cities). Finish step 14 for Laguna Beach
+   and Yorba Linda.
+5. **A stale rule for abandoned records:** approved with no permit, or a permit never issued, after
+   some time. It applies to portal records as much as the APR (599 APR projects; old unissued portal
+   permits). Needed before step 6. `docs/discoveries.md`, December 8.
+6. **Count open applications and rank in tiers** (Phase 3). `sensitivity.py` has a tested
+   Kaplan-Meier median for the APR; the portal ranking needs the same.
+7. **Team decisions on presentation and questions for the cities** (tables below).
+8. **Then** the public site (two tables, a methods page, a dispute page, a change log) and showing it
+   to a nonprofit and a city. The December 4, 2026 APR update can come in when the yearly check is
+   rerun.
 
 **Decisions waiting on the team:**
 
 | Open item | Where it goes |
 |---|---|
+| **Cities with no usable portal** (no public search, login-only, or no dated approvals): show the APR figure labelled `APR`, or "unknown"? Today 4 CityTech portals look login-only, 6 "other" and 1 unknown are not checked, and Yorba Linda's portal has no dated approvals. | The portal-based ranking; `README.md` |
+| **Which records count as an approval and as a housing permit in each new city?** The type lists so far are the team's choices for 3 cities, reviewed by the checklist; each new city needs its own and a review. | `cities.json`; a planner |
+| **Publishing:** only Laguna Beach's rows may be committed. A portal-based ranking would publish city-level figures only (our rule since November 20). Whether each city's terms allow even that is a person's call, city by city (Yorba Linda's prohibit re-using web content without written permission). | `terms_notes` in `cities.json` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before counting open applications. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.6 vs Laguna Beach 8.1 months, about $12.5k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×). | `README.md` "The demo"; the app's "Count ADUs" switch default |
 | Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Show the without-ADU figure first for such cities, or rank ADUs apart? The ADU application → permit figure (December 11) is shown, not ranked. See `docs/discoveries.md`, December 8. | The app's ranking; `README.md` |
@@ -153,10 +159,17 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 ## Goal
 
-Rank Orange County's 34 jurisdictions on two waits, each with its own ranking:
+**Set by the owner, December 11, 2026:** rank Orange County's 34 jurisdictions on two waits, each
+with its own ranking, **updated every quarter from the cities' own permit data, and checked against
+the state's APR data**:
 
 1. **Approval wait:** application → entitlement approval.
 2. **Permit wait:** entitlement approval → building permit.
+
+This reverses the roles the plan gave the two sources until December 11, when the APR was the base and
+the portals checked it. Today's rankings, in the app and below, are still built from the APR; the
+portals so far only check them. Moving the ranking onto portal data is the main work ahead (see
+[Pick up here](#pick-up-here)).
 
 Everything else (build time, occupancy, a statewide site) is out of scope until both rankings hold up
 for Orange County.
@@ -694,19 +707,24 @@ Written November 17, 2026, after checking both demo cities' ranked numbers again
 
 ## How the two sources work together
 
-1. **The APR is the base.** It covers every jurisdiction with one set of definitions, so the county
-   ranking is built on it.
-2. **Portals check the APR, city by city, and fill gaps.** Each portal city's ranked numbers are
-   verified against its own permits (step 13). A portal has an applied date on every record and
-   shows what is still waiting, so it can also make an unrankable city rankable, starting with the
-   approval wait, where the APR is weakest.
-3. **Never blend sources in one number.** Each ranked row is labeled `APR` or `City portal`. Where a
+Revised December 11, 2026 for the owner's goal (see [Goal](#goal)). Until then the APR was the base.
+
+1. **City permit data is the base.** Each city's portal is pulled every quarter; a portal has an
+   applied date on every record and shows what is still waiting, which the APR does not.
+2. **The APR checks it.** Each city's portal figures are compared with its APR rows by parcel (as
+   `apr_compare.py` and `verification.csv` do today, the other way round). The APR is reported once
+   a year (due April 1), so the check updates yearly, not quarterly.
+3. **Where a city has no usable portal** (no public search, or no dated approvals), what to show is
+   an open decision: the APR figure labelled `APR`, or "unknown". See
+   [Pick up here](#pick-up-here).
+4. **Never blend sources in one number.** Each ranked row is labeled `APR` or `City portal`. Where a
    city has both, show both and the difference.
-4. **A portal number is ranked only when** its type lists have been reviewed by a planner, the city's
+5. **A portal number is ranked only when** its type lists have been reviewed by a planner, the city's
    terms of use have been checked by a person, and it has 10 or more records.
-5. **Which Orange County cities have a public portal, and on which system, is unknown for 32 of 34.**
-   We have used two: Laguna Beach on Tyler EnerGov and Yorba Linda on Accela Citizen Access. Each
-   system needs its own fetcher. Listing the rest is the first task in Phase 2.
+6. **Coverage today:** all 34 jurisdictions are inventoried in `cities.json` (step 11), 3 are pulled,
+   and our two fetchers cover the platforms of 18 (13 Tyler EnerGov, 5 Accela). Each other system
+   (eTRAKiT, CityTech, OpenGov, others) needs its own fetcher, and the 4 CityTech portals look
+   login-only.
 
 ## Ranking rules
 
@@ -736,10 +754,12 @@ These apply to both rankings.
 | Question | Answer | Source |
 |---|---|---|
 | How often is the APR file published? | Weekly is the stated frequency. | data.ca.gov [1] |
-| Does it really change weekly? | Unknown. We have two update dates, October 30 and November 6, 2026. | `docs/fields.md`; [1] |
+| Does it really change weekly? | Unknown. We have three update dates: October 30, November 6 and December 4, 2026. | `docs/fields.md`; [1] |
 | How often do cities report? | Once a year, for the previous calendar year, due April 1. | HCD instructions p. 1 [2] |
 | Can old reports change? | Yes. Revised APRs for 2018 through 2024 are accepted. | HCD webinar slide 12 [3] |
 | How current is a portal? | Unknown. Records carry a status, but we have not checked how quickly a city updates them. | [6] |
+| How often do we update the ranking? | **Every quarter** (owner, December 11, 2026), from the portals. The APR check can only update yearly, after each April 1 report. | [Goal](#goal) |
+| What does a quarterly pull cost? | Unknown until measured. Our estimate for Laguna Beach: about 20 requests for three new months (its first pull took about 270 requests for 46 months of plans and permits), at one every 8 seconds; records still open from earlier months may need re-checking on top. Accela cities are looked up by parcel instead. **ASSUMPTION**, an estimate. | `docs/progress.md` |
 
 **Sources disagree:** the APR dataset's metadata gives its coverage as 2018 to 2022, but the file has
 reporting years through 2025. Trust the file, and raise the mismatch with HCD.
@@ -770,6 +790,10 @@ imply "includes this week's permits".
 
 Each phase ends with a check, so we don't build more than the evidence supports.
 
+> Written for an APR-based ranking. With the goal set on December 11, 2026 (city permit data as the
+> base, updated quarterly), Phase 2 and a quarterly refresh become the core; the order of work is in
+> [Pick up here](#pick-up-here).
+
 | Phase | Work | Done when | Status (December 11, 2026) |
 |---|---|---|---|
 | **1. Fix the APR rankings** | Count applications that have no approval yet. Try to raise the application join rate. Keep Table A's project type field. Add near-zero, out-of-year and future-date flags with thresholds. Add tests. | Both tables above are regenerated with flags and still-waiting counts, and we know how many more cities became rankable. | **Done** (November 17 to December 11, 2026). |
@@ -786,7 +810,7 @@ Each phase ends with a check, so we don't build more than the evidence supports.
 | One combined score or two rankings? | Two rankings, side by side | A city can be quick to approve and slow to permit. Laguna Beach is 2.3 months on approval and 12.5 on permits. |
 | What counts as "applied" in a portal? | **Decided November 15, 2026:** submittal, marked `ASSUMPTION` | No city definition found. See [Step 2](#step-2-what-applied-means). Where a portal records a submittal-accepted step (Yorba Linda), use that. |
 | First or last entitlement? | Last | It matches HCD's "completed entitlement". In the Laguna Beach portal data the first gives 9.9 months against 8.4. |
-| How is portal data used? | As a cross-check and gap-filler, labeled, never blended | One city so far, with unreviewed type lists. |
+| How is portal data used? | **Decided December 11, 2026 (owner): it is the base of the ranking, pulled quarterly; the APR checks it.** Until then: a cross-check and gap-filler, labeled, never blended. | See [Goal](#goal). |
 | Is it a "worst cities" list? | Lead with the waits, and also show the fastest cities | Cities are more likely to engage, and it shows what's achievable. |
 | Keep Yorba Linda as the demo's fast city? | **Decided November 17, 2026: yes.** | The team's call after the portal check and `docs/eda-yorba-linda-laguna-beach.md`. The caution on the 5.2 months stays next to the demo. |
 | Who owns the definitions? | Name one person, and have a planner review | Someone has to keep these judgment calls current. |

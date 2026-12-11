@@ -9,6 +9,8 @@
 
 > Prototype, not legal or financial advice.
 
+**Goal** (owner, December 11, 2026): rank Orange County's 34 jurisdictions on the approval wait and the permit wait, **updated every quarter from the cities' own permit data, and checked against the state's APR data**. Today the app's figures still come from the APR, with three city portals as the check; moving the ranking onto portal data is the main work ahead ([docs/plan.md](docs/plan.md), "Pick up here").
+
 ## The real user
 
 A nonprofit project manager with a small affordable *ownership* project that could go in one of two Orange County cities (event scenario C02, a made-up user). Nobody can give them a realistic approval timeline, and the cost of delay shows up later as a fundraising emergency. The family's purchase price is fixed, so every extra month of waiting lands directly on the funding gap.
@@ -219,18 +221,16 @@ Every number we made up is labelled ASSUMPTION here and in the tool.
 ## Next steps
 
 The full list, in recommended order, is "Pick up here" at the top of [docs/plan.md](docs/plan.md).
-In short (December 11, 2026):
+In short (December 11, 2026, for the quarterly, portal-based goal):
 
-- **Now:** decide how to treat approved projects that never got a permit (a stale rule), then count
-  open applications in the ranking (Kaplan-Meier, already tested in `sensitivity.py`) and rank in
-  tiers where intervals overlap.
-- **Team decisions:** which demo version the pitch leads with; how to show ADU-heavy cities
-  (Westminster, Santa Ana); whether Yorba Linda will let us publish its portal rows.
-- **Questions for cities** (listed in the plan; drafted by us, sent by a person).
-- **More cities:** finish recording what each portal holds, then the next EnerGov city with a public
-  search (Lake Forest; read its terms first).
-- **Later:** move to the December 4, 2026 APR update; a public Orange County site with a methods and
-  dispute page; show it to a nonprofit and a city.
+- **Decide** what to show where a city's portal falls short: no public search, a login-only portal,
+  or no dated approvals (the APR figure, labelled, or "unknown").
+- **Build** a portal-based ranking for the three cities already pulled, checked against the APR by
+  parcel, and a quarterly refresh that re-pulls recent records at one request every 8 seconds.
+- **Add cities**, platform by platform: the 15 other Tyler EnerGov and Accela cities first (terms
+  read, public search confirmed, type lists reviewed), starting with Lake Forest; then eTRAKiT.
+- **Then** a stale rule for abandoned records, counting open applications (Kaplan-Meier), tiers, the
+  public site, and showing it to a nonprofit and a city.
 - **Use it today:** a nonprofit could use the Timelines tab as-is to set expectations with its board,
   replacing the synthetic dollar inputs with its own carrying cost and gap.
 
