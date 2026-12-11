@@ -37,7 +37,7 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    (`timelines.DROP_LATE_DATES`): 507 waits dropped, 33 city-stages changed, the 18 flags unchanged;
    no city enters or leaves a ranking. Placentia and San Clemente now tie for 2nd on the approval
    wait (1.53 months each).
-4. ~~Labels, app and `TEAM-README.md`: row 1 (the approval wait is "complete application to
+4. ~~Labels, app and `README.md`: row 1 (the approval wait is "complete application to
    approval", HCD Definition 4) and row 2 (the permit wait includes the applicant's time preparing
    construction plans).~~ **Done December 8** (`timelines.STAGE_LABELS` and `STAGE_NOTES`; shown
    under the app's step tables and in the board memo's limitations). Labels only; no figure changed.
@@ -55,7 +55,7 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    sample (`project_type` after `clean_a`); no figure changed. It reaches 49% of finished approval
    waits and 28% of finished permit waits, so rows 6, 11 and 14 can use it for recent years only.
 7. Decide each held row, get answers for rows 12, 20, 29 and 33 or mark them unknown, then rerun
-   everything, update `TEAM-README.md` and mark step 9 and step 16 done. **Laid out December 8**;
+   everything, update `README.md` and mark step 9 and step 16 done. **Laid out December 8**;
    state below. All decided and coded December 11.
 
    **Asked of a City or another source (the owner is emailing, December 8, 2026).** Until an answer
@@ -155,9 +155,9 @@ touched it, so commits show only real changes.
 
 | Open item | Where it goes |
 |---|---|
-| Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×; was 12.5, $34k, 3.5× before row 13, December 8). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
+| Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×; was 12.5, $34k, 3.5× before row 13, December 8). | `README.md` "The demo"; the app's "Count ADUs" switch default |
 | Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **recode done December 11** in every city, so same-day ADUs are out of every city's permit wait and Anaheim's 15.8 months is now like for like. Ranking ADUs apart on application → permit is still open. | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
-| Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Rank ADUs apart (as row 14 suggests), or show the without-ADU figure first for such cities? See `docs/discoveries.md`, December 8. | The app's ranking; `TEAM-README.md` |
+| Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Rank ADUs apart (as row 14 suggests), or show the without-ADU figure first for such cities? See `docs/discoveries.md`, December 8. | The app's ranking; `README.md` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before row 16's censoring. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
 
@@ -279,7 +279,7 @@ change to make, then rerun `pipeline.py`, `apr_compare.py --pipeline` and `sensi
 
 | Row | Rule now | Change to make | Where |
 |---|---|---|---|
-| 2 | Permit wait = approval to permit issued | Keep. Label it: includes the applicant's time drawing construction plans; the APR has no building-permit application date. | App, `TEAM-README.md` |
+| 2 | Permit wait = approval to permit issued | Keep. Label it: includes the applicant's time drawing construction plans; the APR has no building-permit application date. | App, `README.md` |
 | 3 | Earliest date per stage | Keep. For multi-building projects the earliest permit is the right end. **Confirmed December 8**: `stitch()` keeps the earliest date. | `stitch.py` |
 | 4 | Portal permit wait starts at the last approval | Keep. Keep an appeal record if a portal shows one, since it can move the end. **Checked December 8**: no portal holds an appeal record (Laguna's 16 "appeal" hits are coastal permits in an appealable zone), so nothing to keep yet. | `portal_link.py` |
 | 7 | ADU and house on one parcel are two projects | Keep. Flag ADUs filed with a new house: the city may hold the ADU decision until it decides the house (Gov. Code § 66317, unverified), so their wait is really the house's. **Done December 8**: `adu_with_house` flags 50 ADUs that share an application or approval date with a house on the parcel; their permit wait is 11.7 months (7 finished) against 3.9 for other ADUs. Flag only. | `stitch.py` |

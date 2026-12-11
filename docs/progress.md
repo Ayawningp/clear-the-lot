@@ -475,8 +475,8 @@ python -m pytest -q tests/test_sensitivity.py   # 17 gates, about 1 minute
 python sensitivity.py                           # prints the comparison
 ```
 
-`sensitivity_check.ipynb` holds the same code, the gates and the results with written notes. Run it
-from the repo root.
+`sensitivity_check.ipynb` runs the same code (imported from `sensitivity.py` since December 11, 2026;
+before that it held a copy), the gates and the results with written notes. Run it from the repo root.
 
 **Method.** Ranked = 10 or more finished batches and no flag. Batches are the pipeline's own (same
 city, stage and start date). Compared among cities ranked in both versions: Spearman's rank
@@ -810,6 +810,15 @@ Fullerton 10.6 are flagged for late dates). Yorba Linda has 3 batches: unknown. 
 pasted by the owner from Justia; our fetches were refused (plan source 11). Checked with a headless
 app run: no errors. Tests: 1 new in `tests/test_pipeline.py`; 103 passed.
 
+## December 11, 2026: folder cleanup and the sensitivity notebook rerun
+
+After the merge into `main`. The sensitivity notebook held a copy of `sensitivity.py` from November
+21 and its results predated the December rules. It now imports the code and was rerun; its notes are
+rewritten from that run. Results: rule 14 (the same-day report rule) now drops 248 rows, not 3,397,
+because same-day ADU rows are recoded (row 14); V8 to V11 change no rank; V5b's rho is 0.35 (was
+0.29). The EDA doc is marked historical in the README. Local only (git-ignored): `needs-review/`
+holds the December 8 API pulls and two `apr_compare.py` by-products, with a note on each.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
@@ -833,4 +842,4 @@ Beach.
 
 The current list, in order, is "Pick up here" at the top of `docs/plan.md`. Still open from the
 Laguna Beach work: pull Laguna Beach records from before 2023 to see how many "no entitlement found"
-permits it explains. (Plan steps 6, 7, 8 and 10 are done; step 9 is in progress.)
+permits it explains. (Plan steps 1 to 16 are done as of December 11, 2026, except where `docs/plan.md` says otherwise.)
