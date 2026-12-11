@@ -10,7 +10,11 @@ STAGE_DEFS = [
     ("bp_co", "bp_date", "co_date", "Building permit → occupancy"),
     ("ent_co", "ent_date", "co_date", "Entitlement → occupancy (end to end)"),
 ]
-STAGE_LABELS = {k: lab for k, _, _, lab in STAGE_DEFS}
+# Extra figure, not ranked (checklist row 14, 2026-12-11): ADUs with no approval step, from the
+# complete application (for an ADU with no planning step, Table A reports the building permit
+# application: HCD APR FAQ, Table A question 12) to the building permit issued.
+ADU_STAGE_DEFS = [("app_bp", "app_date", "bp_date", "Complete application → building permit (ADU, no approval step)")]
+STAGE_LABELS = {k: lab for k, _, _, lab in STAGE_DEFS + ADU_STAGE_DEFS}
 HCD_INSTRUCTIONS_2026 = ("https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/"
                          "housing-element/2026-apr-instructions.pdf")
 # What each wait measures, shown wherever the waits are (planner checklist rows 1 and 2, adopted
@@ -67,7 +71,7 @@ def sample_label(n: int) -> str:
 STAGE_ORDER = ["app_date", "ent_date", "bp_date", "co_date"]
 
 
-def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> pd.DataFrame:
+def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None, stages=None) -> pd.DataFrame:
     """Long table: one row per project (parcel) per stage it entered.
     months is NaN when the project is still waiting or the dates are out of order;
     durations are never negative. A project counts as still waiting only if it has no
@@ -79,7 +83,7 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
     old_date: the start date is more than OLD_DATE_YEARS before the project's first report year;
     that duration is dropped too (checklist row 13)."""
     rows = []
-    for key, start, end, _ in STAGE_DEFS:
+    for key, start, end, _ in (STAGE_DEFS if stages is None else stages):
         if start not in projects or end not in projects:
             continue
         p = projects[projects[start].notna()]
@@ -228,11 +232,11 @@ def flags_for(median: float, same_day_share: float, suspect_share: float, n: int
 
 
 def summarize(projects: pd.DataFrame, data_end: pd.Timestamp, by=("city",),
-              pull_date: pd.Timestamp | None = None) -> pd.DataFrame:
+              pull_date: pd.Timestamp | None = None, stages=None) -> pd.DataFrame:
     """Per group and stage, counted in approval batches (see batches()):
     n finished batches, median (hidden when n < 10), 90% CI, label, still-waiting batches
     (no further activity reported by data_end), order-excluded parcels, parcel count."""
-    d = durations(projects, pull_date)
+    d = durations(projects, pull_date, stages)
     by = list(by)
     suspect_by = d.groupby(by + ["stage"])["suspect_date"].sum()
     future_by = d.groupby(by + ["stage"])["future_date"].sum()

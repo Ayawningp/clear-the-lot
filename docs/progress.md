@@ -791,6 +791,25 @@ figure (Anaheim's 1,106 and Laguna Beach's 167 ADUs with no approval step have a
 months, so their application date is the permit date). Tests: 1 new in
 `tests/test_tract_old_dates.py`; 102 passed.
 
+## December 11, 2026: ADU application → permit, an extra figure (checklist row 14)
+
+At the owner's request. `pipeline.build()` returns `summary_adu_no_approval`: ADUs with a building
+permit and no approval date (the recoded same-day rows, or none reported), from the complete
+application to the permit issued (stage `app_bp`, `timelines.ADU_STAGE_DEFS`; `durations()` and
+`summarize()` take an optional `stages`). Finished only, by construction. Not in the ranking: the
+ranked summary is unchanged. The app shows it in the expander "ADUs with no approval step", with Gov.
+Code § 66317(a)(3)'s 60 days (about 2.0 months) as a reference, not a pass/fail line: the figure ends
+at permit issue, which can follow the approval, and the 60 days can be tolled or delayed.
+
+8,243 such ADU projects; 5,297 have an application date and are counted. 20 cities have 10 or more
+batches. Flagged near-zero: Anaheim (780 batches, 0.0 months), Laguna Beach (148, 0.0), Tustin (13,
+0.0), Villa Park (0.2). Unflagged, fastest to slowest: Lake Forest 1.8, Stanton 2.5, La Habra 3.9,
+Garden Grove 4.3, Westminster 4.6, Fountain Valley 4.8, Newport Beach 5.1, Brea 5.8, Dana Point 7.2,
+Orange 7.3, Costa Mesa 7.4, Buena Park 7.7, San Clemente 8.7, Santa Ana 9.5 (Mission Viejo 5.0 and
+Fullerton 10.6 are flagged for late dates). Yorba Linda has 3 batches: unknown. The statute text was
+pasted by the owner from Justia; our fetches were refused (plan source 11). Checked with a headless
+app run: no errors. Tests: 1 new in `tests/test_pipeline.py`; 103 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

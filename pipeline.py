@@ -11,7 +11,7 @@ import numpy as np
 
 from stitch import (INCLUDE_ADUS, PROJECT_TYPES, STALE_PENDING_QUANTILE, attach_applications, drop_same_day_rows,
                     flag_adu_with_house, match_rate, recode_no_approval_step, pending_applications, ranked_rows, stitch_by_kind)
-from timelines import DAYS_PER_MONTH, batches, durations, pooled_baseline, summarize
+from timelines import ADU_STAGE_DEFS, DAYS_PER_MONTH, batches, durations, pooled_baseline, summarize
 
 ROOT = Path(__file__).parent
 SAMPLE = ROOT / "data" / "sample"
@@ -195,6 +195,10 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
     summary_project_type = flag_unreliable_approvals(
         summarize(typed, data_end=data_end, by=("city", "project_type"), pull_date=pull),
         by=("city", "project_type"))
+    # Extra figure, not the ranking (checklist row 14): ADUs with a permit and no approval date
+    # (recoded same-day rows, or none reported), complete application -> building permit.
+    no_step = projects[projects["is_adu"] & projects["ent_date"].isna() & projects["bp_date"].notna()]
+    summary_adu_no_approval = summarize(no_step, data_end=data_end, pull_date=pull, stages=ADU_STAGE_DEFS)
     return {
         "projects": projects,
         "summary": summary,
@@ -202,6 +206,7 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
         "summary_split": summary_split,
         "summary_no_adu": summary_no_adu,
         "summary_project_type": summary_project_type,
+        "summary_adu_no_approval": summary_adu_no_approval,
         "project_type_counts": projects["project_type"].replace("", "none").value_counts().to_dict(),
         "include_adus": include_adus,
         "pending_by_status": pending["pending_status"].value_counts().to_dict(),

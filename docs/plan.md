@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 11, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 101 passed on December 11. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 103 passed on December 11. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -139,9 +139,12 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
      No city enters, leaves or moves in any of the four rankings. Version A (flag after the recode)
      unflagged 18 reports, brought back Anaheim's same-day house rows (permit wait 0.0, flagged, out
      of the ranking) and added Fullerton to the approval ranking; not chosen.
-     **Not done:** ranking ADUs on application → permit (Anaheim and Laguna Beach ADUs with no
-     approval step have a median of 0.0 months, so it would be flagged near-zero there; an extra
-     figure first is recommended), and showing Gov. Code § 66317's 60 days (unverified).
+     **ADU application → permit, done as an extra figure (December 11, owner's request), not
+     ranked:** `pipeline` `summary_adu_no_approval` (stage `app_bp`, `timelines.ADU_STAGE_DEFS`) and
+     an app expander, with Gov. Code § 66317(a)(3)'s 60 days shown as a reference, not a pass/fail
+     line. Statute text: pasted by the owner from Justia [11] on December 11; our own fetches of
+     Justia and leginfo.legislature.ca.gov were refused (HTTP 403), so the code edition is not
+     confirmed.
 
 After any rule change: `python pipeline.py`, `python apr_compare.py --city <city> --pipeline` for
 `laguna_beach` and `yorba_linda` (Seal Beach is not rankable), `python sensitivity.py`. A rerun of
@@ -794,3 +797,10 @@ Sources 1 to 4 checked November 7, 2026. Source 6 checked November 10, 2026. Sou
    dated November 2026, read December 2, 2026: section E question 1 (entitlement; jurisdictions
    without an entitlement process), Table A questions 11 and 12. The checklist cites a January 2026
    edition; we read the November 2026 one.
+11. [Gov. Code § 66317 on Justia](https://law.justia.com/codes/california/code-gov/title-7/division-1/chapter-13/article-2/section-66317/):
+   subdivisions (a)(3), (b), (c) and (d) as pasted by the owner from this page on December 11, 2026.
+   Our fetches of this page and of the same section on leginfo.legislature.ca.gov were refused (HTTP
+   403) the same day, so the code edition and amendment history are not confirmed. (a)(3): approve or
+   deny an ADU within 60 days of a completed application when a dwelling already exists on the lot; may
+   wait for the decision on a new house filed with it; tolled for an applicant's requested delay;
+   deemed approved if not decided in 60 days. (d)(2): appeal decided within 60 business days.

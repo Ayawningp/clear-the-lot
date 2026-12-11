@@ -220,3 +220,13 @@ def test_project_type_split_is_extra_and_leaves_the_ranking_alone():
     assert set(s["project_type"]) <= {"Ministerial", "Discretionary"}
     assert {"none", "Ministerial", "Discretionary"} <= set(r["project_type_counts"])
     assert "project_type" not in r["summary"].columns
+
+
+def test_adu_no_approval_figure_is_extra_and_only_application_to_permit():
+    # Checklist row 14 (2026-12-11): an extra figure, not ranked.
+    from pipeline import build
+    r = build(1, 200)
+    s = r["summary_adu_no_approval"]
+    assert set(s["stage"]) == {"app_bp"} and (s["still_waiting"] == 0).all()
+    assert "app_bp" not in set(r["summary"]["stage"])
+    assert (s.loc[s["n"] >= 10, "median"] >= 0).all()

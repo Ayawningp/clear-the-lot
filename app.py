@@ -293,6 +293,31 @@ with tab_t:
         allv["Step"] = allv["stage"].map(FRIENDLY)
         st.dataframe(allv[["City", "Step", "Median months", "Finished", "Still waiting", "How sure"]],
                      hide_index=True, width="stretch")
+    with st.expander("ADUs with no approval step: application to building permit (not ranked)"):
+        # Planner checklist row 14, December 11, 2026: an extra figure, not the ranking.
+        ad = r["summary_adu_no_approval"].copy()
+        ad = ad[ad["n"] >= 10].sort_values("median")
+        ad["City"] = ad["city"].str.title()
+        ad["Median months"] = ad["median"].round(1)
+        ad["Likely range (90%)"] = ad.apply(lambda x: f"{x['ci_low']:.1f} to {x['ci_high']:.1f}", axis=1)
+        ad = ad.rename(columns={"n": "Finished", "flags": "Flags"})
+        for adu_city in (city_a, city_b):
+            if adu_city not in set(r["summary_adu_no_approval"].query("n >= 10")["city"]):
+                st.caption(f"{city_name(adu_city)}: fewer than 10 such ADU batches, so unknown.")
+        st.dataframe(ad[["City", "Median months", "Likely range (90%)", "Finished", "Flags"]],
+                     hide_index=True, width="stretch")
+        st.caption("ADUs that report a building permit and no approval date: either the approval and "
+                   "permit were reported on the same day (counted as no approval step, HCD APR FAQ "
+                   "section E question 1) or no approval date was reported. Finished projects only: an "
+                   "ADU still waiting cannot be told apart from one that has an approval step. ADUs with "
+                   "no application date in the reports are left out. "
+                   "**Reference, not a pass/fail line:** Gov. Code § 66317(a)(3) gives the permitting agency "
+                   "60 days (about 2.0 months) from a completed application to approve or deny an ADU when "
+                   "there is already a home on the lot; it may wait for the house's decision when the ADU is "
+                   "filed with a new house, and the time is tolled if the applicant asks for a delay. This "
+                   "figure ends at permit issue, which can come after approval (for example, fees), so a city "
+                   "above 2 months has not necessarily missed the deadline. Statute text as given on Justia, "
+                   "December 11, 2026 (not fetched by us; code edition not confirmed).")
     with st.expander("Ministerial and discretionary apart (2023 to 2025 reports only)"):
         # Planner checklist rows 6 and 11, decided December 11, 2026: an extra figure, not the ranking.
         pt = r["summary_project_type"]
