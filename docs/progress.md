@@ -746,6 +746,25 @@ rankings do not change: they do not use the portal. The APR-to-portal permit che
 (`verification.csv`) is unchanged except the approvals columns. Tests: 4 new in
 `tests/test_portal_link.py`; 99 passed.
 
+## December 11, 2026: ministerial and discretionary apart (checklist rows 6 and 11)
+
+An extra figure, not the ranking. `stitch.project_types()` gives each project the type its Table A
+rows of the 2023 reports on report (field 14, `PROJECT_TYPE`; `PROJECT_TYPE_FROM_YEAR = 2023`,
+because earlier reports almost never fill it). Rows that disagree make the project "both", left out.
+`pipeline.build()` returns `summary_project_type` (by city and type) and `project_type_counts`; the
+app shows the two chosen cities in the expander "Ministerial and discretionary apart (2023 to 2025
+reports only)". Rentals stay out, as decided. Row 11 (same-day flag on discretionary rows only) is
+covered by row 14.
+
+Projects (1 to 200 units, ADUs counted): Ministerial 4,462, Discretionary 238, both 32, none 18,015.
+Finished batches countywide: approval wait 597 ministerial and 91 discretionary; permit wait 432 and
+26. Only Dana Point (3.3 months, 20 batches) and Laguna Beach (24 batches) have 10 or more
+discretionary approval batches. Laguna Beach's are flagged: a high same-day share and a near-zero
+median, which is odd for discretionary review and unexplained (26 of its 39 discretionary projects
+are not ADUs, so ADUs do not explain it; a question for the City). No city has 10 discretionary permit-wait batches. The ranked summary is
+identical to before (compared file to file). Checked with a headless app run: no errors. Tests: 2
+new in `tests/test_pipeline.py`; 101 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

@@ -199,3 +199,24 @@ def test_city_whose_approval_dates_are_not_entitlements_shows_unknown_with_the_r
     assert p.loc[p["city"] == "SAN JUAN CAPISTRANO", "ent_date"].isna().all()
     s = r["summary"]   # other stages and cities are untouched
     assert s[(s["city"] == "SAN JUAN CAPISTRANO") & (s["stage"] == "bp_co")]["n"].iloc[0] > 0
+
+
+def test_project_type_comes_from_2023_reports_and_disagreement_is_both():
+    # Checklist rows 6 and 11 (decided 2026-12-11). Made-up rows.
+    from stitch import project_types
+    a = pd.DataFrame({"city": ["T"] * 5, "apn_norm": ["1", "1", "2", "2", "3"],
+                      "year": [2022, 2023, 2023, 2024, 2022],
+                      "project_type": ["Discretionary", "Ministerial", "Ministerial", "Discretionary", "Ministerial"]})
+    t = project_types(a, ["city", "apn_norm"])
+    assert t[("T", "1")] == "Ministerial"     # the 2022 row is not used
+    assert t[("T", "2")] == "both"
+    assert ("T", "3") not in t.index           # only a 2022 row
+
+
+def test_project_type_split_is_extra_and_leaves_the_ranking_alone():
+    from pipeline import build
+    r = build(1, 200)
+    s = r["summary_project_type"]
+    assert set(s["project_type"]) <= {"Ministerial", "Discretionary"}
+    assert {"none", "Ministerial", "Discretionary"} <= set(r["project_type_counts"])
+    assert "project_type" not in r["summary"].columns

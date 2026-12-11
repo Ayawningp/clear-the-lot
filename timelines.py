@@ -117,6 +117,7 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             "city": p["city"].values,
             "streamlined": p["streamlined"].values if "streamlined" in p else False,
             "is_adu": p["is_adu"].fillna(False).astype(bool).values if "is_adu" in p else False,
+            "project_type": p["project_type"].fillna("").values if "project_type" in p else "",
             "prior_apn": p["prior_apn_norm"].fillna("").values if "prior_apn_norm" in p else "",
             "stage": key,
             "start_date": p[start].values,
@@ -131,7 +132,7 @@ def durations(projects: pd.DataFrame, pull_date: pd.Timestamp | None = None) -> 
             "future_date": future.values,
         }))
     if not rows:
-        return pd.DataFrame(columns=["project_id", "city", "streamlined", "is_adu", "prior_apn", "stage",
+        return pd.DataFrame(columns=["project_id", "city", "streamlined", "is_adu", "project_type", "prior_apn", "stage",
                                      "start_date", "end_date", "old_date", "late_date", "months", "still_waiting", "status_unknown", "order_excluded", "suspect_date",
                                      "future_date"])
     d = pd.concat(rows, ignore_index=True)

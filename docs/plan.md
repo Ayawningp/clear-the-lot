@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 11, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 99 passed on December 11. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 101 passed on December 11. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -56,7 +56,7 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    waits and 28% of finished permit waits, so rows 6, 11 and 14 can use it for recent years only.
 7. Decide each held row, get answers for rows 12, 20, 29 and 33 or mark them unknown, then rerun
    everything, update `TEAM-README.md` and mark step 9 and step 16 done. **Laid out December 8**;
-   state below. All decided December 11; rows 6/11 and 14 are still to code.
+   state below. All decided December 11; row 14 is still to code.
 
    **Asked of a City or another source (the owner is emailing, December 8, 2026).** Until an answer
    comes back, each stays as it is and is marked unknown. Record each answer with who gave it and
@@ -126,7 +126,11 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
      9.9 to 8.4 months. Master file: 317 approvals now start at a ZPC; their approval wait median
      2.8 to 4.9 months. APR approvals matched to the portal 168 to 177. APR rankings unchanged (they
      do not use the portal).
-   - **Rows 6/11:** to do (extra figure, 2023 to 2025 only).
+   - **Rows 6/11, done:** `summary_project_type` in `pipeline.build()` and an app expander
+     "Ministerial and discretionary apart". The type comes only from Table A rows of the 2023 reports
+     on (`stitch.PROJECT_TYPE_FROM_YEAR`); a project whose rows disagree is "both" and left out.
+     Projects: Ministerial 4,462, Discretionary 238, both 32, none 18,015. Not in the ranking; the
+     ranked summary is unchanged.
    - **Row 14:** to do; measured first and shown to the owner before it is committed.
 
 After any rule change: `python pipeline.py`, `python apr_compare.py --city <city> --pipeline` for
@@ -242,7 +246,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`stitch.py`) | **Done November 17, 2026.** `stitch.drop_same_day_rows()`, before stitching. Rule (`ASSUMPTION`): at least 5 rows with two stage dates on the same day, and at least 25% of such rows, in one city's report year. Flags 9 reports, drops 192 rows. Yorba Linda 7.9 months (19 batches) against Laguna Beach 12.5; still the fast city. Demo now about $34k per home, 3.5×. Tests in `tests/test_flags_pending.py`. |
 | 16 | **Laguna Beach ZPC records.** Decide whether "Residential Planning Entitlements" (record numbers ZPC-, work class "Zoning Plan Check") are approvals for the approval wait. Added November 20, 2026. | A planner | **Done December 11, 2026** (checklist rows 23 and 27): the approval when no discretionary case follows within 365 days (`ASSUMPTION`), else the start of that case's wait. `cities.json` `zpc_rule`; see "Pick up here", item 7. |
 
-Open now: step 9 (a planner, via the checklist; rows 6/11 and 14 left to code). Step 16 done December 11. Step 14 is partly
+Open now: step 9 (a planner, via the checklist; row 14 left to code). Step 16 done December 11. Step 14 is partly
 filled (`earliest_records` for Seal Beach); finish it for Laguna Beach and Yorba Linda from the step
 13 checks. For each new portal city: read its terms, confirm a public search, then steps 12 to 14. The
 rule in `CLAUDE.md` against pushing to `main` names steps 1 to 9; steps 10 to 16 were added later and

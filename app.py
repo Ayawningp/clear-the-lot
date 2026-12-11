@@ -293,6 +293,22 @@ with tab_t:
         allv["Step"] = allv["stage"].map(FRIENDLY)
         st.dataframe(allv[["City", "Step", "Median months", "Finished", "Still waiting", "How sure"]],
                      hide_index=True, width="stretch")
+    with st.expander("Ministerial and discretionary apart (2023 to 2025 reports only)"):
+        # Planner checklist rows 6 and 11, decided December 11, 2026: an extra figure, not the ranking.
+        pt = r["summary_project_type"]
+        pt = pt[pt["city"].isin([city_a, city_b]) & pt["stage"].isin(["app_ent", "ent_bp"])].copy()
+        pt["Median months"] = pt.apply(lambda x: round(x["median"], 1) if x["n"] >= 10 else None, axis=1)
+        pt["City"] = pt["city"].str.title()
+        pt["Step"] = pt["stage"].map(FRIENDLY)
+        pt = pt.rename(columns={"project_type": "Review", "n": "Finished", "flags": "Flags"})
+        st.dataframe(pt[["City", "Step", "Review", "Median months", "Finished", "Flags"]],
+                     hide_index=True, width="stretch")
+        st.caption("Ministerial: if the project meets the written rules, the city must say yes, with no "
+                   "hearing. Discretionary: officials can weigh the project and may say no or add conditions, "
+                   "often after a hearing (see docs/glossary.md). The type is the report's Table A "
+                   "field 14 (PROJECT_TYPE), filled only from the 2023 reports on, so older projects are left "
+                   "out; a project whose reports disagree is left out too. Not used in the ranking. "
+                   "Median shown only with 10 or more finished batches.")
     st.caption(f"{match['projects']:,} projects; {match['cross_year_rate']:.0%} linked across two or more "
                "yearly reports. \"Still waiting\" means a step started with no next date reported; the reports "
                "don't record cancellations. \"Status unknown\" (ASSUMPTION): an application the report calls "

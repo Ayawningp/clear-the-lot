@@ -225,6 +225,27 @@ def stitch(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+# Table A field 14, PROJECT_TYPE (checklist rows 6 and 11, decided 2026-12-11). Used only from the
+# 2023 reports on: every OC row is filled from 2023 and almost none before (2022 10%, earlier 2% or
+# less; our count of the committed sample, 2026-12-08). Not used in the ranking.
+PROJECT_TYPE_FROM_YEAR = 2023
+PROJECT_TYPES = ("Ministerial", "Discretionary")
+
+
+def _one_project_type(values: pd.Series) -> str:
+    """The project's type when its Table A rows agree, "both" when they disagree, "" when none."""
+    kinds = {v for v in values if v in PROJECT_TYPES}
+    return kinds.pop() if len(kinds) == 1 else ("both" if kinds else "")
+
+
+def project_types(a: pd.DataFrame, keys: list) -> pd.Series:
+    """project_type per key from Table A rows of the 2023 reports on (see PROJECT_TYPE_FROM_YEAR)."""
+    if "project_type" not in a:
+        return pd.Series(dtype=object)
+    recent = a[a["year"] >= PROJECT_TYPE_FROM_YEAR]
+    return recent.groupby(keys)["project_type"].agg(_one_project_type)
+
+
 def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.DataFrame:
     """Join Table A application dates onto projects by (city, APN), then by prior APN.
     Adds app_date (earliest), conflict_app, sb35_app and app_match. Address joins are
@@ -244,12 +265,15 @@ def attach_applications(projects: pd.DataFrame, a_clean: pd.DataFrame) -> pd.Dat
         "conflict_app": grp["app_date"].nunique() > 1,
         "sb35_app": grp["sb35"].any(),
         "late_app": grp["_late_app"].any(),
-    }).reset_index()
+    })
+    apps["project_type"] = project_types(a, keys).reindex(apps.index)
+    apps = apps.reset_index()
     p = p.merge(apps, on=keys, how="left")
     p["app_match"] = p["app_date"].notna().map({True: "apn", False: ""})
     p["conflict_app"] = p["conflict_app"].astype("boolean").fillna(False).astype(bool)
     p["sb35_app"] = p["sb35_app"].astype("boolean").fillna(False).astype(bool)
     p["late_app"] = p["late_app"].astype("boolean").fillna(False).astype(bool)
+    p["project_type"] = p["project_type"].fillna("")
     p["order_issue_app_ent"] = (p["ent_date"] < p["app_date"]).fillna(False)
     p["conflict"] = p["conflict"] | p["conflict_app"]
     p["order_issue"] = p["order_issue"] | p["order_issue_app_ent"]
@@ -324,7 +348,9 @@ def pending_applications(a_clean: pd.DataFrame, a2_clean: pd.DataFrame, first_id
         "app_status": g["app_status"].last(),
     }).reset_index()
     late = (a["app_date"].dt.year > a["year"]).groupby([a["city"], a["apn_norm"], a["is_adu"]]).any()
-    out["late_app"] = late.reindex(pd.MultiIndex.from_frame(out[["city", "apn_norm", "is_adu"]])).to_numpy()
+    idx = pd.MultiIndex.from_frame(out[["city", "apn_norm", "is_adu"]])
+    out["late_app"] = late.reindex(idx).to_numpy()
+    out["project_type"] = project_types(a, ["city", "apn_norm", "is_adu"]).reindex(idx).fillna("").to_numpy()
     out = out[out["app_status"].isin(WAITING_STATUSES)].drop(columns="app_status")
     out["pending_status"] = "waiting"
     if stale_before is not None:
