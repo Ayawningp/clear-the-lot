@@ -1,6 +1,6 @@
 # Progress: city permit portal scraper
 
-**Date:** November 10, 2026, last updated November 21. **Status:** working for three cities: Laguna Beach and Seal Beach (Tyler EnerGov, same fetcher) and Yorba Linda (Accela). Used to check the APR's dates (`data/portal/verification.csv`); not part of the app's numbers yet. Newest sections near the end.
+**Date:** November 10, 2026, last updated December 11. **Status:** working for three cities: Laguna Beach and Seal Beach (Tyler EnerGov, same fetcher) and Yorba Linda (Accela). Used to check the APR's dates (`data/portal/verification.csv`); not part of the app's numbers yet. Newest sections near the end.
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: the portal can't separate city delay from applicant delay.
@@ -840,6 +840,6 @@ Beach.
 
 ## Next steps
 
-The current list, in order, is "Pick up here" at the top of `docs/plan.md`. Still open from the
-Laguna Beach work: pull Laguna Beach records from before 2023 to see how many "no entitlement found"
-permits it explains. (Plan steps 1 to 16 are done as of December 11, 2026, except where `docs/plan.md` says otherwise.)
+The current list, in recommended order, is "Pick up here" at the top of `docs/plan.md`. Plan steps 1
+to 16 are done as of December 11, 2026 (step 14 partly). Still open from the Laguna Beach work: pull
+its records from before 2023 to see how many of the 168 permits with no approval found it explains.
