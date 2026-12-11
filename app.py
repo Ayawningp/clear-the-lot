@@ -263,7 +263,7 @@ with tab_t:
             med = f"{row['median']:.1f}" if ok else "unknown"
             rng = f"{row['ci_low']:.1f} to {row['ci_high']:.1f}" if ok else "—"
             note = ""
-            if ok and row["flagged"]:
+            if row["flagged"]:   # shown even when too few batches: the reason may be why (row 12)
                 note = f' <span class="muted">⚠ {esc(row["flags"])}</span>'
             na = no_adu.loc[(city, row["stage"])] if (city, row["stage"]) in no_adu.index else None
             na_med = f"{na['median']:.1f}" if na is not None and na["n"] >= 10 else "unknown"

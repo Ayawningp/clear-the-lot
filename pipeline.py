@@ -111,6 +111,50 @@ def load_raw():
     return a, a2
 
 
+# Cities whose APR approval dates are not entitlements, so none is used (planner checklist row 12,
+# team decision 2026-12-11, option a). Every wait that starts or ends at an approval shows as unknown
+# with this flag. Source: answer received 2026-12-11 from the checklist's source (not the City),
+# checked in our sample: 2018-19 dates fall a median 4 and 16 days before the permit, 2020-21 are
+# placeholders (2020-01-01 on all 15 ADUs, 1961-07-01 on all 8 mobile homes), none since 2022
+# (docs/discoveries.md, December 11, 2026).
+APR_APPROVALS_NOT_ENTITLEMENTS = {
+    "SAN JUAN CAPISTRANO": "approval dates not entitlements",
+}
+APPROVAL_STAGES = ("app_ent", "ent_bp", "ent_co")
+
+
+def drop_unreliable_approvals(rows: pd.DataFrame) -> pd.DataFrame:
+    """Blank the approval date on Table A2 rows of APR_APPROVALS_NOT_ENTITLEMENTS cities."""
+    out = rows.copy()
+    out.loc[out["city"].isin(APR_APPROVALS_NOT_ENTITLEMENTS), "ent_date"] = pd.NaT
+    return out
+
+
+def flag_unreliable_approvals(summary: pd.DataFrame, by=("city",)) -> pd.DataFrame:
+    """Flag every approval stage of those cities, adding an n = 0 row where the stage has no
+    projects left, so the city shows "unknown" with the reason instead of no row at all."""
+    s = summary.copy()
+    from timelines import STAGE_LABELS
+    add = []
+    for city, reason in APR_APPROVALS_NOT_ENTITLEMENTS.items():
+        for stage in APPROVAL_STAGES:
+            hit = (s["city"] == city) & (s["stage"] == stage)
+            if hit.any():
+                s.loc[hit, "flags"] = s.loc[hit, "flags"].map(lambda f: "; ".join(x for x in (f, reason) if x))
+                s.loc[hit, "flagged"] = True
+            elif list(by) == ["city"] and (s["city"] == city).any():
+                rec = {c: (0 if pd.api.types.is_numeric_dtype(s[c]) else "") for c in s.columns}
+                rec.update({"city": city, "stage": stage, "stage_label": STAGE_LABELS[stage], "n": 0,
+                            "median": np.nan, "ci_low": np.nan, "ci_high": np.nan, "same_day_share": np.nan,
+                            "label": "Insufficient evidence", "flags": reason, "flagged": True})
+                if "data_end" in s and len(s):
+                    rec["data_end"] = s["data_end"].iloc[0]
+                add.append(rec)
+    if add:
+        s = pd.concat([s, pd.DataFrame(add)], ignore_index=True).sort_values(list(by) + ["stage"]).reset_index(drop=True)
+    return s
+
+
 def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCLUDE_ADUS):
     a_raw, a2_raw = load_raw()
     a, a2 = clean_a(a_raw), clean_a2(a2_raw)
@@ -120,6 +164,7 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
     owned = ranked_rows(a2, include_adus)
     # Same-day rows in reports that look filled in are dropped before stitching (plan step 15).
     owned, same_day = drop_same_day_rows(owned)
+    owned = drop_unreliable_approvals(owned)   # checklist row 12
     projects = flag_adu_with_house(attach_applications(stitch_by_kind(owned), a))
     # Applications with no approval yet (plan step 4), so the approval wait counts who waits.
     # Pending is split three ways (stitch.WAITING_STATUSES, revised 2026-11-20).
@@ -132,13 +177,15 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
     projects["is_adu"] = projects["is_adu"].astype(bool)
     projects = projects[(projects["units"] >= min_units) & (projects["units"] <= max_units)]
     pull = pd.Timestamp(DATA_PULLED)
-    summary = summarize(projects, data_end=data_end, pull_date=pull)
+    summary = flag_unreliable_approvals(summarize(projects, data_end=data_end, pull_date=pull))
     # Like-for-like figure next to every ranked number: the same projects without ADUs.
-    summary_no_adu = (summarize(projects[~projects["is_adu"]], data_end=data_end, pull_date=pull)
+    summary_no_adu = (flag_unreliable_approvals(summarize(projects[~projects["is_adu"]], data_end=data_end,
+                                                          pull_date=pull))
                       if include_adus else summary)
     # countywide pool: every OC approval batch, used as the "typical" baseline in receipts
     county = pooled_baseline(projects)
-    summary_split = summarize(projects, data_end=data_end, by=("city", "streamlined"), pull_date=pull)
+    summary_split = flag_unreliable_approvals(
+        summarize(projects, data_end=data_end, by=("city", "streamlined"), pull_date=pull), by=("city", "streamlined"))
     return {
         "projects": projects,
         "summary": summary,

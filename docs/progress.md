@@ -686,6 +686,31 @@ Garden Grove row; its committed sample was kept unchanged. `clean_a` adds `proje
 summary identical. Fill rate and reach in `docs/fields.md` and `docs/discoveries.md`. Tests: 2 new
 in `tests/test_pipeline.py`; 94 passed.
 
+## December 11, 2026: San Juan Capistrano's approval dates set aside (checklist row 12)
+
+Answers to rows 12, 20, 29 and 33 came back (from the checklist's source, not the cities) and were
+checked against our data (`docs/discoveries.md`, December 11). Rows 20, 29 and 33 needed no code.
+For row 12 the owner chose option (a): `pipeline.APR_APPROVALS_NOT_ENTITLEMENTS` blanks San Juan
+Capistrano's APR approval dates after the same-day rule, and `flag_unreliable_approvals()` gives
+each of its approval stages (approval wait, permit wait, approval → move-in) a row with n = 0 and
+the flag "approval dates not entitlements", in all three summaries. The app shows a flag's reason
+now even when a city has fewer than 10 batches.
+
+Compared with the last commit, run side by side:
+
+| San Juan Capistrano | Before | After |
+|---|---|---|
+| Permit wait | 0.5 months, 34 batches, flagged near-zero | unknown, flagged |
+| Approval → move-in | 9.5 months, 29 batches | unknown, flagged |
+| Approval wait | 1 batch | unknown, flagged |
+| Building permit → move-in | unchanged | unchanged |
+
+Nothing else changed: no other city-stage, both rankings, the Pending split (721 waiting, 958
+status unknown, 1 contradicted) and the stale cut-offs (17.7 and 9.2 months). The countywide pool
+(`pooled_baseline`, computed but not shown anywhere) moves: permit wait 4.96 → 5.09 months, approval
+→ move-in 13.54 → 13.78. Checked with a headless app run on San Juan Capistrano: no errors, reason
+shown. Tests: 1 new in `tests/test_pipeline.py`; 95 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

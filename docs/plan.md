@@ -13,7 +13,7 @@ December 8, 2026.
 State on **December 8, 2026**, for whoever opens this next. The hackathon ended on
 November 7, 2026: there is no deadline, and work continues at the owner's pace. Work is on the
 `portal-scraper` branch, everything committed, nothing pushed (pushing the branch is allowed,
-pushing to `main` is not). Tests: 94 passed on December 8. The full suite takes about 2 to 3
+pushing to `main` is not). Tests: 95 passed on December 11. The full suite takes about 2 to 3
 minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `pytest tests --ignore=tests/test_sensitivity.py` takes seconds. Set up with
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
@@ -80,13 +80,18 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
 
    | Row | Answer | What it means for us |
    |---|---|---|
-   | 12 | San Juan Capistrano's approval dates are mostly not entitlements: per-permit dates a few days before issue (2018–19), placeholders (2020–21: 1/1/2020 on every ADU, 7/1/1961 on every mobile home), blank since 2022. Only 4 rows are real hearing decisions (median 4.8 months, not checkable here). Reverses the December 1 answer. | Every checkable part confirmed in our sample. **Decision needed** (below). |
+   | 12 | San Juan Capistrano's approval dates are mostly not entitlements: per-permit dates a few days before issue (2018–19), placeholders (2020–21: 1/1/2020 on every ADU, 7/1/1961 on every mobile home), blank since 2022. Only 4 rows are real hearing decisions (median 4.8 months, not checkable here). Reverses the December 1 answer. | Every checkable part confirmed in our sample. **Decided December 11: option (a), coded** (below). |
    | 20 | Laguna Beach: "completed" is the decision date; a blank can still be decided. Seal Beach: it is when staff closed the record, median 21 days after the hearing. | Laguna: our use is right; no change. Seal Beach: portal approval dates run late; noted in `cities.json`. Seal Beach is not rankable, so no figure changes. |
    | 29 | Seal Beach "Development Permit, Residential" is a Public Works grading permit, not an entitlement or a home. | Already out of our lists. **Answered; no change.** |
    | 33 | Seal Beach "Other - Planning Applications" is a zoning sign-off for minor work, unlike Laguna's ZPC. | Our pull agrees (none of 746 followed by a housing permit). Already out. **Answered; no change.** |
 
-   **Row 12 decision.** San Juan Capistrano's waits (both use its approval dates) are unranked
-   today only because the permit wait is flagged near-zero. Options:
+   **Row 12: decided December 11, option (a), and coded** (`pipeline.APR_APPROVALS_NOT_ENTITLEMENTS`).
+   San Juan Capistrano's APR approval dates are not used; its approval wait, permit wait and
+   approval → move-in show "unknown" with the flag "approval dates not entitlements" (the app now
+   shows a flag's reason even below 10 batches). Before: permit wait 0.5 months (34 batches,
+   flagged near-zero), approval → move-in 9.5 (29). No ranking changed. The countywide typical
+   permit wait (`pooled_baseline`, not shown in the app) rises from 4.96 to 5.09 months. The options
+   were:
    (a) treat its APR approval dates as not entitlements, so both waits show "unknown: approval
    dates are not entitlements", with the reason in the app (recommended; 4 real decisions is under
    the 10 the app needs to show a median, and the reply's 4.8 months cannot be checked);
@@ -155,7 +160,8 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 - December 11: answers for rows 12, 20, 29 and 33 received (not from the cities) and checked
   against our data: rows 20, 29, 33 need no change; row 12 (San Juan Capistrano's approval dates are
-  not entitlements) needs a decision. A December 8 note calling SJC's 1961 cases single-family was
+  not entitlements) decided (option a) and coded: SJC's approval stages show unknown with the
+  reason; no ranking changed. Tests: 95 passed. A December 8 note calling SJC's 1961 cases single-family was
   corrected: they are mobile homes.
 - December 8: venv rebuilt after the project folder moved. Row 9 measured city by city and coded
   (tract permits joined by parent parcel; changes nothing today); row 13 coded (12 decades-old
@@ -269,7 +275,7 @@ December 2.
 | 1, 5 | Start the wait at the completeness date, in the APR and the portals | Confirmed by HCD [9][10]. Rename the approval wait "complete application to approval". Joining on the Local Jurisdiction Tracking ID is not adopted: the ID changes between stages and is kept out of git (row 21). |
 | 6 | Include rentals; split ADU / other and ministerial / discretionary (Table A field 14) | Field 14 is real [9], but `extract.py` drops `PROJECT_TYPE`. Re-extract and check how often it is filled in 2018 to 2025 before relying on it. |
 | 11 | Same-day flag on discretionary rows only | Needs field 14, as row 6. |
-| 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. **December 11:** the source reversed this answer; the approval dates are mostly not entitlements. Decision in "Pick up here", item 7. |
+| 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. **December 11:** the source reversed this answer; the approval dates are mostly not entitlements. **Decided and coded December 11:** the dates are not used; SJC's approval stages show unknown with the reason. |
 | 14 | Recode same-day rows as "no approval step"; ADU wait from application to permit | Adopt the recode, but for every city, not only the 22 flagged reports, and take those rows out of the approval wait too. Show § 66317's 60 days as a reference, not a pass/fail line. |
 | 16 | Drop the age cutoff; censor Pending at the report date | This is the Kaplan-Meier variant already tested (correlation 0.29; San Clemente 1.5 to 30.2 months). Adopt only with censored counts and intervals shown. Censor at Dec 31 of the report year, not April 1. |
 | 18, 21 | Join on Prior APN, then the tracking ID, then parcel and date | Prior APN: adopt. Tracking ID: local, uncommitted data only, logging which method paired each row. |

@@ -183,3 +183,19 @@ def test_committed_sample_has_project_type_from_2023():
     assert set(a["PROJECT_TYPE"].unique()) <= {"", "Ministerial", "Discretionary"}
     # 1 of 991 rows in the 2018 reports is filled; none in 2019 or 2020 (checked 2026-12-08)
     assert (filled[["2023", "2024", "2025"]] == 1).all() and (filled[["2018", "2019", "2020"]] < 0.01).all()
+
+
+def test_city_whose_approval_dates_are_not_entitlements_shows_unknown_with_the_reason():
+    # Checklist row 12 (option a, 2026-12-11): San Juan Capistrano's APR approval dates are not used.
+    from pipeline import APPROVAL_STAGES, APR_APPROVALS_NOT_ENTITLEMENTS, build
+    r = build(1, 200)
+    for name in ("summary", "summary_no_adu"):
+        s = r[name]
+        sjc = s[(s["city"] == "SAN JUAN CAPISTRANO") & s["stage"].isin(APPROVAL_STAGES)]
+        assert set(sjc["stage"]) == set(APPROVAL_STAGES)          # a row for every approval stage
+        assert (sjc["n"] == 0).all() and sjc["median"].isna().all() and sjc["flagged"].all()
+        assert sjc["flags"].str.contains(APR_APPROVALS_NOT_ENTITLEMENTS["SAN JUAN CAPISTRANO"]).all()
+    p = r["projects"]
+    assert p.loc[p["city"] == "SAN JUAN CAPISTRANO", "ent_date"].isna().all()
+    s = r["summary"]   # other stages and cities are untouched
+    assert s[(s["city"] == "SAN JUAN CAPISTRANO") & (s["stage"] == "bp_co")]["n"].iloc[0] > 0
