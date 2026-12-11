@@ -6,6 +6,51 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 11, 2026
+
+From answers to the owner's questions on checklist rows 12, 20, 29 and 33. The reply ("This reverses
+what we told you on Dec 1") reads as coming from the same source as the December 1 checklist answers
+(CrossBeam); the owner to confirm. **It is not a City's answer.** Where our own data can test a
+claim, the result is given; the rest is **unverified**, including every city code section cited.
+One permit number in the reply is not copied here (permit numbers lead to addresses).
+
+- **San Juan Capistrano's APR approval dates are mostly not entitlements (row 12).** Checked in our
+  sample, all confirmed:
+  - In the 2018 and 2019 reports the approval date falls a few days before the permit (median gap 4
+    and 16 days).
+  - In 2020 and 2021 the dates are placeholders: January 1, 2020 on all 15 ADU rows that have one,
+    July 1, 1961 on all 8 mobile homes.
+  - Since 2022 no permit row has an approval date.
+  - The 8 same-day rows that flag its 2018 report are mobile homes, not ADUs.
+
+  Not checkable from the APR: that the 2018–19 dates are per-permit dates on tract homes approved
+  years earlier as one case, and that only 4 rows carry a real hearing decision (median 4.8 months).
+  The reply says this reverses its December 1 answer. So the 0.5-month permit wait is not a wait.
+- **Laguna Beach's portal "Completed" date is the decision date (row 20).** Per the reply: 54 of 55
+  heard cases checked fall on a hearing date; it is not the end of the appeal period, which would be
+  14 days later (LBMC 25.05.040(K)(1), unverified). Staff often close cases late but backdate to the
+  hearing. Some decided cases still show "In Process" with no date, so a blank does not mean
+  undecided. "Approved" and "Completed" mean the same; key on the date. This matches how
+  `portal_link.py` uses the date. Missing dates on decided cases would add to the permits with "no
+  entitlement found".
+- **Seal Beach's portal "Completed" date is when staff closed the record, not the decision (row
+  20).** Per the reply: against 11 Planning Commission decisions it runs from 41 days before to 56
+  days after the hearing (median 21 days after). Planning cases have no "Completed" status
+  (confirmed in our pull); "Approved" means approved with the appeal period passed. So Seal Beach's
+  portal approval dates run late by weeks. Hearing dates are in the Planning Commission agendas
+  (sealbeach.primegov.com, not read). Appeal window 10 days (SBMC 11.5.10.050.A), which the reply
+  itself calls inferred.
+- **Seal Beach "Development Permit, Residential" is a Public Works grading and drainage permit
+  (row 29).** Per the reply, not an entitlement and it creates no homes. Our pull: 35 records, in
+  the building permits module, in neither our approval nor our housing lists. SBMC Chapter 11.5.20
+  "Development Permits" is unrelated (use permits and variances), per the reply, unverified.
+- **Seal Beach "Other - Planning Applications" is a zoning sign-off for minor work (row 33).** Per
+  the reply: mostly AC condensers, solar and batteries, walls, signs and EV chargers. Our pull: 940
+  records (the reply counts 983). 80% are followed by a building permit application on the parcel,
+  median 19 days later. The next permit is mostly mechanical (327), electrical (98), remodel (98) or
+  solar (65), and **none of 746 is a housing permit**. Not like Laguna's Zoning Plan Check. It is
+  in neither our approval nor our housing lists.
+
 ## December 8, 2026
 
 From `pipeline.build(1, 200)` on the APR sample, while measuring checklist row 9. The two field
@@ -46,10 +91,11 @@ observations are the owner's, **not confirmed** with either city or any source.
   Irvine 22 of 4,653, Lake Forest 3 of 1,631, Newport Beach 4 of 261, the County 7 of 2,302. So
   their permit wait has 0 to 7 batches: missing, not slow. None of their rows is dropped by the
   same-day rule. Why they leave it blank is unknown.
-- **San Juan Capistrano reports entitlement dates decades old.** Eleven single-family projects in its
-  2021 report give approval on July 1, 1961 (8 projects, permit waits about 716 to 724 months) or
-  November 15, 2002 (3 projects, about 218 to 228 months). They may be the original tract or map
-  approvals for lots built out now; not confirmed. Laguna Beach has one from 2002. 23 finished waits
+- **San Juan Capistrano reports entitlement dates decades old.** Eleven projects in its 2021
+  report give approval on July 1, 1961 (8 projects, all **mobile homes**, permit waits about 716 to
+  724 months) or November 15, 2002 (3 single-family homes, about 218 to 228 months). *Corrected
+  December 11: this entry first called all eleven single-family; the 1961 ones are mobile homes
+  (`UNIT_CAT` "MH").* The 1961 date is a placeholder (see December 11). Laguna Beach has one from 2002. 23 finished waits
   over 10 years in all. The median is unchanged (0.5 months), but no rule catches them: row 13
   catches dates after the report year, not before it.
 - **ADUs filed with a new house wait much longer for their permit.** 50 ADUs share a parcel and an

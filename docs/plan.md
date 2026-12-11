@@ -72,6 +72,26 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    Row 33 could also be answered in part from our own Seal Beach pull (types and timing only); the
    owner chose to ask first.
 
+   **Answers received December 11, 2026.** Not from the cities: the reply reads as from the
+   December 1 checklist source (CrossBeam); the owner to confirm. Details and what our own data
+   confirmed: `docs/discoveries.md`, December 11. The cities could still confirm three points: which
+   date San Juan Capistrano reported as the approval date in 2018–19, when Seal Beach stamps the
+   completion date, and whether its "Other - Planning Applications" is its zoning conformance review.
+
+   | Row | Answer | What it means for us |
+   |---|---|---|
+   | 12 | San Juan Capistrano's approval dates are mostly not entitlements: per-permit dates a few days before issue (2018–19), placeholders (2020–21: 1/1/2020 on every ADU, 7/1/1961 on every mobile home), blank since 2022. Only 4 rows are real hearing decisions (median 4.8 months, not checkable here). Reverses the December 1 answer. | Every checkable part confirmed in our sample. **Decision needed** (below). |
+   | 20 | Laguna Beach: "completed" is the decision date; a blank can still be decided. Seal Beach: it is when staff closed the record, median 21 days after the hearing. | Laguna: our use is right; no change. Seal Beach: portal approval dates run late; noted in `cities.json`. Seal Beach is not rankable, so no figure changes. |
+   | 29 | Seal Beach "Development Permit, Residential" is a Public Works grading permit, not an entitlement or a home. | Already out of our lists. **Answered; no change.** |
+   | 33 | Seal Beach "Other - Planning Applications" is a zoning sign-off for minor work, unlike Laguna's ZPC. | Our pull agrees (none of 746 followed by a housing permit). Already out. **Answered; no change.** |
+
+   **Row 12 decision.** San Juan Capistrano's waits (both use its approval dates) are unranked
+   today only because the permit wait is flagged near-zero. Options:
+   (a) treat its APR approval dates as not entitlements, so both waits show "unknown: approval
+   dates are not entitlements", with the reason in the app (recommended; 4 real decisions is under
+   the 10 the app needs to show a median, and the reply's 4.8 months cannot be checked);
+   (b) show 4.8 months with n = 4, labelled from the reply; (c) leave it flagged near-zero as now.
+
    **Recommended, waiting for the owner's decision:**
 
    | Row | Recommendation | Why |
@@ -133,6 +153,10 @@ Seal Beach's in about 176 requests and 25 minutes.
 
 **History** (details in `docs/progress.md` and `docs/discoveries.md`):
 
+- December 11: answers for rows 12, 20, 29 and 33 received (not from the cities) and checked
+  against our data: rows 20, 29, 33 need no change; row 12 (San Juan Capistrano's approval dates are
+  not entitlements) needs a decision. A December 8 note calling SJC's 1961 cases single-family was
+  corrected: they are mobile homes.
 - December 8: venv rebuilt after the project folder moved. Row 9 measured city by city and coded
   (tract permits joined by parent parcel; changes nothing today); row 13 coded (12 decades-old
   waits and 507 waits with a date after their report year dropped; rankings hold). Labels for rows
@@ -245,18 +269,20 @@ December 2.
 | 1, 5 | Start the wait at the completeness date, in the APR and the portals | Confirmed by HCD [9][10]. Rename the approval wait "complete application to approval". Joining on the Local Jurisdiction Tracking ID is not adopted: the ID changes between stages and is kept out of git (row 21). |
 | 6 | Include rentals; split ADU / other and ministerial / discretionary (Table A field 14) | Field 14 is real [9], but `extract.py` drops `PROJECT_TYPE`. Re-extract and check how often it is filled in 2018 to 2025 before relying on it. |
 | 11 | Same-day flag on discretionary rows only | Needs field 14, as row 6. |
-| 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. |
+| 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. **December 11:** the source reversed this answer; the approval dates are mostly not entitlements. Decision in "Pick up here", item 7. |
 | 14 | Recode same-day rows as "no approval step"; ADU wait from application to permit | Adopt the recode, but for every city, not only the 22 flagged reports, and take those rows out of the approval wait too. Show § 66317's 60 days as a reference, not a pass/fail line. |
 | 16 | Drop the age cutoff; censor Pending at the report date | This is the Kaplan-Meier variant already tested (correlation 0.29; San Clemente 1.5 to 30.2 months). Adopt only with censored counts and intervals shown. Censor at Dec 31 of the report year, not April 1. |
 | 18, 21 | Join on Prior APN, then the tracking ID, then parcel and date | Prior APN: adopt. Tracking ID: local, uncommitted data only, logging which method paired each row. |
 | 23, 27 | Count Laguna ZPCs: the approval when no discretionary case follows, else the start | Direction reproduces in our data (68 to 76% followed, not 73%). Choose and record the window before coding. Ord. 1732 is unverified. |
 | 32 | End Seal Beach's coastal-zone wait at the Coastal Commission's permit | Table A2 field 5 asks for approvals "issued by the jurisdiction" [9]. Rank on the City's part; show the Commission's part beside it. We have no Commission data (the 87 items are CrossBeam's). |
-| 33 | "Other - Planning Applications" like Laguna's ZPC | Sample first, as the checklist says. |
+| 33 | "Other - Planning Applications" like Laguna's ZPC | Sample first, as the checklist says. **Answered December 11:** a zoning sign-off for minor work, not like Laguna's ZPC; our pull agrees. Stays out. |
 
 **Open for a City:** row 20 (what each portal's "completed" date records) and row 29 (Seal Beach's
 "Development Permit, Residential", 36 records in our pull). Rows 12 and 33 are also being asked; the
 owner is emailing for all four (December 8). Questions and the state of every held row: "Pick up
-here", item 7.
+here", item 7. **Answered December 11** (not by the cities; see item 7): rows 20, 29 and 33 need no
+change; row 12 needs a decision. (Row 29's count is 35: the 36th record is "Development Permit,
+Commercial".)
 
 Step 9 closes when the adopted rows are coded and rerun, the held rows are decided, and rows 20 and 29
 have an answer or are marked unknown in `cities.json`.
