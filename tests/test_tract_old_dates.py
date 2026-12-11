@@ -109,3 +109,21 @@ def test_late_date_on_another_stage_does_not_drop_this_wait(make_a2):
     rows = _with_late()[:10]
     rows.append(a2_row(2021, apn="555-555-55", ent="2021-02-15", bp="2021-07-01", co="2023-03-01"))
     assert _permit_wait(make_a2, rows)["n"] == 11
+
+
+def test_same_day_adu_rows_have_no_approval_step_and_reports_are_flagged_as_reported():
+    # Checklist row 14 (2026-12-11). Made-up rows.
+    import stitch
+    d = pd.to_datetime
+    rows = pd.DataFrame({"city": ["T"] * 6, "year": [2024] * 6,
+                         "UNIT_CAT": ["ADU"] * 5 + ["SFD"],
+                         "ent_date": d(["2024-03-01"] * 5 + ["2024-05-01"]),
+                         "bp_date": d(["2024-03-01"] * 5 + ["2024-05-01"]),
+                         "co_date": pd.NaT})
+    rec, n = stitch.recode_no_approval_step(rows)
+    assert n == 5 and rec["ent_date"].isna().sum() == 5 and rows["ent_date"].notna().all()
+    kept, reports = stitch.drop_same_day_rows(rec, flag_on=rows)
+    assert reports["flagged"].all()                 # judged on the rows as reported
+    assert len(kept) == 5 and (kept["UNIT_CAT"] == "ADU").all()   # the house's same-day row goes
+    kept2, reports2 = stitch.drop_same_day_rows(rec)
+    assert not reports2["flagged"].any() and len(kept2) == 6

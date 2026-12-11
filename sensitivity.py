@@ -41,6 +41,7 @@ VARIANTS = {
     "V8_rule9_off": "Rule 9 off: tract permits issued the same day are not joined into one batch",
     "V9_old_dates_kept": "Rule 13 old-date part off: dates over 10 years before the report are kept",
     "V10_late_dates_kept": "Rule 13 drop off: waits with a date after their report year are kept (still flagged)",
+    "V11_no_approval_recode_off": "Checklist row 14 recode off: same-day ADU rows keep their approval date",
 }
 
 
@@ -74,6 +75,7 @@ def _settings(name):
         "V8_rule9_off": ([(timelines, "TRACT_BATCHES", False)], 200),
         "V9_old_dates_kept": ([(timelines, "OLD_DATE_YEARS", None)], 200),
         "V10_late_dates_kept": ([(timelines, "DROP_LATE_DATES", False)], 200),
+        "V11_no_approval_recode_off": ([(stitch, "ADU_SAME_DAY_NO_APPROVAL", False)], 200),
     }[name]
 
 
@@ -82,9 +84,9 @@ def _build(name):
     seen = {}
     orig_drop = stitch.drop_same_day_rows
 
-    def counting_drop(df):
+    def counting_drop(df, **kw):
         seen["rows_before_drop"] = len(df)
-        return orig_drop(df)
+        return orig_drop(df, **kw)
 
     with patched(settings + [(pipeline, "drop_same_day_rows", counting_drop)]):
         r = pipeline.build(1, max_units)

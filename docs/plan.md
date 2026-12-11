@@ -19,7 +19,7 @@ minutes because `tests/test_sensitivity.py` reruns the pipeline;
 `python -m venv .venv` and `pip install -r requirements.txt` (scipy is needed). A venv cannot be
 moved: if the project folder moves, delete `.venv` and make it again.
 
-**Before `main`: only step 9 is open.** The planner checklist came back on December 1, 2026 with
+**Steps 1 to 9 are done (December 11, 2026).** Pushing to `main` still needs the owner's explicit confirmation. The planner checklist came back on December 1, 2026 with
 CrossBeam's answers. On December 2 the team sorted every row into adopted (23), held (13) and open for a
 City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reasons for holding are in
 `docs/discoveries.md`, December 2.
@@ -56,7 +56,7 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
    waits and 28% of finished permit waits, so rows 6, 11 and 14 can use it for recent years only.
 7. Decide each held row, get answers for rows 12, 20, 29 and 33 or mark them unknown, then rerun
    everything, update `TEAM-README.md` and mark step 9 and step 16 done. **Laid out December 8**;
-   state below. All decided December 11; row 14 is still to code.
+   state below. All decided and coded December 11.
 
    **Asked of a City or another source (the owner is emailing, December 8, 2026).** Until an answer
    comes back, each stays as it is and is marked unknown. Record each answer with who gave it and
@@ -131,7 +131,17 @@ City (2): see [Checklist answers](#checklist-answers-december-2-2026); the reaso
      on (`stitch.PROJECT_TYPE_FROM_YEAR`); a project whose rows disagree is "both" and left out.
      Projects: Ministerial 4,462, Discretionary 238, both 32, none 18,015. Not in the ranking; the
      ranked summary is unchanged.
-   - **Row 14:** to do; measured first and shown to the owner before it is committed.
+   - **Row 14, done** (owner approved version B after seeing the measurement). An ADU row with the
+     same approval and permit date has no approval step: `stitch.recode_no_approval_step` blanks its
+     approval date in every city (3,195 rows), so it leaves the approval wait, the permit wait and
+     approval → move-in. Reports are still flagged on the rows as reported (`drop_same_day_rows(...,
+     flag_on=...)`): 22 reports, and the rows dropped fall from 3,397 to 248 (the rest are recoded).
+     No city enters, leaves or moves in any of the four rankings. Version A (flag after the recode)
+     unflagged 18 reports, brought back Anaheim's same-day house rows (permit wait 0.0, flagged, out
+     of the ranking) and added Fullerton to the approval ranking; not chosen.
+     **Not done:** ranking ADUs on application → permit (Anaheim and Laguna Beach ADUs with no
+     approval step have a median of 0.0 months, so it would be flagged near-zero there; an extra
+     figure first is recommended), and showing Gov. Code § 66317's 60 days (unverified).
 
 After any rule change: `python pipeline.py`, `python apr_compare.py --city <city> --pipeline` for
 `laguna_beach` and `yorba_linda` (Seal Beach is not rankable), `python sensitivity.py`. A rerun of
@@ -143,7 +153,7 @@ touched it, so commits show only real changes.
 | Open item | Where it goes |
 |---|---|
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.5 vs Laguna Beach 8.0 months, about $12k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×; was 12.5, $34k, 3.5× before row 13, December 8). | `TEAM-README.md` "The demo"; the app's "Count ADUs" switch default |
-| Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **held December 2** until the recode covers every city (see [Checklist answers](#checklist-answers-december-2-2026)). | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
+| Anaheim's ranked permit wait (15.8 months, the slowest) comes from its non-ADU rows only: the same-day rule (step 15) drops all 1,856 of its ADU rows. Kept, it is 0 months and flagged. Checklist row 14 says recode them as "no approval step" and rank ADUs apart; **recode done December 11** in every city, so same-day ADUs are out of every city's permit wait and Anaheim's 15.8 months is now like for like. Ranking ADUs apart on application → permit is still open. | Planner checklist row 14; `stitch.drop_same_day_rows`; the app's ranking |
 | Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Rank ADUs apart (as row 14 suggests), or show the without-ADU figure first for such cities? See `docs/discoveries.md`, December 8. | The app's ranking; `TEAM-README.md` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before row 16's censoring. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | May Yorba Linda rows be published? Its city website's terms prohibit re-using or distributing web content without written permission. | `terms_notes` for `yorba_linda` in `cities.json`; until then the rows stay out of git |
@@ -236,7 +246,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 6 | Join Laguna Beach portal records to the APR sample by parcel hash. | Code (new) | **Done November 17, 2026** (`apr_compare.py --source sample`). Permits: 207 in both, 149 same date, 39 where the APR date is the portal's application date. Approvals: 129 in both, 40 same date, 66 within 30 days. See `docs/progress.md`. |
 | 7 | Make `portal_link.py` use the merged sites from `portal_master.py`, and limit how far back an entitlement can link. | Code | **Done November 17, 2026.** Both files: 452 permits, 118 issued (8.3 months), 102 waiting, 232 with no entitlement, identical permit by permit. Look-back 3 years before the permit application (`ASSUMPTION`; cuts nothing today). |
 | 8 | Add a second Tyler EnerGov city from the list in step 3. | Code, after steps 1 and 3 | **Done November 20, 2026 with Seal Beach.** `energov.py` worked with no code change; only the `cities.json` entry and its type lists (`ASSUMPTION`) were new. 170 requests, no refusals. Terms: archived copy read, team decided to pull with rows kept out of git (see `terms_notes`). Both metrics computed, but **neither is rankable for Seal Beach**: the portal's planning records start August 2024, so only 8 housing permits link to an approval (9.2 months, under the 10 needed), and the APR has 4 permit batches. The APR's permit dates check out (10 of 11 identical). See `docs/progress.md`. |
-| 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. **Checklist drafted November 20, 2026:** [Planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY), 38 rows (the two waits, which projects count, data-quality rules, linking, and the Laguna Beach, Seal Beach and Yorba Linda type lists, step 16 included), each with a Confirm / Correct / Unsure choice. **Sensitivity check added November 21, 2026** (`sensitivity.py`): rows 14 and 16 can move cities; rows 6, 8, 11 and 12 mostly change which cities are ranked. |
+| 9 | Have a planner review the metric definitions and the Laguna Beach type lists. | A person | **Done December 11, 2026**: every adopted row coded or checked, every held row decided, rows 20 and 29 answered; unknowns (row 30, where JADU permits go) recorded. The `ASSUMPTION` notes in `cities.json` are confirmed or corrected. **Checklist drafted November 20, 2026:** [Planner review checklist](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY), 38 rows (the two waits, which projects count, data-quality rules, linking, and the Laguna Beach, Seal Beach and Yorba Linda type lists, step 16 included), each with a Confirm / Correct / Unsure choice. **Sensitivity check added November 21, 2026** (`sensitivity.py`): rows 14 and 16 can move cities; rows 6, 8, 11 and 12 mostly change which cities are ranked. |
 | 10 | Search Yorba Linda's portal by street address for the APR permits the parcel lookup could not match. Added November 15, 2026. | Code (`accela.py`) | **Answered November 17, 2026, on a sample: no.** The tract's single-family permits are not in the public portal, so the portal cannot check them. 2 more ADUs matched (65 of 71 identical). See [Step 10](#step-10-yorba-linda-address-search). |
 
 | 11 | **Portal inventory.** For each of the 34 jurisdictions: public permit portal or not, platform (EnerGov, Accela, other, none, unknown), link from the city's own website, terms of use, with a source and date. Replaces step 3. Added November 17, 2026. | A person | **Done November 20, 2026.** Every jurisdiction has an entry in `cities.json`: Tyler EnerGov 13 (incl. Laguna Beach; 2 of them likely, not confirmed), Accela 5 (incl. Yorba Linda; Brea likely), eTRAKiT 3, CityTech 4, OpenGov 3 (Cypress not verified on the city site), other 5 (Garden Grove, Placentia, Newport Beach, Orange, Irvine) plus the County, unknown 1 (Villa Park). Leads from a web search, checked by a team member on the cities' websites the same day. New entries are `inventory_only`: the fetchers refuse them until someone confirms an anonymous public search and reads the terms. Public search confirmed by the team for 6 (Tustin, Brea, San Juan Capistrano, San Clemente, Garden Grove, Irvine); likely login-only for the 4 CityTech cities. |
@@ -246,7 +256,7 @@ In order. Steps 1 to 3 need a person; the rest are code. The reasons are in
 | 15 | **Same-day report flag:** within one city's report year, rows giving approval and permit (or all three stages) on the same day. Drop the flagged rows, not the whole city. Threshold an `ASSUMPTION`. Added November 17, 2026. | Code (`stitch.py`) | **Done November 17, 2026.** `stitch.drop_same_day_rows()`, before stitching. Rule (`ASSUMPTION`): at least 5 rows with two stage dates on the same day, and at least 25% of such rows, in one city's report year. Flags 9 reports, drops 192 rows. Yorba Linda 7.9 months (19 batches) against Laguna Beach 12.5; still the fast city. Demo now about $34k per home, 3.5×. Tests in `tests/test_flags_pending.py`. |
 | 16 | **Laguna Beach ZPC records.** Decide whether "Residential Planning Entitlements" (record numbers ZPC-, work class "Zoning Plan Check") are approvals for the approval wait. Added November 20, 2026. | A planner | **Done December 11, 2026** (checklist rows 23 and 27): the approval when no discretionary case follows within 365 days (`ASSUMPTION`), else the start of that case's wait. `cities.json` `zpc_rule`; see "Pick up here", item 7. |
 
-Open now: step 9 (a planner, via the checklist; row 14 left to code). Step 16 done December 11. Step 14 is partly
+Steps 9 and 16 done December 11. Step 14 is partly
 filled (`earliest_records` for Seal Beach); finish it for Laguna Beach and Yorba Linda from the step
 13 checks. For each new portal city: read its terms, confirm a public search, then steps 12 to 14. The
 rule in `CLAUDE.md` against pushing to `main` names steps 1 to 9; steps 10 to 16 were added later and
@@ -299,7 +309,7 @@ December 2.
 | 6 | Include rentals; split ADU / other and ministerial / discretionary (Table A field 14) | Field 14 is real [9], but `extract.py` drops `PROJECT_TYPE`. Re-extract and check how often it is filled in 2018 to 2025 before relying on it. **Decided December 11:** an extra ministerial/discretionary figure for the 2023 to 2025 reports only, not the ranking; rentals stay out. |
 | 11 | Same-day flag on discretionary rows only | Needs field 14, as row 6. **Decided December 11:** covered by row 14. |
 | 12 | Keep the near-zero warning but rank the city | Ask San Juan Capistrano first. The Gov. Code § 65913.3(j) basis is unverified. **December 11:** the source reversed this answer; the approval dates are mostly not entitlements. **Decided and coded December 11:** the dates are not used; SJC's approval stages show unknown with the reason. |
-| 14 | Recode same-day rows as "no approval step"; ADU wait from application to permit | Adopt the recode, but for every city, not only the 22 flagged reports, and take those rows out of the approval wait too. Show § 66317's 60 days as a reference, not a pass/fail line. |
+| 14 | Recode same-day rows as "no approval step"; ADU wait from application to permit | Adopt the recode, but for every city, not only the 22 flagged reports, and take those rows out of the approval wait too. Show § 66317's 60 days as a reference, not a pass/fail line. **Done December 11** (version B; item 7). |
 | 16 | Drop the age cutoff; censor Pending at the report date | This is the Kaplan-Meier variant already tested (correlation 0.29; San Clemente 1.5 to 30.2 months). Adopt only with censored counts and intervals shown. Censor at Dec 31 of the report year, not April 1. **Closed December 11:** not the ranking; revisit once abandoned records have a stale rule. |
 | 18, 21 | Join on Prior APN, then the tracking ID, then parcel and date | Prior APN: adopt. Tracking ID: local, uncommitted data only, logging which method paired each row. **Closed December 11:** prior APN already joined (`stitch._link`, `attach_applications`); tracking ID not adopted. |
 | 23, 27 | Count Laguna ZPCs: the approval when no discretionary case follows, else the start | Direction reproduces in our data (68 to 76% followed, not 73%). Choose and record the window before coding. Ord. 1732 is unverified. **Done December 11:** 365 days (`ASSUMPTION`), coded; item 7. |

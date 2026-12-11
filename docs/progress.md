@@ -765,6 +765,32 @@ are not ADUs, so ADUs do not explain it; a question for the City). No city has 1
 identical to before (compared file to file). Checked with a headless app run: no errors. Tests: 2
 new in `tests/test_pipeline.py`; 101 passed.
 
+## December 11, 2026: same-day ADU rows have no approval step (checklist row 14)
+
+Measured first and shown to the owner, who chose version B. `stitch.recode_no_approval_step()`
+blanks the approval date of every ADU row whose approval and permit fall on the same day, in every
+city and report (3,195 rows; switch `stitch.ADU_SAME_DAY_NO_APPROVAL`). Such a project leaves the
+approval wait (no end), the permit wait (no start) and approval → move-in. The same-day report rule
+then runs on the recoded rows but judges reports on the rows as reported (`flag_on`), so the same
+22 reports stay flagged; it drops 248 rows instead of 3,397 (`same_day_rows_dropped` now counts rows
+actually removed). New sensitivity variant `V11_no_approval_recode_off`.
+
+| | Before | After |
+|---|---|---|
+| Rankings (approval and permit wait, with and without ADUs) | | no city enters, leaves or moves |
+| Laguna Beach permit wait, ADUs counted | 8.0 months (155 batches) | 8.1 (152) |
+| Yorba Linda permit wait, ADUs counted | 6.5 (119) | 6.6 (118) |
+| Westminster approval wait | 3.5 (405) | 3.6 (404) |
+| Full homes only | | unchanged |
+
+The small moves come from the 45 recoded rows outside flagged reports, which counted as 0-month
+waits before. Version A, flagging reports after the recode, was measured and not chosen: 22 reports
+fell to 4, Anaheim's same-day house rows came back (permit wait 0.0, flagged, out of the ranking)
+and Fullerton entered the approval ranking at 4.7 months. Not done: an ADU application → permit
+figure (Anaheim's 1,106 and Laguna Beach's 167 ADUs with no approval step have a median of 0.0
+months, so their application date is the permit date). Tests: 1 new in
+`tests/test_tract_old_dates.py`; 102 passed.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

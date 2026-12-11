@@ -10,7 +10,7 @@ import json
 import numpy as np
 
 from stitch import (INCLUDE_ADUS, PROJECT_TYPES, STALE_PENDING_QUANTILE, attach_applications, drop_same_day_rows,
-                    flag_adu_with_house, match_rate, pending_applications, ranked_rows, stitch_by_kind)
+                    flag_adu_with_house, match_rate, recode_no_approval_step, pending_applications, ranked_rows, stitch_by_kind)
 from timelines import DAYS_PER_MONTH, batches, durations, pooled_baseline, summarize
 
 ROOT = Path(__file__).parent
@@ -163,7 +163,10 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
 
     owned = ranked_rows(a2, include_adus)
     # Same-day rows in reports that look filled in are dropped before stitching (plan step 15).
-    owned, same_day = drop_same_day_rows(owned)
+    # Checklist row 14: same-day ADU rows had no approval step. Reports are still flagged on the
+    # rows as reported, so a filled-in report keeps its flag.
+    recoded, no_approval_rows = recode_no_approval_step(owned)
+    owned, same_day = drop_same_day_rows(recoded, flag_on=owned)
     owned = drop_unreliable_approvals(owned)   # checklist row 12
     projects = flag_adu_with_house(attach_applications(stitch_by_kind(owned), a))
     # Applications with no approval yet (plan step 4), so the approval wait counts who waits.
@@ -208,7 +211,8 @@ def build(min_units: int = 1, max_units: int = 10_000, include_adus: bool = INCL
         # ADUs filed with a new house on the same parcel (checklist row 7): flagged, not dropped.
         "adus_with_house": int(projects["adu_with_house"].fillna(False).astype(bool).sum()),
         "same_day_reports": same_day[same_day["flagged"]],
-        "same_day_rows_dropped": int(same_day.loc[same_day["flagged"], "same_day_rows"].sum()),
+        "adu_no_approval_step_rows": no_approval_rows,
+        "same_day_rows_dropped": len(recoded) - len(owned),   # recoded rows are not dropped
         "data_end": data_end,
         "latest_year": latest_year,
         "rows_a2": len(a2), "rows_owned": len(owned), "rows_a": len(a),

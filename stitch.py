@@ -99,12 +99,33 @@ def same_day_reports(df: pd.DataFrame) -> pd.DataFrame:
     return out.reset_index()
 
 
-def drop_same_day_rows(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+# Planner checklist row 14 (decided 2026-12-11): an ADU row whose approval and building permit fall
+# on the same day had no separate approval step (HCD APR FAQ section E question 1: a city with no
+# entitlement step reports none). Its approval date is blanked in every city and report, so it
+# leaves the approval wait (no end), the permit wait (no start) and approval -> move-in. Runs before
+# drop_same_day_rows, so those rows no longer count toward a report's same-day share.
+ADU_SAME_DAY_NO_APPROVAL = True
+
+
+def recode_no_approval_step(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Blank ent_date on ADU rows where ent_date == bp_date (see ADU_SAME_DAY_NO_APPROVAL).
+    Returns (rows, how many were recoded). A copy; does nothing when the switch is off."""
+    if not ADU_SAME_DAY_NO_APPROVAL or df.empty:
+        return df.copy(), 0
+    hit = ((df["UNIT_CAT"] == "ADU") & df["ent_date"].notna() & (df["ent_date"] == df["bp_date"]))
+    out = df.copy()
+    out.loc[hit, "ent_date"] = pd.NaT
+    return out, int(hit.sum())
+
+
+def drop_same_day_rows(df: pd.DataFrame, flag_on: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Drop the same-day rows of flagged reports, before stitching (plan step 15). A home approved,
     permitted and occupied on one day is not possible, and a report full of such rows looks filled
     in rather than measured. Only those rows go: the rest of the report and the city stay.
+    flag_on: the rows to flag reports on, when df has been recoded (row 14): the reports are judged
+    on what the city reported, so recoding its ADU rows does not unflag a filled-in report.
     Returns (kept rows, the report table)."""
-    reports = same_day_reports(df)
+    reports = same_day_reports(df if flag_on is None else flag_on)
     flagged = set(map(tuple, reports.loc[reports["flagged"], ["city", "year"]].to_numpy()))
     _, same = _same_day(df)
     in_flagged = pd.Series([(c, y) in flagged for c, y in zip(df["city"], df["year"])], index=df.index)

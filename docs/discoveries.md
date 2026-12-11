@@ -6,6 +6,14 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 11, 2026: recoding same-day ADU rows can hide a filled-in report
+
+Anaheim's 2025 report is flagged because most of its rows give approval and permit on the same day.
+Most of those are ADUs. Once same-day ADU rows are recoded as "no approval step" (checklist row 14),
+judging the report on what is left unflags it, and its same-day house rows come back as 0-month
+permit waits. So reports are judged on the rows as the city reported them, before any recode. How we
+know: both versions run side by side on the committed sample (`docs/progress.md`, December 11).
+
 ## December 11, 2026: the ZPC follow-up share depends on what counts as a follow-up
 
 The December 2 figures (68% of Laguna ZPCs followed by a discretionary case within 365 days, 76%
