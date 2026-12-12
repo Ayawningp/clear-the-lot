@@ -854,7 +854,7 @@ Same method as the first round, next three cities alphabetically. All work is on
 |---|---|---|---|
 | La Habra | EnerGov | "All rights reserved" plus a disclaimer; nothing on automated access or re-use. Pull, rows kept out of git. | **Pull finished** (152 requests, no refusals): 573 plans and 7,751 permits, January 2023 to November 2026. **Planning records are nearly absent before April 2024** (5 in all of 2023, 2 to 4 a month in early 2024, then 12 to 27 a month), so an approval wait can only count from about April 2024, as with Seal Beach (August 2024). Why is unknown (likely the move to this portal). Type lists not yet filled. |
 | Laguna Hills | EnerGov | Privacy policy only; no terms page found. Pull, rows kept out of git. | **Pull finished** (129 requests, no refusals): 348 plans and 4,940 permits, January 2023 to November 2026. Type lists not yet filled. |
-| Laguna Niguel | EnerGov | "Permission is granted to view and print materials from this site" … "Any other copying, distribution … is strictly prohibited." | **On hold** for the owner's call. Not pulled. |
+| Laguna Niguel | EnerGov | "Permission is granted to view and print materials from this site" … "Any other copying, distribution … is strictly prohibited." | **Owner decided to pull** (December 11): the clause continues "for the non-commercial purpose of viewing, reading, and retaining for reference". Rows kept out of git; publishing city-level figures is a separate call. Pull running. |
 | Lake Forest | EnerGov | General website terms; nothing on automated access, scraping or re-use. Pull, rows kept out of git. | Added as the third city in place of Laguna Niguel. **Pull finished** (152 requests, no refusals): 322 plans and 7,657 permits, January 2023 to November 2026. Type lists not yet filled. |
 
 To finish this round (each step as done for Aliso Viejo):
@@ -871,8 +871,20 @@ To finish this round (each step as done for Aliso Viejo):
 3. Run `portal_link.py`, `portal_master.py` and `apr_compare.py --source sample` for each city, and
    record the results here.
 
-Decisions this round waits on: Laguna Niguel's terms; Anaheim's and Fullerton's terms (a person reads
-them in a browser); whether to count Huntington Beach's "Residential Combo" permits, labelled as ADUs
+Later the same day (owner's checks):
+
+- **Anaheim:** the city's copyright page (<https://www.anaheim.net/site/copyright>) is empty, so its
+  terms are silent, as Lake Forest's. But its portal can't be pulled as it stands: the Planning
+  search offers only two broad types ("Development Project", "Planning and Zoning"), and the
+  Building search has no record-type list at all, only address fields. `accela.py` searches by type
+  and month, so Building needs a code change. 4 requests.
+- **Fullerton: on hold.** The city's website says "Any use of it or any of the materials stored on the
+  City's website is prohibited without the written permission of the City." The portal is on the
+  City's own address (easydev.cityoffullerton.com), so the different site does not obviously take
+  it outside those terms. Pull only with the owner's decision or the City's written permission.
+
+Decisions this round waits on: Anaheim's Building search (change the code or leave it out);
+Fullerton's terms; whether to count Huntington Beach's "Residential Combo" permits, labelled as ADUs
 and houses together, or leave them out; and a later recheck of Brea's dates. Next alphabetically after
 this round: Mission Viejo, Santa Ana (Accela), Tustin, Westminster.
 

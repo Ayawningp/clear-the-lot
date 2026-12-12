@@ -246,9 +246,9 @@
     "base_url": "https://easydev.cityoffullerton.com/energov_prod/selfservice",
     "city_page": "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety",
     "public_search": "Owner, 2026-12-11: https://easydev.cityoffullerton.com/energov_prod/selfservice#/home loads in a browser. Anonymous record search not yet confirmed.",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-11",
     "inventory_notes": "Path is /energov_prod/selfservice, not /apps/selfservice: energov.py derives Origin from '/apps/', so check its headers before pulling.",
-    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
+    "terms_notes": "Owner, 2026-12-11: on the portal (easydev.cityoffullerton.com), 'its easy dev page has no self service' (owner's words; no terms of its own were reported). The city's main website says: 'The City of Fullerton seal is the property of the City of Fullerton. Any use of it or any of the materials stored on the City's website is prohibited without the written permission of the City. The City retains all applicable intellectual property rights, including copyrights on all text, graphic images, other content, and code.' The portal is the City's own (a cityoffullerton.com address). HOLD: not pulled unless the owner decides otherwise or the City gives written permission. Still inventory only."
   },
   "costa_mesa": {
     "name": "Costa Mesa",
@@ -269,7 +269,6 @@
     "name": "Laguna Niguel",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on cityoflagunaniguel.org",
@@ -281,7 +280,19 @@
     "portal_linked_from": "https://www.cityoflagunaniguel.org/1266/New-Permit-System ('PERMIT HISTORY', 'PERMIT STATUS'; cityoflagunaniguel.org/CSS redirects to the portal)",
     "robots_txt": "Portal: none (HTTP 404, 2026-12-11). City site robots.txt (CivicPlus template): 'Crawl-delay: 10' for all agents; disallows city-site admin and search paths, not the portal (2026-12-11).",
     "terms_url": "https://www.cityoflagunaniguel.org/1575/17985/Terms-Conditions",
-    "terms_notes": "Read 2026-12-11. 'Terms & Conditions': 'Permission is granted to view and print materials from this site' ... 'Any other copying, distribution, retransmission or modification' ... 'is strictly prohibited'. Stricter than Yorba Linda's. Whether it covers the Tyler-hosted portal, and whether saving records locally is allowed, is a person's call. Still inventory only."
+    "terms_notes": "Read 2026-12-11. 'Terms & Conditions': 'Permission is granted to view and print materials from this site' ... 'Any other copying, distribution, retransmission or modification' ... 'is strictly prohibited'. Stricter than Yorba Linda's. Whether it covers the Tyler-hosted portal, and whether saving records locally is allowed, is a person's call. Owner's decision, 2026-12-11: pull. The fuller clause reads 'Permission is granted to view and print materials from this site for the non-commercial purpose of viewing, reading, and retaining for reference' (quoted by the owner); the owner reads saving records for this non-commercial project as within it. Rows kept out of git; whether city-level figures may be published is a separate call.",
+    "source_checked": "2026-12-11",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "attribution": "Source: City of Laguna Niguel, public permit portal (Tyler EnerGov Citizen Self Service).",
+    "housing_permit_types": [],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [],
+    "permit_dead_statuses": [],
+    "permit_dead_unless_issued_statuses": [],
+    "assumption_note": "Type lists empty until the first pull is read (2026-12-11)."
   },
   "tustin": {
     "name": "Tustin",
@@ -459,9 +470,11 @@
     "inventory_status": "Confirmed on anaheim.net",
     "base_url": "https://aca-prod.accela.com/ANAHEIM",
     "public_search": "Owner, 2026-12-11: https://aca-prod.accela.com/ANAHEIM/Default.aspx loads in a browser. Our fetch of the Building search page (2026-12-11) showed a General Search form without login.",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-11",
     "inventory_notes": "Standard Accela Citizen Access.",
-    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
+    "terms_notes": "Owner, 2026-12-11: the city's copyright page (https://www.anaheim.net/site/copyright) is empty; no other terms found. Silent terms, as Lake Forest's: may pull, rows kept out of git. Still inventory only because the Building tab cannot be searched the way accela.py searches (see portal_notes).",
+    "terms_url": "https://www.anaheim.net/site/copyright",
+    "portal_notes": "Checked 2026-12-11 (4 requests). Tabs: Building, Enforcement, Fire, Licenses, Planning, PublicWorks, Utilities. Planning's General Search offers two record types: 'Planning/Development Project/NA/NA' (Development Project) and 'Planning/Planning and Zoning/NA/NA' (Planning and Zoning). Building's General Search has no record-type list (address fields only), so accela.py's month-by-type search cannot run on it without a code change."
   },
   "huntington_beach": {
     "name": "Huntington Beach",
