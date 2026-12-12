@@ -883,10 +883,7 @@ Later the same day (owner's checks):
   City's own address (easydev.cityoffullerton.com), so the different site does not obviously take
   it outside those terms. Pull only with the owner's decision or the City's written permission.
 
-Decisions this round waits on: Anaheim's Building search (change the code or leave it out);
-Fullerton's terms; whether to count Huntington Beach's "Residential Combo" permits, labelled as ADUs
-and houses together, or leave them out; and a later recheck of Brea's dates. Next alphabetically after
-this round: Mission Viejo, Santa Ana (Accela), Tustin, Westminster.
+The open decisions are gathered in "Where the city trial stands" below.
 
 ## December 11, 2026: more cities, third round (the last four)
 
@@ -896,6 +893,48 @@ this round: Mission Viejo, Santa Ana (Accela), Tustin, Westminster.
 | Santa Ana | Accela | Not read: city site 403. | **On hold** until a person reads its terms. The portal loads without login. |
 | Tustin | EnerGov | Only "All content © 2006-2026 Tustin, CA and its representatives. All rights reserved." (as La Habra). Pull, rows kept out of git. | **Works unchanged** (one-month test: 19 plans, 192 permits, 6 requests). **Full pull finished** (198 requests in all, no refusals): 793 plans and 11,077 permits, January 2023 to November 2026; planning records throughout (5 to 35 a month). Type lists not yet filled. The city's page now links a new portal address (tylerhost.net), recorded in `cities.json`. |
 | Westminster | EnerGov | Not read: city site 403. | **On hold** until a person reads its terms. |
+
+## Where the city trial stands (December 12, 2026): pick up here
+
+All 14 cities on our two platforms have been tried. Branch `city-trial`, local, not pushed. Rows are on
+this machine only (`.gitignore`); `cities.json` and these notes are committed.
+
+| Result | Cities |
+|---|---|
+| Works end to end (types filled, link, master and APR check run) | Aliso Viejo |
+| Pulled January 2023 to November 2026; type lists still empty | La Habra (planning records from about April 2024), Laguna Hills, Laguna Niguel, Lake Forest, Tustin |
+| Script works, data does not | Brea (placeholder dates; recheck later), Huntington Beach (no new-home permit type) |
+| Script cannot search the Building tab | Anaheim (terms silent; Building search has no record-type list) |
+| Terms need the City's written permission | Fullerton, Mission Viejo |
+| City site refused our fetch; terms unread | Santa Ana, Westminster |
+| Portal unreachable | Costa Mesa |
+
+**Next, in order:**
+
+1. **Fill the type lists for the five pulled cities.** For each, reprint the types from the saved
+   months (no requests sent):
+   `PYTHONIOENCODING=utf-8 python energov.py --city <key> --start 2023-01 --end 2026-11 --list-types`
+   (keys `la_habra`, `laguna_hills`, `laguna_niguel`, `lake_forest`, `tustin`). Choose the housing
+   permit types (new homes, ADUs, JADUs), the entitlement plan types and their approved statuses, and
+   the dead permit statuses, as for Aliso Viejo; mark them `ASSUMPTION` in `assumption_note`. A planner
+   should review them.
+2. **Run the checks** for each: `python portal_link.py --city <key>`, `python portal_master.py --city
+   <key>`, `python apr_compare.py --city <key> --source sample`. Record the results here.
+3. **Run the quick tests** (`pytest tests --ignore=tests/test_sensitivity.py`), then push `city-trial`
+   and open a pull request when the owner asks.
+
+**Decisions and checks waiting on a person:**
+
+- **Santa Ana and Westminster:** open each city's website in a browser, confirm the portal link and
+  read the terms.
+- **Fullerton and Mission Viejo:** pull anyway, or ask each City for written permission (a draft
+  email to be written later; a person sends it), or a Public Records Act request for the data.
+- **Anaheim:** change `accela.py` to search the Building tab by date or by APR parcel, or leave it out.
+- **Huntington Beach:** count "Residential Combo" permits, labelled as ADUs and houses together, or
+  leave them out.
+- **Brea:** recheck its dates in a few months.
+- **Laguna Niguel:** whether its city-level figures may be published (its terms allow
+  "retaining for reference").
 
 ## Adding another city
 
