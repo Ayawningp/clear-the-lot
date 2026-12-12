@@ -855,14 +855,15 @@ Same method as the first round, next three cities alphabetically. All work is on
 | La Habra | EnerGov | "All rights reserved" plus a disclaimer; nothing on automated access or re-use. Pull, rows kept out of git. | Pull running. Its planning searches for January to June 2023 returned no records; whether the portal starts later is not yet known. |
 | Laguna Hills | EnerGov | Privacy policy only; no terms page found. Pull, rows kept out of git. | **Pull finished** (129 requests, no refusals): 348 plans and 4,940 permits, January 2023 to November 2026. Type lists not yet filled. |
 | Laguna Niguel | EnerGov | "Permission is granted to view and print materials from this site" … "Any other copying, distribution … is strictly prohibited." | **On hold** for the owner's call. Not pulled. |
-| Lake Forest | EnerGov | General website terms; nothing on automated access, scraping or re-use. Pull, rows kept out of git. | Added as the third city in place of Laguna Niguel. Pull running; 5 to 13 planning records a month so far. |
+| Lake Forest | EnerGov | General website terms; nothing on automated access, scraping or re-use. Pull, rows kept out of git. | Added as the third city in place of Laguna Niguel. **Pull finished** (152 requests, no refusals): 322 plans and 7,657 permits, January 2023 to November 2026. Type lists not yet filled. |
 
 To finish this round (each step as done for Aliso Viejo):
 
 1. Finish the pulls. Each runs
    `python energov.py --city <la_habra|laguna_hills|lake_forest> --start 2023-01 --end 2026-11 --list-types`
    at 10 seconds a request. Finished months are cached, so if a pull stopped, the same command picks up
-   where it left off.
+   where it left off. On Windows, set `PYTHONIOENCODING=utf-8` first: Lake Forest's type list has a "Ω"
+   that crashed the printout (the records were already saved; a rerun from the cache sends no requests).
 2. From the type and status lists the pull prints, fill each city's empty lists in `cities.json`
    (`housing_permit_types`, `housing_plan_type_prefixes`, `entitlement_plan_type_prefixes`,
    `entitlement_approved_statuses`, `permit_dead_statuses`, `permit_dead_unless_issued_statuses`) and
