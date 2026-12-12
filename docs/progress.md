@@ -894,7 +894,7 @@ this round: Mission Viejo, Santa Ana (Accela), Tustin, Westminster.
 |---|---|---|---|
 | Mission Viejo | EnerGov | "Any use of the materials stored on the City's website is prohibited without the written permission of the City of Mission Viejo"; re-use, distribution and mirroring also need prior written permission. Same wording as Fullerton's. Its website's robots.txt also blocks ClaudeBot from the whole site. | **On hold**, as Fullerton. Portal: <https://portal.missionviejo.gov/energovprod/selfservice>. |
 | Santa Ana | Accela | Not read: city site 403. | **On hold** until a person reads its terms. The portal loads without login. |
-| Tustin | EnerGov | Only "All content © 2006-2026 Tustin, CA and its representatives. All rights reserved." (as La Habra). Pull, rows kept out of git. | **Works unchanged** (one-month test: 19 plans, 192 permits, 6 requests). Full pull running. The city's page now links a new portal address (tylerhost.net), recorded in `cities.json`. |
+| Tustin | EnerGov | Only "All content © 2006-2026 Tustin, CA and its representatives. All rights reserved." (as La Habra). Pull, rows kept out of git. | **Works unchanged** (one-month test: 19 plans, 192 permits, 6 requests). **Full pull finished** (198 requests in all, no refusals): 793 plans and 11,077 permits, January 2023 to November 2026; planning records throughout (5 to 35 a month). Type lists not yet filled. The city's page now links a new portal address (tylerhost.net), recorded in `cities.json`. |
 | Westminster | EnerGov | Not read: city site 403. | **On hold** until a person reads its terms. |
 
 ## Adding another city
