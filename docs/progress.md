@@ -853,7 +853,7 @@ Same method as the first round, next three cities alphabetically. All work is on
 | City | Platform | Terms (read December 11, 2026) | State when this was written |
 |---|---|---|---|
 | La Habra | EnerGov | "All rights reserved" plus a disclaimer; nothing on automated access or re-use. Pull, rows kept out of git. | Pull running. Its planning searches for January to June 2023 returned no records; whether the portal starts later is not yet known. |
-| Laguna Hills | EnerGov | Privacy policy only; no terms page found. Pull, rows kept out of git. | Pull running; 5 to 13 planning records a month so far. |
+| Laguna Hills | EnerGov | Privacy policy only; no terms page found. Pull, rows kept out of git. X
 | Laguna Niguel | EnerGov | "Permission is granted to view and print materials from this site" … "Any other copying, distribution … is strictly prohibited." | **On hold** for the owner's call. Not pulled. |
 | Lake Forest | EnerGov | General website terms; nothing on automated access, scraping or re-use. Pull, rows kept out of git. | Added as the third city in place of Laguna Niguel. Pull running; 5 to 13 planning records a month so far. |
 
