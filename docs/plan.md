@@ -14,8 +14,14 @@ then counting open applications and tiers. See [Pick up here](#pick-up-here). Wr
 State on **December 11, 2026**, for whoever opens this next. The hackathon ended on November 7,
 2026: there is no deadline, and work continues at the owner's pace.
 
-- **Code:** everything is merged into `main` (pull requests #2 and #3). Change `main` only by pull
-  request: work on a branch, push it, open a pull request; the owner or a reviewer merges.
+- **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
+  a branch, push it, open a pull request; the owner or a reviewer merges.
+- **Work in progress: the city trial** (branch `city-trial`, local, not pushed). Does the code work on
+  the 14 other EnerGov and Accela cities? Three at a time, alphabetically. Round 1: Aliso Viejo works
+  end to end; Brea's portal dates are placeholders; Huntington Beach works but has no new-home permit
+  type; Anaheim, Costa Mesa and Fullerton on hold. Round 2 (La Habra, Laguna Hills, Lake Forest) was
+  pulling when work paused; Laguna Niguel is on hold over its terms. Where it stopped, how to resume
+  and the open decisions: `docs/progress.md`, "more cities, second round".
 - **Tests:** 103 passed on December 11. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
@@ -50,8 +56,8 @@ the checklist's 38 rows) applies to the APR rules and to the three portal cities
 - **Our rules for every city** (step 1): credit the city, no overload, no restricted assets. They are
   the team's rules, not any city's terms.
 
-**Next, in recommended order** (revised for the goal, December 11; the owner decides; none is
-started):
+**Next, in recommended order** (revised for the goal, December 11; the owner decides). The owner
+started with item 4, more cities, on December 11 (the city trial above):
 
 1. **Decide what the portal-based ranking does where the portal falls short** (table below): cities
    with no public portal or a login-only one (4 CityTech, likely), cities whose portal has no dated
@@ -64,10 +70,11 @@ started):
    request every 8 seconds, rebuild the link and master files, rerun the checks, and record "last
    checked" and "data last changed". A person runs it, or a schedule does; it only reads public
    pages. See [Keeping it current](#keeping-it-current).
-4. **More cities, platform by platform:** the 15 other EnerGov and Accela cities first (for each:
-   read its terms, confirm a public search, choose and review its type lists, then steps 12 to 14),
-   starting with Lake Forest; then a fetcher for eTRAKiT (3 cities). Finish step 14 for Laguna Beach
-   and Yorba Linda.
+4. **More cities, platform by platform:** the 14 other EnerGov and Accela cities first (for each:
+   read its terms, confirm a public search, choose and review its type lists, then steps 12 to 14);
+   then a fetcher for eTRAKiT (3 cities). Finish step 14 for Laguna Beach and Yorba Linda.
+   **Started December 11, 2026** (the city trial): 10 cities looked at so far, 1 works end to end, 3 being
+   pulled, the rest on hold or blocked; see `docs/progress.md`.
 5. **A stale rule for abandoned records:** approved with no permit, or a permit never issued, after
    some time. It applies to portal records as much as the APR (599 APR projects; old unissued portal
    permits). Needed before step 6. `docs/discoveries.md`, December 8.

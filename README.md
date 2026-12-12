@@ -227,8 +227,10 @@ In short (December 11, 2026, for the quarterly, portal-based goal):
   or no dated approvals (the APR figure, labelled, or "unknown").
 - **Build** a portal-based ranking for the three cities already pulled, checked against the APR by
   parcel, and a quarterly refresh that re-pulls recent records at one request every 8 seconds.
-- **Add cities**, platform by platform: the 15 other Tyler EnerGov and Accela cities first (terms
-  read, public search confirmed, type lists reviewed), starting with Lake Forest; then eTRAKiT.
+- **Add cities**, platform by platform: the 14 other Tyler EnerGov and Accela cities first (terms
+  read, public search confirmed, type lists reviewed); then eTRAKiT. **Started December 11, 2026**
+  on branch `city-trial`: Aliso Viejo works end to end; La Habra, Laguna Hills and Lake Forest are
+  being pulled; the rest are on hold for terms or data problems (`docs/progress.md`).
 - **Then** a stale rule for abandoned records, counting open applications (Kaplan-Meier), tiers, the
   public site, and showing it to a nonprofit and a city.
 - **Use it today:** a nonprofit could use the Timelines tab as-is to set expectations with its board,

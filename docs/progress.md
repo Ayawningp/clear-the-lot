@@ -838,13 +838,51 @@ time, alphabetically. Each city first: portal link found on the city's own site,
 Code: `accela.py`'s build no longer crashes when a run saves no records (found on Brea). Type and
 step lists for the new cities are `ASSUMPTION`s in `cities.json`, not reviewed by a planner.
 
+The owner then checked three portals in a browser (December 11, 2026): Anaheim's Accela portal
+(<https://aca-prod.accela.com/ANAHEIM/Default.aspx>) and Fullerton's EnerGov portal
+(<https://easydev.cityoffullerton.com/energov_prod/selfservice>) load; Costa Mesa's
+(<https://permits.costamesaca.gov/energov_prod/selfservice>) cannot be reached. Anaheim and Fullerton
+stay on hold until a person reads each city's terms in a browser (`public_search` and `terms_notes` in
+`cities.json`).
+
+## December 11, 2026: more cities, second round (in progress)
+
+Same method as the first round, next three cities alphabetically. All work is on the local branch
+`city-trial` (not pushed).
+
+| City | Platform | Terms (read December 11, 2026) | State when this was written |
+|---|---|---|---|
+| La Habra | EnerGov | "All rights reserved" plus a disclaimer; nothing on automated access or re-use. Pull, rows kept out of git. | Pull running. Its planning searches for January to June 2023 returned no records; whether the portal starts later is not yet known. |
+| Laguna Hills | EnerGov | Privacy policy only; no terms page found. Pull, rows kept out of git. | Pull running; 5 to 13 planning records a month so far. |
+| Laguna Niguel | EnerGov | "Permission is granted to view and print materials from this site" … "Any other copying, distribution … is strictly prohibited." | **On hold** for the owner's call. Not pulled. |
+| Lake Forest | EnerGov | General website terms; nothing on automated access, scraping or re-use. Pull, rows kept out of git. | Added as the third city in place of Laguna Niguel. Pull running; 5 to 13 planning records a month so far. |
+
+To finish this round (each step as done for Aliso Viejo):
+
+1. Finish the pulls. Each runs
+   `python energov.py --city <la_habra|laguna_hills|lake_forest> --start 2023-01 --end 2026-11 --list-types`
+   at 10 seconds a request. Finished months are cached, so if a pull stopped, the same command picks up
+   where it left off.
+2. From the type and status lists the pull prints, fill each city's empty lists in `cities.json`
+   (`housing_permit_types`, `housing_plan_type_prefixes`, `entitlement_plan_type_prefixes`,
+   `entitlement_approved_statuses`, `permit_dead_statuses`, `permit_dead_unless_issued_statuses`) and
+   mark them `ASSUMPTION` in `assumption_note`.
+3. Run `portal_link.py`, `portal_master.py` and `apr_compare.py --source sample` for each city, and
+   record the results here.
+
+Decisions this round waits on: Laguna Niguel's terms; Anaheim's and Fullerton's terms (a person reads
+them in a browser); whether to count Huntington Beach's "Residential Combo" permits, labelled as ADUs
+and houses together, or leave them out; and a later recheck of Brea's dates. Next alphabetically after
+this round: Mission Viejo, Santa Ana (Accela), Tustin, Westminster.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.
 
 1. **Find the portal from the city's own website** and record the page that links to it
    (`portal_linked_from`), the date, and what `robots.txt` and the terms say (`terms_notes`).
-2. **Add an entry to `data/portal/cities.json`** with `platform`, `base_url` and `delay_seconds: 8`.
+2. **Add an entry to `data/portal/cities.json`** with `platform`, `base_url` and `delay_seconds: 10`
+   (8 for the first cities; many city sites now ask for a 10-second crawl delay).
 3. **Pull a small sample** with the fetcher for that platform and `--list-types`:
    - `energov` (Tyler): `energov.py`, one month. Tenant settings are discovered automatically.
    - `accela`: `accela.py`, with the record types from the portal's search form listed in
@@ -854,8 +892,9 @@ Every city follows the same five steps. Only step 3 depends on the portal system
    why. Check that the planning records are kept current before counting on an approval wait.
 5. **Compare with the APR** for that city by parcel hash before trusting either source.
 
-Tested on two cities, one per platform. The link and master scripts have only been run on Laguna
-Beach.
+Tested on four cities end to end (Laguna Beach, Seal Beach, Aliso Viejo on EnerGov; Yorba Linda on
+Accela) and on samples from two more Accela cities (Brea, Huntington Beach). The link and master
+scripts have been run on Laguna Beach and Aliso Viejo.
 
 ## Next steps
 
