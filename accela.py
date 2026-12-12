@@ -433,8 +433,12 @@ def run_addresses(city_key: str, source: Path, min_year: int, max_addresses: int
 def build(city_key: str, city: dict) -> None:
     """Turn the cached history into the same columns energov.py writes."""
     cache = PORTAL / "cache" / city_key
+    if not (cache / "records.csv").exists():
+        # Nothing saved yet, e.g. every listed record fell outside the dates (Brea, 2026-12-11).
+        print(f"No records cached for {city['name']} yet; nothing to build.")
+        return
     records, by_rec = read_csv(cache / "records.csv"), {}
-    for s in read_csv(cache / "steps.csv"):
+    for s in read_csv(cache / "steps.csv") if (cache / "steps.csv").exists() else []:
         by_rec.setdefault(s["record_key"], []).append(s)
     for r in records:
         hist = by_rec.get(r["record_key"], [])

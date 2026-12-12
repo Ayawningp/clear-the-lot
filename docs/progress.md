@@ -819,6 +819,25 @@ because same-day ADU rows are recoded (row 14); V8 to V11 change no rank; V5b's 
 0.29). The EDA doc is marked historical in the README. Local only (git-ignored): `needs-review/`
 holds the December 8 API pulls and two `apr_compare.py` by-products, with a note on each.
 
+## December 11, 2026: do the scripts work on more cities? First round
+
+The owner asked to try the 14 other cities on our two platforms (Tyler EnerGov, Accela), three at a
+time, alphabetically. Each city first: portal link found on the city's own site, terms and
+`robots.txt` read, public search confirmed. Rows stay on this machine (`publish_rows: false`,
+`.gitignore`); 10 seconds between requests (the city sites ask for a 10-second crawl delay).
+
+| City | Platform | Result |
+|---|---|---|
+| Aliso Viejo | EnerGov | **Works unchanged**, end to end. 167 requests, 718 plans and 8,902 permits (January 2023 to November 2026). Built out: 15 live housing permits (ADUs and new homes), 2 linked to an approval (9.7 months), 13 with none (likely ADUs approved by staff). APR check: 3 of 3 permit dates identical. Too few to rank. |
+| Anaheim | Accela | **On hold:** anaheim.net refused our fetch (HTTP 403), so its terms and the portal link were not read. An archived copy was not used. |
+| Brea | Accela | **Script runs, data unusable:** every record shows today (December 11, 2026) as its only date and has no history; likely a fresh move to the new portal with placeholder dates. Stopped at about 100 requests. |
+| Costa Mesa | EnerGov | **On hold:** city site 403; the portal refused the connection. |
+| Fullerton | EnerGov | **On hold:** city site 403. |
+| Huntington Beach | Accela | **Script works unchanged** on a 20-record sample (57 requests): real dates and histories. But the Building tab has no new-home or ADU type; "Residential Combo" mixes them with smaller work, which only descriptions (never saved) could separate. Not pulled further. The portal reset the connection once. |
+
+Code: `accela.py`'s build no longer crashes when a run saves no records (found on Brea). Type and
+step lists for the new cities are `ASSUMPTION`s in `cities.json`, not reviewed by a planner.
+
 ## Adding another city
 
 Every city follows the same five steps. Only step 3 depends on the portal system.

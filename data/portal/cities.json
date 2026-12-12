@@ -67,7 +67,13 @@
     "zpc_rule": {
       "case_type_prefix": "Residential Planning Entitlements",
       "work_class": "Zoning Plan Check",
-      "followup_prefixes": ["Design Review - ", "Coastal Development Permit - ", "Plan - Coastal Development Permit", "Variance - ", "Conditional Use Permit - "],
+      "followup_prefixes": [
+        "Design Review - ",
+        "Coastal Development Permit - ",
+        "Plan - Coastal Development Permit",
+        "Variance - ",
+        "Conditional Use Permit - "
+      ],
       "followup_window_days": 365
     },
     "zpc_rule_note": "Planner checklist rows 23 and 27 and plan step 16 (team decision 2026-12-11, the recommendation): an approved ZPC counts as the approval when no discretionary case (the follow-up types, excluded work classes such as coastal exemptions and waivers left out, per row 24) is applied for at the same site within followup_window_days after the ZPC was applied for; otherwise it is the start of that case's approval wait. ASSUMPTION: the 365-day window and the follow-up types. In our pull, 611 of 963 approved ZPCs with a parcel (63%) are followed within 365 days, 686 (71%) within 730; counting exemptions and waivers as follow-ups gives 68% and 76%, the December 2 figures. Ord. 1732, which the checklist cites, is unverified.",
@@ -241,7 +247,8 @@
     "city_page": "https://www.cityoffullerton.com/government/departments/community-and-economic-development/building-and-safety",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Path is /energov_prod/selfservice, not /apps/selfservice: energov.py derives Origin from '/apps/', so check its headers before pulling."
+    "inventory_notes": "Path is /energov_prod/selfservice, not /apps/selfservice: energov.py derives Origin from '/apps/', so check its headers before pulling.",
+    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
   },
   "costa_mesa": {
     "name": "Costa Mesa",
@@ -255,7 +262,8 @@
     "city_page": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/building-safety/permit-types-submittal-requirements/building-permits",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Path is /energov_prod/selfservice: check energov.py headers as for Fullerton."
+    "inventory_notes": "Path is /energov_prod/selfservice: check energov.py headers as for Fullerton.",
+    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11, and the portal refused the connection. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
   },
   "laguna_niguel": {
     "name": "Laguna Niguel",
@@ -315,14 +323,53 @@
     "name": "Aliso Viejo",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on avcity.org",
     "city_page": "https://avcity.org/154/Building-Safety",
     "public_search": "unknown",
-    "terms_checked": "unknown",
-    "inventory_notes": "City page confirms a CSS portal; portal address not recorded."
+    "terms_checked": "2026-12-11",
+    "inventory_notes": "City page confirms a CSS portal; portal address not recorded.",
+    "base_url": "https://alisoviejoca-energovpub.tylerhost.net/apps/selfservice",
+    "portal_linked_from": "https://avcity.org/154/Building-Safety",
+    "source_checked": "2026-12-11",
+    "source_notes": "The city's Building & Safety page links to the portal as 'Permit History Search and Permit Reports' and 'Apply for a Permit' (read 2026-12-11). Public search: to be confirmed by the first request.",
+    "robots_txt": "Portal: none (HTTP 404, 2026-12-11). City site avcity.org/robots.txt: 'Crawl-delay: 10' for all agents; disallows /admin, /search and similar city-site paths, not the portal (2026-12-11).",
+    "terms_url": "https://avcity.org/site/copyright",
+    "terms_notes": "The only legal page in the footer is 'Copyright Notices': 'All content (c) 2006-2026 Aliso Viejo, CA and its representatives. All rights reserved.' Nothing on automated access or re-use; no separate terms of use found (2026-12-11). Treated as Seal Beach (all rights reserved): pull, rows kept out of git, only aggregates committed. Owner asked to test the scripts on this city, 2026-12-11.",
+    "delay_seconds": 10,
+    "attribution": "Source: City of Aliso Viejo, public permit portal (Tyler EnerGov Citizen Self Service).",
+    "publish_rows": false,
+    "housing_permit_types": [
+      "New Residential Single-Family and/or Multi-Family Dwelling Construction",
+      "New Residential Single-Family and/or Multi-Family Dwelling Construction.",
+      "Building - Residential - Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs)",
+      "Building - Residential - Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs).",
+      "Accessory Dwelling Units (ADUs) and Junior Accessory Dwelling Units (JADUs)"
+    ],
+    "housing_plan_type_prefixes": [
+      "Development Review - Accessory Dwelling Unit DRP"
+    ],
+    "entitlement_plan_type_prefixes": [
+      "Development Review Permit",
+      "Development Review - Accessory Dwelling Unit DRP",
+      "Site Development",
+      "Conditional Use Permit",
+      "Exception",
+      "Administrative Use"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Cancelled"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-11, not reviewed by a planner): type lists chosen from the names in our first pull (January 2023 to November 2026). Housing permits: new residential dwelling construction and the three ADU/JADU types (names with and without a trailing period are separate types on the portal; the period ones are 'COMBO' work classes). Approvals: Development Review, ADU Development Review, Site Development, Conditional Use, Exception, Administrative Use, status 'Approved'. Left out: 'Building Residential and Commercial Permit Submittal - Zoning Compliance' (309 records; a zoning check at building permit submittal, like Laguna Beach's zoning plan check; not reviewed), sign, event, home occupation and zoning letters. Dead permits: Void, Cancelled; Expired unless issued (as Laguna Beach)."
   },
   "laguna_hills": {
     "name": "Laguna Hills",
@@ -361,20 +408,90 @@
     "base_url": "https://aca-prod.accela.com/ANAHEIM",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Standard Accela Citizen Access."
+    "inventory_notes": "Standard Accela Citizen Access.",
+    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
   },
   "huntington_beach": {
     "name": "Huntington Beach",
     "platform": "accela",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on huntingtonbeachca.gov",
     "base_url": "https://aca-prod.accela.com/cohb",
-    "public_search": "unknown",
-    "terms_checked": "unknown",
-    "inventory_notes": "engage.huntingtonbeachca.gov/CitizenAccess resolves here."
+    "public_search": "yes: Building search form loads without login (2026-12-11)",
+    "terms_checked": "2026-12-11",
+    "inventory_notes": "engage.huntingtonbeachca.gov/CitizenAccess resolves here.",
+    "portal_linked_from": "https://www.huntingtonbeachca.gov/ (homepage menu and footer: 'Permit Center Portal' -> engage.huntingtonbeachca.gov/CitizenAccess/Default.aspx)",
+    "source_checked": "2026-12-11",
+    "source_notes": "The city's homepage links to 'Permit Center Portal' at engage.huntingtonbeachca.gov/CitizenAccess, which resolves to aca-prod.accela.com/cohb (team, 2026-11-20). The Building search page at aca-prod.accela.com/cohb loads without login, with a General Search form (Permit Type, start and end date, parcel number) (2026-12-11).",
+    "robots_txt": "Portal host aca-prod.accela.com: none (HTTP 404, 2026-12-11). City site robots.txt redirects to its CMS host (cms3.revize.com); not read.",
+    "terms_url": "https://www.huntingtonbeachca.gov/terms_of_use/index.php",
+    "terms_notes": "'Website Terms of Use' read 2026-12-11: sections on website purpose, hyperlinks, disclaimer of liability and of warranties ('provided \"as is\"'); nothing on automated access, scraping, re-use, redistribution or permission. Footer: 'Copyright 2026 All rights reserved.' Treated as Seal Beach: pull, rows kept out of git, only aggregates committed. Owner asked to test the scripts on this city, 2026-12-11.",
+    "delay_seconds": 10,
+    "attribution": "Source: City of Huntington Beach, public permit portal (Accela Citizen Access).",
+    "publish_rows": false,
+    "plans_record_types": [
+      [
+        "Planning",
+        "Planning/Application/Conditional Use/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Design Review Board/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Site Plan Review/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Coastal Development/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Variance/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Parcel Map/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Tentative Tract Map/NA"
+      ]
+    ],
+    "permits_record_types": [
+      [
+        "Building",
+        "Building/Residential/Combo/NA"
+      ]
+    ],
+    "plan_approved_steps": [
+      [
+        "Open",
+        "Approved with Conditions"
+      ],
+      [
+        "Open",
+        "Approved"
+      ]
+    ],
+    "permit_issued_steps": [
+      [
+        "Permit Issuance",
+        "Issued"
+      ]
+    ],
+    "permit_finaled_steps": [
+      [
+        "Inspections",
+        "Final Inspection Complete"
+      ]
+    ],
+    "housing_permit_types": [],
+    "assumption_note": "ASSUMPTION (2026-12-11, not reviewed by a planner): record types chosen from the names on the portal's search form (read 2026-12-11). The Building tab has no new-home or ADU type; 'Residential Combo' is pulled to see whether it holds them (it may also hold remodels). Planning types pulled as likely approvals: Conditional Use, Design Review Board, Site Plan Review, Coastal Development, Variance, Tentative Parcel Map, Tentative Tract Map.",
+    "sample_note": "Sample pulled 2026-12-11: June 2025, 20 records, 57 requests (15 Residential Combo permits, 3 Conditional Use, 2 Coastal Development). Dates and processing histories are real. The portal closed the connection once mid-run (WinError 10054) at 10 s between requests; the script waited and continued. The Building tab has no new-home or ADU type: 'Residential Combo' mixes them with smaller work (4 of 15 went 'No Plan Check'), and telling them apart needs descriptions, which we never save. Not pulled further until the team decides how to treat this (as Yorba Linda's 'ADUs and houses together', or not rankable). Step lists above are ASSUMPTION from this sample; 'Approved' for planning is a guess not yet seen."
   },
   "santa_ana": {
     "name": "Santa Ana",
@@ -392,15 +509,62 @@
   "brea": {
     "name": "Brea",
     "platform": "accela",
-    "platform_confirmed": false,
-    "inventory_only": true,
+    "platform_confirmed": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "cityofbrea.gov confirms an Online Permit Center that searches records",
     "city_page": "https://www.cityofbrea.gov/124/Building-Safety-Division",
-    "public_search": "yes (city page, per team)",
-    "terms_checked": "unknown",
-    "inventory_notes": "Likely Accela; take the URL behind the button."
+    "public_search": "yes: Building search form loads without login (2026-12-11)",
+    "terms_checked": "2026-12-11",
+    "inventory_notes": "Likely Accela; take the URL behind the button.",
+    "base_url": "https://aca-prod.accela.com/BREA",
+    "portal_linked_from": "https://www.cityofbrea.gov/124/Building-Safety-Division",
+    "source_checked": "2026-12-11",
+    "source_notes": "The city's Building & Safety page links to the portal as 'Visit Online Permit Center' (aca-prod.accela.com/BREA, read 2026-12-11). The Building search page loads without login and shows a General Search form with record type, dates and parcel number (2026-12-11).",
+    "robots_txt": "Portal host aca-prod.accela.com: none (HTTP 404, 2026-12-11). City site cityofbrea.gov/robots.txt: 'Crawl-delay: 10' for all agents; disallows city-site admin and search paths, not the portal (2026-12-11).",
+    "terms_url": "https://www.cityofbrea.gov/copyright",
+    "terms_notes": "The only legal page in the footer is 'Copyright Notices': 'All content (c) 2006-2026 Brea, CA and its representatives. All rights reserved.' Nothing on automated access or re-use; no separate terms of use found (2026-12-11). Treated as Seal Beach (all rights reserved): pull, rows kept out of git, only aggregates committed. Owner asked to test the scripts on this city, 2026-12-11.",
+    "delay_seconds": 10,
+    "attribution": "Source: City of Brea, public permit portal (Accela Citizen Access).",
+    "publish_rows": false,
+    "plans_record_types": [
+      [
+        "Planning",
+        "Planning/Administrative Review/NA/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Application/Plan Review/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Ministerial permits/NA/NA"
+      ]
+    ],
+    "permits_record_types": [
+      [
+        "Building",
+        "Building/Residential/New/NA"
+      ],
+      [
+        "Building",
+        "Building/Residential/Accessory Dwelling Unit/NA"
+      ],
+      [
+        "Building",
+        "Building/Multi-Family/New/NA"
+      ]
+    ],
+    "plan_approved_steps": [],
+    "permit_issued_steps": [],
+    "permit_finaled_steps": [],
+    "housing_permit_types": [
+      "Residential New",
+      "Accessory Dwelling Unit",
+      "Multi-Family New"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-11, not reviewed by a planner): record types chosen from the names on the portal's search form (read 2026-12-11). Housing permits: Residential New, Accessory Dwelling Unit, Multi-Family New. Planning types pulled to see what they hold: Administrative Review, Plan Review, Ministerial Permits; which are approvals for the approval wait is not decided. Not pulled: Zoning Verification Letter, Preliminary Plan Review (pre-application), and every trade, repair and commercial type.",
+    "dates_note": "Checked 2026-12-11 on a June 2025 search (about 100 requests): every listed record shows 12/11/2026 (the day we looked) in the list's date column and as its expiration date, the record page shows no other date, and the processing history is empty. So the portal gives no usable opened, issued or approval dates: likely records moved to the new portal ('NEW ONLINE PERMIT CENTER is now live!', city page) with placeholder dates. Not pulled further; recheck in a few months, or ask the City whether historic dates will be loaded."
   },
   "san_juan_capistrano": {
     "name": "San Juan Capistrano",

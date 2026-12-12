@@ -35,3 +35,7 @@ data/portal/seal_beach_*.csv
 
 # files set aside for the owner to review (local only)
 needs-review/
+data/portal/aliso_viejo_*.csv
+data/portal/brea_*.csv
+data/portal/costa_mesa_*.csv
+data/portal/huntington_beach_*.csv
