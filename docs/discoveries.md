@@ -140,7 +140,7 @@ observations are the owner's, **not confirmed** with either city or any source.
 From checking the returned planner checklist (CrossBeam's answers, PDF dated December 1, 2026)
 against HCD's 2026 APR Instructions and November 2026 FAQ (read December 2), our APR sample
 (`data/sample/oc_tablea.csv`) and our portal files. Which rows were adopted is in `docs/plan.md`,
-"Checklist answers". Gov. Code sections and the Coastal Commission's coastal program list answered
+"Checklist answers" (moved to `docs/progress.md`, "From the plan", December 12). Gov. Code sections and the Coastal Commission's coastal program list answered
 HTTP 403, so every statute and coastal-program claim below is **unverified**.
 
 - **HCD confirms the APR's start date is the completeness date.** Definition 4: "'Application

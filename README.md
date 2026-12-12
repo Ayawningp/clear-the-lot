@@ -261,7 +261,28 @@ In short (December 11, 2026, for the quarterly, portal-based goal):
 - **Portal inventory (November 20, 2026):** every Orange County jurisdiction is in `data/portal/cities.json` with its permit system: 13 Tyler EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Found by web search, checked by a team member on each city's website. New entries cannot be pulled until someone confirms a public search and reads the city's terms (`python lookup.py --list`).
 - **Second city, second system (November 15, 2026):** `accela.py` pulls the same columns from an Accela Citizen Access portal, tested on Yorba Linda (<https://aca-prod.accela.com/YORBALINDA>, linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building), checked November 15, 2026). Its planning records are not kept current, so it gives no approval wait; its building permits carry a dated step history. For 69 permits found in both sources, the APR's permit date equals the portal's issue date to the day for 63 (65 of 71 after the address search, November 17, 2026). Those are almost all ADUs. Yorba Linda's demo figure was checked against the portal; see "The demo" above. `apr_compare.py --city yorba_linda --pipeline` reprints that check from local files. Yorba Linda rows are **not committed**: the city website's terms prohibit re-using or distributing its web content without written permission, and whether that covers permit records is a person's call. Details in `docs/plan.md` and `docs/progress.md`.
 - **Planner review (plan step 9, done December 11, 2026):** a [checklist of 38 judgment calls](https://claude.ai/artifact/CtELtj8W7r7uzwwZ6QtgvY) (the two waits, which projects count, data-quality rules, linking, each portal city's type lists) came back on December 1, 2026 with CrossBeam's answers. On December 2 the team adopted 23 rows, held 13 for reasons given in `docs/discoveries.md`, and left 2 for a City (see `docs/plan.md`, "Checklist answers"). By December 8, 2026 every adopted row was coded or checked except row 35 (Expired permits, tract batching, old and late dates, wait labels, ADUs filed with a house, same-kind portal contradictions); the rankings held. The held rows await the owner's decisions, with recommendations in `docs/plan.md` ("Pick up here", item 7), and answers on rows 12, 20, 29 and 33 came back on December 11, 2026 (from the checklist's source, not the cities; checked against our data where possible, see `docs/discoveries.md`). One matters for the figures: **San Juan Capistrano's APR approval dates are mostly not entitlements** (per-permit dates in 2018–19, placeholder dates in 2020–21, blank since 2022), so its 0.5-month permit wait is not a real wait. **Since December 11, 2026 (owner's decision, row 12) none of San Juan Capistrano's APR approval dates is used:** its approval wait, permit wait and approval → move-in show "unknown" with the flag "approval dates not entitlements". It was unranked before too, so no ranking changed. Rules not yet confirmed remain **ASSUMPTION**s in the figures shown. A sensitivity check (November 21, 2026, `python sensitivity.py`) shows which ones can move cities: the same-day rule (row 14) and stale Pending (row 16); results are in the checklist.
-- **Team knowledge lives in `docs/`:** `plan.md` (the numbered steps), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
+- **Team knowledge lives in `docs/`:** `plan.md` (what is next and the open decisions), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
+
+### Files on this machine only
+
+Not in git, so a fresh clone will not have them (moved from `docs/plan.md`, December 12, 2026):
+
+- `data/portal/yorba_linda_permits.csv`, `_plans.csv`, `_steps.csv`: 388 permits, 150 planning
+  records and their dated histories.
+- `data/portal/seal_beach_*.csv`: 9,726 permits, 1,274 planning records, the link and master files.
+- The city trial's rows (`data/portal/<city>_*.csv` for Aliso Viejo, Brea, Huntington Beach, La
+  Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin; listed in `.gitignore`).
+- `data/portal/cache/`: per-month and per-record caches, so re-runs request nothing twice.
+- `data/raw/<city>_tablea2.csv` (Laguna Beach, Yorba Linda): the cities' public APR Table A2 rows
+  with un-hashed parcel numbers and addresses, from data.ca.gov. Needed for parcel and address
+  lookups and for `apr_compare.py`'s default source.
+- `needs-review/`: files set aside for the owner (the December 4 APR pull), with a note on each.
+
+If they are gone: `python apr_compare.py --city yorba_linda --download` fetches the APR rows again,
+and the parcel lookup (command in `docs/progress.md`) rebuilds Yorba Linda's permits in about 560
+requests and 75 minutes. `python energov.py --city seal_beach --start 2023-01 --end 2026-10` rebuilds
+Seal Beach's in about 176 requests and 25 minutes. Each trial city's pull command is in
+`docs/progress.md` (about 130 to 240 requests each at 10 seconds).
 
 ## Data and privacy
 
