@@ -232,8 +232,13 @@
     "inventory_status": "Confirmed on cityofmissionviejo.org",
     "city_page": "https://www.cityofmissionviejo.org/departments/community-development/client-self-service",
     "public_search": "unknown",
-    "terms_checked": "unknown",
-    "inventory_notes": "Portal URL not recorded: take the tylerhost.net address behind the Client Self Service button."
+    "terms_checked": "2026-12-11",
+    "inventory_notes": "Portal URL not recorded: take the tylerhost.net address behind the Client Self Service button.",
+    "base_url": "https://portal.missionviejo.gov/energovprod/selfservice",
+    "portal_linked_from": "https://www.missionviejo.gov/departments/community-development/client-self-service ('Client Self Service Button'; read 2026-12-11; cityofmissionviejo.org redirects to missionviejo.gov)",
+    "robots_txt": "City site robots.txt (2026-12-11): 'Disallow: /' for ClaudeBot, GPTBot and other named AI crawlers; the portal is on another host (not checked).",
+    "terms_url": "https://missionviejo.gov/departments/information-technology/privacy-policy",
+    "terms_notes": "Read 2026-12-11, 'Policies' page, Copyright/Trademark: 'Any use of the materials stored on the City's website is prohibited without the written permission of the City of Mission Viejo'; also prohibited without prior written permission: re-use of website content from a City server, distribution, and mirroring on a non-City server. Same wording as Fullerton's. HOLD: not pulled unless the owner decides otherwise or the City gives written permission. Still inventory only."
   },
   "fullerton": {
     "name": "Fullerton",
@@ -298,15 +303,31 @@
     "name": "Tustin",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on tustinca.org CSS guide",
-    "base_url": "https://energovcitizenaccess.tylertech.com/TustinCa/SelfService",
+    "base_url": "https://tustinca-energovpub.tylerhost.net/Apps/SelfService",
     "city_page": "https://www.tustinca.org/409/Permits-Process",
     "public_search": "yes (team: guest browsing without registration)",
-    "terms_checked": "unknown",
-    "inventory_notes": "Tyler-hosted on a different domain from Laguna Beach; API path unknown."
+    "terms_checked": "2026-12-11",
+    "inventory_notes": "Tyler-hosted on a different domain from Laguna Beach; API path unknown.",
+    "base_url_note": "Changed 2026-12-11 from https://energovcitizenaccess.tylertech.com/TustinCa/SelfService: the city's permits page now links to the tylerhost.net address.",
+    "portal_linked_from": "https://www.tustinca.org/409/Permits-Process ('Citizen Self Service portal', 'Citizen Self-Service Portal (CSS)', 'Apply for a Permit'; read 2026-12-11)",
+    "robots_txt": "Portal: none (HTTP 404, 2026-12-11). City site robots.txt: 'Crawl-delay: 10' for all agents; a group added 2026-10-21 lists AI crawlers (ClaudeBot among them) with the site-wide Disallow paths, not 'Disallow: /'; none covers the portal, which is on another host (2026-12-11).",
+    "terms_url": "https://www.tustinca.org/site/copyright",
+    "terms_notes": "Read 2026-12-11: the only legal page linked is 'Copyright Notices': 'All content © 2006-2026 Tustin, CA and its representatives. All rights reserved.' Nothing on automated access, scraping, re-use or permission (as La Habra). Pull, rows kept out of git. Owner asked to test the scripts, 2026-12-11.",
+    "source_checked": "2026-12-11",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "attribution": "Source: City of Tustin, public permit portal (Tyler EnerGov Citizen Self Service).",
+    "housing_permit_types": [],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [],
+    "permit_dead_statuses": [],
+    "permit_dead_unless_issued_statuses": [],
+    "assumption_note": "Type lists empty until the first pull is read (2026-12-11)."
   },
   "lake_forest": {
     "name": "Lake Forest",
@@ -348,7 +369,9 @@
     "city_page": "https://www.westminster-ca.gov/services/building-planning/westminster-build",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Path is /energovprod/selfservice: check energov.py headers."
+    "inventory_notes": "Path is /energovprod/selfservice: check energov.py headers.",
+    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only.",
+    "robots_txt": "Portal (energovweb.westminster-ca.gov): none (HTTP 404, 2026-12-11). City site: 403, not read."
   },
   "aliso_viejo": {
     "name": "Aliso Viejo",
@@ -567,9 +590,10 @@
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed live production portal",
     "base_url": "https://aca-prod.accela.com/SANTAANA",
-    "public_search": "unknown",
+    "public_search": "https://aca-prod.accela.com/SANTAANA/Default.aspx returned HTTP 200 without login, title 'City of Santa Ana | Citizen Portal' (2026-12-11); tabs not seen.",
     "terms_checked": "unknown",
-    "inventory_notes": "Moved from its legacy system on 2026-07-01, so records from before then may sit only in the old system (unknown)."
+    "inventory_notes": "Moved from its legacy system on 2026-07-01, so records from before then may sit only in the old system (unknown).",
+    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
   },
   "brea": {
     "name": "Brea",
