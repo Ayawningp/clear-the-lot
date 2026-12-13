@@ -36,6 +36,7 @@ import json
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -80,7 +81,8 @@ class EnerGov:
         self.requests = 0
         self.headers = {"User-Agent": UA, "Accept": "application/json, text/plain, */*",
                         "Content-Type": "application/json;charset=UTF-8",
-                        "Origin": self.base.split("/apps/")[0], "Referer": self.base}
+                        "Origin": "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(self.base)),
+                        "Referer": self.base}
         # The tenant id and name differ per city; the portal publishes them.
         tenants = [t for t in self._call("/tenants/gettenantslist") if t.get("IsActive")]
         if len(tenants) != 1:

@@ -226,7 +226,6 @@
     "name": "Mission Viejo",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on cityofmissionviejo.org",
@@ -236,15 +235,16 @@
     "inventory_notes": "Portal URL not recorded: take the tylerhost.net address behind the Client Self Service button.",
     "base_url": "https://portal.missionviejo.gov/energovprod/selfservice",
     "portal_linked_from": "https://www.missionviejo.gov/departments/community-development/client-self-service ('Client Self Service Button'; read 2026-12-11; cityofmissionviejo.org redirects to missionviejo.gov)",
-    "robots_txt": "City site robots.txt (2026-12-11): 'Disallow: /' for ClaudeBot, GPTBot and other named AI crawlers; the portal is on another host (not checked).",
+    "robots_txt": "City site robots.txt (2026-12-11): 'Disallow: /' for ClaudeBot, GPTBot and other named AI crawlers; the portal is on another host (not checked). Portal host robots.txt: none (HTTP 404, 2026-12-13).",
     "terms_url": "https://missionviejo.gov/departments/information-technology/privacy-policy",
-    "terms_notes": "Read 2026-12-11, 'Policies' page, Copyright/Trademark: 'Any use of the materials stored on the City's website is prohibited without the written permission of the City of Mission Viejo'; also prohibited without prior written permission: re-use of website content from a City server, distribution, and mirroring on a non-City server. Same wording as Fullerton's. HOLD: not pulled unless the owner decides otherwise or the City gives written permission. Still inventory only."
+    "terms_notes": "Read 2026-12-11, 'Policies' page, Copyright/Trademark: 'Any use of the materials stored on the City's website is prohibited without the written permission of the City of Mission Viejo'; also prohibited without prior written permission: re-use of website content from a City server, distribution, and mirroring on a non-City server. Same wording as Fullerton's. OWNER DECISION 2026-12-13: pull, with the City's written-permission wording known; rows kept out of git (publish_rows false); city-level figures only, if any are published, still a person's call. Hold lifted.",
+    "delay_seconds": 10,
+    "publish_rows": false
   },
   "fullerton": {
     "name": "Fullerton",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on cityoffullerton.com ('EasyDev')",
@@ -253,7 +253,10 @@
     "public_search": "Owner, 2026-12-11: https://easydev.cityoffullerton.com/energov_prod/selfservice#/home loads in a browser. Anonymous record search not yet confirmed.",
     "terms_checked": "2026-12-11",
     "inventory_notes": "Path is /energov_prod/selfservice, not /apps/selfservice: energov.py derives Origin from '/apps/', so check its headers before pulling.",
-    "terms_notes": "Owner, 2026-12-11: on the portal (easydev.cityoffullerton.com), 'its easy dev page has no self service' (owner's words; no terms of its own were reported). The city's main website says: 'The City of Fullerton seal is the property of the City of Fullerton. Any use of it or any of the materials stored on the City's website is prohibited without the written permission of the City. The City retains all applicable intellectual property rights, including copyrights on all text, graphic images, other content, and code.' The portal is the City's own (a cityoffullerton.com address). HOLD: not pulled unless the owner decides otherwise or the City gives written permission. Still inventory only."
+    "terms_notes": "Owner, 2026-12-11: on the portal (easydev.cityoffullerton.com), 'its easy dev page has no self service' (owner's words; no terms of its own were reported). The city's main website says: 'The City of Fullerton seal is the property of the City of Fullerton. Any use of it or any of the materials stored on the City's website is prohibited without the written permission of the City. The City retains all applicable intellectual property rights, including copyrights on all text, graphic images, other content, and code.' The portal is the City's own (a cityoffullerton.com address). OWNER DECISION 2026-12-13: pull, with the City's written-permission wording known; rows kept out of git (publish_rows false); city-level figures only, if any are published, still a person's call. Hold lifted.",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "robots_txt": "Portal host robots.txt: none (HTTP 404, 2026-12-13)."
   },
   "costa_mesa": {
     "name": "Costa Mesa",
@@ -418,17 +421,18 @@
     "name": "Westminster",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on westminster-ca.gov ('Westminster Build')",
     "base_url": "https://energovweb.westminster-ca.gov/energovprod/selfservice",
     "city_page": "https://www.westminster-ca.gov/services/building-planning/westminster-build",
     "public_search": "unknown",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-13",
     "inventory_notes": "Path is /energovprod/selfservice: check energov.py headers.",
-    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only.",
-    "robots_txt": "Portal (energovweb.westminster-ca.gov): none (HTTP 404, 2026-12-11). City site: 403, not read."
+    "terms_notes": "Owner, 2026-12-13: looked for the city's terms of use in a browser and could not find any. Pull, with rows kept out of git (publish_rows false). (Earlier: the city's website refused our automated fetch, HTTP 403, 2026-12-11.)",
+    "robots_txt": "Portal (energovweb.westminster-ca.gov): none (HTTP 404, 2026-12-11). City site: 403, not read. Portal host robots.txt: none (HTTP 404, 2026-12-13).",
+    "delay_seconds": 10,
+    "publish_rows": false
   },
   "aliso_viejo": {
     "name": "Aliso Viejo",
@@ -688,10 +692,10 @@
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed live production portal",
     "base_url": "https://aca-prod.accela.com/SANTAANA",
-    "public_search": "https://aca-prod.accela.com/SANTAANA/Default.aspx returned HTTP 200 without login, title 'City of Santa Ana | Citizen Portal' (2026-12-11); tabs not seen.",
-    "terms_checked": "unknown",
+    "public_search": "https://aca-prod.accela.com/SANTAANA/Default.aspx returned HTTP 200 without login, title 'City of Santa Ana | Citizen Portal' (2026-12-11); tabs not seen. Owner, 2026-12-13: the portal requires a login to search records, so no anonymous public search: not pulled (our rule: no restricted assets).",
+    "terms_checked": "2026-12-13",
     "inventory_notes": "Moved from its legacy system on 2026-07-01, so records from before then may sit only in the old system (unknown).",
-    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only."
+    "terms_notes": "Owner, 2026-12-13: looked for the city's terms of use in a browser and could not find any. Still inventory only."
   },
   "brea": {
     "name": "Brea",

@@ -44,3 +44,6 @@ data/portal/laguna_hills_*.csv
 data/portal/laguna_niguel_*.csv
 data/portal/lake_forest_*.csv
 data/portal/tustin_*.csv
+data/portal/fullerton_*.csv
+data/portal/mission_viejo_*.csv
+data/portal/westminster_*.csv
