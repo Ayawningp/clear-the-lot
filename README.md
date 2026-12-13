@@ -230,7 +230,7 @@ In short (December 11, 2026, for the quarterly, portal-based goal):
 - **Add cities**, platform by platform: the 14 other Tyler EnerGov and Accela cities first (terms
   read, public search confirmed, type lists reviewed); then eTRAKiT. **Started December 11, 2026**
   on branch `city-trial`: Aliso Viejo works end to end; La Habra, Laguna Hills, Laguna Niguel, Lake
-  Forest and Tustin are pulled and need their type lists; the other 8 are on hold for terms, data or
+  Forest and Tustin are pulled and their type lists chosen (none links enough approvals to rank yet); the other 8 are on hold for terms, data or
   code (`docs/progress.md`, "Where the city trial stands").
 - **Then** a stale rule for abandoned records, counting open applications (Kaplan-Meier), tiers, the
   public site, and showing it to a nonprofit and a city.

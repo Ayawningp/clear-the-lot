@@ -290,14 +290,27 @@
     "delay_seconds": 10,
     "publish_rows": false,
     "attribution": "Source: City of Laguna Niguel, public permit portal (Tyler EnerGov Citizen Self Service).",
-    "housing_permit_types": [],
+    "housing_permit_types": [
+      "Single-Family Dwelling",
+      "Multi-Family Dwelling",
+      "Accessory Dwelling Unit ",
+      "Junior Accessory Dwelling Unit ",
+      "BLD - Residential Building Permit - 2nd Unit"
+    ],
     "housing_plan_type_prefixes": [],
     "entitlement_plan_type_prefixes": [],
     "entitlement_exclude_work_classes": [],
     "entitlement_approved_statuses": [],
-    "permit_dead_statuses": [],
-    "permit_dead_unless_issued_statuses": [],
-    "assumption_note": "Type lists empty until the first pull is read (2026-12-11)."
+    "permit_dead_statuses": [
+      "Void",
+      "Withdrawn",
+      "Denied"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Plan Approval Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-12, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026). Housing permits: Single-Family Dwelling, Multi-Family Dwelling, Accessory Dwelling Unit, Junior Accessory Dwelling Unit (the portal's ADU and JADU type names end in a space), and the older 'BLD - Residential Building Permit - 2nd Unit' (2, both finaled; it matches APR ADUs). Some APR ADUs sit under Addition (4) and Remodel (3) on the APR's exact date: conversions, which only descriptions could separate; left out. **No approvals in the portal:** its planning records are home business permits, business licenses, a sidewalk vendor and 57 'Legacy Plan' records whose content is unknown, so the approval lists are empty and portal_link.py will not run. Approval wait and permit wait: unknown from the portal. Dead permits: Void, Withdrawn, Denied; Expired and Plan Approval Expired unless issued."
   },
   "tustin": {
     "name": "Tustin",
@@ -320,14 +333,38 @@
     "delay_seconds": 10,
     "publish_rows": false,
     "attribution": "Source: City of Tustin, public permit portal (Tyler EnerGov Citizen Self Service).",
-    "housing_permit_types": [],
-    "housing_plan_type_prefixes": [],
-    "entitlement_plan_type_prefixes": [],
+    "housing_permit_types": [
+      "Building Combo (Residential) - New",
+      "Building Combo (Residential) - New Single Family",
+      "Building Combo (Residential) - New Multi Family"
+    ],
+    "housing_plan_type_prefixes": [
+      "Accessory Dwelling Unit"
+    ],
+    "entitlement_plan_type_prefixes": [
+      "Design Review",
+      "Conditional Use Permit",
+      "Accessory Dwelling Unit",
+      "Tentative Tract Map",
+      "Tentative Parcel Map",
+      "Variance",
+      "Minor Adjustment",
+      "Certificate of Appropriateness"
+    ],
     "entitlement_exclude_work_classes": [],
-    "entitlement_approved_statuses": [],
-    "permit_dead_statuses": [],
-    "permit_dead_unless_issued_statuses": [],
-    "assumption_note": "Type lists empty until the first pull is read (2026-12-11)."
+    "entitlement_approved_statuses": [
+      "Approved",
+      "Completed"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Closed"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-12, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026). Housing permits: the three new residential 'Building Combo' types. The portal has no ADU permit type; whether ADUs are filed under 'Building Combo (Residential) - New' (130) is unknown, so that type may hold ADUs and other new residential buildings together. Checked 2026-12-12 against the APR (exact permit date on the same parcel, 2023 on): of 27 APR permits found, 14 ADUs are 'Building Combo (Residential) - Addition' and 10 ADUs 'Building Combo (Residential) - New'. 'Addition' (154) is left out because it also holds ordinary additions, which only descriptions could separate: **the portal check misses most of Tustin's attached ADUs.** 'New Multi Family' has 74 Void of 197. Approvals: design review, use permits, ADU planning review, tract and parcel maps, variances, minor adjustments, certificates of appropriateness; status 'Approved' or 'Completed'. 'Expired' does not count, though some Expired use permits (17 of 83) and design reviews (25 of 85) have a completed date: whether those were approved and then lapsed is unknown. Left out: development agreements, use determinations, lot line adjustments, zoning letters, temporary uses, events, film, signs. Dead permits: Void, Withdrawn; Expired and Closed unless issued."
   },
   "lake_forest": {
     "name": "Lake Forest",
@@ -348,14 +385,34 @@
     "terms_url": "https://www.lakeforestca.gov/city_government/transparency/terms_and_conditions.php",
     "terms_notes": "Read 2026-12-11 ('Last updated: September 1, 2025'): general website terms (acknowledgment, links, termination, liability, 'AS IS', governing law); 'Your access to and use of the Service is conditioned on Your acceptance of and compliance with these Terms and Conditions.' Nothing on automated access, scraping, re-use, redistribution or permission. Pull, rows kept out of git. Owner asked to test the scripts, 2026-12-11.",
     "attribution": "Source: City of Lake Forest, public permit portal (Tyler EnerGov Citizen Self Service).",
-    "housing_permit_types": [],
+    "housing_permit_types": [
+      "Residential Building - New",
+      "Residential Building - ADU"
+    ],
     "housing_plan_type_prefixes": [],
-    "entitlement_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Use Permit",
+      "Site Development Permit",
+      "Changed Plan",
+      "Tentative Tract Map",
+      "Tentative Parcel Map",
+      "Streamline Housing Permit"
+    ],
     "entitlement_exclude_work_classes": [],
-    "entitlement_approved_statuses": [],
-    "permit_dead_statuses": [],
-    "permit_dead_unless_issued_statuses": [],
-    "assumption_note": "Type lists empty until the first pull is read (2026-12-11)."
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Denied",
+      "Closed - Revoked",
+      "Closed - Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Closed - Expired",
+      "Active - Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-12, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026). Housing permits: 'Residential Building - New' (278, 271 issued; taken as new homes, but it may also hold other new residential buildings: unknown without descriptions) and 'Residential Building - ADU'. Left out: 'Accessory Dwelling Unit - <NONE>' (57, 3 issued, mostly 'Initiated'; looks like an intake record, unknown). Approvals: use permits, site development permits (administrative and discretionary), changed plans, tract and parcel maps, the streamlined housing permit; status 'Approved'. 'Changed Plan' counts as an approval (an amendment to an approved plan, so it can be a project's last approval). Left out: zone changes and general plan amendments (legislative), pre-applications, zoning letters, signs, events. Dead permits: Void, Denied, Closed - Revoked, Closed - Withdrawn; the two Expired statuses unless issued."
   },
   "westminster": {
     "name": "Westminster",
@@ -439,14 +496,31 @@
     "source_checked": "2026-12-11",
     "delay_seconds": 10,
     "publish_rows": false,
-    "housing_permit_types": [],
+    "housing_permit_types": [
+      "Residential New Single Family",
+      "Residential Accessory Dwelling Unit"
+    ],
     "housing_plan_type_prefixes": [],
-    "entitlement_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Land Use - Conditional Use",
+      "Land Use - Change Plan"
+    ],
     "entitlement_exclude_work_classes": [],
-    "entitlement_approved_statuses": [],
-    "permit_dead_statuses": [],
-    "permit_dead_unless_issued_statuses": [],
-    "assumption_note": "Type lists empty until the first pull is read (2026-12-11).",
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "CANCELLED",
+      "Denied"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Application Expired",
+      "Plan Check Expired",
+      "Plan Approval Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-12, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026). Housing permits: Residential New Single Family, Residential Accessory Dwelling Unit. Left out: the trade permits for new construction (plumbing, electrical) and additions. Approvals: Land Use conditional use and change plans, status 'Approved'. **No dated approvals:** none of the 348 planning records has a completed date and none of these approval types is 'Approved' (they are Submitted, In Review or Review Expired), so the portal cannot give an approval wait or link a permit to an approval. Whether the City keeps planning records elsewhere is unknown. Dead permits: Void, CANCELLED, Denied; the four Expired statuses unless issued.",
     "base_url": "https://cityoflagunahillsca-energovweb.tylerhost.net/apps/selfservice",
     "portal_linked_from": "https://lagunahillsca.gov/173/BuildingSafety-Division ('Self-Service Permit Portal': apply, inspections, payments, 'look up records')",
     "robots_txt": "Portal: none (HTTP 404, 2026-12-11). City site robots.txt (CivicPlus template): 'Crawl-delay: 10' for all agents; disallows city-site admin and search paths, not the portal (2026-12-11).",
@@ -468,14 +542,38 @@
     "source_checked": "2026-12-11",
     "delay_seconds": 10,
     "publish_rows": false,
-    "housing_permit_types": [],
+    "housing_permit_types": [
+      "Residential - New SFD",
+      "Residential - New Multi-Family",
+      "Residential - ADU/Junior ADU"
+    ],
     "housing_plan_type_prefixes": [],
-    "entitlement_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Conditional Use Permit",
+      "Design Review - Public Hearing",
+      "Design Review - Administrative",
+      "Administrative Adjustment",
+      "Modification",
+      "Zone Variance",
+      "Tentative Tract Map",
+      "Tentative Parcel Map",
+      "Planned Unit Development"
+    ],
     "entitlement_exclude_work_classes": [],
-    "entitlement_approved_statuses": [],
-    "permit_dead_statuses": [],
-    "permit_dead_unless_issued_statuses": [],
-    "assumption_note": "Type lists empty until the first pull is read (2026-12-11).",
+    "entitlement_approved_statuses": [
+      "Approved",
+      "Conditionally Approved",
+      "Approval Expired"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Cancelled",
+      "Denied"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-12, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026). Housing permits: New SFD, New Multi-Family, ADU/Junior ADU. Left out: 'Residential - Mobile Homes' (6, all finaled; whether any installs a new home is unknown, as Seal Beach). Approvals: project approvals only (use permit, design review, administrative adjustment, modification, variance, tract and parcel maps incl. the urban lot split, planned unit development). 'Approval Expired' counts as approved: every such record has a completed date, so it was approved and later lapsed; 'Review Expired' records have none and do not count. Left out: preliminary review, zone change, general plan and specific plan changes (legislative), lot line adjustments, home occupation, events, signs. Planning records are nearly absent before April 2024, so approvals before then cannot be found. Dead permits: Void, Cancelled, Denied; Expired unless issued.",
     "base_url": "https://cityoflahabraca-energovweb.tylerhost.net/apps/selfservice",
     "portal_linked_from": "https://www.lahabraca.gov/205/Building-Safety ('Customer Self Service Online Portal'; homepage 'Permits Online')",
     "robots_txt": "Portal: none (HTTP 404, 2026-12-11). City site robots.txt (CivicPlus template): 'Crawl-delay: 10' for all agents; disallows city-site admin and search paths, not the portal (2026-12-11).",

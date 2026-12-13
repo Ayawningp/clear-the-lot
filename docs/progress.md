@@ -894,6 +894,36 @@ The open decisions are gathered in "Where the city trial stands" below.
 | Tustin | EnerGov | Only "All content © 2006-2026 Tustin, CA and its representatives. All rights reserved." (as La Habra). Pull, rows kept out of git. | **Works unchanged** (one-month test: 19 plans, 192 permits, 6 requests). **Full pull finished** (198 requests in all, no refusals): 793 plans and 11,077 permits, January 2023 to November 2026; planning records throughout (5 to 35 a month). Type lists not yet filled. The city's page now links a new portal address (tylerhost.net), recorded in `cities.json`. |
 | Westminster | EnerGov | Not read: city site 403. | **On hold** until a person reads its terms. |
 
+## December 12, 2026: type lists for the five pulled cities
+
+Chosen from each city's own type names, statuses and dates (no requests sent), all `ASSUMPTION`s,
+not reviewed by a planner; the reasons for each choice are in `assumption_note` in `cities.json`.
+Then `portal_link.py`, `portal_master.py` and `apr_compare.py --source sample` for each.
+
+| City | Housing permits (types) | Approvals found | Approval → permit linked | APR permit dates matching the portal |
+|---|---|---|---|---|
+| La Habra | 300 (new SFD, new multi-family, ADU/JADU) | Yes, from about April 2024 | 23 linked and issued, median 7.7 months (most from one approval, so the middle half is 7.7 to 7.7) | 72 of 78 same day |
+| Laguna Hills | 50 (new single family, ADU) | **None dated**: no planning record has a completed date | 0 | 19 of 19 same day (all ADUs) |
+| Laguna Niguel | 98 (SFD, multi-family, ADU, JADU, the old "2nd Unit") | **None in the portal**: its planning records are business permits and 57 "Legacy Plan" records | Not run (no approval types) | 28 of 30 same day |
+| Lake Forest | 359 (new residential building, ADU) | 89 approved | **0**: the new homes are on tract lots and the approvals likely on the parent parcel, as Yorba Linda's tract (not checked) | 52 of 52 same day; but only 57 of 330 APR permits have a portal permit on the parcel, which also points to tract lots |
+| Tustin | 242 (new, new single family, new multi family) | Yes | 12 linked and issued, median 5.6 months | 10 of 12 same day |
+
+What it shows:
+
+- **The APR's permit dates hold** in all five, as in the first four cities: 181 of 191 matched permits
+  have the same date.
+- **The approval wait is the weak side.** Two cities show no dated approvals at all (Laguna Hills,
+  Laguna Niguel), one links none because of tract parcels (Lake Forest), one starts in April 2024 (La
+  Habra). None of the five has 10 linked permits for one housing type, so none is rankable from the
+  portal yet.
+- **ADUs hide under other types.** Matching the APR's exact permit dates found Tustin's ADUs filed as
+  "Addition" (14) and "New" (10), and some of Laguna Niguel's as Addition or Remodel. Additions are
+  left out (they also hold ordinary additions), so Tustin's portal check misses most attached ADUs.
+  The same check, exact APR date on the same parcel, is a quick way to find a new city's ADU types.
+
+Code: `apr_compare.py` no longer crashes when no approval matches (found on Laguna Hills). Tests: 86
+passed (quick suite).
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, local, not pushed. Rows are on
@@ -901,8 +931,7 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
 
 | Result | Cities |
 |---|---|
-| Works end to end (types filled, link, master and APR check run) | Aliso Viejo |
-| Pulled January 2023 to November 2026; type lists still empty | La Habra (planning records from about April 2024), Laguna Hills, Laguna Niguel, Lake Forest, Tustin |
+| Works end to end (types filled, link, master and APR check run) | Aliso Viejo; since December 12 La Habra, Laguna Hills, Laguna Niguel, Lake Forest, Tustin (see the next section: only La Habra and Tustin link any approval) |
 | Script works, data does not | Brea (placeholder dates; recheck later), Huntington Beach (no new-home permit type) |
 | Script cannot search the Building tab | Anaheim (terms silent; Building search has no record-type list) |
 | Terms need the City's written permission | Fullerton, Mission Viejo |
@@ -911,17 +940,9 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
 
 **Next, in order:**
 
-1. **Fill the type lists for the five pulled cities.** For each, reprint the types from the saved
-   months (no requests sent):
-   `PYTHONIOENCODING=utf-8 python energov.py --city <key> --start 2023-01 --end 2026-11 --list-types`
-   (keys `la_habra`, `laguna_hills`, `laguna_niguel`, `lake_forest`, `tustin`). Choose the housing
-   permit types (new homes, ADUs, JADUs), the entitlement plan types and their approved statuses, and
-   the dead permit statuses, as for Aliso Viejo; mark them `ASSUMPTION` in `assumption_note`. A planner
-   should review them.
-2. **Run the checks** for each: `python portal_link.py --city <key>`, `python portal_master.py --city
-   <key>`, `python apr_compare.py --city <key> --source sample`. Record the results here.
-3. **Run the quick tests** (`pytest tests --ignore=tests/test_sensitivity.py`), then push `city-trial`
-   and open a pull request when the owner asks.
+1. **A planner reviews the type lists** of the six trial cities (`assumption_note` in `cities.json`).
+2. **Run the quick tests** (`pytest tests --ignore=tests/test_sensitivity.py`), then open a pull request
+   for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
 

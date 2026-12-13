@@ -19,8 +19,9 @@ State on **December 12, 2026**, for whoever opens this next. The hackathon ended
   a branch, push it, open a pull request; the owner or a reviewer merges.
 - **Work in progress: the city trial** (branch `city-trial`, local, not pushed). Does the code work on
   the 14 other EnerGov and Accela cities? All 14 tried by December 12, 2026: Aliso Viejo works end to
-  end; La Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin are pulled and need their type
-  lists; the other 8 are blocked by terms, data or code. Where it stopped, the next steps and the
+  end; La Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin are pulled and their type lists
+  chosen (December 12; not reviewed by a planner), but none links enough approvals to rank; the other
+  8 are blocked by terms, data or code. Where it stopped, the next steps and the
   decisions waiting: `docs/progress.md`, "Where the city trial stands".
 - **Tests:** 103 passed on December 11. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
@@ -73,8 +74,8 @@ started with item 4, more cities, on December 11 (the city trial above):
 4. **More cities, platform by platform:** the 14 other EnerGov and Accela cities first (for each:
    read its terms, confirm a public search, choose and review its type lists, then steps 12 to 14);
    then a fetcher for eTRAKiT (3 cities). Finish step 14 for Laguna Beach and Yorba Linda.
-   **Started December 11, 2026** (the city trial): all 14 tried; 1 works end to end, 5 pulled and
-   awaiting type lists, 8 blocked; see `docs/progress.md`, "Where the city trial stands".
+   **Started December 11, 2026** (the city trial): all 14 tried; 6 run end to end (none rankable
+   from the portal yet), 8 blocked; see `docs/progress.md`, "Where the city trial stands".
 5. **A stale rule for abandoned records:** approved with no permit, or a permit never issued, after
    some time. It applies to portal records as much as the APR (599 APR projects; old unissued portal
    permits). Needed before step 6. `docs/discoveries.md`, December 8.

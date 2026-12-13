@@ -182,10 +182,11 @@ def compare_approvals(city_key: str, apr: pd.DataFrame) -> pd.DataFrame | None:
                         "portal_applied": c.applied})
     m = pd.DataFrame(out, columns=["record_key", "case_type", "unit_cat", "apr_approved",
                                    "portal_completed", "portal_applied"])
-    diff = (m.apr_approved - m.portal_completed).dt.days
     print(f"APPROVALS. APR approval dates since {MIN_YEAR}: {len(ents)}; with an approved portal "
           f"entitlement on the parcel: {ents.apn_key.isin(plans.apn_key).sum()}; matched: {len(m)}")
     if len(m):
+        # Only here: with no matches the columns are empty objects, not dates (Laguna Hills).
+        diff = (m.apr_approved - m.portal_completed).dt.days
         print(f"  by unit type: {m.unit_cat.value_counts().to_dict()}")
         print(f"  APR approval date = portal completed date: {(diff == 0).sum()} of {len(m)} "
               f"(within 7 days: {(diff.abs() <= 7).sum()}; within 30: {(diff.abs() <= 30).sum()})")
