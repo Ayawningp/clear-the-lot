@@ -130,11 +130,11 @@ Environment variables: `ANTHROPIC_API_KEY` (optional, memo only). It goes in you
 
 To rebuild the sample from scratch, download the full Table A and A2 CSVs from data.ca.gov into `data/raw/tablea.csv` and `data/raw/tablea2.csv` (git-ignored, too big for GitHub) and run `python extract.py`. Without the full files, `python extract.py --from-api` fetches only Orange County's rows and kept columns through the documented data.ca.gov API (about 14 requests, 8 seconds apart). Either way the result reflects the dataset as it is today, so compare it with the committed sample before committing (`git diff --stat data/sample`).
 
-Test output (Python 3.15, Windows, November 20, 2026):
+Test output (Python 3.14.10, Windows, fresh install, December 13, 2026):
 
 ```
 $ python -m pytest -q
-75 passed
+103 passed
 ```
 
 The tests cover ADUs counted and kept apart from the main house, the three-way Pending split, portal fetchers and inventory guards, cross-year and prior-APN linking, cities not linking to each other, address fallback, conflicting dates, out-of-order stages, sample-size labels, still-waiting counts, approval batches, tract permits joined by parent parcel, old dates dropped, renter/ADU exclusion, the receipt math against the worked example, the baseline, ASSUMPTION tags on every dollar figure, the memo number guard (with a mocked Claude client, no network), and the sensitivity check's rule switches and Kaplan-Meier median.

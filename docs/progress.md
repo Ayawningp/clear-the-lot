@@ -924,9 +924,38 @@ What it shows:
 Code: `apr_compare.py` no longer crashes when no approval matches (found on Laguna Hills). Tests: 86
 passed (quick suite).
 
+## December 13, 2026: new laptop, everything rerun and spot-checked
+
+A fresh setup: Python 3.14.10 (from winget), a new `.venv`, `pip install -r requirements.txt`. No
+code changes were needed.
+
+- **Tests:** 103 passed (full suite, 2 min 20 s). The app loads all four tabs with no error
+  (Streamlit's headless test runner).
+- **Scripts run:** `pipeline.py`, `portal_master.py`, `portal_link.py`, `apr_compare.py` (`--source
+  sample` and `--pipeline`), `pending_check.py`, `same_day_check.py`, `eda.py`, `lookup.py --list`.
+  Pipeline figures as before (1,680 Pending: 730 waiting, 949 status unknown, 1 contradicted).
+- **Committed outputs reproduce.** The Laguna Beach link file is identical apart from
+  `days_waiting_so_far` (counts to today). `pending_check.csv` and `same_day_check.csv` lose their
+  Yorba Linda and Seal Beach rows on this laptop only because those rows were never in git; the
+  Laguna Beach rows are identical. All three reverted.
+- **One stale row fixed:** `verification.csv`'s Laguna Beach ADU row was written at 14:33 on
+  December 11, 21 minutes before the same-day ADU recode (checklist row 14). Rerun: 175 finished
+  (was 178), APR median 8.1 months (was 8.0), 301 approvals (was 304); the match counts are
+  unchanged (91 found, 64 same date). 8.1 is the figure the README and app already show.
+- **Scraped rows against the live portal.** June 2024 and September 2026, plans and permits, pulled
+  again from Laguna Beach's portal (14 requests, 8 seconds apart; nothing written to the repo). Every
+  record is in both copies (206, 194, 185 and 259); type, work class, applied date and the parcel and
+  address hashes match on every record. The only differences are records that moved on since the
+  pull: status (1, 13, 3, 24 records), completed or issued dates filled in, and new expiry dates.
+  Ten September 2026 permits have a different or new issue date. So the pull is accurate as of its
+  date, and recent months go stale within weeks: the quarterly refresh (plan, next step 3) should
+  re-request recent months, not only new ones.
+- **Not on this laptop:** Yorba Linda, Seal Beach and the trial cities' rows, and `data/raw/` (see
+  README, "Files on this machine only"). Not rebuilt today.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
-All 14 cities on our two platforms have been tried. Branch `city-trial`, local, not pushed. Rows are on
+All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
 this machine only (`.gitignore`); `cities.json` and these notes are committed.
 
 | Result | Cities |

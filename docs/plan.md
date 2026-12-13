@@ -17,7 +17,7 @@ State on **December 12, 2026**, for whoever opens this next. The hackathon ended
 
 - **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
   a branch, push it, open a pull request; the owner or a reviewer merges.
-- **Work in progress: the city trial** (branch `city-trial`, local, not pushed). Does the code work on
+- **Work in progress: the city trial** (branch `city-trial`, pushed to GitHub, no pull request yet). Does the code work on
   the 14 other EnerGov and Accela cities? All 14 tried by December 12, 2026: Aliso Viejo works end to
   end; La Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin are pulled and their type lists
   chosen (December 12; not reviewed by a planner), but none links enough approvals to rank; the other

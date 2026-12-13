@@ -6,6 +6,16 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 13, 2026: portals hold typo dates years in the future
+
+Laguna Beach's committed rows hold five dates after today, all likely typos in the city's own
+records: a finaled date in the year 4202, a plan completed in 2626, one completed in 2034, and two
+permits issued in April 2027. None is a housing permit, and none reaches a figure. But two are approval types
+(Design Review - Administrative; Residential Planning Entitlements), and `portal_link.py` links an
+approval only if it is dated on or before the permit, so those two can never link. A future-date
+flag for portal rows, as the APR has (checklist row 13), would catch them. How we know: the
+committed `laguna_beach_plans.csv` and `_permits.csv`, checked December 13, 2026.
+
 ## December 11, 2026: recoding same-day ADU rows can hide a filled-in report
 
 Anaheim's 2025 report is flagged because most of its rows give approval and permit on the same day.
