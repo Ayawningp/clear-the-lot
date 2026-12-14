@@ -245,7 +245,7 @@ def _rec(number, typ, applied, address):
 class FakeServer:
     def __init__(self, plans=(), permits=(), cap=1000):
         self.data = {"project": list(plans), "permit": list(permits)}
-        self.cap, self.requests, self.searches = cap, 0, []
+        self.cap, self.requests, self.searches, self.field_changes = cap, 0, [], 0
 
     # -- what the client sees
     def __call__(self, url, fields=None):
@@ -262,6 +262,11 @@ class FakeServer:
                       value=fields["ctl00$cplMain$txtSearchString"], page="0")
             self.searches.append((st["oper"], st["value"]))
             return self.list_page(kind, st)
+        if fields.get("__EVENTTARGET") == "ctl00$cplMain$ddSearchBy":  # field changed: its operators
+            self.field_changes += 1
+            field = fields["ctl00$cplMain$ddSearchBy"]
+            return (f'<input type="hidden" name="__VIEWSTATE" value="list|{field}||||" />'
+                    + self.form(kind, field))
         if NEXT in fields:
             st["page"] = str(int(st["page"]) + 1)
             return self.list_page(kind, st)
@@ -458,6 +463,7 @@ def test_capped_date_search_falls_back_to_number_years(served, tmp_path, capsys)
     assert server.searches[0] == ("AT LEAST", "1/1/2025")
     assert ("CONTAINS", "24-") in server.searches and ("CONTAINS", "23-") not in server.searches
     assert ("CONTAINS", "26-03") in server.searches
+    assert server.field_changes == 1  # once, from the date field to the number field
     done = (tmp_path / "cache" / "testville" / "done.txt").read_text().split()
     assert "plans:2025-01" in done
 
