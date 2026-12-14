@@ -1045,6 +1045,23 @@ Niguel (98; no approvals; 28 of 30), Lake Forest (359; 0 linked; 52 of 52), Tust
 5.6 months; 10 of 12). So the pulls are repeatable and the cities' older records had not changed in
 the meantime.
 
+## December 14, 2026: San Clemente cleared, type lists drafted, pull stopped by the fetcher's row check
+
+- **Terms:** the city website's terms link leads to CivicPlus's own terms (the vendor that hosts the
+  city site; non-commercial use allowed). No terms of the City's own, none on the eTRAKiT portal.
+  Pulled under the owner's December 13 decision. Hold lifted.
+- **Type lists drafted** from list-only surveys (92 requests, no record opened); `ASSUMPTION`, not
+  reviewed: housing permits BLDG SFD / NEW and / ADU, every ADU subtype, BLDG MFD / NEW and / ADU;
+  approvals Administrative Development Permit, Development Permit, Conditional Use Permit, Cultural
+  Heritage, Architectural, Housing Project, Public Hearing Project, parcel maps.
+- **Two portal limits:** any search returns at most 1,000 rows ("1,000 of 2,114" planning cases
+  since 2023) and the planning list is not in date order, so a single applied-date search sees about
+  half the cases; permits are searched by number prefix, which `etrakit.py` lengthens when cut short.
+- **The pull stopped itself** after 10 planning records: "The record view that opened is not the row
+  clicked." Likely the second results page (never tried live); not confirmed. A fix that clicked from
+  the list page's state failed on its first click and was reverted. Permits not reached. Next: debug
+  the paging carefully, then rerun. Details: `pull_status` in `cities.json`.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
