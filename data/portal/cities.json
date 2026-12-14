@@ -665,7 +665,6 @@
     "name": "Anaheim",
     "platform": "accela",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on anaheim.net",
@@ -675,7 +674,31 @@
     "inventory_notes": "Standard Accela Citizen Access.",
     "terms_notes": "Owner, 2026-12-11: the city's copyright page (https://www.anaheim.net/site/copyright) is empty; no other terms found. Silent terms, as Lake Forest's: may pull, rows kept out of git. Still inventory only because the Building tab cannot be searched the way accela.py searches (see portal_notes).",
     "terms_url": "https://www.anaheim.net/site/copyright",
-    "portal_notes": "Checked 2026-12-11 (4 requests). Tabs: Building, Enforcement, Fire, Licenses, Planning, PublicWorks, Utilities. Planning's General Search offers two record types: 'Planning/Development Project/NA/NA' (Development Project) and 'Planning/Planning and Zoning/NA/NA' (Planning and Zoning). Building's General Search has no record-type list (address fields only), so accela.py's month-by-type search cannot run on it without a code change."
+    "portal_notes": "Checked 2026-12-11 (4 requests). Tabs: Building, Enforcement, Fire, Licenses, Planning, PublicWorks, Utilities. Planning's General Search offers two record types: 'Planning/Development Project/NA/NA' (Development Project) and 'Planning/Planning and Zoning/NA/NA' (Planning and Zoning). Building's General Search has no record-type list (address fields only), so accela.py's month-by-type search cannot run on it without a code change. Probed 2026-12-13 (14 requests): the Building tab's search by date works (a one-week search returned records listed in that week), but every list row's type is generic ('Building Permit', 'Residential Solar'), so housing permits cannot be picked from the list; each record would have to be opened (2 requests each), too many for a city this size. Address search returned no results for two APR addresses, with and without the street suffix and with dates from 2015; the cause is unknown. Not pulled.",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "attribution": "Source: City of Anaheim, public permit portal (Accela Citizen Access).",
+    "plans_record_types": [
+      [
+        "Planning",
+        "Planning/Development Project/NA/NA"
+      ],
+      [
+        "Planning",
+        "Planning/Planning and Zoning/NA/NA"
+      ]
+    ],
+    "permits_record_types": [
+      [
+        "Building",
+        ""
+      ]
+    ],
+    "plan_approved_steps": [],
+    "permit_issued_steps": [],
+    "permit_finaled_steps": [],
+    "housing_permit_types": [],
+    "assumption_note": "2026-12-13: taken off inventory-only at the owner's request (terms silent, cleared 2026-12-11). The Building tab has no record-type list, so permits are looked up by APR address (accela.py --addresses-from; record type left blank). Type and step lists to be filled from a first sample. Planning types are the two the Planning tab offers; which are approvals is not decided."
   },
   "huntington_beach": {
     "name": "Huntington Beach",
@@ -831,7 +854,7 @@
       "Multi-Family New"
     ],
     "assumption_note": "ASSUMPTION (2026-12-11, not reviewed by a planner): record types chosen from the names on the portal's search form (read 2026-12-11). Housing permits: Residential New, Accessory Dwelling Unit, Multi-Family New. Planning types pulled to see what they hold: Administrative Review, Plan Review, Ministerial Permits; which are approvals for the approval wait is not decided. Not pulled: Zoning Verification Letter, Preliminary Plan Review (pre-application), and every trade, repair and commercial type.",
-    "dates_note": "Checked 2026-12-11 on a June 2025 search (about 100 requests): every listed record shows 12/11/2026 (the day we looked) in the list's date column and as its expiration date, the record page shows no other date, and the processing history is empty. So the portal gives no usable opened, issued or approval dates: likely records moved to the new portal ('NEW ONLINE PERMIT CENTER is now live!', city page) with placeholder dates. Not pulled further; recheck in a few months, or ask the City whether historic dates will be loaded."
+    "dates_note": "Checked 2026-12-11 on a June 2025 search (about 100 requests): every listed record shows 12/11/2026 (the day we looked) in the list's date column and as its expiration date, the record page shows no other date, and the processing history is empty. So the portal gives no usable opened, issued or approval dates: likely records moved to the new portal ('NEW ONLINE PERMIT CENTER is now live!', city page) with placeholder dates. Not pulled further; recheck in a few months, or ask the City whether historic dates will be loaded. Rechecked 2026-12-13 (4 requests): list dates now vary (December 10 to 12, 2026: real recent submissions, not placeholders), but the search ignores its criteria: a June 2025 ADU search and a parcel search for an APR parcel with a 2024 ADU permit both returned the same 10 most recent records (electrical, re-roof and others). So no history can be pulled yet; recheck later or ask the City."
   },
   "san_juan_capistrano": {
     "name": "San Juan Capistrano",

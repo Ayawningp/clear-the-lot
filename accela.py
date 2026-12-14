@@ -188,10 +188,13 @@ class Accela:
         date filter. Parcel numbers and addresses are search terms only: never printed."""
         url = f"{self.base}/Cap/CapHome.aspx?module={module}&TabName={module}"
         page = self._call(url)
-        if f'value="{html.escape(record_type)}"' not in page:
+        # An empty record type means "any type" (parcel and address modes). Some tabs have no
+        # type list at all (Anaheim's Building tab, 2026-12-11); then the field is left out.
+        if record_type and f'value="{html.escape(record_type)}"' not in page:
             sys.exit(f"Record type '{record_type}' is not offered on the {module} tab.")
         fields = form_fields(page)
-        fields[FORM + "ddlGSPermitType"] = record_type
+        if record_type or FORM + "ddlGSPermitType" in fields:
+            fields[FORM + "ddlGSPermitType"] = record_type
         if parcel:
             fields[FORM + "txtGSParcelNo"] = parcel
         if address:
