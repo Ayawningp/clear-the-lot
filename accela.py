@@ -22,7 +22,7 @@ project names (which can be a person's surname) are never written to disk.
 
 Add a city in data/portal/cities.json with "platform": "accela". Run:
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10
-  python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --list-types
+  python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --list-types   # cache only, no requests
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --parcels-from data/raw/yorba_linda_tablea2.csv
   python accela.py --city yorba_linda --start 2023-01 --end 2026-10 --addresses-from data/raw/yorba_linda_tablea2.csv
 """
@@ -499,7 +499,7 @@ if __name__ == "__main__":
         run_addresses(a.city, a.addresses_from, a.min_year, a.max_addresses, a.include_matched, a.all_rows)
     elif a.parcels_from:
         run_parcels(a.city, a.parcels_from, a.min_year, a.max_parcels, a.all_rows)
-    else:
+    elif not a.list_types:  # --list-types alone reads the cache and sends no request
         run(a.city, a.start, a.end, a.refresh, a.max_records, a.kinds)
     if a.list_types:
         list_types(a.city)
