@@ -142,6 +142,65 @@ sued on March 8 and the council resumed processing on March 21
 HCD publishes 6th-cycle RHNA progress and Housing Element Annual Progress Report data, which show
 how far each city is behind its housing target. See Lane 2 and Lane 1 data lists.
 
+## Pulling public permit portals: the legal footing
+
+> Not legal advice. This is the team's reading of public summaries, written so others can see why
+> we work the way we do. Ask a lawyer before relying on it, and before publishing anything.
+
+**Owner decision, December 13, 2026:** we pull city permit portals that anyone can search without
+logging in, including where a city's website says its content may not be used without written
+permission, and **we accept the legal risk that remains**. The cases below are why we think that
+risk is low for the way we work, not proof that it is zero.
+
+**What the cases say** (summaries checked December 13, 2026):
+
+- **hiQ Labs v. LinkedIn** (Ninth Circuit, 2019; reaffirmed April 2022 after the Supreme Court sent
+  it back in light of *Van Buren v. United States*, 2021). Scraping a website open to the public is
+  likely not access "without authorization" under the federal Computer Fraud and Abuse Act. The
+  Ninth Circuit's ruling binds federal courts in California. **But hiQ still lost**: in November 2022
+  the district court held it breached LinkedIn's user agreement, which it had accepted by opening an
+  account, and it had used fake profiles. The case settled in December 2022 ($500,000 judgment;
+  hiQ accepted liability for trespass to chattels and under California's computer-access law). A
+  settlement sets no precedent. Sources: [ZwillGen](https://www.zwillgen.com/alternative-data/hiq-v-linkedin-wrapped-up-web-scraping-lessons-learned/),
+  [Proskauer](https://newmedialaw.proskauer.com/2022/12/08/hiq-and-linkedin-reach-proposed-settlement-in-landmark-scraping-case/).
+- **Meta Platforms v. Bright Data** (N.D. Cal., No. 3:23-cv-00077-EMC, January 23, 2024). Meta's
+  terms did not stop Bright Data from scraping public data **while logged out**: the terms bind
+  users while they use the service as users, and not after their accounts end. Meta then dropped the
+  claim. A trial-court ruling, so other courts are not bound by it. Sources: [the order](https://ia904708.us.archive.org/2/items/gov.uscourts.cand.406956/gov.uscourts.cand.406956.181.0.pdf),
+  [Farella Braun + Martel](https://www.fbm.com/technology/publications/major-decision-affects-law-of-scraping-and-online-data-collection-meta-platforms-v-bright-data/).
+- **County of Santa Clara v. Superior Court**, 170 Cal.App.4th 1301 (2009). The county could not
+  copyright its parcel basemap or condition its release under the Public Records Act on a licensing
+  agreement: "end user restrictions are incompatible with the purposes and operation of the CPRA."
+  Sources: [EFF](https://www.eff.org/deeplinks/2009/02/california-court-orders-county-release-geographic-),
+  [California Planning & Development Report](https://www.cp-dr.com/post/county-s-attempt-to-withhold-gis-base-map-rejected).
+- **Feist Publications v. Rural Telephone Service**, 499 U.S. 340 (1991). Facts cannot be
+  copyrighted; a compilation is protected only for its original selection or arrangement. Our
+  figures (medians, counts, dates of approval and permit) are facts. Source: [Cornell LII](https://www.law.cornell.edu/supremecourt/text/499/340).
+- **The California Public Records Act** (Gov. Code § 7920.000 and following; renumbered from § 6250
+  on January 1, 2023) applies to every city and county (§ 7920.510). An agency has 10 days to say
+  whether it holds disclosable records, extendable once by up to 14 days in unusual circumstances
+  (§ 7922.535). A pending 2026 bill (AB 1821) would make these business days; its status is
+  unknown. Sources: [§ 7922.535](https://california.public.law/codes/government_code_section_7922.535),
+  [AB 473 (2021)](https://legiscan.com/CA/text/AB473/2021).
+
+**How our approach fits:**
+
+| What we do | Why | Case |
+|---|---|---|
+| Only portals that anyone can search without logging in; no accounts, no fake accounts | Hacking law is unlikely to reach public pages, and terms are hard to enforce against someone who never agreed to them | *hiQ*, *Bright Data* |
+| One request every 8 to 10 seconds; stop on any refusal or block | Overloading a server is its own claim (trespass to chattels), separate from access | *hiQ* settlement |
+| Keep type, status and dates only; hash parcels and addresses; never keep names, descriptions or record numbers | Facts, not the city's expression; no personal information | *Feist*; our rules |
+| Rows stay out of git; publish city-level figures only | Avoids republishing a city's records; figures are facts | *Feist* |
+| Where a city blocks us or wants permission, ask through a Public Records Act request instead | Lawful by design; the city cannot attach use restrictions | *Santa Clara*; CPRA |
+
+**What these cases do not change:**
+
+- **robots.txt.** A portal whose robots.txt disallows Claude (Newport Beach, December 13, 2026) is not
+  pulled by Claude, whatever these cases say.
+- **Logins.** A portal that needs an account (Santa Ana; likely the CityTech cities) is not pulled.
+- **Publishing rows.** Whether record-level rows may ever be published is still a person's call,
+  city by city (`publish_rows` in `data/portal/cities.json`).
+
 ## The closing question
 
 After the awards: if we combined the best Find, Clear and Fund tools from today, could one
