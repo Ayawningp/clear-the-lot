@@ -175,11 +175,14 @@ def more_results_note(page: str) -> str:
     return _text(m.group(1)) if m else ""
 
 
-def has_next_page(page: str) -> bool:
-    """Whether the results grid offers a next page. KNOWN LIMIT: the pager was not seen on a
-    live page (every San Clemente search used in testing fit one page), so this looks for the
-    Telerik and eTRAKiT pager markers and the caller also stops when a page brings no new rows."""
-    return bool(re.search(r'class="rgPageNext"(?![^>]*disabled)|changePage\(\s*(?:\'|&#39;)Next', page))
+def next_button(page: str) -> str:
+    """The name of the results grid's "next page" button, or '' on the last page. Seen on San
+    Clemente 2026-12-13: <input type="submit" name="...rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext"
+    onclick="changePage('next')" ...>, with disabled="disabled" when there is no next page;
+    20 rows a page. KNOWN LIMIT: posting this button (as a browser without JavaScript does) was
+    not tried live; the caller also stops when a page brings no new rows."""
+    m = re.search(r'<input[^>]*name="([^"]*rgSearchRslts\$[^"]*\$btnPageNext)"[^>]*>', page)
+    return html.unescape(m.group(1)) if m and "disabled" not in m.group(0) else ""
 
 
 def parse_detail(page: str, group: str) -> dict:
@@ -315,10 +318,11 @@ class ETrakit:
             seen.update(r["number"] for r in rows)
             print(f"  {group} search '{value}' page {n}: {len(rows)} rows", flush=True)
             page = yield page, rows  # the caller sends back the latest page (after row clicks)
-            if not rows or not has_next_page(page):
+            button = next_button(page)
+            if not rows or not button:
                 return
             fields = form_fields(page)
-            fields.update({"__EVENTTARGET": GRID, "__EVENTARGUMENT": f"FireCommand:{GRID}$ctl00;Page;Next"})
+            fields.update({"__EVENTTARGET": "", "__EVENTARGUMENT": "", button: ""})
             page, n = self._call(url, fields), n + 1
 
     def open_row(self, group: str, state: str, row: dict) -> tuple[str, dict]:

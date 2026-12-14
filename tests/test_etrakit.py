@@ -206,3 +206,16 @@ def test_max_records_stops_and_resumes(portal, capsys):
     etrakit.run("testville", "2025-11", "2025-11", False, 1, test_sample=True, kinds=("permits",))
     with open(portal / "testville_permits.csv", newline="", encoding="utf-8") as fh:
         assert len(list(csv.DictReader(fh))) == 2
+
+
+PAGER = ('<input type="submit" name="ctl00$cplMain$rgSearchRslts$ctl00$ctl03$ctl01$btnPagePrev" value="" '
+         'disabled="disabled" class="aspNetDisabled PagerButton PrevPage" />'
+         '<input type="submit" name="ctl00$cplMain$rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext" value="" '
+         'onclick="changePage(&#39;next&#39;); return false;" class="PagerButton NextPage" />')
+
+
+def test_next_page_button():
+    assert etrakit.next_button(PAGER) == "ctl00$cplMain$rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext"
+    last = PAGER.replace('value="" onclick', 'value="" disabled="disabled" onclick')
+    assert etrakit.next_button(last) == ""
+    assert etrakit.next_button(PERMIT_LIST) == ""

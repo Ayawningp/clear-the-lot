@@ -991,6 +991,46 @@ What it shows:
   shows only transportation, parking and event permits, and the 51 plans are legacy records to August
   2023. Where its current records are is unknown: a question for the City.
 
+## December 13, 2026: an eTRAKiT fetcher (`etrakit.py`), tried on San Clemente only
+
+The three eTRAKiT cities (San Clemente, San Juan Capistrano, Dana Point) stay `inventory_only`: no
+person has read their terms. So this was a small test, at most about 25 requests per city, to learn
+the portal and test the new fetcher. Rows stay on this machine (`.gitignore`).
+
+| City | Requests | robots.txt | Result |
+|---|---|---|---|
+| San Clemente | 25 (16 by hand, 9 by `etrakit.py`) | none (HTTP 404) | Public search works without login. Sample: 2 plans applied 2026-11, 2 permits applied 2026-01 |
+| San Juan Capistrano | 2 (no answer) | unknown | The host name resolves but the connection timed out twice. Down, moved or closed to outside networks: unknown |
+| Dana Point | 1 | HTTP 403 from www.danapoint.org | Treated as a block: nothing else sent, eTRAKiT address not looked up (`fetch_blocked`) |
+
+What San Clemente's eTRAKiT offers (read December 13, 2026; details in `cities.json`):
+
+- **The search takes one field at a time.** Permits: number, address, type or subtype. No date and no
+  parcel field. Projects (planning cases): number, address, name, type, subtype, status and **applied
+  date** ("at least" / "at most"). Parcels: parcel number or address, but a parcel's view listed no
+  permits, so there is **no parcel mode**.
+- **The permit results list has no dates.** Every date is on the record's own view, one request per
+  record. Permit view: Applied, Approved, Issued, Finaled and Expiration dates. Project view: Applied,
+  Approved, Closed and Expired dates.
+- `etrakit.py` keeps the same columns as `energov.py`. Plans: `completed` is the project's Approved
+  date. Permits: `completed` stays blank (the permit's Approved Date, its plan-check approval, has no
+  column), and so does the project Closed date.
+- **By month:** plans are searched by applied date "at least" the first month, and only the listed
+  rows applied in the range are opened. Permits are searched by number per year (`B26-` = 2026;
+  `ASSUMPTION` from the portal's own search help, "B13-1234"). A month range therefore costs whole
+  years of the chosen permit types. A city needs type lists (`etrakit_plans_types`,
+  `etrakit_permits_types`) before a real pull; they are not filled.
+- Each opened record is cached at once; a finished month or year is not searched again.
+- Results come 20 rows a page. Paging posts the grid's "next page" button but **has not been tried
+  live**.
+
+**Before any full pull,** a person must read San Clemente's terms of use (the portal footer only
+disclaims warranties and says use of the site means acceptance), fill the type lists, and remove
+`inventory_only`. A full year of permits costs one request per permit opened plus one per 20 listed,
+about 6 minutes per 36 records at 10 seconds a request. For San Juan Capistrano, check the portal
+link in a browser. For Dana Point, a person finds the eTRAKiT address and reads `robots.txt` and the
+terms in a browser.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
@@ -1037,6 +1077,9 @@ Every city follows the same five steps. Only step 3 depends on the portal system
    - `energov` (Tyler): `energov.py`, one month. Tenant settings are discovered automatically.
    - `accela`: `accela.py`, with the record types from the portal's search form listed in
      `plans_record_types` and `permits_record_types`, and a low `--max-records`.
+   - `etrakit` (CentralSquare): `etrakit.py`, with `etrakit_permit_prefixes` and, before a real
+     pull, `etrakit_plans_types` and `etrakit_permits_types`. `--test-sample` allows a test of at
+     most 10 records on an `inventory_only` city that sets `test_sample_allowed`.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.
