@@ -1,5 +1,5 @@
 {
-  "_readme": "One entry per city permit portal. platform 'energov' is pulled by energov.py, 'accela' by accela.py. To add a Tyler EnerGov city: copy an entry, change base_url, pull one month with --list-types, then fill the type lists. To add an Accela city: copy the yorba_linda entry, change base_url, list the record types its search form offers, pull, then fill the *_steps lists from --list-types. Every type list here is an ASSUMPTION made by the team, not a city or HCD definition; have a planner review it. Plan step 11 (2026-11-20): every Orange County jurisdiction has an entry. Entries with 'inventory_only': true are the portal inventory only: the fetchers refuse them until a person confirms an anonymous public search and reads the terms (terms_checked), then removes 'inventory_only' and fills the type lists. platform values: energov, accela, etrakit, citytech, opengov, other, unknown; fetchers exist for energov and accela only. OUR RULES for every city (team decision 2026-11-20; not any city's terms): (1) credit the city as the source of public data (attribution); (2) no server overload or bot-driven traffic spikes (one request every delay_seconds, cache, stop on a block); (3) no re-use of restricted assets: logos, seals, proprietary GIS software or personal records. These apply on top of each city's own terms_notes.",
+  "_readme": "One entry per city permit portal. platform 'energov' is pulled by energov.py, 'accela' by accela.py. To add a Tyler EnerGov city: copy an entry, change base_url, pull one month with --list-types, then fill the type lists. To add an Accela city: copy the yorba_linda entry, change base_url, list the record types its search form offers, pull, then fill the *_steps lists from --list-types. Every type list here is an ASSUMPTION made by the team, not a city or HCD definition; have a planner review it. Plan step 11 (2026-11-20): every Orange County jurisdiction has an entry. Entries with 'inventory_only': true are the portal inventory only: the fetchers refuse them until a person confirms an anonymous public search and reads the terms (terms_checked), then removes 'inventory_only' and fills the type lists. platform values: energov, accela, etrakit, citytech, opengov, other, unknown; fetchers exist for energov, accela and etrakit (etrakit.py, added 2026-12-13). An inventory_only eTRAKiT entry with 'test_sample_allowed': true may be run with etrakit.py --test-sample (at most 10 records) to learn the portal; that is not a go-ahead for a full pull. OUR RULES for every city (team decision 2026-11-20; not any city's terms): (1) credit the city as the source of public data (attribution); (2) no server overload or bot-driven traffic spikes (one request every delay_seconds, cache, stop on a block); (3) no re-use of restricted assets: logos, seals, proprietary GIS software or personal records. These apply on top of each city's own terms_notes.",
   "laguna_beach": {
     "name": "Laguna Beach",
     "platform": "energov",
@@ -867,7 +867,13 @@
     "base_url": "https://etrakit.sanjuancapistrano.org/etrakit",
     "public_search": "yes (team: /Search/permit.aspx active)",
     "terms_checked": "unknown",
-    "inventory_notes": "No eTRAKiT fetcher yet."
+    "inventory_notes": "eTRAKiT fetcher: etrakit.py (2026-12-13). Host unreachable on 2026-12-13; check the portal link on the city's website in a browser before trying again.",
+    "delay_seconds": 10,
+    "test_sample_allowed": true,
+    "publish_rows": false,
+    "etrakit_checked": "2026-12-13",
+    "base_url_confirmed": "Not confirmed 2026-12-13: the host name resolves, but two connection attempts to https://etrakit.sanjuancapistrano.org/robots.txt timed out (no answer at all). Unknown whether the portal is down, moved, or refuses connections from outside an allowed network. Nothing else was requested.",
+    "robots_txt": "Unknown: the host did not answer (2026-12-13)."
   },
   "san_clemente": {
     "name": "San Clemente",
@@ -880,7 +886,23 @@
     "base_url": "https://cdweb.san-clemente.org/etrakit",
     "public_search": "yes (team: general property search without login)",
     "terms_checked": "unknown",
-    "inventory_notes": "No eTRAKiT fetcher yet."
+    "inventory_notes": "eTRAKiT fetcher: etrakit.py (2026-12-13). Still inventory_only: terms not read by a person. Type lists (etrakit_plans_types, etrakit_permits_types) not filled.",
+    "delay_seconds": 10,
+    "test_sample_allowed": true,
+    "publish_rows": false,
+    "etrakit_checked": "2026-12-13",
+    "base_url_confirmed": "2026-12-13: https://cdweb.san-clemente.org/etrakit/Search/permit.aspx, project.aspx and parcel.aspx load without login (HTTP 200). The page footer links CentralSquare and shows the city's address.",
+    "robots_txt": "Portal host cdweb.san-clemente.org: none (HTTP 404, 2026-12-13).",
+    "etrakit_search": "Read 2026-12-13. Permit search (Search/permit.aspx) by ONE field: Permit Number, Address, PERMITTYPE, PERMITSUBTYPE; operators Begins With, Contains, Equals, At Least, At Most. No date and no parcel field. Results list: Permit Number, Permit Type, Permit Sub Type, Address (no dates). Project (planning) search (Search/project.aspx): Project Number, Address, PROJECT_NAME, PROJECTTYPE, PROJECTSUBTYPE, STATUS, APPLIED; results list: Project Number, PROJECT_NAME, PROJECTTYPE, PROJECTSUBTYPE, Address, APPLIED, STATUS. Parcel search (Search/parcel.aspx): SITE_APN, SITE_ADDR, STRUCTURE; a parcel's view has tabs Parcel Info, Restriction Details, Building, Legal Desc, Inspections and showed no list of permits, so etrakit.py has no parcel mode. The search page carries an empty reCAPTCHA panel; no CAPTCHA was shown in 25 requests. Results come 20 rows a page; the pager is a 'next page' submit button (paging not yet tried live).",
+    "etrakit_dates": "Read 2026-12-13 on one permit and one project view. Permit view: Type, Subtype, Status, Applied Date, Approved Date, Issued Date, Finaled Date, Expiration Date (blank when the portal shows none). Project view: Type, Subtype, Status, Applied, Approved, Closed, Expired, a status date and Due Date. etrakit.py keeps permits' applied, issued, finaled, expires and plans' applied, completed (= Approved), expires; the permit Approved Date and project Closed date have no column in FIELDS and are not kept.",
+    "etrakit_permit_prefixes": [
+      "B"
+    ],
+    "etrakit_prefix_note": "ASSUMPTION (2026-12-13): building permits are numbered B<yy>-<sequence>. Source: the portal's own search help ('Permit No - example: B13-1234') and permits B26-0001 to B26-0009, which include electrical, plumbing, reroof and solar types under the same prefix. Whether any permit type uses another prefix is unknown.",
+    "terms_notes": "Not read by a person yet. Page footer (2026-12-13): 'No warranties, expressed or implied, are provided for the data herein, its use, or its interpretation. Utilization of this website indicates understanding and acceptance of this statement.' No terms-of-use link was seen on the search page. Read the city's terms before any full pull.",
+    "etrakit_sample": "2026-12-13, etrakit.py --test-sample --max-records 2, 9 requests: plans applied 2026-11 (project search APPLIED at least 11/1/2026: 20 rows on page 1; 2 opened) and permits 2026-01 (permit numbers beginning 'B26-': 20 rows on page 1; 2 opened). All 4 opened records had an applied date and a parcel number and address to hash. Rows stay on this machine (data/portal/san_clemente_*.csv is ignored by git).",
+    "etrakit_types_seen": "2026-12-13, not a full list. Permit type / subtype, from the 9 permits numbered B26-0001 to B26-0009: BLDG SFD / ADD/ALTER, REROOF / NON-RES, PLUMBING / RES, ELECTRICAL / RES, SOLAR APP PLUS / SOLAR ELECTRIC RES. Project type / subtype, from the 2 projects opened: ADMINISTRATIVE DEVELOPMENT PERMIT / NEW, MINOR CONDITIONAL USE PERMIT / NEW. Statuses on opened records: PLAN CHECK, FINALED (permits); UNDER REVIEW (projects). Which types are housing is not decided.",
+    "etrakit_requests_2026_12_13": 25
   },
   "dana_point": {
     "name": "Dana Point",
@@ -893,7 +915,13 @@
     "city_page": "https://www.danapoint.org/Services/Permit-Center",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Exact eTRAKiT subdomain not recorded."
+    "inventory_notes": "Exact eTRAKiT subdomain not recorded. Not looked up on 2026-12-13 because the city site refused our first request (see robots_txt).",
+    "delay_seconds": 10,
+    "test_sample_allowed": true,
+    "publish_rows": false,
+    "etrakit_checked": "2026-12-13",
+    "robots_txt": "City site www.danapoint.org/robots.txt answered HTTP 403 to our client (2026-12-13). Treated as a block: no other request was sent and the eTRAKiT address was not looked up.",
+    "fetch_blocked": "www.danapoint.org answered HTTP 403 to our robots.txt request (2026-12-13). A person should find the eTRAKiT address in a browser, read robots.txt and the terms, and record base_url before any automated request."
   },
   "fountain_valley": {
     "name": "Fountain Valley",
