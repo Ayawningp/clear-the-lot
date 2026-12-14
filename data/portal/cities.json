@@ -1001,16 +1001,18 @@
   },
   "newport_beach": {
     "name": "Newport Beach",
-    "platform": "other",
+    "platform": "energov",
     "platform_confirmed": true,
     "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
-    "inventory_status": "Confirmed on newportbeachca.gov ('CiViC')",
+    "inventory_status": "Confirmed on newportbeachca.gov ('CiViC') 2026-12-13: the city's solar guide links CiViC to an EnerGov Self Service address (css.newportbeachca.gov/EnerGov_Prod/SelfService, per a web search); its tenant list answers without login (tenant 'NewportBeachCAProd').",
     "city_page": "https://www.newportbeachca.gov",
     "public_search": "unknown",
     "terms_checked": "unknown",
-    "inventory_notes": "Vendor unknown: one third-party page called it EnerGov, the city says only CiViC. Its 'Permit Search by Address' covers only activity since the city started the software."
+    "inventory_notes": "Vendor unknown: one third-party page called it EnerGov, the city says only CiViC. Its 'Permit Search by Address' covers only activity since the city started the software. Do not pull with Claude: see robots_txt.",
+    "base_url": "https://css.newportbeachca.gov/EnerGov_Prod/SelfService",
+    "robots_txt": "Portal host css.newportbeachca.gov, read 2026-12-13 (Cloudflare managed): 'User-agent: *' Allow with 'Content-Signal: search=yes,ai-train=no,use=reference'; but ClaudeBot, Claude-User, Claude-Web and anthropic-ai (and other AI crawlers and agents) are 'Disallow: /'. Claude does not pull this portal. Whether the team pulls it any other way is a person's decision. (One tenant-list request was sent before the file was read in full.)"
   },
   "orange": {
     "name": "Orange",
