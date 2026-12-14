@@ -239,7 +239,15 @@
     "terms_url": "https://missionviejo.gov/departments/information-technology/privacy-policy",
     "terms_notes": "Read 2026-12-11, 'Policies' page, Copyright/Trademark: 'Any use of the materials stored on the City's website is prohibited without the written permission of the City of Mission Viejo'; also prohibited without prior written permission: re-use of website content from a City server, distribution, and mirroring on a non-City server. Same wording as Fullerton's. OWNER DECISION 2026-12-13: pull, with the City's written-permission wording known; rows kept out of git (publish_rows false); city-level figures only, if any are published, still a person's call. Hold lifted.",
     "delay_seconds": 10,
-    "publish_rows": false
+    "publish_rows": false,
+    "housing_permit_types": [],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [],
+    "permit_dead_statuses": [],
+    "permit_dead_unless_issued_statuses": [],
+    "assumption_note": "2026-12-13 (drafted by Claude for the owner): NO TYPE LISTS POSSIBLE from the public portal. Full pull January 2023 to November 2026 (151 requests): 5,966 permits and 51 plans. 5,564 permits are 'Legacy Permit - Legacy Permit' with no type or work class beyond that, applied January to early September 2023 (about 600 to 750 a month), then almost none; from September 2023 the public search shows only Transportation (311), Parking (85) and Special Events (6) permits. The 51 plans are all 'Legacy Plan', January to August 2023. So building permits and planning cases after the city's apparent system change in September 2023 are not in the anonymous public search (whether they are behind a login or in another system is unknown). Against the APR (2023 on): 21 of 92 permit dates match a Legacy Permit on the same parcel and day; 0 of 8 approval dates match. Approval wait and permit wait: unknown from the portal. A person could ask the City where its current permit records are published."
   },
   "fullerton": {
     "name": "Fullerton",
