@@ -43,6 +43,7 @@ PROJECT_LIST = """
 
 def permit_view(number="B26-0001", issued="3/19/2026"):
     return f"""
+<span id="cplMain_lblActivityNo">{number}</span>
 <div id="cplMain_RadPageViewPermitInfo">
 <span id="cplMain_ctl07_lblPermitTypeLbl">Type:</span><span id="cplMain_ctl07_lblPermitType">BLDG SFD</span>
 <span id="cplMain_ctl07_lblPermitSubtypeLbl">Subtype:</span><span id="cplMain_ctl07_lblPermitSubtype">NEW</span>
@@ -64,6 +65,7 @@ def permit_view(number="B26-0001", issued="3/19/2026"):
 
 
 PROJECT_VIEW = """
+<span id="cplMain_lblActivityNo">PLN26-001</span>
 <span id="cplMain_ctl06_lblProjectDesc">Example Project for Pat Example</span>
 <span id="cplMain_ctl06_lblProjectType">ADMINISTRATIVE DEVELOPMENT PERMIT</span>
 <span id="cplMain_ctl06_lblProjectsubtype">NEW</span>
@@ -148,12 +150,12 @@ class FakePortal:
     def search(self, group, field, oper, value):
         self.requests += 2  # the form, then the search
         page = PERMIT_LIST if group == "permits" else PROJECT_LIST
-        page = yield page, etrakit.parse_list(page, group)
+        yield page, etrakit.parse_list(page, group)
 
-    def open_row(self, group, state, row):
+    def open_row(self, group, list_page, row):
         self.requests += 1
         page = permit_view(row["number"]) if group == "permits" else PROJECT_VIEW
-        return state, etrakit.parse_detail(page, group)
+        return etrakit.parse_detail(page, group)
 
 
 @pytest.fixture
@@ -219,3 +221,247 @@ def test_next_page_button():
     last = PAGER.replace('value="" onclick', 'value="" disabled="disabled" onclick')
     assert etrakit.next_button(last) == ""
     assert etrakit.next_button(PERMIT_LIST) == ""
+
+
+# ------------------------------------------------------------ a fake eTRAKiT server (form state)
+#
+# It answers the same postbacks the real portal does, keeping its "view state" in a hidden
+# field, and copies two behaviours seen on San Clemente's portal on 2026-12-14:
+#   1. A record with no site address, opened from the PREVIOUS record's view, shows the previous
+#      record's address and map link (the view state carries them over). Opened from a list
+#      page, it shows none. Its own number label (lblActivityNo) is always right.
+#   2. Any search lists at most CAP rows, in no date order, with the note "Your search returned
+#      CAP of N total records."; 20 rows a page; a "next page" submit button.
+# Every number, date and address below is invented.
+
+PAGE_SIZE = 20
+NEXT = "ctl00$cplMain$rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext"
+
+
+def _rec(number, typ, applied, address):
+    return {"number": number, "type": typ, "applied": applied, "address": address}
+
+
+class FakeServer:
+    def __init__(self, plans=(), permits=(), cap=1000):
+        self.data = {"project": list(plans), "permit": list(permits)}
+        self.cap, self.requests, self.searches = cap, 0, []
+
+    # -- what the client sees
+    def __call__(self, url, fields=None):
+        self.requests += 1
+        kind = "project" if url.endswith("project.aspx") else "permit"
+        if fields is None:
+            return '<input type="hidden" name="__VIEWSTATE" value="list|||||" />' + self.form(kind)
+        st = dict(zip(("view", "field", "oper", "value", "page", "carry"),
+                      fields["__VIEWSTATE"].split("|")))
+        if fields.get("__EVENTTARGET") == "ctl00$cplMain$btnSearch":
+            st.update(field=fields["ctl00$cplMain$ddSearchBy"], oper=fields["ctl00$cplMain$ddSearchOper"],
+                      value=fields["ctl00$cplMain$txtSearchString"], page="0")
+            self.searches.append((st["oper"], st["value"]))
+            return self.list_page(kind, st)
+        if NEXT in fields:
+            st["page"] = str(int(st["page"]) + 1)
+            return self.list_page(kind, st)
+        if fields.get("__EVENTTARGET") == etrakit.GRID:
+            i = int(fields["__EVENTARGUMENT"].split(";")[1])
+            rec = self.results(kind, st)[0][int(st["page"]) * PAGE_SIZE + i]
+            return self.view_page(kind, st, rec)
+        raise AssertionError("unexpected postback")
+
+    def results(self, kind, st):
+        rows = self.data[kind]
+        if st["oper"] == "AT LEAST":
+            m, d, y = map(int, st["value"].split("/"))
+            rows = [r for r in rows if r["applied"] >= f"{y}-{m:02d}-{d:02d}"]
+        elif st["oper"] == "CONTAINS":
+            rows = [r for r in rows if st["value"] in r["number"]]
+        elif st["oper"] == "BEGINS WITH":
+            rows = [r for r in rows if r["number"].startswith(st["value"])]
+        rows = sorted(rows, key=lambda r: r["number"][::-1])  # no date order
+        return rows[:self.cap], len(rows)
+
+    # -- pages
+    def _state(self, st):
+        return "|".join(st.get(k, "") for k in ("view", "field", "oper", "value", "page", "carry"))
+
+    def form(self, kind):  # the search form, on every page as on the portal
+        opts = "".join(f'<option value="{o}">{o}</option>' for o in
+                       ("Project_Main.PROJECT_NO", "Project_Main.APPLIED", "Permit_Main.PERMIT_NO"))
+        ops = "".join(f'<option value="{o}">{o}</option>' for o in
+                      ("BEGINS WITH", "CONTAINS", "EQUALS", "AT LEAST", "AT MOST"))
+        return (f'<select name="ctl00$cplMain$ddSearchBy">{opts}</select>'
+                f'<select name="ctl00$cplMain$ddSearchOper">{ops}</select>')
+
+    def grid(self, kind, st):
+        rows, total = self.results(kind, st)
+        page = int(st["page"])
+        shown = rows[page * PAGE_SIZE:(page + 1) * PAGE_SIZE]
+        key = "PROJECT_NO" if kind == "project" else "PERMIT_NO"
+        # The list shows the applied date as m/d/yyyy.
+        trs = "".join(f'<tr id="ctl00_cplMain_rgSearchRslts_ctl00__{i}"><td>{r["number"]}</td><td>{r["type"]}</td>'
+                      f'<td>{int(r["applied"][5:7])}/{int(r["applied"][8:])}/{r["applied"][:4]}</td></tr>'
+                      for i, r in enumerate(shown))
+        keys = json.dumps({str(i): {key: r["number"]} for i, r in enumerate(shown)})
+        last = (page + 1) * PAGE_SIZE >= len(rows)
+        note = f"Your search returned {len(rows):,} of {total:,} total records." if total > len(rows) else " "
+        heads = "<th>Number</th><th>PROJECTTYPE</th><th>APPLIED</th>" if kind == "project" \
+            else "<th>Permit Number</th><th>Permit Type</th><th>Other</th>"
+        return (f'<table id="ctl00_cplMain_rgSearchRslts_ctl00"><thead><tr>{heads}</tr></thead>{trs}</table>'
+                f'<script>{{"_clientKeyValues":{keys},"z":0}}</script>'
+                f'<input type="submit" name="{NEXT}" value="" {"disabled=\"disabled\" " if last else ""}/>'
+                f'<span id="cplMain_lblMoreResults">{note}</span>')
+
+    def list_page(self, kind, st):
+        st = {**st, "view": "list"}
+        return (f'<input type="hidden" name="__VIEWSTATE" value="{self._state(st)}" />'
+                + self.form(kind) + self.grid(kind, st))
+
+    def view_page(self, kind, st, rec):
+        carry = st.get("carry", "") if st["view"] == "view" else ""
+        if rec["address"]:
+            carry = f'{rec["number"]}~{rec["address"]}'
+        shown_no, shown_addr = carry.split("~") if carry else ("", "")
+        st = {**st, "view": "view", "carry": carry}
+        lbl = "Project" if kind == "project" else "Permit"
+        t, a, s = ("lblProjectType", "lblProjectAppliedDate", "lblProjectstatus") if kind == "project" \
+            else ("lblPermitType", "lblPermitAppliedDate", "lblPermitStatus")
+        y, m, d = rec["applied"].split("-")
+        link = (f'<a id="cplMain_ctl08_hlSiteAddress" title="View on Map" onClick="openBingMap(&#39;'
+                f'../MS_vMap.aspx?Group={lbl}&amp;ActivityNo={shown_no}&#39;)">{shown_addr}</a>'
+                if shown_no else '<a id="cplMain_ctl08_hlSiteAddress" title="View on Map"></a>')
+        parcel = '<a title="Go to Parcel" href="parcel.aspx">000-000-00</a>' if rec["address"] else ""
+        return (f'<input type="hidden" name="__VIEWSTATE" value="{self._state(st)}" />'
+                f'<span id="cplMain_lblActivityNo">{rec["number"]}</span>'
+                f'<span id="cplMain_ctl07_{t}">{rec["type"]}</span>'
+                f'<span id="cplMain_ctl07_{s}">APPROVED</span>'
+                f'<span id="cplMain_ctl07_{a}">{int(m)}/{int(d)}/{y}</span>'
+                f'{link}{parcel}' + self.grid(kind, st))
+
+
+REAL_CLIENT = etrakit.ETrakit
+
+
+def fake_client(server):
+    client = REAL_CLIENT.__new__(REAL_CLIENT)
+    client.base, client.delay, client.requests, client.last_list = "https://example.test/etrakit", 0, 0, {}
+    client._call = server
+    return client
+
+
+def _plans(n, yy="26", every_third_no_address=True, typ="ADMINISTRATIVE DEVELOPMENT PERMIT", letters="TST"):
+    return [_rec(f"{letters}{yy}-{k:03d}", typ, f"20{yy}-{1 + k % 12:02d}-{1 + k % 27:02d}",
+                 "" if every_third_no_address and k % 3 == 2 else f"{k} TEST WAY")
+            for k in range(n)]
+
+
+def test_view_state_carries_previous_address_over():
+    """Reproduces the 2026-12-14 stop: a record with no address, clicked from the previous
+    record's view, shows the previous record's map link and address."""
+    server = FakeServer(plans=_plans(3))
+    c = fake_client(server)
+    gen = c.search("plans", "Project_Main.APPLIED", "AT LEAST", "1/1/2026")
+    page, rows = next(gen)
+    byno = {r["number"]: r for r in rows}
+    with_addr, without = byno["TST26-001"], byno["TST26-002"]
+    url = "https://example.test/etrakit/Search/project.aspx"
+    f = {**etrakit.form_fields(page), "__EVENTTARGET": etrakit.GRID,
+         "__EVENTARGUMENT": f"RowClick;{with_addr['index']}"}
+    view = server(url, f)
+    f = {**etrakit.form_fields(view), "__EVENTTARGET": etrakit.GRID,
+         "__EVENTARGUMENT": f"RowClick;{without['index']}"}
+    d = etrakit.parse_detail(server(url, f), "plans")
+    assert d["map_no"] == "TST26-001"  # stale: the old check stopped here ("not the row clicked")
+    assert d["activity_no"] == "TST26-002"  # the record's own label is right
+    assert d["address"] == "" and d["apn"] == ""  # the stale address is never kept
+    etrakit.check_opened(d, without)  # and the row check passes on the label
+
+
+def test_check_opened_stops_on_wrong_record_and_reads_cut_type_names():
+    row = {"number": "TST26-002", "type": "ADMINISTRATIVE DEVELOPMENT PER...", "applied": "2026-03-03"}
+    with pytest.raises(SystemExit):
+        etrakit.check_opened({"activity_no": "TST26-001", "map_no": "", "type": "", "applied": ""}, row)
+    # No number on the view at all: the cut list type matches the full one, and the date.
+    etrakit.check_opened({"activity_no": "", "map_no": "", "type": "ADMINISTRATIVE DEVELOPMENT PERMIT",
+                          "applied": "2026-03-03"}, row)
+    with pytest.raises(SystemExit):
+        etrakit.check_opened({"activity_no": "", "map_no": "", "type": "ADMINISTRATIVE DEVELOPMENT PERMIT",
+                              "applied": "2026-03-04"}, row)
+
+
+def test_capped_total():
+    assert etrakit.capped_total("Your search returned 1,000 of 2,114 total records. Please refine") == 2114
+    assert etrakit.capped_total("Your search returned 1,000 of 1,000 total records.") == 0
+    assert etrakit.capped_total("") == 0
+
+
+@pytest.fixture
+def served(tmp_path, monkeypatch):
+    city = {"name": "Testville", "platform": "etrakit", "base_url": "https://example.test/etrakit",
+            "etrakit_permit_prefixes": ["B"],
+            "etrakit_plans_types": ["ADMINISTRATIVE DEVELOPMENT PERMIT"],
+            "etrakit_permits_types": ["BLDG SFD"]}
+    (tmp_path / "cities.json").write_text(json.dumps({"testville": city}))
+    monkeypatch.setattr(etrakit, "PORTAL", tmp_path)
+    holder = {}
+
+    def make(server):
+        holder["server"] = server
+        monkeypatch.setattr(etrakit, "ETrakit", lambda city: fake_client(server))
+        return server
+    return make
+
+
+def _cached(tmp_path):
+    with open(tmp_path / "cache" / "testville" / "records.csv", newline="", encoding="utf-8") as fh:
+        return {r["record_key"]: r for r in csv.DictReader(fh)}
+
+
+def test_run_crosses_pages_and_keeps_each_records_own_address(served, tmp_path):
+    """45 cases over 3 results pages; every third has no address. All open, each with its own
+    address hash or none, never the previous record's."""
+    plans = _plans(45)
+    server = served(FakeServer(plans=plans))
+    etrakit.run("testville", "2026-01", "2026-12", False, 100, False, kinds=("plans",))
+    rows = _cached(tmp_path)
+    assert len(rows) == 45
+    for r in plans:
+        got = rows[etrakit.record_key(r["number"])]
+        assert got["addr_key"] == _hash(norm_address(r["address"]), digits_only=False)
+        assert got["applied"] == r["applied"]
+    assert server.requests == 1 + 1 + 2 + 45  # form, search, 2 more pages, 45 clicks
+
+
+def test_capped_date_search_falls_back_to_number_years(served, tmp_path, capsys):
+    """The date search is cut short at 30 rows, so the run searches numbers by year: '25-' and
+    '26-' (35 rows, cut short too, so '26-0', then '26-00' to '26-03'), then '24-', because one
+    case applied in January 2025 carries a 2024 number. Every wanted case is opened."""
+    plans = (_plans(35, "26") + _plans(12, "25", typ="SIGN", letters="SG") + _plans(5, "25")
+             + [_rec("TST24-099", "ADMINISTRATIVE DEVELOPMENT PERMIT", "2025-01-05", "9 TEST WAY"),
+                _rec("TST24-001", "ADMINISTRATIVE DEVELOPMENT PERMIT", "2024-06-01", "1 TEST WAY")])
+    server = served(FakeServer(plans=plans, cap=30))
+    etrakit.run("testville", "2025-01", "2026-12", False, 500, False, kinds=("plans",))
+    rows = _cached(tmp_path)
+    want = [r for r in plans if r["type"] != "SIGN" and r["applied"] >= "2025-01-01"]
+    assert {etrakit.record_key(r["number"]) for r in want} == set(rows)
+    out = capsys.readouterr().out
+    assert "the portal's total: 53" in out and "COVERAGE INCOMPLETE" not in out
+    assert server.searches[0] == ("AT LEAST", "1/1/2025")
+    assert ("CONTAINS", "24-") in server.searches and ("CONTAINS", "23-") not in server.searches
+    assert ("CONTAINS", "26-03") in server.searches
+    done = (tmp_path / "cache" / "testville" / "done.txt").read_text().split()
+    assert "plans:2025-01" in done
+
+
+def test_permit_prefix_cut_short_is_split_before_any_click(served, tmp_path):
+    permits = [_rec(f"B26-{k:04d}", "BLDG SFD" if k % 2 else "ELECTRICAL", "2026-02-03",
+                    "" if k % 5 == 4 else f"{k} TEST WAY") for k in range(45)]
+    server = served(FakeServer(permits=permits, cap=30))
+    etrakit.run("testville", "2026-01", "2026-12", False, 500, False, kinds=("permits",))
+    rows = _cached(tmp_path)
+    assert len(rows) == 22  # every BLDG SFD, across 'B26-00' to 'B26-004'
+    assert server.searches[:2] == [("BEGINS WITH", "B26-"), ("BEGINS WITH", "B26-0")]
+    for r in permits:
+        if r["type"] == "BLDG SFD":
+            got = rows[etrakit.record_key(r["number"])]
+            assert got["addr_key"] == _hash(norm_address(r["address"]), digits_only=False)

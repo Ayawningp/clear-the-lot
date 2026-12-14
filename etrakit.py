@@ -13,11 +13,17 @@ on San Clemente's portal on 2026-12-13 (16 requests, by hand, before this was wr
     opens with one more request per record (a click on the row; an ASP.NET postback).
   * so, by month:
       plans   -> search APPLIED "at least" the first day of --start, keep the listed rows
-                 applied in the range, open each one.
+                 applied in the range, open each one. Any search lists at most 1,000 rows
+                 (San Clemente, 2026-12-14); when the date search is cut short, search by
+                 project-number year instead and check the count (see _walk_plans).
       permits -> search permit numbers by year ("B26-" = 2026, the number pattern the portal's
                  own search help gives), keep the listed rows of the wanted types, open each
                  one. A month range therefore costs whole years of the chosen types; the
-                 applied month is only known once a record is opened.
+                 applied month is only known once a record is opened. A list cut short is
+                 searched again one digit longer ("B26-0", "B26-1", ...) at once.
+  * rows are clicked from their list page's form state, never from the previous record's
+    view: a view's state can carry the previous record's address and map link over to a
+    record that has none (San Clemente, 2026-12-14; see parse_detail).
   * the parcel search lists parcels, and a parcel's view showed no list of permits or projects
     (San Clemente, 2026-12-13), so there is no parcel mode yet (--parcels-from says so).
 
@@ -78,6 +84,7 @@ GROUPS = {
                            "approved": "lblPermitApprovedDate", "issued": "lblPermitIssuedDate",
                            "finaled": "lblPermitFinaledDate", "expires": "lblPermitExpirationDate"}},
     "plans": {"page": "project", "key": "PROJECT_NO", "date_field": "Project_Main.APPLIED",
+              "number_field": "Project_Main.PROJECT_NO",
               "labels": {"type": "lblProjectType", "subtype": "lblProjectsubtype",
                          "status": "lblProjectstatus", "applied": "lblProjectAppliedDate",
                          "approved": "lblProjectApprovedDate", "closed": "lblProjectClosedDate",
@@ -130,6 +137,12 @@ def search_options(page: str) -> list[str]:
     return re.findall(r'<option[^>]*value="([^"]*)"', m.group(1)) if m else []
 
 
+def search_operators(page: str) -> list[str]:
+    """The operators the search form offers (values of its operator drop-down)."""
+    m = re.search(r'<select[^>]*name="ctl00\$cplMain\$ddSearchOper"[^>]*>(.*?)</select>', page, re.S)
+    return re.findall(r'<option[^>]*value="([^"]*)"', m.group(1)) if m else []
+
+
 def blocked(page: str) -> str:
     """Why a page looks like a block, or ''. The api.js include alone is not a CAPTCHA: San
     Clemente's search page loads it on every visit with an empty reCAPTCHA panel."""
@@ -179,8 +192,9 @@ def next_button(page: str) -> str:
     """The name of the results grid's "next page" button, or '' on the last page. Seen on San
     Clemente 2026-12-13: <input type="submit" name="...rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext"
     onclick="changePage('next')" ...>, with disabled="disabled" when there is no next page;
-    20 rows a page. KNOWN LIMIT: posting this button (as a browser without JavaScript does) was
-    not tried live; the caller also stops when a page brings no new rows."""
+    20 rows a page. Posting this button (as a browser without JavaScript does) turns the page:
+    tried on San Clemente's project list on 2026-12-14 (pages 2 and 3, rows new and in order).
+    The caller also stops when a page brings no new rows."""
     m = re.search(r'<input[^>]*name="([^"]*rgSearchRslts\$[^"]*\$btnPageNext)"[^>]*>', page)
     return html.unescape(m.group(1)) if m and "disabled" not in m.group(0) else ""
 
@@ -188,21 +202,47 @@ def next_button(page: str) -> str:
 def parse_detail(page: str, group: str) -> dict:
     """The record view: type, subtype, status and dates by their label ids; the parcel number
     and site address only so they can be hashed. Names, contacts, descriptions and notes sit
-    in the same page and are never read."""
+    in the same page and are never read.
+
+    The record's own number is the label `cplMain_lblActivityNo` (San Clemente, 2026-12-14).
+    The map link beside the address also carries a record number, but it can be STALE: when a
+    record without a site address was opened from the previous record's view, the portal kept
+    the previous record's address text and map link (ASP.NET view state carried over; seen on
+    San Clemente 2026-12-14). So the address and parcel number are kept only when the map link
+    names this same record; otherwise both are left blank (unknown), never borrowed."""
     out = {}
     for field, suffix in GROUPS[group]["labels"].items():
         m = re.search(r'id="cplMain_ctl\d+_%s"[^>]*>(.*?)</span>' % suffix, page, re.S)
         value = _text(m.group(1)) if m else ""
         out[field] = value if field in ("type", "subtype", "status") else _iso(value)
+    # The record numbers are used only in memory, to check the right record opened.
+    own = re.search(r'id="cplMain_lblActivityNo"[^>]*>(.*?)</', page, re.S)
+    act = re.search(r'id="cplMain_ctl\d+_hlSiteAddress"[^>]*?ActivityNo=([^&\'"]+)', page)
+    out["activity_no"] = _text(own.group(1)) if own else ""
+    out["map_no"] = html.unescape(act.group(1)) if act else ""
     apn = re.search(r'title="Go to Parcel"[^>]*>(.*?)</a>', page, re.S)
     addr = re.search(r'id="cplMain_ctl\d+_hlSiteAddress"[^>]*>(.*?)</a>', page, re.S)
-    out["apn"] = _text(apn.group(1)) if apn else ""
-    out["address"] = _text(addr.group(1)) if addr else ""
-    # The record number, from the map link beside the address, to check the right record
-    # opened. Used only in memory.
-    act = re.search(r'id="cplMain_ctl\d+_hlSiteAddress"[^>]*?ActivityNo=([^&\'"]+)', page)
-    out["activity_no"] = html.unescape(act.group(1)) if act else ""
+    same = out["map_no"] and out["map_no"] == (out["activity_no"] or out["map_no"])
+    out["apn"] = _text(apn.group(1)) if apn and same else ""
+    out["address"] = _text(addr.group(1)) if addr and same else ""
     return out
+
+
+def same_type(listed: str, viewed: str) -> bool:
+    """The list cuts long type names ('ADMINISTRATIVE DEVELOPMENT PER...'); the view does not."""
+    if listed.endswith("..."):
+        return viewed.startswith(listed[:-3])
+    return listed == viewed
+
+
+def capped_total(note: str) -> int:
+    """The total in the portal's note 'Your search returned 1,000 of 2,114 total records', when
+    the list is cut short; 0 when it is not (no note, or as many shown as found)."""
+    m = re.search(r"returned\s+([\d,]+)\s+of\s+([\d,]+)", note or "")
+    if not m:
+        return 0
+    shown, total = (int(x.replace(",", "")) for x in m.groups())
+    return total if total > shown else 0
 
 
 def record_key(number: str) -> str:
@@ -247,6 +287,7 @@ class ETrakit:
         self.origin = "/".join(self.base.split("/")[:3])
         self.delay = city.get("delay_seconds", 10)
         self.requests = 0
+        self.last_list = {}  # group -> the latest results page (a list page, never a record view)
         self.opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         self.check_robots()
@@ -302,22 +343,32 @@ class ETrakit:
         return out
 
     def search(self, group: str, field: str, oper: str, value: str):
-        """Yield (page html, rows) for one search, a results page at a time. Search values
-        (permit-number prefixes, dates) carry nothing personal."""
+        """Yield (list page html, rows) for one search, a results page at a time. Search values
+        (record-number pieces, dates) carry nothing personal.
+
+        Every row is clicked from its LIST page's form state, and the next page is asked for
+        from the list page too, never from a record view: a record view's state can carry the
+        previous record's address over (see parse_detail). Paging from a list page and clicking
+        rows from it was tested on San Clemente on 2026-12-14. A new search is posted from the
+        last list page of the same group when there is one (one request instead of two)."""
         url = f"{self.base}/Search/{GROUPS[group]['page']}.aspx"
-        form = self._call(url)
+        form = self.last_list.get(group) or self._call(url)
         if field not in search_options(form):
             sys.exit(f"The {group} search does not offer '{field}' (offers {search_options(form)}).")
+        if search_operators(form) and oper not in search_operators(form):
+            sys.exit(f"The {group} search does not offer the operator '{oper}' "
+                     f"(offers {search_operators(form)}).")
         fields = form_fields(form)
         fields.update({"__EVENTTARGET": "ctl00$cplMain$btnSearch", "__EVENTARGUMENT": "",
                        "ctl00$cplMain$ddSearchBy": field, "ctl00$cplMain$ddSearchOper": oper,
                        "ctl00$cplMain$txtSearchString": value})
         page, seen, n = self._call(url, fields), set(), 1
         while True:
+            self.last_list[group] = page
             rows = [r for r in parse_list(page, group) if r["number"] not in seen]
             seen.update(r["number"] for r in rows)
-            print(f"  {group} search '{value}' page {n}: {len(rows)} rows", flush=True)
-            page = yield page, rows  # the caller sends back the latest page (after row clicks)
+            print(f"  {group} search {oper} '{value}' page {n}: {len(rows)} rows", flush=True)
+            yield page, rows
             button = next_button(page)
             if not rows or not button:
                 return
@@ -325,19 +376,28 @@ class ETrakit:
             fields.update({"__EVENTTARGET": "", "__EVENTARGUMENT": "", button: ""})
             page, n = self._call(url, fields), n + 1
 
-    def open_row(self, group: str, state: str, row: dict) -> tuple[str, dict]:
-        """Click one results row (one request). Returns the new page and the parsed view.
-        Stops if the view that opens is not the record clicked."""
+    def open_row(self, group: str, list_page: str, row: dict) -> dict:
+        """Click one results row from its list page's state (one request). Returns the parsed
+        view. Stops if the view that opens is not the record clicked."""
         url = f"{self.base}/Search/{GROUPS[group]['page']}.aspx"
-        fields = form_fields(state)
+        fields = form_fields(list_page)
         fields.update({"__EVENTTARGET": GRID, "__EVENTARGUMENT": f"RowClick;{row['index']}"})
-        page = self._call(url, fields)
-        d = parse_detail(page, group)
-        if d["activity_no"] and d["activity_no"] != row["number"]:
+        d = parse_detail(self._call(url, fields), group)
+        check_opened(d, row)
+        return d
+
+
+def check_opened(d: dict, row: dict) -> None:
+    """The view must be the row clicked: by the record's own number label; failing that, by
+    the map link's number; failing both, by type (and applied date when listed)."""
+    number = d["activity_no"] or d["map_no"]
+    if number:
+        if number != row["number"]:
             sys.exit("The record view that opened is not the row clicked. Stopping.")
-        if not d["activity_no"] and row.get("type") and d["type"] != row["type"]:
-            sys.exit("The record view that opened does not match the row clicked. Stopping.")
-        return page, d
+        return
+    if not row.get("type") or not same_type(row["type"], d["type"]) \
+            or (row.get("applied") and row["applied"] != d["applied"]):
+        sys.exit("The record view that opened does not match the row clicked. Stopping.")
 
 
 # ---------------------------------------------------------------- runs
@@ -382,28 +442,80 @@ class _Cap(Exception):
     pass
 
 
-def _harvest(client, cache, records, group, gen, keep, budget) -> bool:
-    """Walk a search, open every kept row not cached yet, save each at once. True when the
-    whole list was walked (no --max-records stop)."""
-    page, rows = next(gen)
-    while True:
+def _harvest(client, cache, records, group, gen, keep, budget, split=False, listed=None) -> str:
+    """Walk a search, open every kept row not cached yet, save each at once. Rows are clicked
+    from their own list page (see ETrakit.search). Returns '' when the whole list was walked,
+    else the portal's note that it was cut short. With split=True a list that is cut short is
+    left at once, before any row is opened or page turned, so the caller can search again in
+    smaller pieces. `listed` (in memory only) collects number -> applied of every row listed."""
+    for n, (page, rows) in enumerate(gen):
+        note = more_results_note(page) if n == 0 else note
+        if n == 0 and note:
+            print(f"  portal note: {note}", flush=True)
+            if split and capped_total(note):
+                gen.close()
+                return note
+        if listed is not None:
+            listed.update((r["number"], r.get("applied", "")) for r in rows)
         for r in rows:
             if not keep(r) or record_key(r["number"]) in records:
                 continue
             if budget["left"] <= 0:
                 raise _Cap
-            page, d = client.open_row(group, page, r)
+            d = client.open_row(group, page, r)
             row = to_row(r["number"], d, group)
             records[row["record_key"]] = row
             write_csv(cache / "records.csv", list(records.values()))
             budget["left"] -= 1
-        note = more_results_note(page)
-        if note:
-            print(f"  portal note: {note}", flush=True)
-        try:
-            page, rows = gen.send(page)
-        except StopIteration:
-            return not note  # a capped list is not complete
+    return note if capped_total(note) else ""
+
+
+def _walk_plans(client, cache, records, d_from, d_to, types, budget, today) -> bool:
+    """Planning cases applied from d_from to d_to. True when every case was listed.
+
+    First one search, APPLIED at least d_from. If the portal lists it whole, walk it. If it is
+    cut short (any search lists at most 1,000 rows, in no date order; San Clemente 2026-12-14),
+    search by project number instead: the numbers carry a two-digit year after letters
+    ('ADP26-001'; ASSUMPTION, seen on San Clemente 2026-12-14, not stated by the city), so
+    'PROJECT_NO contains 26-' lists one year of numbers, all types. Years from d_from's to
+    this year; then earlier years (a case applied in January can carry last year's number),
+    until the cases listed with an applied date on or after d_from add up to the total the
+    portal gave for the date search. If they never do, coverage is reported incomplete."""
+    keep = lambda r: d_from.isoformat() <= r.get("applied", "") <= d_to.isoformat() and wanted(r, types)
+    gen = client.search("plans", GROUPS["plans"]["date_field"], "AT LEAST",
+                        f"{d_from.month}/{d_from.day}/{d_from.year}")
+    note = _harvest(client, cache, records, "plans", gen, keep, budget, split=True)
+    if not note:
+        return True
+    total = capped_total(note)
+    print(f"  the date search is cut short ({total} cases applied since {d_from}); "
+          "searching by project-number year instead", flush=True)
+    listed, whole = {}, True
+    years = list(range(d_from.year, today.year + 1)) + [d_from.year - k for k in (1, 2, 3)]
+    for year in years:
+        found = sum(1 for a in listed.values() if a >= d_from.isoformat())
+        if year < d_from.year and found >= total:
+            break
+        whole &= _walk_number(client, cache, records, f"{year % 100:02d}-", keep, budget, listed)
+    found = sum(1 for a in listed.values() if a >= d_from.isoformat())
+    print(f"  planning cases listed with an applied date on or after {d_from}: {found}; "
+          f"the portal's total: {total}", flush=True)
+    if found < total:
+        print("  COVERAGE INCOMPLETE: some planning cases were not listed by any number search.")
+    return whole and found >= total
+
+
+def _walk_number(client, cache, records, piece: str, keep, budget, listed) -> bool:
+    """Planning cases whose number contains `piece` ('26-'); one digit longer if cut short."""
+    gen = client.search("plans", GROUPS["plans"]["number_field"], "CONTAINS", piece)
+    if not _harvest(client, cache, records, "plans", gen, keep, budget, split=len(piece) < 8,
+                    listed=listed):
+        return True
+    if len(piece) >= 8:
+        print(f"  list for '{piece}' still cut short; coverage incomplete.")
+        return False
+    return all([_walk_number(client, cache, records, piece + d, keep, budget, listed)
+                for d in "0123456789"])
 
 
 def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
@@ -423,10 +535,7 @@ def run(city_key: str, start: str, end: str, refresh: bool, max_records: int,
             if not all(u in done for u in units):
                 types = _types(city, "plans", test_sample)
                 client = client or ETrakit(city)
-                gen = client.search("plans", GROUPS["plans"]["date_field"], "AT LEAST",
-                                    f"{d_from.month}/{d_from.day}/{d_from.year}")
-                keep = lambda r: d_from.isoformat() <= r.get("applied", "") <= d_to.isoformat() and wanted(r, types)
-                if _harvest(client, cache, records, "plans", gen, keep, budget):
+                if _walk_plans(client, cache, records, d_from, d_to, types, budget, today):
                     # A month is finished once it has ended and its whole list was walked.
                     done.update(u for u, (y, m) in zip(units, months(start, end))
                                 if dt.date(y, m, calendar.monthrange(y, m)[1]) < today)
@@ -459,8 +568,8 @@ def _walk_prefix(client, cache, records, prefix: str, types, budget) -> bool:
     """Permits whose number begins with `prefix`. If the portal says the list is cut short,
     search again one digit longer ('B26-0', 'B26-1', ...) so no row is missed."""
     gen = client.search("permits", GROUPS["permits"]["number_field"], "BEGINS WITH", prefix)
-    walked = _harvest(client, cache, records, "permits", gen, lambda r: wanted(r, types), budget)
-    if walked:
+    if not _harvest(client, cache, records, "permits", gen, lambda r: wanted(r, types), budget,
+                    split=len(prefix) <= 12):
         return True
     if len(prefix) > 12:
         print(f"  list for {prefix} still cut short; coverage incomplete.")
