@@ -1031,6 +1031,20 @@ about 6 minutes per 36 records at 10 seconds a request. For San Juan Capistrano,
 link in a browser. For Dana Point, a person finds the eTRAKiT address and reads `robots.txt` and the
 terms in a browser.
 
+## December 14, 2026: the six trial cities pulled again on the new laptop
+
+Their rows were never in git, so they were pulled again (January 2023 to November 2026, one request
+every 10 seconds, two chains of three cities so Tyler's hosting saw at most two requests per 10
+seconds; 1,037 requests in all, no refusals; one DNS hiccup each for La Habra and Laguna Niguel,
+retried). Then `portal_link.py`, `portal_master.py` and `apr_compare.py --source sample`.
+
+Every figure reproduces the December 11 and 12 results: Aliso Viejo (15 housing permits, 2 linked,
+9.7 months; APR 3 of 3), La Habra (302 housing permits, 2 more than on December 12, filed in
+November 2026; 23 linked, 7.7 months; APR 72 of 78), Laguna Hills (50; 0 linked; 19 of 19), Laguna
+Niguel (98; no approvals; 28 of 30), Lake Forest (359; 0 linked; 52 of 52), Tustin (242; 12 linked,
+5.6 months; 10 of 12). So the pulls are repeatable and the cities' older records had not changed in
+the meantime.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
