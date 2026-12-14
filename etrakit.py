@@ -19,8 +19,10 @@ on San Clemente's portal on 2026-12-13 (16 requests, by hand, before this was wr
       permits -> search permit numbers by year ("B26-" = 2026, the number pattern the portal's
                  own search help gives), keep the listed rows of the wanted types, open each
                  one. A month range therefore costs whole years of the chosen types; the
-                 applied month is only known once a record is opened. A list cut short is
-                 searched again one digit longer ("B26-0", "B26-1", ...) at once.
+                 applied month is only known once a record is opened. The permit search
+                 lists at most 25 rows (San Clemente, 2026-12-14: "25 of 2,419" for "B26-"),
+                 so a list cut short is searched again one digit longer ("B26-0", "B26-1",
+                 ...) at once, down to about ten numbers a search ("B26-000").
   * rows are clicked from their list page's form state, never from the previous record's
     view: a view's state can carry the previous record's address and map link over to a
     record that has none (San Clemente, 2026-12-14; see parse_detail).
@@ -79,12 +81,13 @@ TEST_SAMPLE_MAX = 10
 # "cplMain_ctlNN_"), read on San Clemente 2026-12-13.
 GROUPS = {
     "permits": {"page": "permit", "key": "PERMIT_NO", "number_field": "Permit_Main.PERMIT_NO",
+                "number_label": "lblPermitNo",
                 "labels": {"type": "lblPermitType", "subtype": "lblPermitSubtype",
                            "status": "lblPermitStatus", "applied": "lblPermitAppliedDate",
                            "approved": "lblPermitApprovedDate", "issued": "lblPermitIssuedDate",
                            "finaled": "lblPermitFinaledDate", "expires": "lblPermitExpirationDate"}},
     "plans": {"page": "project", "key": "PROJECT_NO", "date_field": "Project_Main.APPLIED",
-              "number_field": "Project_Main.PROJECT_NO",
+              "number_field": "Project_Main.PROJECT_NO", "number_label": "lblActivityNo",
               "labels": {"type": "lblProjectType", "subtype": "lblProjectsubtype",
                          "status": "lblProjectstatus", "applied": "lblProjectAppliedDate",
                          "approved": "lblProjectApprovedDate", "closed": "lblProjectClosedDate",
@@ -204,7 +207,8 @@ def parse_detail(page: str, group: str) -> dict:
     and site address only so they can be hashed. Names, contacts, descriptions and notes sit
     in the same page and are never read.
 
-    The record's own number is the label `cplMain_lblActivityNo` (San Clemente, 2026-12-14).
+    The record's own number is a label: `cplMain_lblActivityNo` on a project view,
+    `cplMain_lblPermitNo` on a permit view (San Clemente, 2026-12-14).
     The map link beside the address also carries a record number, but it can be STALE: when a
     record without a site address was opened from the previous record's view, the portal kept
     the previous record's address text and map link (ASP.NET view state carried over; seen on
@@ -216,7 +220,7 @@ def parse_detail(page: str, group: str) -> dict:
         value = _text(m.group(1)) if m else ""
         out[field] = value if field in ("type", "subtype", "status") else _iso(value)
     # The record numbers are used only in memory, to check the right record opened.
-    own = re.search(r'id="cplMain_lblActivityNo"[^>]*>(.*?)</', page, re.S)
+    own = re.search(r'id="cplMain_%s"[^>]*>(.*?)</' % GROUPS[group]["number_label"], page, re.S)
     act = re.search(r'id="cplMain_ctl\d+_hlSiteAddress"[^>]*?ActivityNo=([^&\'"]+)', page)
     out["activity_no"] = _text(own.group(1)) if own else ""
     out["map_no"] = html.unescape(act.group(1)) if act else ""

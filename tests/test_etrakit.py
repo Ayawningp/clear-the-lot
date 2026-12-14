@@ -43,7 +43,7 @@ PROJECT_LIST = """
 
 def permit_view(number="B26-0001", issued="3/19/2026"):
     return f"""
-<span id="cplMain_lblActivityNo">{number}</span>
+<span id="cplMain_lblPermitNo">{number}</span>
 <div id="cplMain_RadPageViewPermitInfo">
 <span id="cplMain_ctl07_lblPermitTypeLbl">Type:</span><span id="cplMain_ctl07_lblPermitType">BLDG SFD</span>
 <span id="cplMain_ctl07_lblPermitSubtypeLbl">Subtype:</span><span id="cplMain_ctl07_lblPermitSubtype">NEW</span>
@@ -346,7 +346,7 @@ class FakeServer:
                 if shown_no else '<a id="cplMain_ctl08_hlSiteAddress" title="View on Map"></a>')
         parcel = '<a title="Go to Parcel" href="parcel.aspx">000-000-00</a>' if rec["address"] else ""
         return (f'<input type="hidden" name="__VIEWSTATE" value="{self._state(st)}" />'
-                f'<span id="cplMain_lblActivityNo">{rec["number"]}</span>'
+                f'<span id="cplMain_{"lblActivityNo" if kind == "project" else "lblPermitNo"}">{rec["number"]}</span>'
                 f'<span id="cplMain_ctl07_{t}">{rec["type"]}</span>'
                 f'<span id="cplMain_ctl07_{s}">APPROVED</span>'
                 f'<span id="cplMain_ctl07_{a}">{int(m)}/{int(d)}/{y}</span>'
