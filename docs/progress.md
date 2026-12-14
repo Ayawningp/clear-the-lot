@@ -1062,8 +1062,8 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
 - **Huntington Beach:** count "Residential Combo" permits, labelled as ADUs and houses together, or
   leave them out.
 - **Brea:** recheck its dates in a few months.
-- **Laguna Niguel:** whether its city-level figures may be published (its terms allow
-  "retaining for reference").
+- ~~**Laguna Niguel:** whether its city-level figures may be published.~~ Decided December 14, 2026
+  (owner): city-level figures are published for every pulled city; rows stay private.
 
 ## Adding another city
 

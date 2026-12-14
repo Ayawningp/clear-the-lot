@@ -198,8 +198,9 @@ risk is low for the way we work, not proof that it is zero.
 - **robots.txt.** A portal whose robots.txt disallows Claude (Newport Beach, December 13, 2026) is not
   pulled by Claude, whatever these cases say.
 - **Logins.** A portal that needs an account (Santa Ana; likely the CityTech cities) is not pulled.
-- **Publishing rows.** Whether record-level rows may ever be published is still a person's call,
-  city by city (`publish_rows` in `data/portal/cities.json`).
+- **Publishing rows.** **Owner decision, December 14, 2026:** we publish city-level figures
+  (medians, counts) for every pulled city, and keep record-level rows private: they stay out of git
+  everywhere except Laguna Beach (`publish_rows` in `data/portal/cities.json`).
 
 ## The closing question
 
