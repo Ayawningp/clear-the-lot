@@ -1059,8 +1059,11 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
 - **Fullerton and Mission Viejo:** pulled on the owner's decision (December 13); whether to publish
   even city-level figures is still a person's call, given the written-permission wording.
 - **Anaheim:** change `accela.py` to search the Building tab by date or by APR parcel, or leave it out.
-- **Huntington Beach:** count "Residential Combo" permits, labelled as ADUs and houses together, or
-  leave them out.
+- ~~**Huntington Beach:** count "Residential Combo" permits?~~ Checked December 13 and 14, 2026: of 88
+  Combo permits applied January to June 2025 and issued, none matches an APR housing permit (by
+  parcel or address, within 7 days), and they are issued in a median 0.7 months: remodels and
+  alterations, not homes. Left out. Where the city files ADUs and new homes is unknown (a parcel
+  search on a few APR 2025 ADU parcels would show it). Details: `combo_check_2026_12_13` in `cities.json`.
 - **Brea:** recheck its dates in a few months.
 - ~~**Laguna Niguel:** whether its city-level figures may be published.~~ Decided December 14, 2026
   (owner): city-level figures are published for every pulled city; rows stay private.
