@@ -20,8 +20,11 @@ State on **December 12, 2026**, for whoever opens this next. The hackathon ended
 - **Work in progress: the city trial** (branch `city-trial`, pushed to GitHub, no pull request yet). Does the code work on
   the 14 other EnerGov and Accela cities? All 14 tried by December 12, 2026: Aliso Viejo works end to
   end; La Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin are pulled and their type lists
-  chosen (December 12; not reviewed by a planner), but none links enough approvals to rank; the other
-  8 are blocked by terms, data or code. Where it stopped, the next steps and the
+  chosen (December 12; not reviewed by a planner), but none links enough approvals to rank. On
+  December 13 Westminster and Fullerton were pulled and their type lists drafted (both link 10 or
+  more permits for some types); Mission Viejo's public portal holds only legacy records to September
+  2023; Santa Ana needs a login. Brea, Huntington Beach, Anaheim and Costa Mesa are still blocked by
+  data or code. Where it stopped, the next steps and the
   decisions waiting: `docs/progress.md`, "Where the city trial stands".
 - **Tests:** 103 passed on December 11. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`

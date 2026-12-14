@@ -264,7 +264,42 @@
     "terms_notes": "Owner, 2026-12-11: on the portal (easydev.cityoffullerton.com), 'its easy dev page has no self service' (owner's words; no terms of its own were reported). The city's main website says: 'The City of Fullerton seal is the property of the City of Fullerton. Any use of it or any of the materials stored on the City's website is prohibited without the written permission of the City. The City retains all applicable intellectual property rights, including copyrights on all text, graphic images, other content, and code.' The portal is the City's own (a cityoffullerton.com address). OWNER DECISION 2026-12-13: pull, with the City's written-permission wording known; rows kept out of git (publish_rows false); city-level figures only, if any are published, still a person's call. Hold lifted.",
     "delay_seconds": 10,
     "publish_rows": false,
-    "robots_txt": "Portal host robots.txt: none (HTTP 404, 2026-12-13)."
+    "robots_txt": "Portal host robots.txt: none (HTTP 404, 2026-12-13).",
+    "housing_permit_types": [
+      "AB2533 Permit - ADU - Conversion",
+      "ADU - Attached New Construction (NOT CONVERSION)",
+      "ADU - Conversion Existing Structures ONLY",
+      "ADU - Detached New Construction (NOT CONVERSION)",
+      "Building Residential - ADU - Attached",
+      "Building Residential - ADU - Conversion",
+      "Combo Residential NEW Construction - (Includes MEPS)",
+      "Residential – Building – NEW"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Minor Site Plan",
+      "Zoning Planning - Site Plan Review",
+      "Conditional Use Permit (CUP)",
+      "Subdivided Land Planning - Tentative Parcel Map",
+      "Subdivided Land Planning - Tentative Tract Map",
+      "Zoning Variance",
+      "SB9 Review"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Approved"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Cancelled",
+      "Denied",
+      "Withdrawn"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Plan Approval Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-13, drafted by Claude for the owner, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026: 24,850 permits, 1,028 plans) and from APR dates matched on the same parcel (2023 on). Housing permits: the three ADU types (Detached New Construction, Attached New Construction, Conversion Existing Structures ONLY; they start in November 2023), three one-off ADU types, 'Residential – Building – NEW' (81, to June 2025; 57 applied in April to June 2024, likely one tract or apartment project; matches APR SFD and 5+ permits) and 'Combo Residential NEW Construction - (Includes MEPS)' (99, matches APR ADUs and SFDs). **ADUs before November 2023 are filed under other types** (APR ADU permits match Combo Alteration, Combo Addition and Combo NEW), so ADUs from 2023 are undercounted; Combo Alteration and Addition are left out because they hold ordinary work. Left out: 'Miscellaneous - Supplemental' (451; 73 APR ADU permits fall on the same day, but it is an add-on record to another permit, not a home), trade permits (plumbing, mechanical, electrical 'New'), water service and encroachment permits, 'Commercial – Building – NEW' (39; whether any is housing is unknown). Approvals: Minor Site Plan (all classes; 'Minor Site Plan Residential' is the main residential planning case), Site Plan Review (minor and major), Conditional Use Permit, Tentative Parcel and Tract Maps, Zoning Variance, SB9 Review (its records have no completed date yet, so it adds nothing today); status 'Approved'. Left out: pre-planning (director decisions and interpretations, preliminary review, zone letters), appeals, Mills Act and historic applications, long range planning (legislative), events, engineering plan checks. **Fullerton's APR approval date is the building permit date** for 1,052 of 1,126 approvals reported 2023 on, so the APR gives no approval wait to check against; the portal's planning cases are the only dated approvals. Dead permits: Void, Cancelled, Denied, Withdrawn; Expired and Plan Approval Expired unless issued."
   },
   "costa_mesa": {
     "name": "Costa Mesa",

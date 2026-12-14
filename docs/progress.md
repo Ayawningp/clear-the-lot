@@ -953,6 +953,44 @@ code changes were needed.
 - **Not on this laptop:** Yorba Linda, Seal Beach and the trial cities' rows, and `data/raw/` (see
   README, "Files on this machine only"). Not rebuilt today.
 
+## December 13, 2026: Fullerton, Mission Viejo and Westminster pulled; draft type lists
+
+**Owner decisions, December 13, 2026:** pull Fullerton and Mission Viejo despite their websites'
+written-permission wording, and Westminster (owner found no terms in a browser). Rows stay out of
+git. Santa Ana: the owner found no terms and its portal needs a login, so it is not pulled (our rule:
+no restricted assets). None of the three portal hosts has a `robots.txt` (HTTP 404). `energov.py`
+now sends `Origin` as scheme and host, so portals under `/energovprod/` work (unchanged for `/apps/`).
+
+Pulls, January 2023 to November 2026, one request every 10 seconds, no refusals (one DNS hiccup each
+for Westminster and Mission Viejo, retried by the fetcher). Type lists drafted by Claude from each
+city's type names, statuses and APR dates matched on the same parcel; all `ASSUMPTION`, not reviewed
+by a planner; reasons in `assumption_note`.
+
+| City | Requests | Plans / permits | APR permit dates matching the portal | Approval → permit linked and issued |
+|---|---|---|---|---|
+| Westminster | 188 | 1,924 / 10,935 | 451 of 454 same day | 437, median 0.7 months: ADUs 406 (0.5), new single family/duplex 21 (8.3) |
+| Fullerton | 339 | 1,028 / 24,850 | 168 of 175 same day | 61, median 11.9 months: detached ADU 21 (12.6), attached ADU 14 (8.2), Combo new residential 17 (10.6); 498 with no approval found |
+| Mission Viejo | 151 | 51 / 5,966 | 21 of 92 (all untyped legacy permits) | None: no type lists possible |
+
+What it shows:
+
+- **Westminster is the first trial city with linked counts past 10 on houses as well as ADUs.** Its
+  APR approval dates also match the portal (134 of 138 same day): the APR's ADU approvals are the
+  portal's Zoning Clearance (a zoning check, like Laguna Beach's ZPC) or Administrative Review.
+  ADU approvals land at the end of plan check (APR approval 2.2 months after the building
+  application), so the ADU approval → permit wait is near zero. Without Zoning Clearance as an
+  approval the ADU median is 0.7 months instead of 0.5 and houses 8.8 instead of 8.3: the result does
+  not hinge on that choice. A planner should still confirm Zoning Clearance as an approval.
+- **Fullerton's APR approval date is its building permit date** (1,052 of 1,126 approvals reported
+  2023 on). The portal's planning cases ('Minor Site Plan Residential' mostly) sit a median 248 days
+  before them. So for Fullerton the portal is the only source of an approval date. ADU permit types
+  start in November 2023; earlier ADUs are filed under combo alteration and addition types, which are
+  left out. Tract permits ('Residential – Building – NEW') link to no approval, as Lake Forest's.
+- **Mission Viejo's public portal stops in September 2023.** Its 5,564 building permits are all
+  untyped 'Legacy Permit' records, January to early September 2023; after that the anonymous search
+  shows only transportation, parking and event permits, and the 51 plans are legacy records to August
+  2023. Where its current records are is unknown: a question for the City.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
@@ -963,22 +1001,23 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
 | Works end to end (types filled, link, master and APR check run) | Aliso Viejo; since December 12 La Habra, Laguna Hills, Laguna Niguel, Lake Forest, Tustin (see the next section: only La Habra and Tustin link any approval) |
 | Script works, data does not | Brea (placeholder dates; recheck later), Huntington Beach (no new-home permit type) |
 | Script cannot search the Building tab | Anaheim (terms silent; Building search has no record-type list) |
-| Terms need the City's written permission | Fullerton, Mission Viejo |
-| City site refused our fetch; terms unread | Santa Ana, Westminster |
+| Pulled December 13 (owner decision), type lists drafted | Fullerton, Westminster |
+| Pulled December 13; public portal holds only legacy records to September 2023 | Mission Viejo |
+| Portal needs a login (owner, December 13) | Santa Ana |
 | Portal unreachable | Costa Mesa |
 
 **Next, in order:**
 
-1. **A planner reviews the type lists** of the six trial cities (`assumption_note` in `cities.json`).
+1. **A planner reviews the type lists** of the eight trial cities with lists (`assumption_note` in `cities.json`): the six from December 12, plus Westminster and Fullerton (drafted December 13).
 2. **Run the quick tests** (`pytest tests --ignore=tests/test_sensitivity.py`), then open a pull request
    for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
 
-- **Santa Ana and Westminster:** open each city's website in a browser, confirm the portal link and
-  read the terms.
-- **Fullerton and Mission Viejo:** pull anyway, or ask each City for written permission (a draft
-  email to be written later; a person sends it), or a Public Records Act request for the data.
+- **Mission Viejo:** ask the City where its building permits and planning cases since September 2023
+  are published (a draft message; a person sends it).
+- **Fullerton and Mission Viejo:** pulled on the owner's decision (December 13); whether to publish
+  even city-level figures is still a person's call, given the written-permission wording.
 - **Anaheim:** change `accela.py` to search the Building tab by date or by APR parcel, or leave it out.
 - **Huntington Beach:** count "Residential Combo" permits, labelled as ADUs and houses together, or
   leave them out.
