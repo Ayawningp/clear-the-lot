@@ -350,9 +350,15 @@ class ETrakit:
         from the list page too, never from a record view: a record view's state can carry the
         previous record's address over (see parse_detail). Paging from a list page and clicking
         rows from it was tested on San Clemente on 2026-12-14. A new search is posted from the
-        last list page of the same group when there is one (one request instead of two)."""
+        last list page of the same group when that page offers the same field and operator
+        (one request instead of two)."""
         url = f"{self.base}/Search/{GROUPS[group]['page']}.aspx"
-        form = self.last_list.get(group) or self._call(url)
+        form = self.last_list.get(group)
+        # A results page offers only the operators of ITS search's field (after a date search:
+        # EQUALS, AT LEAST, AT MOST; San Clemente 2026-12-14), and the portal checks posted
+        # values against the page, so load the search form afresh when the operator is not there.
+        if not form or field not in search_options(form) or oper not in search_operators(form):
+            form = self._call(url)
         if field not in search_options(form):
             sys.exit(f"The {group} search does not offer '{field}' (offers {search_options(form)}).")
         if search_operators(form) and oper not in search_operators(form):

@@ -256,6 +256,8 @@ class FakeServer:
         st = dict(zip(("view", "field", "oper", "value", "page", "carry"),
                       fields["__VIEWSTATE"].split("|")))
         if fields.get("__EVENTTARGET") == "ctl00$cplMain$btnSearch":
+            # Like ASP.NET event validation: the operator must be one the posted page offered.
+            assert fields["ctl00$cplMain$ddSearchOper"] in self.operators(st["field"]), "invalid postback"
             st.update(field=fields["ctl00$cplMain$ddSearchBy"], oper=fields["ctl00$cplMain$ddSearchOper"],
                       value=fields["ctl00$cplMain$txtSearchString"], page="0")
             self.searches.append((st["oper"], st["value"]))
@@ -285,11 +287,18 @@ class FakeServer:
     def _state(self, st):
         return "|".join(st.get(k, "") for k in ("view", "field", "oper", "value", "page", "carry"))
 
-    def form(self, kind):  # the search form, on every page as on the portal
+    @staticmethod
+    def operators(field):
+        """A results page offers only its own field's operators; the fresh form offers all."""
+        if field.endswith("APPLIED"):
+            return ("EQUALS", "AT LEAST", "AT MOST")
+        return ("BEGINS WITH", "CONTAINS", "EQUALS", "AT LEAST", "AT MOST")
+
+    def form(self, kind, field=""):  # the search form, on every page as on the portal
         opts = "".join(f'<option value="{o}">{o}</option>' for o in
                        ("Project_Main.PROJECT_NO", "Project_Main.APPLIED", "Permit_Main.PERMIT_NO"))
         ops = "".join(f'<option value="{o}">{o}</option>' for o in
-                      ("BEGINS WITH", "CONTAINS", "EQUALS", "AT LEAST", "AT MOST"))
+                      self.operators(field))
         return (f'<select name="ctl00$cplMain$ddSearchBy">{opts}</select>'
                 f'<select name="ctl00$cplMain$ddSearchOper">{ops}</select>')
 
@@ -315,7 +324,7 @@ class FakeServer:
     def list_page(self, kind, st):
         st = {**st, "view": "list"}
         return (f'<input type="hidden" name="__VIEWSTATE" value="{self._state(st)}" />'
-                + self.form(kind) + self.grid(kind, st))
+                + self.form(kind, st["field"]) + self.grid(kind, st))
 
     def view_page(self, kind, st, rec):
         carry = st.get("carry", "") if st["view"] == "view" else ""
