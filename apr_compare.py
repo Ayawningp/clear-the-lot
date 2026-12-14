@@ -97,12 +97,19 @@ def nearest(candidates: pd.DataFrame, col: str, date) -> pd.Series | None:
     return c if c.gap <= MAX_GAP_DAYS else None
 
 
+def check_types(city: dict) -> list[str]:
+    """Permit types the APR check pairs with: the housing types plus `apr_check_permit_types`."""
+    return list(city.get("housing_permit_types", [])) + list(city.get("apr_check_permit_types", []))
+
+
 def compare(city_key: str, source: str = "raw") -> pd.DataFrame:
     portal = pd.read_csv(PORTAL / f"{city_key}_permits.csv", dtype=str).fillna("")
     city = load_city(city_key)
     # Housing permits only (types and dead statuses from cities.json): an APR permit must not
-    # pair with a reroof or a fence on the same parcel.
-    portal = portal[portal.case_type.isin(city["housing_permit_types"])
+    # pair with a reroof or a fence on the same parcel. `apr_check_permit_types` adds types used
+    # for this check only, never for the portal ranking (Huntington Beach's 'Residential Combo'
+    # mixes ADUs and houses with remodels; owner decision, 2026-12-14).
+    portal = portal[portal.case_type.isin(check_types(city))
                     & ~portal.apply(lambda r: is_dead_permit(r, city), axis=1)]
     portal = portal[(portal.apn_key != "") | (portal.addr_key != "")]
     for col in ("applied", "issued"):
@@ -211,7 +218,7 @@ def check_pipeline(city_key: str, include_adus: bool | None = None) -> pd.DataFr
 
     city = load_city(city_key)
     portal = pd.read_csv(PORTAL / f"{city_key}_permits.csv", dtype=str).fillna("")
-    portal = portal[portal.case_type.isin(city["housing_permit_types"]) & (portal.apn_key != "")]
+    portal = portal[portal.case_type.isin(check_types(city)) & (portal.apn_key != "")]
     portal = portal.assign(issued=pd.to_datetime(portal.issued, errors="coerce"),
                            applied=pd.to_datetime(portal.applied, errors="coerce"))
     from stitch import INCLUDE_ADUS

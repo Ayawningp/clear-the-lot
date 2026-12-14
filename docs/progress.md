@@ -1077,8 +1077,11 @@ this machine only (`.gitignore`); `cities.json` and these notes are committed.
   2026). A first check (Combos applied January to June 2025) found no APR match, but only because
   those homes are mostly issued in 2026, after the APR's last report. On 10 APR housing parcels, 9
   of 10 APR permits (5 ADU, 4 SFD) have a Combo issued the same day. The type also holds remodels,
-  which only descriptions could separate. **Team decision:** use Combo only for the APR permit check,
-  or count it labelled "ADUs, houses and other residential work together". Details:
+  which only descriptions could separate. **Decided December 14, 2026 (owner): Combo is used only for the APR
+  permit check** (`apr_check_permit_types` in `cities.json`, read by `apr_compare.py`), never as a
+  housing type in the portal ranking. On the 10 parcels looked up so far: 9 of 10 APR permit dates
+  match a Combo issue date on the same day. All APR parcels since 2023 (about 400) would take about
+  2,000 requests, roughly 5.5 hours at 10 seconds. Details:
   `combo_check_2026_12_13` in `cities.json`.
 - **Brea:** recheck its dates in a few months.
 - ~~**Laguna Niguel:** whether its city-level figures may be published.~~ Decided December 14, 2026
