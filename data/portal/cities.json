@@ -906,7 +906,58 @@
     "terms_notes": "Owner, 2026-12-14: the 'terms of use' link on the city's website (sanclemente.gov, hosted by CivicPlus) leads to CivicPlus's own Terms of Use (https://www.civicplus.com/), which govern 'the CivicPlus proprietary websites' and allow use of their content 'solely for your non-commercial, personal purposes'. No terms of the City's own were found, and none on the eTRAKiT portal (a different system, CentralSquare, on cdweb.san-clemente.org); its footer only disclaims warranties. Treated under the owner's decision of 2026-12-13 (docs/background.md): a public portal with no login, pulled at one request every 10 seconds; our use is non-commercial; rows stay out of git (publish_rows false); city-level figures may be published. Hold lifted 2026-12-14.",
     "etrakit_sample": "2026-12-13, etrakit.py --test-sample --max-records 2, 9 requests: plans applied 2026-11 (project search APPLIED at least 11/1/2026: 20 rows on page 1; 2 opened) and permits 2026-01 (permit numbers beginning 'B26-': 20 rows on page 1; 2 opened). All 4 opened records had an applied date and a parcel number and address to hash. Rows stay on this machine (data/portal/san_clemente_*.csv is ignored by git).",
     "etrakit_types_seen": "2026-12-13, not a full list. Permit type / subtype, from the 9 permits numbered B26-0001 to B26-0009: BLDG SFD / ADD/ALTER, REROOF / NON-RES, PLUMBING / RES, ELECTRICAL / RES, SOLAR APP PLUS / SOLAR ELECTRIC RES. Project type / subtype, from the 2 projects opened: ADMINISTRATIVE DEVELOPMENT PERMIT / NEW, MINOR CONDITIONAL USE PERMIT / NEW. Statuses on opened records: PLAN CHECK, FINALED (permits); UNDER REVIEW (projects). Which types are housing is not decided.",
-    "etrakit_requests_2026_12_13": 25
+    "etrakit_requests_2026_12_13": 25,
+    "etrakit_permits_types": [
+      "BLDG SFD / NEW",
+      "BLDG SFD / ADU",
+      "ADU",
+      "BLDG MFD / NEW",
+      "BLDG MFD / ADU"
+    ],
+    "etrakit_plans_types": [
+      "ADMINISTRATIVE DEVELOPMENT PER...",
+      "DEVELOPMENT PERMIT",
+      "CONDITIONAL USE PERMIT",
+      "CULTURAL HERITAGE PERMIT",
+      "ARCHITECTURAL PERMIT",
+      "HOUSING PROJECT",
+      "PUBLIC HEARING PROJECT",
+      "ENG SUBD / PARCEL MAP"
+    ],
+    "housing_permit_types": [
+      "BLDG SFD",
+      "ADU",
+      "BLDG MFD"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "ADMINISTRATIVE DEVELOPMENT PER",
+      "DEVELOPMENT PERMIT",
+      "CONDITIONAL USE PERMIT",
+      "CULTURAL HERITAGE PERMIT",
+      "ARCHITECTURAL PERMIT",
+      "HOUSING PROJECT",
+      "PUBLIC HEARING PROJECT",
+      "ENG SUBD"
+    ],
+    "entitlement_exclude_work_classes": [
+      "TIME EXTENSION",
+      "APPEAL"
+    ],
+    "entitlement_approved_statuses": [
+      "APPROVED",
+      "CLOSED"
+    ],
+    "permit_dead_statuses": [
+      "VOID - CANCELLED",
+      "WITHDRAWN",
+      "DENIED"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "EXPIRED"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-14, drafted by Claude for the owner, not reviewed by a planner): type lists from two list-only surveys (no record opened): permit types containing SFD, ADU, DWELL, MULTI, MFD, DUPLEX, NEW (38 requests, each search capped at about 25 rows) and planning cases applied since 2023 (53 requests; the portal returned 1,000 of 2,114). Housing permits (opened by etrakit.py only when type / subtype is listed): BLDG SFD / NEW, BLDG SFD / ADU, every ADU subtype (ATTACHED, CONVERSIONS, DETACHED), BLDG MFD / NEW, BLDG MFD / ADU. Because only those are opened, the pulled permit file holds only housing permits, so housing_permit_types can name the type alone (BLDG SFD, ADU, BLDG MFD), which portal_link.py matches without the subtype. Left out: BLDG SFD / ADD/ALTER, DECK/PATIO COVER, MISC; BLDG MFD / MISC, DEMO; trade permits. Approvals: Administrative Development Permit (the list cuts the name to 'ADMINISTRATIVE DEVELOPMENT PER...'; 297 of the 1,000 listed), Development Permit (60), Conditional Use Permit (30 new, 12 amendments), Cultural Heritage Permit, Architectural Permit, Housing Project, Public Hearing Project, and parcel maps (ENG SUBD / PARCEL MAP); time extensions and appeals are excluded as work classes. Status APPROVED or CLOSED (CLOSED counts only with an Approved date). Left out: ADU PRESCREEN (72; a pre-check, whether it is an approval is unknown), sign, encroachment, antenna, engineering grading and sidewalk waivers, lot mergers, historic preservation agreements, in-concept review, preapplication, general plan amendment, short-term lodging. Dead permits: VOID - CANCELLED, WITHDRAWN, DENIED (seen on planning cases; permit statuses to be checked after the pull); EXPIRED unless issued.",
+    "etrakit_plans_cap_note": "2026-12-14: a planning search by applied date returns at most 1,000 rows ('Your search returned 1,000 of 2,114 total records'), and the list is not in date order, so etrakit.py's single 'APPLIED at least <start>' search sees about half of the planning cases since 2023. Permits are not affected (searched by permit-number prefix, which etrakit.py lengthens when a list is cut short). A cap-aware planning search is still to be built."
   },
   "dana_point": {
     "name": "Dana Point",
