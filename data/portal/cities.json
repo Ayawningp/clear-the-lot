@@ -432,7 +432,40 @@
     "terms_notes": "Owner, 2026-12-13: looked for the city's terms of use in a browser and could not find any. Pull, with rows kept out of git (publish_rows false). (Earlier: the city's website refused our automated fetch, HTTP 403, 2026-12-11.)",
     "robots_txt": "Portal (energovweb.westminster-ca.gov): none (HTTP 404, 2026-12-11). City site: 403, not read. Portal host robots.txt: none (HTTP 404, 2026-12-13).",
     "delay_seconds": 10,
-    "publish_rows": false
+    "publish_rows": false,
+    "housing_permit_types": [
+      "Building (Residential) - Accessory Dwelling Unit",
+      "Building (Residential) - Single Family/Duplex New",
+      "Building (Residential) - Multi Family New",
+      "Building (Non-Residential) - Multi Family New",
+      "Building (Non-Residential) - Multi Family ADU"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Planning Project: Administrative Review without Public Notice",
+      "Planning Project: Administrative Review with a Public Notice",
+      "Planning Project: Planning Commission",
+      "Planning Project: City Council",
+      "PL Zoning Clearance",
+      "PL Conditional Use Permit",
+      "PL Development Review",
+      "PL Administrative Use Permit"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Approved",
+      "Completed"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Withdrawn",
+      "Denied"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Plan Approval Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-13, drafted by Claude for the owner, not reviewed by a planner): type lists chosen from the names, statuses and dates in our first pull (January 2023 to November 2026) and from APR dates matched on the same parcel (2023 on). Housing permits: Residential ADU (929), Single Family/Duplex New (76), Multi Family New (filed under both Residential, 3, and Non-Residential, 41; the APR's 2 to 4 unit permits match the Non-Residential one), and Non-Residential Multi Family ADU (7). Of 456 APR permit dates matched on the same day, 495 within 7 days fall on the ADU type. Left out: Single Family/Duplex Addition (29 APR ADUs) and Remodel (16 APR ADUs), which also hold ordinary additions and remodels, so the portal check misses those attached and conversion ADUs (as Tustin); 'Building (Residential) - Combo' (21; 5 APR ADUs; contents unknown). Approvals: the 'Planning Project' reviews (administrative with and without notice, Planning Commission, City Council), Zoning Clearance, Conditional Use Permit, Development Review, Administrative Use Permit; status 'Approved' or 'Completed'. **Zoning Clearance counts as an approval** because the APR's own ADU approval dates match it (96 of the ADU approvals within 7 days, the rest mostly the administrative review); it is a zoning check like Laguna Beach's ZPC, so a planner should confirm. 'Approval Expired' (7) does not count: none has a completed date. Left out: ADU Screening (35, August 2024 to March 2025; whether it is an approval is unknown), preliminary plan review, time extensions (extend an approval already counted), zoning letters, garage sale, sign and temporary use permits, WQMP, final maps, general plan and zoning text amendments (legislative). Dead permits: Void, Withdrawn, Denied; Expired and Plan Approval Expired unless issued."
   },
   "aliso_viejo": {
     "name": "Aliso Viejo",
