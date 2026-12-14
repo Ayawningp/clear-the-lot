@@ -1062,6 +1062,31 @@ the meantime.
   the list page's state failed on its first click and was reverted. Permits not reached. Next: debug
   the paging carefully, then rerun. Details: `pull_status` in `cities.json`.
 
+## December 14, 2026: the eTRAKiT row check explained and fixed (San Clemente)
+
+Branch `etrakit-paging-fix` (from `city-trial`). 84 requests to San Clemente's portal, one every
+10 seconds, 38 records opened; only structural facts were printed (no names, addresses or record
+numbers kept).
+
+- **Cause of the stop: not the page change.** Paging and clicks on pages 2 and 3 work. The 11th
+  planning case opened (row 18 of page 1) has no site address. Opened from the previous record's
+  view, it showed the *previous* record's address and map link (the page's ASP.NET state carried
+  them over), and the check read the record number from that link. Opened from the list page, it
+  shows none, and the old fallback check failed on the list's cut type name ("ADMINISTRATIVE
+  DEVELOPMENT PER..."); that is why the tried fix stopped too.
+- **Fix (`etrakit.py`):** rows are clicked, and pages turned, from the list page; the record is
+  checked by its own number label (`lblActivityNo` on projects, `lblPermitNo` on permits); the
+  address and parcel number are kept only when the map link names the same record, else blank.
+  Offline tests reproduce the carry-over, paging and caps with a fake portal.
+- **The 1,000-row planning cap:** sorting by APPLIED sorts only the 1,000 listed, so it does not
+  help. When the date search is cut short, `etrakit.py` now searches project numbers by year
+  (`contains 23-`; `ASSUMPTION`: numbers carry a two-digit year, as all seen did) and checks the
+  count against the portal's total for the date search (2,114 since 2023). `23-` lists 458 cases.
+- **Permit searches list at most 25 rows** ("25 of 2,419" for `B26-`, "25 of 2,905" for `B23-`),
+  so a year of permits is listed about ten numbers a search: roughly 340 list requests a year.
+- **Live proof:** 22 planning cases opened over 5 pages of the `23-` search, and permit rows 21 to
+  23 of two prefix searches, each the record clicked. The full pull has not been rerun.
+
 ## Where the city trial stands (December 12, 2026): pick up here
 
 All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
