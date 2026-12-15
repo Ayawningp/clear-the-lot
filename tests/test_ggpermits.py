@@ -157,3 +157,17 @@ def test_inventory_only_and_other_platforms_refused(setup):
                                                                   "inventory_only": True}}))
     with pytest.raises(SystemExit, match="inventory only"):
         gg.load_city("testville")
+
+
+def test_plan_check_record_not_found_is_skipped_not_fatal(setup, capsys):
+    """An Approved ADU listed under a plan-check number ('PC...') is not found by the permit search:
+    skipped and counted, never opened again, and the run goes on."""
+    portal, site = setup
+    site.by_address["3 TEST WAY"] = results_page([("PC2031-001", "Approved", "ADU: New Detached")])
+    gg.run("testville", 2023, 100, 100)
+    assert "PC2031-001" in site.terms
+    assert "1 wanted records not found by number" in capsys.readouterr().out
+    site.terms.clear()
+    (portal / "cache" / "testville" / "addresses_done.txt").unlink()
+    gg.run("testville", 2023, 100, 100)
+    assert "PC2031-001" not in site.terms

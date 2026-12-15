@@ -213,8 +213,17 @@ class GGPermits:
             sys.exit(f"Stopping: the page says '{why}'. We do not get around CAPTCHAs or blocks.")
         return out
 
-    def open_permit(self, number: str) -> dict:
-        d = parse_view(self.search(number))
+    def open_permit(self, number: str) -> dict | None:
+        """The permit's view, or None when the search finds nothing: a plan-check record listed at
+        an address ('PC' + year + number, seen 2026-12-14 on an Approved ADU) is not found by the
+        permit search. A view of another permit stops the run."""
+        page = self.search(number)
+        if not is_view(page):
+            rows, legacy = parse_results(page)
+            if not rows and not legacy:
+                return None
+            sys.exit("The permit search listed records instead of opening the permit searched. Stopping.")
+        d = parse_view(page)
         if d["number"] != number:
             sys.exit("The permit view that opened is not the permit searched. Stopping.")
         return d
@@ -269,7 +278,9 @@ def run(city_key: str, min_year: int, max_addresses: int, max_records: int,
     total = len(todo)
     todo = [(k, a) for k, a in sorted(todo.items()) if k not in done][:max_addresses]
     print(f"{total} APR addresses with a building permit since {min_year}; {len(todo)} to look up now.")
-    client, opened, misses, legacy_only, other_addr = GGPermits(city), 0, 0, 0, 0
+    client, opened, misses, legacy_only, other_addr, not_found = GGPermits(city), 0, 0, 0, 0, 0
+    nf_f = cache / "not_found.txt"  # record keys whose number the permit search does not find
+    nf = set(nf_f.read_text().split()) if nf_f.exists() else set()
     try:
         for n, (k, addr) in enumerate(todo, 1):
             page = client.search(addr)
@@ -285,10 +296,18 @@ def run(city_key: str, min_year: int, max_addresses: int, max_records: int,
             keep = [r for r in rows if wanted(r["type"], open_types)]
             for r in keep:
                 key = record_key(r["number"])
+                if key in nf:
+                    not_found += 1
+                    continue
                 if key not in records:
                     if opened >= max_records:
                         raise _Cap()
                     d = views.get(r["number"]) or client.open_permit(r["number"])
+                    if d is None:
+                        nf.add(key)
+                        nf_f.write_text("\n".join(sorted(nf)))
+                        not_found += 1
+                        continue
                     records[key] = to_row(d)
                     opened += 1
                     write_csv(rec_f, list(records.values()), FIELDS)
@@ -316,7 +335,8 @@ def run(city_key: str, min_year: int, max_addresses: int, max_records: int,
         build(city_key)
     print(f"{client.requests} requests sent to {city['name']}'s permit search; {opened} permits opened; "
           f"{misses} of {len(todo)} addresses had no wanted permit ({legacy_only} only older "
-          f"records); {other_addr} wanted permits show a different address than the one searched.")
+          f"records); {other_addr} wanted permits show a different address than the one searched; "
+          f"{not_found} wanted records not found by number (plan-check records).")
 
 
 class _Cap(Exception):
