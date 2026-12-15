@@ -191,6 +191,27 @@ def more_results_note(page: str) -> str:
     return _text(m.group(1)) if m else ""
 
 
+PAGE_ROWS = 20
+
+
+def listed_count(note: str) -> int:
+    """How many rows the search lists, from the portal's note: 'Your search returned 546 total
+    record(s).' -> 546; 'returned 1,000 of 2,115 total records' -> 1000; -1 with no count."""
+    m = re.search(r"returned\s+([\d,]+)", note or "")
+    return int(m.group(1).replace(",", "")) if m else -1
+
+
+def check_first_page(page: str, group: str) -> None:
+    """The first results page of a search must hold the first rows: 20, or all of them when
+    fewer. On 2026-12-14 a search posted from the previous search's last results page opened
+    on that page number (San Clemente: 'CONTAINS 25-', 546 cases, came up on page 28 with its
+    last 6 rows), so whole lists were skipped without any error."""
+    listed, shown = listed_count(more_results_note(page)), len(parse_list(page, group))
+    if listed >= 0 and shown != min(PAGE_ROWS, listed):
+        sys.exit(f"The {group} search's first results page is not page 1 "
+                 f"({shown} rows shown of {listed}). Stopping.")
+
+
 def next_button(page: str) -> str:
     """The name of the results grid's "next page" button, or '' on the last page. Seen on San
     Clemente 2026-12-13: <input type="submit" name="...rgSearchRslts$ctl00$ctl03$ctl01$btnPageNext"
@@ -353,10 +374,11 @@ class ETrakit:
         Every row is clicked from its LIST page's form state, and the next page is asked for
         from the list page too, never from a record view: a record view's state can carry the
         previous record's address over (see parse_detail). Paging from a list page and clicking
-        rows from it was tested on San Clemente on 2026-12-14. A new search is posted from the
-        last list page of the same group when there is one (one request instead of two)."""
+        rows from it was tested on San Clemente on 2026-12-14. A new search starts from a fresh
+        load of the search form: posted from the last results page of the previous search, it
+        opened on that page number, not page 1 (San Clemente 2026-12-14; see check_first_page)."""
         url = f"{self.base}/Search/{GROUPS[group]['page']}.aspx"
-        form = self.last_list.get(group) or self._call(url)
+        form = self._call(url)
         # The operator list follows the chosen field: after a date search it offers only EQUALS,
         # AT LEAST and AT MOST, even on a fresh load of the form in the same session (San
         # Clemente 2026-12-14). Choosing another field posts the page back (the drop-down's own
@@ -376,6 +398,7 @@ class ETrakit:
                        "ctl00$cplMain$ddSearchBy": field, "ctl00$cplMain$ddSearchOper": oper,
                        "ctl00$cplMain$txtSearchString": value})
         page, seen, n = self._call(url, fields), set(), 1
+        check_first_page(page, group)
         while True:
             self.last_list[group] = page
             rows = [r for r in parse_list(page, group) if r["number"] not in seen]

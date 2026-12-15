@@ -232,6 +232,8 @@ def test_next_page_button():
 #      page, it shows none. Its own number label (lblActivityNo) is always right.
 #   2. Any search lists at most CAP rows, in no date order, with the note "Your search returned
 #      CAP of N total records."; 20 rows a page; a "next page" submit button.
+#   3. A search posted from a results page keeps that page's number (the grid's page index);
+#      a fresh load of the form starts at page 1 and offers the session's last field's operators.
 # Every number, date and address below is invented.
 
 PAGE_SIZE = 20
@@ -246,26 +248,31 @@ class FakeServer:
     def __init__(self, plans=(), permits=(), cap=1000):
         self.data = {"project": list(plans), "permit": list(permits)}
         self.cap, self.requests, self.searches, self.field_changes = cap, 0, [], 0
+        self.session_field = {"project": "", "permit": ""}  # the session remembers the field
 
     # -- what the client sees
     def __call__(self, url, fields=None):
         self.requests += 1
         kind = "project" if url.endswith("project.aspx") else "permit"
         if fields is None:
-            return '<input type="hidden" name="__VIEWSTATE" value="list|||||" />' + self.form(kind)
+            field = self.session_field[kind]
+            return (f'<input type="hidden" name="__VIEWSTATE" value="list|{field}|||0|" />'
+                    + self.form(kind, field))
         st = dict(zip(("view", "field", "oper", "value", "page", "carry"),
                       fields["__VIEWSTATE"].split("|")))
         if fields.get("__EVENTTARGET") == "ctl00$cplMain$btnSearch":
             # Like ASP.NET event validation: the operator must be one the posted page offered.
             assert fields["ctl00$cplMain$ddSearchOper"] in self.operators(st["field"]), "invalid postback"
             st.update(field=fields["ctl00$cplMain$ddSearchBy"], oper=fields["ctl00$cplMain$ddSearchOper"],
-                      value=fields["ctl00$cplMain$txtSearchString"], page="0")
+                      value=fields["ctl00$cplMain$txtSearchString"])  # the page index is kept
+            self.session_field[kind] = st["field"]
             self.searches.append((st["oper"], st["value"]))
             return self.list_page(kind, st)
         if fields.get("__EVENTTARGET") == "ctl00$cplMain$ddSearchBy":  # field changed: its operators
             self.field_changes += 1
             field = fields["ctl00$cplMain$ddSearchBy"]
-            return (f'<input type="hidden" name="__VIEWSTATE" value="list|{field}||||" />'
+            self.session_field[kind] = field
+            return (f'<input type="hidden" name="__VIEWSTATE" value="list|{field}|||0|" />'
                     + self.form(kind, field))
         if NEXT in fields:
             st["page"] = str(int(st["page"]) + 1)
@@ -318,7 +325,8 @@ class FakeServer:
                       for i, r in enumerate(shown))
         keys = json.dumps({str(i): {key: r["number"]} for i, r in enumerate(shown)})
         last = (page + 1) * PAGE_SIZE >= len(rows)
-        note = f"Your search returned {len(rows):,} of {total:,} total records." if total > len(rows) else " "
+        note = f"Your search returned {len(rows):,} of {total:,} total records." if total > len(rows) \
+            else f"Your search returned {total:,} total record(s)."
         heads = "<th>Number</th><th>PROJECTTYPE</th><th>APPLIED</th>" if kind == "project" \
             else "<th>Permit Number</th><th>Permit Type</th><th>Other</th>"
         return (f'<table id="ctl00_cplMain_rgSearchRslts_ctl00"><thead><tr>{heads}</tr></thead>{trs}</table>'
@@ -480,3 +488,20 @@ def test_permit_prefix_cut_short_is_split_before_any_click(served, tmp_path):
         if r["type"] == "BLDG SFD":
             got = rows[etrakit.record_key(r["number"])]
             assert got["addr_key"] == _hash(norm_address(r["address"]), digits_only=False)
+
+
+def test_new_search_starts_on_page_one(served, tmp_path):
+    """Two number searches in a row, the first over three pages: the second must list all its
+    rows from page 1 (on 2026-12-14 it opened on the first search's last page number)."""
+    plans = _plans(45, "26") + _plans(45, "25")
+    served(FakeServer(plans=plans, cap=50))
+    etrakit.run("testville", "2025-01", "2026-12", False, 500, False, kinds=("plans",))
+    assert len(_cached(tmp_path)) == 90
+
+
+def test_first_page_check_stops_on_a_later_page():
+    server = FakeServer(plans=_plans(45, "26"))
+    st = {"view": "list", "field": "Project_Main.PROJECT_NO", "oper": "CONTAINS", "value": "26-", "page": "2"}
+    with pytest.raises(SystemExit, match="not page 1"):
+        etrakit.check_first_page(server.list_page("project", st), "plans")
+    etrakit.check_first_page(server.list_page("project", {**st, "page": "0"}), "plans")
