@@ -165,7 +165,7 @@ sensitivity.py    reruns the rankings with one checklist rule off at a time and 
 sensitivity_check.ipynb  the same check (imports sensitivity.py) with its gates, results and notes; last run December 11, 2026
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)
 same_day_check.py APR same-day rows checked against the portals (checklist row 14)
-tests/            offline tests with hand-made fixtures (quick suite: 115, December 14, 2026)
+tests/            offline tests with hand-made fixtures (quick suite: 119, December 15, 2026)
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
 data/portal/verification.csv   APR vs portal checks per city (aggregates only)
@@ -264,10 +264,11 @@ In short (December 11, 2026, for the quarterly, portal-based goal):
 - **Third city, Seal Beach (November 20, 2026, plan step 8):** the Laguna Beach EnerGov fetcher worked unchanged. Rows are kept out of git under the city's archived terms (all rights reserved); only aggregates are in the repo. Too little data to rank Seal Beach (its portal's planning records start August 2024), but the state report's permit dates matched the city's for 10 of 11 permits. Details in `docs/progress.md`.
 - **Portal inventory (November 20, 2026):** every Orange County jurisdiction is in `data/portal/cities.json` with its permit system: 13 Tyler EnerGov, 5 Accela, 3 eTRAKiT, 4 CityTech, 3 OpenGov, 6 other, 1 unknown. Found by web search, checked by a team member on each city's website. New entries cannot be pulled until someone confirms a public search and reads the city's terms (`python lookup.py --list`).
 - **Second city, second system (November 15, 2026):** `accela.py` pulls the same columns from an Accela Citizen Access portal, tested on Yorba Linda (<https://aca-prod.accela.com/YORBALINDA>, linked from the city's [Building page](https://www.yorbalindaca.gov/186/Building), checked November 15, 2026). Its planning records are not kept current, so it gives no approval wait; its building permits carry a dated step history. For 69 permits found in both sources, the APR's permit date equals the portal's issue date to the day for 63 (65 of 71 after the address search, November 17, 2026). Those are almost all ADUs. Yorba Linda's demo figure was checked against the portal; see "The demo" above. `apr_compare.py --city yorba_linda --pipeline` reprints that check from local files. Yorba Linda rows are **not committed**: the city website's terms prohibit re-using or distributing its web content without written permission, and whether that covers permit records is a person's call. Details in `docs/plan.md` and `docs/progress.md`.
-- **More cities (the city trial, December 11 to 14, 2026):** the same columns now come from two more
+- **More cities (the city trial, December 11 to 15, 2026):** the same columns now come from two more
   fetchers: `etrakit.py` (CentralSquare eTRAKiT; San Clemente) and `ggpermits.py` (Garden Grove's own
   permit search, looked up by APR address), besides `energov.py` and `accela.py`. Sixteen cities
-  pulled or pulling; rows stay on the machine that pulled them, and only city-level figures are
+  pulled. In San Clemente 78 of 79 matched APR permit dates equal the portal's issue date, in Garden
+  Grove 956 of 958 (December 15). Rows stay on the machine that pulled them, and only city-level figures are
   published (owner decision, December 14, 2026). Status by city: `docs/progress.md`, "Where the city
   trial stands"; the legal footing for pulling public portals: `docs/background.md`.
 - **Team knowledge lives in `docs/`:** `plan.md` (what is next and the open decisions), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
@@ -287,7 +288,8 @@ Every city follows the same five steps. Only step 3 depends on the portal system
    - `etrakit` (CentralSquare): `etrakit.py`, with `etrakit_permit_prefixes` and, before a real
      pull, `etrakit_plans_types` and `etrakit_permits_types`. `--test-sample` allows a test of at
      most 10 records on an `inventory_only` city that sets `test_sample_allowed`.
-   - `ggcity` (Garden Grove's own search): `ggpermits.py`, by APR address, `--list-types` first.
+   - `ggcity` (Garden Grove's own search): `ggpermits.py`, by APR address, `--list-types` first;
+     `--blank-sample N` tests whether permits with no work type are the APR's housing permits.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.
@@ -309,7 +311,7 @@ Not in git, so a fresh clone will not have them (moved from `docs/plan.md`, Dece
   Tustin and Westminster; listed in `.gitignore`).
 - `data/portal/cache/`: per-month and per-record caches, so re-runs request nothing twice.
 - `data/raw/<city>_tablea2.csv` (Laguna Beach, Yorba Linda, and the trial cities that use them:
-  Anaheim, Brea, Garden Grove, Huntington Beach): the cities' public APR Table A2 rows
+  Anaheim, Brea, Garden Grove, Huntington Beach, San Clemente): the cities' public APR Table A2 rows
   with un-hashed parcel numbers and addresses, from data.ca.gov. Needed for parcel and address
   lookups and for `apr_compare.py`'s default source.
 - `needs-review/`: files set aside for the owner (the December 4 APR pull), with a note on each.

@@ -34,12 +34,14 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 
 1. **Garden Grove, later (owner, December 15):** open the untyped permits at the APR addresses that
    matched nothing (about 900 requests) and count those issued on the APR date (rule in "Decisions
-   made"). Needs code first: `ggpermits.py` has only the sample mode. Also decide how to treat multi-family permits, whose "created on" is not an
-   application date (December 15 entry).
-2. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
+   made"). Needs code first: `ggpermits.py` has only the sample mode.
+2. **Garden Grove, owner decision:** multi-family permits' "created on" is not an application date
+   (December 15 entry). Use them for the issue date only, or pull their plan-check (PC) records for
+   a real start date.
+3. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
    and Garden Grove (December 14).
-3. **Open a pull request** for `city-trial` when the owner asks.
+4. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
 
@@ -1130,7 +1132,7 @@ searched again; only blank-type permits opened. 15 of the 20 addresses list a bl
 **8 of 15 were issued exactly on an APR permit date for that address**: those are very likely the
 APR's housing permits, typed blank. So the blank types hide part of the gap. Rough scale, not
 measured: 8 of 20 unmatched addresses, so perhaps 40% of the 476 (about 900 requests, 2.5 hours, to
-open them all). Since no type is shown, such a permit could count only by a new rule ("blank type,
+open them all). One new test (`tests/test_ggpermits.py`, 12); quick suite 119 passed. Since no type is shown, such a permit could count only by a new rule ("blank type,
 issued on the APR date at that address", unit type taken from the APR). **Adopted by the owner the
 same day; opening them is deferred** ("Decisions made").
 

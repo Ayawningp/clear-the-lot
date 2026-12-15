@@ -42,6 +42,11 @@ permits also often carry no work type: 38 of 99 listed at 25 sample addresses, a
 showed only 6 ADU-typed permits. A type list alone will miss homes there; the APR check sizes the
 gap. How we know: 33 requests by hand and in list-only mode, December 14 (`docs/progress.md`).
 
+**Updated December 15, 2026:** the full run found 1,759 of 5,199 listed permits untyped, and the
+permit page is blank too. Sampled at 20 unmatched APR addresses, 8 of 15 untyped permits were issued
+on the APR's permit date for that address, so the date is the only way to recognise them (owner's
+rule, `docs/progress.md`, "Decisions made").
+
 ## December 13, 2026: a robots.txt group naming Claude overrides the general group
 
 Newport Beach's portal host allows everyone under `User-agent: *` but has groups for `ClaudeBot`,

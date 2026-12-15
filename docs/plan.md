@@ -1,9 +1,9 @@
 # Plan: Orange County approval and permit wait rankings
 
 **Status:** steps 1 to 16 done; the planner checklist's 38 rows decided (December 11, 2026); the city
-trial under way on branch `city-trial` (December 12; last updated December 14).
+trial under way on branch `city-trial` (December 12; last updated December 15).
 **Goal set December 11:** quarterly rankings from the cities' own permit data, checked against the
-APR. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December 14, 2026.
+APR. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December 15, 2026.
 Finished steps and the checklist answers are in `docs/progress.md`, "Archive: finished plan steps
 and checklist answers"; decisions already made are in `docs/progress.md`, "Decisions made".
 
@@ -12,7 +12,7 @@ and checklist answers"; decisions already made are in `docs/progress.md`, "Decis
 
 ## Pick up here
 
-State on **December 14, 2026**, for whoever opens this next. The hackathon ended on November 7,
+State on **December 15, 2026**, for whoever opens this next. The hackathon ended on November 7,
 2026: there is no deadline, and work continues at the owner's pace.
 
 - **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
@@ -20,7 +20,7 @@ State on **December 14, 2026**, for whoever opens this next. The hackathon ended
 - **Work in progress: the city trial** (branch `city-trial`, pushed, no pull request yet): pulling
   more cities' portals. Status by city, next steps and decisions waiting: `docs/progress.md`, "Where
   the city trial stands".
-- **Tests:** the quick suite 115 passed on December 14, 2026. The full suite takes about 3 to 4 minutes because
+- **Tests:** the quick suite 119 passed on December 15, 2026. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:
