@@ -43,7 +43,7 @@ def view_page(number, address, typ="ADU: New Detached", created="2030-11-12 03:3
 
 def test_parse_view_reads_labels_only():
     d = gg.parse_view(view_page("2031-00007", "1 TEST WAY"))
-    assert d == {"number": "2031-00007", "status": "Finaled", "applied": "2030-11-12",
+    assert d == {"number": "2031-00007", "project": "A-000001", "status": "Finaled", "applied": "2030-11-12",
                  "issued": "2031-03-25", "expires": "2032-05-19", "type": "ADU: New Detached",
                  "address": "1 TEST WAY"}
     assert gg.is_view(view_page("2031-00007", "1 TEST WAY"))
@@ -166,8 +166,24 @@ def test_plan_check_record_not_found_is_skipped_not_fatal(setup, capsys):
     site.by_address["3 TEST WAY"] = results_page([("PC2031-001", "Approved", "ADU: New Detached")])
     gg.run("testville", 2023, 100, 100)
     assert "PC2031-001" in site.terms
-    assert "1 wanted records not found by number" in capsys.readouterr().out
+    assert "1 wanted records with no permit to open" in capsys.readouterr().out
     site.terms.clear()
     (portal / "cache" / "testville" / "addresses_done.txt").unlink()
     gg.run("testville", 2023, 100, 100)
     assert "PC2031-001" not in site.terms
+
+
+def test_project_record_with_no_permit_number_is_skipped(setup, capsys):
+    portal, site = setup
+    site.by_address["3 TEST WAY"] = results_page([("A-000777", "Denied", "ADU: New Attached")])
+    site.views["A-000777"] = view_page("", "3 TEST WAY", status="Denied").replace("A-000001", "A-000777")
+    gg.run("testville", 2023, 100, 100)
+    assert "1 wanted records with no permit to open" in capsys.readouterr().out
+
+
+def test_project_page_of_another_project_stops(setup):
+    portal, site = setup
+    site.by_address["3 TEST WAY"] = results_page([("A-000777", "Denied", "ADU: New Attached")])
+    site.views["A-000777"] = view_page("", "3 TEST WAY")  # names project A-000001
+    with pytest.raises(SystemExit, match="not the permit searched"):
+        gg.run("testville", 2023, 100, 100)

@@ -116,7 +116,9 @@ def _iso(s: str) -> str:
 def parse_view(page: str) -> dict:
     """A permit's view, by its labels only (see the module's privacy note)."""
     m = re.search(r"Permit#\s*([0-9A-Za-z][^<\s]*)", page)  # not the search box placeholder
+    pm = re.search(r"<label>\s*Project\s*</label>\s*([^<\s]+)", page)
     return {"number": m.group(1).strip() if m else "",
+            "project": pm.group(1).strip() if pm else "",
             "status": _label(page, "status:"),
             "applied": _iso(_label(page, "created on:")),
             "issued": _iso(_label(page, "issued on:")),
@@ -214,9 +216,10 @@ class GGPermits:
         return out
 
     def open_permit(self, number: str) -> dict | None:
-        """The permit's view, or None when the search finds nothing: a plan-check record listed at
+        """The permit's view, or None when there is no permit to read: a plan-check record listed at
         an address ('PC' + year + number, seen 2026-12-14 on an Approved ADU) is not found by the
-        permit search. A view of another permit stops the run."""
+        permit search, and a project record ('A-' + digits, seen on a Denied ADU) opens a project
+        page with no permit number. A view of another permit or project stops the run."""
         page = self.search(number)
         if not is_view(page):
             rows, legacy = parse_results(page)
@@ -224,6 +227,8 @@ class GGPermits:
                 return None
             sys.exit("The permit search listed records instead of opening the permit searched. Stopping.")
         d = parse_view(page)
+        if not d["number"] and d["project"] == number:
+            return None  # a project record ('A-' + digits) with no permit number: no permit issued
         if d["number"] != number:
             sys.exit("The permit view that opened is not the permit searched. Stopping.")
         return d
@@ -336,7 +341,7 @@ def run(city_key: str, min_year: int, max_addresses: int, max_records: int,
     print(f"{client.requests} requests sent to {city['name']}'s permit search; {opened} permits opened; "
           f"{misses} of {len(todo)} addresses had no wanted permit ({legacy_only} only older "
           f"records); {other_addr} wanted permits show a different address than the one searched; "
-          f"{not_found} wanted records not found by number (plan-check records).")
+          f"{not_found} wanted records with no permit to open (plan-check or project records).")
 
 
 class _Cap(Exception):
