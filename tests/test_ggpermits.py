@@ -204,3 +204,25 @@ def test_blank_sample_opens_only_blank_types_at_unmatched_addresses(setup, capsy
     for secret in ("TEST WAY", "2031-000", "JANE", "ACME"):
         assert secret not in text
     assert "issued on an APR permit date for the address: 1" in capsys.readouterr().out
+
+
+def test_untyped_pull_counts_only_permits_on_the_apr_date(setup, capsys):
+    portal, site = setup
+    gg.run("testville", 2023, 100, 100)   # 3 TEST WAY matches nothing
+    site.by_address["3 TEST WAY"] = results_page([("2031-00020", "Finaled", ""), ("2031-00022", "Finaled", ""),
+                                                  ("2031-00021", "Finaled", "Revision")])
+    site.views["2031-00020"] = view_page("2031-00020", "3 TEST WAY", typ="", issued="05/01/2031")
+    site.views["2031-00022"] = view_page("2031-00022", "3 TEST WAY", typ="", issued="06/01/2031")
+    site.terms.clear()
+    gg.untyped_pull("testville", 2023)
+    assert site.terms == ["3 TEST WAY", "2031-00020", "2031-00022"]
+    with open(portal / "testville_permits_untyped.csv", newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    assert [(r["case_type"], r["work_class"], r["issued"]) for r in rows] == [("Untyped", "ADU", "2031-05-01")]
+    assert "Untyped" not in (portal / "testville_permits.csv").read_text()   # kept apart
+    site.terms.clear()
+    gg.untyped_pull("testville", 2023)    # a rerun sends nothing new
+    assert site.terms == []
+    on_disk = "".join(p.read_text() for p in (portal / "cache" / "testville").iterdir())
+    for secret in ("TEST WAY", "2031-000", "JANE", "ACME"):
+        assert secret not in on_disk

@@ -405,6 +405,83 @@ def blank_sample(city_key: str, n_addresses: int, min_year: int, max_records: in
         print(f"  {c:4d}  {t}")
 
 
+UNTYPED_CASE = "Untyped"   # case_type given to an untyped permit counted by the owner's rule
+
+
+def untyped_pull(city_key: str, min_year: int, max_records: int = 3000) -> None:
+    """The owner's rule (December 15, 2026): an untyped permit (no work type on the list or on its
+    page) counts as housing when it was issued on the APR's permit date for the address it was
+    found at; its unit type comes from the APR row. Searches every APR address that matched no
+    wanted permit, opens only its untyped permits, and keeps:
+      cache/<city>/untyped_opened.csv   every untyped permit opened, and whether it is on the APR date
+      cache/<city>/untyped_records.csv  the ones the rule counts (FIELDS; case_type "Untyped",
+                                         work_class = the APR unit type)
+      data/portal/<city>_permits_untyped.csv  built from the latter
+    Kept apart from records.csv: they are matched to the APR by date, so they cannot also check
+    the APR's dates. Resumable: addresses done are in untyped_done.txt."""
+    city = load_city(city_key)
+    cache = PORTAL / "cache" / city_key
+    hit_keys = {h["search_addr_key"] for h in read_csv(cache / "address_hits.csv")}
+    apr: dict[str, dict] = {}   # search key -> {permit date: unit type}
+    with open(RAW / f"{city_key}_tablea2.csv", newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            bp, addr = (r.get("BP_ISSUE_DT1") or "").strip(), (r.get("STREET_ADDRESS") or "").strip()
+            if bp and bp[:4] >= str(min_year) and re.match(r"\d", addr):
+                apr.setdefault(addr_search_key(addr), {}).setdefault(bp[:10], r.get("UNIT_CAT") or "")
+    done_f, opened_f, rec_f = cache / "untyped_done.txt", cache / "untyped_opened.csv", cache / "untyped_records.csv"
+    done = set(done_f.read_text().split()) if done_f.exists() else set()
+    opened = {r["record_key"]: r for r in read_csv(opened_f)} if opened_f.exists() else {}
+    records = {r["record_key"]: r for r in read_csv(rec_f)} if rec_f.exists() else {}
+    todo = apr_addresses(city_key, min_year, None)
+    todo = [(k, a) for k, a in sorted(todo.items()) if k not in hit_keys and k not in done]
+    print(f"{len(todo)} unmatched APR addresses to search; untyped permits opened, at most {max_records}.")
+    client, n_open, listed_blank, skipped = GGPermits(city), 0, 0, 0
+    try:
+        for n, (k, addr) in enumerate(todo, 1):
+            page = client.search(addr)
+            if is_view(page):
+                d = parse_view(page)
+                rows, views = [{"number": d["number"], "status": d["status"], "type": d["type"]}], {d["number"]: d}
+            else:
+                rows, views = parse_results(page)[0], {}
+            blank = [r for r in rows if not r["type"].strip()]
+            listed_blank += len(blank)
+            for r in blank:
+                key = record_key(r["number"])
+                if key in opened:
+                    continue
+                if n_open >= max_records:
+                    raise _Cap()
+                d = views.get(r["number"]) or client.open_permit(r["number"])
+                if d is None:   # a plan-check or project record: nothing to open
+                    skipped += 1
+                    continue
+                n_open += 1
+                on_date = d["issued"] in apr.get(k, {})
+                opened[key] = {"record_key": key, "view_type": d["type"], "status": d["status"],
+                               "applied": d["applied"], "issued": d["issued"],
+                               "on_apr_date": "yes" if on_date else "no",
+                               "same_address": "yes" if addr_search_key(d["address"]) == k else "no"}
+                if on_date and not d["type"].strip():
+                    row = to_row(d)
+                    row["case_type"], row["work_class"] = UNTYPED_CASE, apr[k][d["issued"]]
+                    records[key] = row
+                    write_csv(rec_f, list(records.values()), FIELDS)
+                write_csv(opened_f, list(opened.values()), SAMPLE_FIELDS)
+            done.add(k)
+            done_f.write_text("\n".join(sorted(done)))
+            print(f"  address {n}/{len(todo)}: {len(rows)} listed, {len(blank)} untyped", flush=True)
+    except _Cap:
+        print(f"  --max-records {max_records} reached; run again to go on.")
+    rows = sorted(records.values(), key=lambda r: (r["applied"], r["record_key"]))
+    write_csv(PORTAL / f"{city_key}_permits_untyped.csv", rows, FIELDS)
+    vals = list(opened.values())
+    print(f"\n{client.requests} requests; {listed_blank} untyped permits listed, {n_open} opened this run, "
+          f"{skipped} plan-check or project records skipped.")
+    print(f"in all: {len(vals)} opened, {sum(v['on_apr_date'] == 'yes' for v in vals)} on the APR date; "
+          f"{len(rows)} counted -> data/portal/{city_key}_permits_untyped.csv")
+
+
 def build(city_key: str) -> None:
     f = PORTAL / "cache" / city_key / "records.csv"
     rows = sorted(read_csv(f) if f.exists() else [], key=lambda r: (r["applied"], r["record_key"]))
@@ -424,7 +501,11 @@ def main() -> None:
     ap.add_argument("--unit-cats", default="", help="only APR rows of these UNIT_CAT values, e.g. SFD,5+")
     ap.add_argument("--blank-sample", type=int, default=0, metavar="N",
                     help="search N unmatched APR addresses again and open only blank-type permits")
+    ap.add_argument("--untyped", action="store_true",
+                    help="open the untyped permits at unmatched APR addresses (the owner's rule, 2026-12-15)")
     a = ap.parse_args()
+    if a.untyped:
+        return untyped_pull(a.city, a.min_year, a.max_records)
     if a.blank_sample:
         return blank_sample(a.city, a.blank_sample, a.min_year)
     cats = {c.strip() for c in a.unit_cats.split(",") if c.strip()} or None
