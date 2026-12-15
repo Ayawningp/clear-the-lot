@@ -6,6 +6,41 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 14, 2026: a portal can skip records silently; check every list against its total
+
+Two ways an eTRAKiT portal (San Clemente) hid records without any error: (1) any search lists at
+most 1,000 planning rows or 25 permit rows, saying so only in a note ("1,000 of 2,115"); (2) a new
+search posted from a results page opens on that page's number, not page 1, so 1,515 of 2,115
+planning cases went unlisted in the first full run. Both were caught only because the fetcher
+compares what it listed with the total the portal states. So every fetcher should check its list
+against the portal's own count, and stop on a first page that is not page 1. How we know: the
+December 14 San Clemente runs (`docs/progress.md`).
+
+## December 14, 2026: an APR "no match" can be timing, not a missing record
+
+Huntington Beach's "Residential Combo" permits applied January to June 2025 matched no APR row, which
+first read as "Combo is not housing". The cause was timing: those homes were mostly issued in 2026,
+after the APR's last report. Looking up APR parcels instead found a Combo issued the same day for 9
+of 10 APR permits. So test a permit type against the APR from the APR side (its parcels or
+addresses), or only over months the APR already covers. How we know: the December 13 and 14 checks
+(`combo_check_2026_12_13` in `cities.json`).
+
+## December 14, 2026: some portals can only be searched by address, and leave types blank
+
+Garden Grove's permit search takes an address or a whole permit number, nothing else, so a city-wide
+date pull is not possible; the APR's addresses become the index (as for Yorba Linda's parcels). Its
+permits also often carry no work type: 38 of 99 listed at 25 sample addresses, and 10 ADU addresses
+showed only 6 ADU-typed permits. A type list alone will miss homes there; the APR check sizes the
+gap. How we know: 33 requests by hand and in list-only mode, December 14 (`docs/progress.md`).
+
+## December 13, 2026: a robots.txt group naming Claude overrides the general group
+
+Newport Beach's portal host allows everyone under `User-agent: *` but has groups for `ClaudeBot`,
+`Claude-User`, `Claude-Web` and `anthropic-ai` with `Disallow: /`. A crawler follows the group that
+names it, so the general `Allow: /` does not apply to Claude, and Claude does not pull Newport Beach.
+Whether the team pulls it any other way is a person's decision. How we know: the host's robots.txt, read December 13, 2026 (`robots_txt` for
+`newport_beach` in `cities.json`).
+
 ## December 13, 2026: portals hold typo dates years in the future
 
 Laguna Beach's committed rows hold five dates after today, all likely typos in the city's own

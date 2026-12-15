@@ -1087,26 +1087,81 @@ numbers kept).
 - **Live proof:** 22 planning cases opened over 5 pages of the `23-` search, and permit rows 21 to
   23 of two prefix searches, each the record clicked. The full pull has not been rerun.
 
-## Where the city trial stands (December 12, 2026): pick up here
+## December 14, 2026: San Clemente full pull, a second eTRAKiT bug fixed, pull restarted
 
-All 14 cities on our two platforms have been tried. Branch `city-trial`, pushed to GitHub by December 13 (no pull request yet). Rows are on
-this machine only (`.gitignore`); `cities.json` and these notes are committed.
+- **First full planning run** (116 requests, 74 records opened) printed "COVERAGE INCOMPLETE":
+  600 of the portal's 2,115 planning cases since 2023 listed. Cause: each number search was posted
+  from the previous search's last results page, and the portal kept that page number. `25-` (546
+  cases) opened on page 28 and showed its last 6 rows; `22-`, `21-`, `26-` the same way. Every
+  record opened passed the number check, so none was wrong; cases were skipped, not mislabeled.
+- **Fix (`etrakit.py`, commit 3069cc9, pushed):** each search starts from a fresh load of the form,
+  and a search whose first page does not hold its first rows stops the run. The test portal now
+  keeps the page index the way the real one does; the old code fails the new test.
+- **Restarted** the same evening; every number search now starts on page 1. 609 planning records
+  cached by the time of writing; one dropped connection, recovered after the fetcher's 3-minute
+  wait. Permits (year by year) come after planning. Results to follow.
+
+## December 14, 2026: terms checked by the owner (CityTech cities, Cypress, Garden Grove)
+
+Recorded in `cities.json` (`terms_notes`):
+
+- **Fountain Valley, Stanton, Los Alamitos, Rancho Santa Margarita (CityTech):** "all rights
+  reserved", no terms of use found. Not pulled: no CityTech fetcher, and the team noted on November
+  20 that these portals look login or submittal only (not checked by us).
+- **Fountain Valley:** the search link given (publicrecordsdata.us) is a third-party property-records
+  site, not the city's. Not used: not the city's records, its terms are unread, and such sites can
+  carry owners' names.
+- **Cypress:** no online permit records; only a Public Records Act form, mailed or delivered to the
+  City Clerk. Nothing to pull.
+- **Garden Grove:** the privacy page asks for an inquiry before using content the City holds
+  copyright in. Owner's view: we publish only city-level medians and counts, facts drawn from the
+  records (Feist v. Rural, 1991; `docs/background.md`); rows stay private.
+
+## December 14, 2026: Garden Grove, a fetcher for its permit search (`ggpermits.py`)
+
+- **The search** (<https://ggcity.org/buildingpermit/permits/search>, no login; `robots.txt` names
+  no Claude group and disallows nothing under `/buildingpermit/`) takes an address or a whole permit
+  number, nothing else. So `ggpermits.py` looks up each APR address with a building permit since
+  2023 (1,483 addresses) and opens its housing permits by number: about 2 requests an address,
+  roughly 8 hours at 10 seconds. No planning cases in this system: a permit wait and an APR check
+  only, no approval wait.
+- **Probe** (7 requests by hand): permit 2024-01371's "issued on" (March 25, 2024) is the APR's
+  permit date for its address; "created on" is kept as the application date (`ASSUMPTION`).
+- **Privacy:** only the labelled type, status and dates are read; the address is hashed; the
+  contractor, descriptions and the inspections table (inspectors' names and phones) are never read.
+- **Type list drafted** from 25 addresses, nothing opened (26 requests): "ADU: …", New Single Family
+  Residence, New Multi Family Residence, New SB9 Residential Unit, 2-Unit (`ASSUMPTION` that it is
+  housing). **Gap:** 38 of 99 listed permits have a blank work type, and 10 ADU addresses listed only
+  6 ADU-typed permits; 3 of 15 house addresses found nothing. The APR check will size it.
+- **Full run started** December 14. 8 tests (`tests/test_ggpermits.py`); quick suite 115 passed.
+
+## Where the city trial stands (December 14, 2026): pick up here
+
+Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this machine only
+(`.gitignore`); `cities.json` and these notes are committed.
 
 | Result | Cities |
 |---|---|
-| Works end to end (types filled, link, master and APR check run) | Aliso Viejo; since December 12 La Habra, Laguna Hills, Laguna Niguel, Lake Forest, Tustin (see the next section: only La Habra and Tustin link any approval) |
-| Script works, data does not | Brea (placeholder dates; recheck later), Huntington Beach (no new-home permit type) |
-| Script cannot search the Building tab | Anaheim (terms silent; Building search has no record-type list) |
+| Works end to end (types filled, link, master and APR check run) | Aliso Viejo; since December 12 La Habra, Laguna Hills, Laguna Niguel, Lake Forest, Tustin (only La Habra and Tustin link any approval) |
 | Pulled December 13 (owner decision), type lists drafted | Fullerton, Westminster |
 | Pulled December 13; public portal holds only legacy records to September 2023 | Mission Viejo |
-| Portal needs a login (owner, December 13) | Santa Ana |
-| Portal unreachable | Costa Mesa |
+| APR check only: "Residential Combo" (decided December 14) | Huntington Beach (9 of 10 APR permits matched on 10 parcels) |
+| Pull running (December 14) | San Clemente (eTRAKiT), Garden Grove (`ggpermits.py`, by APR address) |
+| Script works, data does not | Brea (placeholder dates; recheck later) |
+| Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
+| Not pulled: robots.txt disallows Claude | Newport Beach |
+| Not pulled: login, no portal, or no fetcher | Santa Ana (login), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
+| Not reached | Costa Mesa (portal refused the connection), San Juan Capistrano (host did not answer), Dana Point (portal address unknown) |
 
 **Next, in order:**
 
-1. **A planner reviews the type lists** of the eight trial cities with lists (`assumption_note` in `cities.json`): the six from December 12, plus Westminster and Fullerton (drafted December 13).
-2. **Run the quick tests** (`pytest tests --ignore=tests/test_sensitivity.py`), then open a pull request
-   for `city-trial` when the owner asks.
+1. **Finish the San Clemente and Garden Grove pulls**, then `portal_link.py`, `portal_master.py` and
+   `apr_compare.py` for each; record the results here. For Garden Grove, size the blank-work-type gap
+   from the APR check before deciding whether to open blank-type permits.
+2. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
+   `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
+   and Garden Grove (December 14).
+3. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
 
@@ -1144,6 +1199,7 @@ Every city follows the same five steps. Only step 3 depends on the portal system
    - `etrakit` (CentralSquare): `etrakit.py`, with `etrakit_permit_prefixes` and, before a real
      pull, `etrakit_plans_types` and `etrakit_permits_types`. `--test-sample` allows a test of at
      most 10 records on an `inventory_only` city that sets `test_sample_allowed`.
+   - `ggcity` (Garden Grove's own search): `ggpermits.py`, by APR address, `--list-types` first.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.

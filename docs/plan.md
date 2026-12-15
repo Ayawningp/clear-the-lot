@@ -1,9 +1,9 @@
 # Plan: Orange County approval and permit wait rankings
 
 **Status:** steps 1 to 16 done; the planner checklist's 38 rows decided (December 11, 2026); the city
-trial under way on branch `city-trial` (December 12).
+trial under way on branch `city-trial` (December 12; last updated December 14).
 **Goal set December 11:** quarterly rankings from the cities' own permit data, checked against the
-APR. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December 12, 2026.
+APR. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December 14, 2026.
 Finished steps, the checklist answers and the November snapshots moved to `docs/progress.md`, "From
 the plan: finished steps and answers", on December 12.
 
@@ -12,7 +12,7 @@ the plan: finished steps and answers", on December 12.
 
 ## Pick up here
 
-State on **December 12, 2026**, for whoever opens this next. The hackathon ended on November 7,
+State on **December 14, 2026**, for whoever opens this next. The hackathon ended on November 7,
 2026: there is no deadline, and work continues at the owner's pace.
 
 - **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
@@ -23,10 +23,13 @@ State on **December 12, 2026**, for whoever opens this next. The hackathon ended
   chosen (December 12; not reviewed by a planner), but none links enough approvals to rank. On
   December 13 Westminster and Fullerton were pulled and their type lists drafted (both link 10 or
   more permits for some types); Mission Viejo's public portal holds only legacy records to September
-  2023; Santa Ana needs a login. Brea, Huntington Beach, Anaheim and Costa Mesa are still blocked by
-  data or code. Where it stopped, the next steps and the
-  decisions waiting: `docs/progress.md`, "Where the city trial stands".
-- **Tests:** 103 passed on December 11. The full suite takes about 3 to 4 minutes because
+  2023; Santa Ana needs a login. On December 14 Huntington Beach's "Residential Combo" was adopted
+  for the APR check only, an eTRAKiT fetcher was fixed and San Clemente's full pull started, and a
+  fetcher for Garden Grove's own search (`ggpermits.py`, by APR address) started its pull. Brea,
+  Anaheim and Costa Mesa are still blocked; Newport Beach's robots.txt disallows Claude. Where it
+  stopped, the next steps and the decisions waiting: `docs/progress.md`, "Where the city trial
+  stands".
+- **Tests:** 103 passed on December 11; the quick suite 115 passed on December 14. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:
