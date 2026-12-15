@@ -348,6 +348,63 @@ class _Cap(Exception):
     pass
 
 
+SAMPLE_FIELDS = ["record_key", "view_type", "status", "applied", "issued", "on_apr_date", "same_address"]
+
+
+def blank_sample(city_key: str, n_addresses: int, min_year: int, max_records: int = 60) -> None:
+    """Do blank-type permits hide housing? Search again n APR addresses that matched no wanted
+    permit (no row in address_hits.csv), open only their blank-type permits, and record the type
+    the permit page shows and whether its issue date equals an APR permit date for that address.
+    Writes cache/<city>/blank_sample.csv; the housing records are not touched."""
+    city = load_city(city_key)
+    cache = PORTAL / "cache" / city_key
+    hit_keys = {h["search_addr_key"] for h in read_csv(cache / "address_hits.csv")}
+    apr_dates: dict[str, set] = {}
+    with open(RAW / f"{city_key}_tablea2.csv", newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            bp, addr = (r.get("BP_ISSUE_DT1") or "").strip(), (r.get("STREET_ADDRESS") or "").strip()
+            if bp and bp[:4] >= str(min_year) and re.match(r"\d", addr):
+                apr_dates.setdefault(addr_search_key(addr), set()).add(bp[:10])
+    todo = apr_addresses(city_key, min_year, None)
+    todo = [(k, a) for k, a in sorted(todo.items()) if k not in hit_keys][:n_addresses]
+    out_f = cache / "blank_sample.csv"
+    rows_out = {r["record_key"]: r for r in read_csv(out_f)} if out_f.exists() else {}
+    client, opened, blanks = GGPermits(city), 0, 0
+    print(f"{len(todo)} unmatched APR addresses to search; blank-type permits opened, at most {max_records}.")
+    for n, (k, addr) in enumerate(todo, 1):
+        page = client.search(addr)
+        if is_view(page):
+            d = parse_view(page)
+            rows, views = [{"number": d["number"], "status": d["status"], "type": d["type"]}], {d["number"]: d}
+        else:
+            rows, views = parse_results(page)[0], {}
+        blank = [r for r in rows if not r["type"].strip()]
+        blanks += len(blank)
+        for r in blank:
+            key = record_key(r["number"])
+            if key in rows_out:
+                continue
+            if opened >= max_records:
+                break
+            d = views.get(r["number"]) or client.open_permit(r["number"])
+            if d is None:
+                continue
+            opened += 1
+            rows_out[key] = {"record_key": key, "view_type": d["type"], "status": d["status"],
+                             "applied": d["applied"], "issued": d["issued"],
+                             "on_apr_date": "yes" if d["issued"] in apr_dates.get(k, set()) else "no",
+                             "same_address": "yes" if addr_search_key(d["address"]) == k else "no"}
+            write_csv(out_f, list(rows_out.values()), SAMPLE_FIELDS)
+        print(f"  address {n}/{len(todo)}: {len(rows)} listed, {len(blank)} blank-type", flush=True)
+    from collections import Counter
+    vals = list(rows_out.values())
+    print(f"\n{client.requests} requests; {blanks} blank-type permits listed, {len(vals)} opened in all.")
+    print(f"issued on an APR permit date for the address: {sum(v['on_apr_date'] == 'yes' for v in vals)}")
+    print("type shown on the permit page:")
+    for t, c in Counter(v["view_type"] or "(blank)" for v in vals).most_common():
+        print(f"  {c:4d}  {t}")
+
+
 def build(city_key: str) -> None:
     f = PORTAL / "cache" / city_key / "records.csv"
     rows = sorted(read_csv(f) if f.exists() else [], key=lambda r: (r["applied"], r["record_key"]))
@@ -365,7 +422,11 @@ def main() -> None:
     ap.add_argument("--list-types", action="store_true",
                     help="list the work types at the addresses; open nothing")
     ap.add_argument("--unit-cats", default="", help="only APR rows of these UNIT_CAT values, e.g. SFD,5+")
+    ap.add_argument("--blank-sample", type=int, default=0, metavar="N",
+                    help="search N unmatched APR addresses again and open only blank-type permits")
     a = ap.parse_args()
+    if a.blank_sample:
+        return blank_sample(a.city, a.blank_sample, a.min_year)
     cats = {c.strip() for c in a.unit_cats.split(",") if c.strip()} or None
     run(a.city, a.min_year, a.max_addresses, a.max_records, a.list_types, cats)
 

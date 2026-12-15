@@ -33,8 +33,8 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 **Next, in order:**
 
 1. **Garden Grove, owner decision:** open the blank-type permits at the APR addresses that matched
-   nothing (527 APR permits unmatched; 1,759 of 5,199 listed permits have no work type), or leave
-   the gap and show it. Also decide how to treat multi-family permits, whose "created on" is not an
+   nothing and count those issued on the APR date (sample: 8 of 15 were; about 900 requests), or
+   leave the gap and show it. Also decide how to treat multi-family permits, whose "created on" is not an
    application date (December 15 entry).
 2. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
@@ -1119,6 +1119,18 @@ to open (skipped and counted); no opened permit showed an address other than the
   (PC) records the fetcher skips; unconfirmed. The `ASSUMPTION` in `cities.json` now says so.
 - **Master:** 963 housing records at 961 sites. `portal_master.py` now runs on a city with no
   planning cases (it required `entitlement_plan_type_prefixes`).
+
+### Garden Grove blank-type sample (December 15, 2026)
+
+`ggpermits.py --blank-sample 20` (38 requests): 20 APR addresses that matched no housing permit
+searched again; only blank-type permits opened. 15 of the 20 addresses list a blank-type permit
+(17 permits; 2 were project or plan-check records with nothing to open); 5 list nothing at all. All
+15 opened are Finaled, and **the permit page is blank too**, so the type cannot be read anywhere.
+**8 of 15 were issued exactly on an APR permit date for that address**: those are very likely the
+APR's housing permits, typed blank. So the blank types hide part of the gap. Rough scale, not
+measured: 8 of 20 unmatched addresses, so perhaps 40% of the 476 (about 900 requests, 2.5 hours, to
+open them all). Since no type is shown, such a permit could count only by a new rule ("blank type,
+issued on the APR date at that address", unit type taken from the APR): an owner decision.
 
 ## Archive: finished plan steps and checklist answers
 

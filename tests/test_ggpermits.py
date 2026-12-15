@@ -187,3 +187,20 @@ def test_project_page_of_another_project_stops(setup):
     site.views["A-000777"] = view_page("", "3 TEST WAY")  # names project A-000001
     with pytest.raises(SystemExit, match="not the permit searched"):
         gg.run("testville", 2023, 100, 100)
+
+
+def test_blank_sample_opens_only_blank_types_at_unmatched_addresses(setup, capsys):
+    portal, site = setup
+    gg.run("testville", 2023, 100, 100)   # 1 and 2 TEST WAY match; 3 TEST WAY does not
+    site.by_address["3 TEST WAY"] = results_page([("2031-00020", "Finaled", ""),
+                                                  ("2031-00021", "Finaled", "Revision")])
+    site.views["2031-00020"] = view_page("2031-00020", "3 TEST WAY", typ="", issued="05/01/2031")
+    site.terms.clear()
+    gg.blank_sample("testville", 10, 2023)
+    assert site.terms == ["3 TEST WAY", "2031-00020"]   # matched addresses and typed rows untouched
+    text = (portal / "cache" / "testville" / "blank_sample.csv").read_text()
+    rows = list(csv.DictReader(text.splitlines()))
+    assert [(r["on_apr_date"], r["same_address"], r["view_type"]) for r in rows] == [("yes", "yes", "")]
+    for secret in ("TEST WAY", "2031-000", "JANE", "ACME"):
+        assert secret not in text
+    assert "issued on an APR permit date for the address: 1" in capsys.readouterr().out
