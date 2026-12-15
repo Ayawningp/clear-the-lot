@@ -23,7 +23,7 @@ first read as "Combo is not housing". The cause was timing: those homes were mos
 after the APR's last report. Looking up APR parcels instead found a Combo issued the same day for 9
 of 10 APR permits. So test a permit type against the APR from the APR side (its parcels or
 addresses), or only over months the APR already covers. How we know: the December 13 and 14 checks
-(`combo_check_2026_12_13` in `cities.json`).
+(`notes` for `huntington_beach` in `cities.json`, "combo_check (2026-12-13)").
 
 ## December 14, 2026: some portals can only be searched by address, and leave types blank
 
@@ -185,7 +185,7 @@ observations are the owner's, **not confirmed** with either city or any source.
 From checking the returned planner checklist (CrossBeam's answers, PDF dated December 1, 2026)
 against HCD's 2026 APR Instructions and November 2026 FAQ (read December 2), our APR sample
 (`data/sample/oc_tablea.csv`) and our portal files. Which rows were adopted is in `docs/plan.md`,
-"Checklist answers" (moved to `docs/progress.md`, "From the plan", December 12). Gov. Code sections and the Coastal Commission's coastal program list answered
+"Checklist answers" (now in `docs/progress.md`, "Archive: finished plan steps and checklist answers"). Gov. Code sections and the Coastal Commission's coastal program list answered
 HTTP 403, so every statute and coastal-program claim below is **unverified**.
 
 - **HCD confirms the APR's start date is the completeness date.** Definition 4: "'Application
@@ -215,6 +215,8 @@ HTTP 403, so every statute and coastal-program claim below is **unverified**.
   Table A field 14 (mixed projects count as discretionary). The full download's `PROJECT_TYPE`
   column is probably this field (not confirmed); `extract.py` does not keep it. How often it is filled
   for 2018 to 2025 is unknown. Rows 6 and 11 depend on it.
+  **Superseded December 8, 2026:** `PROJECT_TYPE` was added to the sample (filled from the 2023
+  reports on).
 - **The Local Jurisdiction Tracking ID is a weak join key for us.** The Instructions require it but
   allow "N/A" (Table A field 1). `docs/fields.md` found it is often a per-permit number that changes
   between stages, and we keep it out of git because a permit number leads to an address. Useful for
@@ -248,12 +250,16 @@ versions. Details in `docs/progress.md`.
   drops 3,397 rows: 93% are ADUs, and 3,378 give only approval and permit on the same day. Only 9 give
   approval, permit and occupancy on one day, the case the rule was written for. Same-day ADU dates fit
   an ADU approved by staff with no separate entitlement step; not confirmed with any city.
+  **Superseded December 11, 2026:** those ADU rows are recoded, not dropped (row 14); the rule now
+  drops 248 rows.
 - **Anaheim's ranked permit wait does not compare like with like.** All 1,856 Anaheim ADU rows with an
   approval and a permit date give both on the same day, and the rule above drops every one. The
   published 15.8 months (26 batches, the slowest ranked city) comes from its non-ADU rows, while other
   cities' figures include ADUs. With the rows kept, Anaheim's median is 0 months and it is flagged.
   Fullerton loses 1,218 ADU rows the same way. A planner should decide how to treat these (checklist
   row 14).
+  **Superseded December 11, 2026:** same-day ADU rows are now recoded as "no approval step" in every
+  city (row 14), so the comparison is like for like.
 - **Rules 11 and 12 decide which cities are ranked, not their order.** Turning either off adds cities
   (1 and 3 to the approval ranking, 0 and 3 to the permit ranking) and leaves the order of the others
   unchanged (correlation 1.00).
@@ -289,6 +295,8 @@ versions. Details in `docs/progress.md`.
   paths differ (`/apps/selfservice`, `/energov_prod/selfservice`, a tylertech.com host), so
   `energov.py` may need small changes per city. Web search leads checked on city websites by a team
   member; details per city in `cities.json`.
+  **Superseded December 14, 2026:** four fetchers now (`energov.py`, `accela.py`, `etrakit.py`,
+  `ggpermits.py`); per-city results in `docs/progress.md`, "Where the city trial stands".
 - **Several cities changed systems recently** (Santa Ana to Accela on July 1, 2026; Orange in February
   2025; Irvine moved some applications to Symbium). A new portal may not hold records from before the
   switch, so check the earliest year each one holds (plan step 14).
@@ -317,6 +325,8 @@ versions. Details in `docs/progress.md`.
   (most 2023 onward), none counted as approvals. 83 of 461 housing permits have one on the parcel
   before them and no approval we count. Whether it is an approval or a zoning check of building
   plans is unknown: a planner should decide (plan step 16).
+  **Superseded December 11, 2026:** decided (rows 23 and 27): a ZPC is the approval when no
+  discretionary case follows within 365 days (`zpc_rule` in `cities.json`).
 
 ## November 17, 2026
 
@@ -335,8 +345,8 @@ versions. Details in `docs/progress.md`.
 - **A city's whole report year can be filled in rather than measured.** Yorba Linda's 2020 APR gives
   approval, permit and occupancy on the same day for 8 rows, and approval and permit on the same day
   for 11. Our flags (same-day share, near-zero median) and a standard IQR outlier rule all miss it,
-  because it is one year among several. A per-report check would catch it. Details in
-  [eda-yorba-linda-laguna-beach.md](eda-yorba-linda-laguna-beach.md).
+  because it is one year among several. A per-report check would catch it. **Superseded the same day:** the same-day report flag (plan step 15) now catches it. Details in
+  the November 17 EDA write-up, now in git (`git show 14b047b:docs/eda-yorba-linda-laguna-beach.md`).
 - **The APR's "still waiting" can be badly overstated.** 16 of 47 Laguna Beach projects the APR shows
   as waiting for a permit have one issued in the city's portal.
 - **Yorba Linda's 5.2 months is held down by permits the city's portal does not have.** Of 31, the
@@ -344,6 +354,8 @@ versions. Details in `docs/progress.md`.
   mostly 2020, show approval and permit days apart in the APR (median 0.3 months). A low median can
   rest on a small group of near-same-day rows that no flag catches (21% same-day share, under the
   50% flag). Checked with `apr_compare.py --pipeline`.
+  **Superseded:** after the same-day report flag it was 7.9 months, and 6.6 counting ADUs (December
+  11); see `docs/plan.md`, "Pick up here".
 - **The plan searched the wrong homes for Yorba Linda's 5.2 months.** The 2024 tract homes have no
   APR approval date, so they are not in the approval-to-permit figure. It is built from 31 permits,
   25 issued 2018 to 2022. Check which rows feed a number before testing it.
@@ -368,6 +380,7 @@ versions. Details in `docs/progress.md`.
   [Building page](https://www.yorbalindaca.gov/186/Building) (read November 15, 2026). The EnerGov
   scraper does not carry over; each system needs its own fetcher (`energov.py`, `accela.py`) that
   writes the same CSV columns. The other 32 jurisdictions are unknown.
+  **Superseded November 20, 2026:** all 34 are inventoried in `cities.json`; four fetchers by December 14.
 - **An Accela search list has one date per record.** Every other date sits in the record's
   "Processing Status" history, which costs two more requests per record. So an Accela pull is sized
   by records opened, not by months, and we pull only the record types we need.
@@ -415,16 +428,18 @@ versions. Details in `docs/progress.md`.
   automated access but prohibit re-using, distributing or mirroring the City's web content without
   written permission. Whether that covers permit records on Accela's servers is unknown, so Yorba
   Linda rows are not committed.
+  **Superseded December 13 and 14, 2026 (owner):** no-login portals are pulled despite such wording;
+  city-level figures are published and rows stay private (`docs/progress.md`, "Decisions made").
 - **The meaning of "applied" has no published city definition we could find** for Laguna Beach. A
   proposed sentence could not be traced to either page given as its source. See Step 2 in
-  `docs/plan.md`.
+  `docs/progress.md`'s archive.
 
 ## November 10, 2026
 
 From the Laguna Beach pull; details and numbers are in `docs/progress.md`.
 
 - **Go slower than the advice suggests.** At one request every 4 seconds the portal reset the
-  connection after about 50 requests. At 8 seconds it did not.
+  connection after about 50 requests. At 8 seconds it did not. **Updated December 11, 2026:** 10 seconds for every city, since many city sites ask for it.
 - **EnerGov searches need an exact request shape:** type and status filters sent as `"none"`.
 - **Cache every finished unit of work.** The first long pull failed partway and resumed from cache.
 - **Each city names its own record types,** so each needs its own reviewed type lists.

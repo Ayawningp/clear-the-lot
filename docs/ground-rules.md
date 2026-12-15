@@ -1,4 +1,4 @@
-# Ground rules
+# Ground rules (historical: the November 7, 2026 hackathon)
 
 > **Historical note (November 20, 2026):** these are the hackathon's rules from November 7, 2026. The
 > event is over, so the parts about judges, finalists and making the repo public for judging no longer

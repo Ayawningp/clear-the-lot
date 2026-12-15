@@ -1,7 +1,8 @@
 """Exploratory comparison of two cities' APR waits, with a focus on outliers.
 
-Prototype, not legal or financial advice. Reproduces every table in
-docs/eda-yorba-linda-laguna-beach.md from the committed APR sample (data/sample/, November 7,
+Prototype, not legal or financial advice. Reproduces every table of the November 17, 2026 write-up
+(docs/eda-yorba-linda-laguna-beach.md, removed December 14, 2026; in git at commit 14b047b) from
+the committed APR sample (data/sample/, November 7,
 2026 download) and, where present, the cached portal checks (apr_compare.py --pipeline). No
 network. A long wait does not prove the city caused it.
 

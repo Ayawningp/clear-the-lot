@@ -43,8 +43,8 @@ See `docs/background.md`.
   to a city or a person, or changes any real system. Draft the message; do not send it.
 - **Not legal, financial or lending advice.** Anything user-facing says it is a prototype and
   points to a professional for decisions.
-- **Change `main` only by pull request.** Steps 1 to 9 in `docs/plan.md` were done on December 11,
-  2026 and the branch was merged. Work on a branch, push the branch and open a pull request. Do not
+- **Change `main` only by pull request.** Steps 1 to 16 in `docs/plan.md` were done by December 11,
+  2026 and merged; the city trial is on branch `city-trial`. Work on a branch, push the branch and open a pull request. Do not
   push to `main` directly, and do not merge a pull request yourself: the owner or a reviewer merges.
 
 ## Where things are
@@ -58,6 +58,9 @@ See `docs/background.md`.
 - `docs/background.md`, `docs/glossary.md`: the equation, the laws and the terms.
 - `docs/fields.md`: the APR field names the pipeline uses.
 - `README.md`: the team's README (renamed from `TEAM-README.md`). Keep it current.
+- `data/portal/cities.json`: every Orange County jurisdiction's permit portal, terms and robots.txt
+  notes, owner decisions and type lists. The portal fetchers (`energov.py`, `accela.py`,
+  `etrakit.py`, `ggpermits.py`) read it; `docs/progress.md` opens with each city's status.
 
 ## How to work now
 

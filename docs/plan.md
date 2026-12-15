@@ -4,8 +4,8 @@
 trial under way on branch `city-trial` (December 12; last updated December 14).
 **Goal set December 11:** quarterly rankings from the cities' own permit data, checked against the
 APR. See [Pick up here](#pick-up-here). Written November 7, 2026; last updated December 14, 2026.
-Finished steps, the checklist answers and the November snapshots moved to `docs/progress.md`, "From
-the plan: finished steps and answers", on December 12.
+Finished steps and the checklist answers are in `docs/progress.md`, "Archive: finished plan steps
+and checklist answers"; decisions already made are in `docs/progress.md`, "Decisions made".
 
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither source can separate city delay from applicant delay.
@@ -17,19 +17,10 @@ State on **December 14, 2026**, for whoever opens this next. The hackathon ended
 
 - **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
   a branch, push it, open a pull request; the owner or a reviewer merges.
-- **Work in progress: the city trial** (branch `city-trial`, pushed to GitHub, no pull request yet). Does the code work on
-  the 14 other EnerGov and Accela cities? All 14 tried by December 12, 2026: Aliso Viejo works end to
-  end; La Habra, Laguna Hills, Laguna Niguel, Lake Forest and Tustin are pulled and their type lists
-  chosen (December 12; not reviewed by a planner), but none links enough approvals to rank. On
-  December 13 Westminster and Fullerton were pulled and their type lists drafted (both link 10 or
-  more permits for some types); Mission Viejo's public portal holds only legacy records to September
-  2023; Santa Ana needs a login. On December 14 Huntington Beach's "Residential Combo" was adopted
-  for the APR check only, an eTRAKiT fetcher was fixed and San Clemente's full pull started, and a
-  fetcher for Garden Grove's own search (`ggpermits.py`, by APR address) started its pull. Brea,
-  Anaheim and Costa Mesa are still blocked; Newport Beach's robots.txt disallows Claude. Where it
-  stopped, the next steps and the decisions waiting: `docs/progress.md`, "Where the city trial
-  stands".
-- **Tests:** 103 passed on December 11; the quick suite 115 passed on December 14. The full suite takes about 3 to 4 minutes because
+- **Work in progress: the city trial** (branch `city-trial`, pushed, no pull request yet): pulling
+  more cities' portals. Status by city, next steps and decisions waiting: `docs/progress.md`, "Where
+  the city trial stands".
+- **Tests:** the quick suite 115 passed on December 14, 2026. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:
@@ -50,18 +41,13 @@ the checklist's 38 rows) applies to the APR rules and to the three portal cities
 - **Permit wait:** 14 with 10+ batches; 4 flagged, so **10 are ranked**: Westminster 3.1, Cypress
   3.8, Orange 5.1, Yorba Linda 6.6, Buena Park 7.4, Laguna Beach 8.1, San Clemente 8.6, Dana Point
   10.2, Costa Mesa 14.5, Anaheim 15.8. Full homes only: 8 ranked (Westminster 7.7 to Cypress 15.7).
-- **The demo** (Yorba Linda against Laguna Beach, 6 homes): about $12.5k per home and a 1.9× gap
-  counting ADUs; about $32k and 3.4× full homes only. Dollar inputs are `ASSUMPTION`.
 - **Not ranked, shown beside the ranking:** a "without ADUs" figure on every number; ministerial
   and discretionary apart (2023 to 2025 reports); ADUs with no approval step, from application to
   permit, with Gov. Code § 66317's 60 days as a reference.
 - **Pending applications:** 730 waiting, 949 status unknown (stale), 1 contradicted by a portal.
-- **Portals:** all 34 jurisdictions inventoried in `cities.json` (13 EnerGov, 5 Accela, 3 eTRAKiT, 4
-  CityTech, 3 OpenGov, 6 other, 1 unknown). Three pulled: Laguna Beach (rows committed), Yorba Linda
-  and Seal Beach (rows local only). APR permit dates match the cities' own records in all three
-  (`data/portal/verification.csv`).
-- **Our rules for every city** (step 1): credit the city, no overload, no restricted assets. They are
-  the team's rules, not any city's terms.
+
+The demo's figures are in `README.md`, "The demo"; the portals in `docs/progress.md`, "Where the city
+trial stands"; our rules for every city in `README.md`, "City permit portals".
 
 **Next, in recommended order** (revised for the goal, December 11; the owner decides). The owner
 started with item 4, more cities, on December 11 (the city trial above):
@@ -98,13 +84,11 @@ started with item 4, more cities, on December 11 (the city trial above):
 |---|---|
 | **Cities with no usable portal** (no public search, login-only, or no dated approvals): show the APR figure labelled `APR`, or "unknown"? Today 4 CityTech portals look login-only, 6 "other" and 1 unknown are not checked, and Yorba Linda's portal has no dated approvals. | The portal-based ranking; `README.md` |
 | **Which records count as an approval and as a housing permit in each new city?** The type lists so far are the team's choices for 3 cities, reviewed by the checklist; each new city needs its own and a review. | `cities.json`; a planner |
-| **Publishing:** only Laguna Beach's rows may be committed. A portal-based ranking would publish city-level figures only (our rule since November 20). Whether each city's terms allow even that is a person's call, city by city (Yorba Linda's prohibit re-using web content without written permission). **Owner, December 13, 2026:** pull no-login portals despite written-permission wording and accept the risk; see `docs/background.md`, "Pulling public permit portals: the legal footing". **Decided December 14, 2026 (owner):** publish city-level figures (medians, counts) for every pulled city; record-level rows stay private (out of git) everywhere except Laguna Beach. | `terms_notes` in `cities.json` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before counting open applications. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.6 vs Laguna Beach 8.1 months, about $12.5k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×). | `README.md` "The demo"; the app's "Count ADUs" switch default |
 | Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Show the without-ADU figure first for such cities, or rank ADUs apart? The ADU application → permit figure (December 11) is shown, not ranked. See `docs/discoveries.md`, December 8. | The app's ranking; `README.md` |
 | Is it a "worst cities" list? Recommendation: Lead with the waits, and also show the fastest cities. Cities are more likely to engage, and it shows what's achievable. | A team decision |
 | Who owns the definitions? Recommendation: Name one person, and have a planner review. Someone has to keep these judgment calls current. | A team decision |
-| ~~May Yorba Linda rows be published?~~ **Decided December 14, 2026 (owner):** no; its rows stay private, and only its city-level figures are published (see Publishing above). | `terms_notes` for `yorba_linda` in `cities.json` |
 
 **Questions for the cities** (still unknown; draft the message, a person sends it):
 
@@ -116,7 +100,9 @@ started with item 4, more cities, on December 11 (the city trial above):
 | Seal Beach | When is a planning case's completion date stamped, and is "Other - Planning Applications" its zoning conformance review? | Rows 20 and 33 (answered by the checklist's source, not the City) |
 | Seal Beach | Do the 2 mobile home park records install a new home? | Row 30 |
 | Every portal city | Where are JADU building permits filed? | Rows 22 and 28 |
-| Yorba Linda | May we publish its portal rows? | Publishing; see above |
+
+**Also open, from the Laguna Beach work:** pull its records from before 2023 to see how many of the
+168 housing permits with no approval found it explains.
 
 **After any rule change:** `python pipeline.py`, `python apr_compare.py --city <city> --pipeline` for
 `laguna_beach` and `yorba_linda` (Seal Beach is not rankable), `python sensitivity.py`. A rerun of
@@ -126,7 +112,7 @@ touched it, so commits show only real changes.
 **Files on this machine only** (not in git; a fresh clone will not have them): listed, with how to
 rebuild each, in `README.md`, "Files on this machine only".
 
-**History:** what was done and when is in `docs/progress.md` (dated entries, and "From the plan" for
+**History:** what was done and when is in `docs/progress.md` (the dated log, and its archive for
 the step-by-step record); what it taught us is in `docs/discoveries.md`.
 
 ## Goal
@@ -150,8 +136,8 @@ for Orange County.
 
 Steps 1 to 16 (Phases 1 to 3) were done between November 10 and December 11, 2026, except step 14.
 The table of what each found, the planner checklist's answers (38 rows, all decided by December 11)
-and the write-ups of steps 1, 2 and 10 are in `docs/progress.md`, "From the plan: finished steps and
-answers".
+and the write-ups of steps 1, 2 and 10 are in `docs/progress.md`, "Archive: finished plan steps and
+checklist answers".
 
 **Step 14, still open:** record what each portal holds in `cities.json` (record families kept current,
 earliest year held, whether it has approval dates). Filled for Seal Beach (`earliest_records`); finish
