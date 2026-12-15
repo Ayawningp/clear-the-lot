@@ -115,8 +115,8 @@ def housing_only(rows: list[dict], city: dict) -> list[dict]:
     """Keep housing permits and entitlement-type plans at sites that have a housing record."""
     permit_types = set(city["housing_permit_types"])
     plan_housing = tuple(city.get("housing_plan_type_prefixes", []))
-    ent_prefixes = tuple(city["entitlement_plan_type_prefixes"])
-    skip_classes = set(city["entitlement_exclude_work_classes"])
+    ent_prefixes = tuple(city.get("entitlement_plan_type_prefixes", []))  # none: a permit-only city
+    skip_classes = set(city.get("entitlement_exclude_work_classes", []))
 
     def housing_record(r):
         if r["module"] == "permits":

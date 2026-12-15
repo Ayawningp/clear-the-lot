@@ -6,6 +6,15 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 15, 2026: a permit's "created on" may be its issue paperwork, not its application
+
+In Garden Grove's permit search, ADU permits are created a median 154 days before issue, but
+multi-family permits a median 8 days before (53 of 76 within two weeks): for those, the plan review
+apparently ran under a separate plan-check record, and the permit record was made near issue. A
+"created" date is an application date only where a check shows it; test it by type before using it
+for a wait. How we know: `apr_compare.py` and the opened permits (`docs/progress.md`, December 15).
+Not confirmed with the City.
+
 ## December 14, 2026: a portal can skip records silently; check every list against its total
 
 Two ways an eTRAKiT portal (San Clemente) hid records without any error: (1) any search lists at

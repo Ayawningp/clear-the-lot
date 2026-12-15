@@ -1111,7 +1111,7 @@
       "New SB9 Residential Unit",
       "2-Unit"
     ],
-    "assumption_note": "ASSUMPTION: \"created on\" in the permit view is the application date (kept as applied). The page does not say so; it is the earliest date shown. ASSUMPTION: '2-Unit' is a housing work type.",
+    "assumption_note": "ASSUMPTION: \"created on\" in the permit view is the application date (kept as applied). The page does not say so; it is the earliest date shown. It fails for multi-family permits (median 8 days created to issued, December 15, 2026: the plan review is likely under a separate plan-check record), so use it for ADUs and houses only. ASSUMPTION: '2-Unit' is a housing work type.",
     "permit_dead_statuses": [
       "Canceled"
     ],

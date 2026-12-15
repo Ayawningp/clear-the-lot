@@ -8,11 +8,11 @@ snapshots were condensed; the full earlier text is in git (`git show 14b047b:doc
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither the portals nor the APR can separate city delay from applicant delay.
 
-**Contents:** [Where the city trial stands](#where-the-city-trial-stands-december-14-2026-pick-up-here) ·
+**Contents:** [Where the city trial stands](#where-the-city-trial-stands-december-15-2026-pick-up-here) ·
 [Decisions made](#decisions-made) · [Dated log](#dated-log) ·
 [Archive: finished plan steps and checklist answers](#archive-finished-plan-steps-and-checklist-answers)
 
-## Where the city trial stands (December 14, 2026): pick up here
+## Where the city trial stands (December 15, 2026): pick up here
 
 Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this machine only
 (`.gitignore`); `cities.json` and these notes are committed.
@@ -23,7 +23,7 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Pulled December 13 (owner decision), type lists drafted | Fullerton, Westminster |
 | Pulled December 13; public portal holds only legacy records to September 2023 | Mission Viejo |
 | APR check only: "Residential Combo" (decided December 14) | Huntington Beach (9 of 10 APR permits matched on 10 parcels) |
-| Pull running (December 14) | San Clemente (eTRAKiT), Garden Grove (`ggpermits.py`, by APR address) |
+| Pulled December 14 to 15, link, master and APR check run | San Clemente (eTRAKiT, complete against the portal's totals), Garden Grove (`ggpermits.py`, by APR address; permit wait and APR check only) |
 | Script works, data does not | Brea (placeholder dates; recheck later) |
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
@@ -32,9 +32,10 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 
 **Next, in order:**
 
-1. **Finish the San Clemente and Garden Grove pulls**, then `portal_link.py`, `portal_master.py` and
-   `apr_compare.py` for each; record the results here. For Garden Grove, size the blank-work-type gap
-   from the APR check before deciding whether to open blank-type permits.
+1. **Garden Grove, owner decision:** open the blank-type permits at the APR addresses that matched
+   nothing (527 APR permits unmatched; 1,759 of 5,199 listed permits have no work type), or leave
+   the gap and show it. Also decide how to treat multi-family permits, whose "created on" is not an
+   application date (December 15 entry).
 2. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
    and Garden Grove (December 14).
@@ -1041,7 +1042,7 @@ numbers kept).
   keeps the page index the way the real one does; the old code fails the new test.
 - **Restarted** the same evening; every number search now starts on page 1. 609 planning records
   cached by the time of writing; one dropped connection, recovered after the fetcher's 3-minute
-  wait. Permits (year by year) come after planning. Results to follow.
+  wait. Permits (year by year) come after planning. Results: December 15 entry.
 
 ## December 14, 2026: terms checked by the owner (CityTech cities, Cypress, Garden Grove)
 
@@ -1075,7 +1076,49 @@ Recorded in `cities.json` (`terms_notes`):
   Residence, New Multi Family Residence, New SB9 Residential Unit, 2-Unit (`ASSUMPTION` that it is
   housing). **Gap:** 38 of 99 listed permits have a blank work type, and 10 ADU addresses listed only
   6 ADU-typed permits; 3 of 15 house addresses found nothing. The APR check will size it.
-- **Full run started** December 14. 8 tests (`tests/test_ggpermits.py`); quick suite 115 passed.
+- **Full run started** December 14. 11 tests (`tests/test_ggpermits.py`); quick suite 115 passed.
+  Results: December 15 entry.
+
+## December 15, 2026: San Clemente and Garden Grove pulled; link, master and APR checks
+
+**San Clemente (eTRAKiT).** Planning: 2,115 of the portal's 2,115 cases since 2023 listed, 665
+housing-relevant cases opened (709 requests). Permits, year by year (2,816 requests; three dropped
+connections, all recovered): the number searches' uncapped lists add up exactly to the portal's own
+totals, 2,905 (2023), 2,559 (2024), 2,516 (2025) and 2,420 (2026 to date), so no list was cut short;
+284 housing permits opened (56, 68, 71, 89).
+
+- **APR check** (787 APR rows downloaded, not committed): of 128 APR permit dates since 2023, 92 have
+  a portal permit on the parcel and 79 matched (ADU 64, SFD 9, 2 to 4 units 6; all on the parcel).
+  **78 of 79 APR permit dates equal the portal's issue date.** For the 18 with an APR approval date:
+  approval → permit 8.5 months on both sources' dates; approval → building application 4.4,
+  application → issue 5.0. Not yet explained: the 36 APR permits with no portal permit on the parcel
+  (likely applied before 2023, the timing case in `docs/discoveries.md`; not checked).
+- **Approvals:** 6 of 44 APR approval dates have a portal approval on the parcel; all 6 matched
+  (median difference 0 days; 5 PUBLIC HEARING PROJECT, 1 DEVELOPMENT PERMIT). Too few to rely on.
+- **Link (`portal_link.py`):** 280 housing permits; 8 linked to an approval and issued (median 10.0
+  months, middle half 7.6 to 14.0); 259 have no approval on the parcel (most ADUs and houses need
+  none). **Master:** 338 housing records at 224 sites, 30 with both a plan and a permit.
+
+**Garden Grove (`ggpermits.py`).** 1,483 APR addresses with a permit since 2023 searched; 2,382
+requests in the last run (about 2,500 with the stopped runs, the probes and the type list); 963
+housing permits opened (ADU 801, New Multi Family Residence 78, New SB9 Residential Unit 51, New
+Single Family Residence 22, 2-Unit 11). 476 of the 1,417 addresses in the last run had no wanted
+permit (47 only older records); 40 wanted records were plan-check or project records with no permit
+to open (skipped and counted); no opened permit showed an address other than the one searched.
+
+- **APR check:** of 1,485 APR permit dates since 2023, 958 matched by address (ADU 797, SFD 79, 5+
+  units 76, SFA 4, 2 to 4 units 2). **956 of 958 APR permit dates equal the portal's issue date.**
+- **The gap:** 527 APR permits matched nothing. 1,759 of the 5,199 listed permits (34%) have a
+  blank work type, so some of the gap is likely housing permits typed blank; not checked (owner
+  decision in "Next").
+- **"Created on" is not an application date for multi-family.** Days from "created on" to "issued":
+  ADU median 154 (39 of 797 within 14 days), SFD 68, **5+ units 8 (53 of 76 within 14 days)**. So
+  the APR-check figures for the 68 with an APR approval date (61 of them 5+ units): approval →
+  permit 14.0 months on both sources' dates, but approval → "application" 13.7 and "application" →
+  issue 0.3 months, which is an artifact. The plan review is likely under the separate plan-check
+  (PC) records the fetcher skips; unconfirmed. The `ASSUMPTION` in `cities.json` now says so.
+- **Master:** 963 housing records at 961 sites. `portal_master.py` now runs on a city with no
+  planning cases (it required `entitlement_plan_type_prefixes`).
 
 ## Archive: finished plan steps and checklist answers
 
