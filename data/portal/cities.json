@@ -1064,19 +1064,36 @@
   },
   "garden_grove": {
     "name": "Garden Grove",
-    "platform": "other",
+    "platform": "ggcity",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on ggcity.org: Vivasoft ('GG READY') for applications, PermitSoft for records",
-    "base_url": "https://ggcity.org/buildingpermit/start/index",
+    "base_url": "https://ggcity.org/buildingpermit",
     "city_page": "https://ggcity.org/development-access",
-    "public_search": "yes (team: legacy PermitSoft search)",
+    "public_search": "yes, no login (checked 2026-12-14): one box, address or whole permit number; no date, type or parcel search",
     "terms_checked": "2026-12-14 (owner)",
     "inventory_notes": "Two systems; the record search is the legacy one.",
     "terms_url": "https://ggcity.org/privacy",
-    "terms_notes": "Owner, 2026-12-14, from the privacy page: to use content the City holds copyright in, 'submit an inquiry to info@ggcity.org'. The owner's view: we publish only city-level medians and counts, which are facts derived from records, not the city's content (see docs/background.md, Feist v. Rural, 1991); rows stay private. No clause on automated access was reported. Still inventory only: no fetcher for its legacy PermitSoft search, and whether that search needs a login is not yet checked by us."
+    "terms_notes": "Owner, 2026-12-14, from the privacy page: to use content the City holds copyright in, 'submit an inquiry to info@ggcity.org'. The owner's view: we publish only city-level medians and counts, which are facts derived from records, not the city's content (see docs/background.md, Feist v. Rural, 1991); rows stay private. No clause on automated access was reported. Still inventory only: no fetcher for its legacy PermitSoft search, and whether that search needs a login is not yet checked by us.",
+    "search_url": "https://ggcity.org/buildingpermit/permits/search",
+    "owner_decision_2026_12_14": "Owner: \"I think we can do garden grove\" and gave the search address. Pull by APR address (ggpermits.py); rows kept out of git; city-level figures published (owner decision 2026-12-14).",
+    "robots_txt": "ggcity.org/robots.txt read 2026-12-14: one group (User-agent: *), no Claude or Anthropic group; disallows /search/, /admin/, /user/ and others but nothing under /buildingpermit/.",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "probe_2026_12_14": "7 requests by hand: robots.txt, the form, one permit-number search, two address searches and two permit-number searches (the same pages fetched twice to read the layout). Permit 2024-01371: issued on 03/25/2024, the APR building permit date for its address; created on 2023-11-12.",
+    "housing_permit_types": [
+      "ADU",
+      "New Single Family Residence",
+      "New Multi Family Residence",
+      "New SB9 Residential Unit",
+      "2-Unit"
+    ],
+    "assumption_note": "ASSUMPTION: \"created on\" in the permit view is the application date (kept as applied). The page does not say so; it is the earliest date shown. ASSUMPTION: '2-Unit' is a housing work type.",
+    "permit_dead_statuses": [
+      "Canceled"
+    ],
+    "types_note": "Drafted 2026-12-14 from the work types listed at 25 APR addresses (15 SFD/SFA/2-4/5+, 10 ADU; 26 requests, nothing opened). 'ADU' is the part before the colon of 'ADU: New Detached', 'ADU: New Attached', 'ADU: Conversion Attached'. ASSUMPTION: '2-Unit' is a housing permit (two units); the portal does not define it. Gap: 38 of 99 listed permits had a blank work type, and the 10 ADU addresses listed only 6 ADU-typed permits, so some housing permits likely carry no type and are not opened."
   },
   "placentia": {
     "name": "Placentia",

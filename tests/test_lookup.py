@@ -81,7 +81,7 @@ def test_every_oc_jurisdiction_is_in_the_inventory_and_inventory_entries_refuse_
     entries = {k: v for k, v in data.items() if not k.startswith("_")}
     assert len(entries) == 34
     for k, v in entries.items():
-        assert v["platform"] in {"energov", "accela", "etrakit", "citytech", "opengov", "other", "unknown"}
+        assert v["platform"] in {"energov", "accela", "etrakit", "ggcity", "citytech", "opengov", "other", "unknown"}
         if v.get("inventory_only"):
             with pytest.raises(SystemExit):
                 load_city(k)
