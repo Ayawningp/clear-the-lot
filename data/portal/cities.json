@@ -990,7 +990,9 @@
     "base_url": "https://fountainvalley.cts.city",
     "city_page": "https://www.fountainvalley.gov/398/Plan-Check-Center",
     "public_search": "likely no (team: login/submittal only)",
-    "terms_checked": "unknown"
+    "terms_checked": "2026-12-14 (owner)",
+    "terms_notes": "Owner, 2026-12-14: the CityTech portal shows only 'all rights reserved'; no terms of use found. Still inventory only: no CityTech fetcher exists, and the team reported on 2026-11-20 that the portal is login/submittal only (not yet checked by us).",
+    "third_party_site_note": "Owner, 2026-12-14, gave https://www.publicrecordsdata.us/property-search/california/fountain-valley/property-records as the Fountain Valley permit search. That is a third-party property-records site, not the city's portal; we do not pull from it (not the city's own records, its terms are unread, and property-record sites can carry owners' names). The city's system stays https://fountainvalley.cts.city."
   },
   "stanton": {
     "name": "Stanton",
@@ -1002,7 +1004,8 @@
     "inventory_status": "Confirmed on stantonca.gov",
     "base_url": "https://stanton.cts.city",
     "public_search": "likely no (team: account required)",
-    "terms_checked": "unknown"
+    "terms_checked": "2026-12-14 (owner)",
+    "terms_notes": "Owner, 2026-12-14: the CityTech portal shows only 'all rights reserved'; no terms of use found. Still inventory only: no CityTech fetcher exists, and the team reported on 2026-11-20 that the portal is login/submittal only (not yet checked by us)."
   },
   "los_alamitos": {
     "name": "Los Alamitos",
@@ -1014,8 +1017,9 @@
     "inventory_status": "Confirmed on cityoflosalamitos.org",
     "city_page": "https://cityoflosalamitos.org/561/Permit-Center",
     "public_search": "likely no (same system as Fountain Valley)",
-    "terms_checked": "unknown",
-    "inventory_notes": "cts.city URL not recorded."
+    "terms_checked": "2026-12-14 (owner)",
+    "inventory_notes": "cts.city URL not recorded.",
+    "terms_notes": "Owner, 2026-12-14: the CityTech portal shows only 'all rights reserved'; no terms of use found. Still inventory only: no CityTech fetcher exists, and the team reported on 2026-11-20 that the portal is login/submittal only (not yet checked by us)."
   },
   "rancho_santa_margarita": {
     "name": "Rancho Santa Margarita",
@@ -1027,8 +1031,9 @@
     "inventory_status": "Confirmed on cityofrsm.org",
     "city_page": "https://www.cityofrsm.org/196/Building-Safety",
     "public_search": "likely no (same system as Fountain Valley)",
-    "terms_checked": "unknown",
-    "inventory_notes": "cts.city URL not recorded."
+    "terms_checked": "2026-12-14 (owner)",
+    "inventory_notes": "cts.city URL not recorded.",
+    "terms_notes": "Owner, 2026-12-14: the CityTech portal shows only 'all rights reserved'; no terms of use found. Still inventory only: no CityTech fetcher exists, and the team reported on 2026-11-20 that the portal is login/submittal only (not yet checked by us)."
   },
   "la_palma": {
     "name": "La Palma",
@@ -1051,10 +1056,11 @@
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "NOT verified on the city site (cypressca.org)",
-    "city_page": "https://www.cypressca.org/business/forms-documents",
-    "public_search": "unknown",
-    "terms_checked": "unknown",
-    "inventory_notes": "OpenGov per a vendor case study only; may still use PDF, email or appointments."
+    "city_page": "https://www.cypressca.org/departments/forms-documents",
+    "public_search": "no (owner, 2026-12-14)",
+    "terms_checked": "2026-12-14 (owner)",
+    "inventory_notes": "OpenGov per a vendor case study only; may still use PDF, email or appointments.",
+    "terms_notes": "Owner, 2026-12-14: no online public permit records found. The city's forms page (https://www.cypressca.org/departments/forms-documents) offers a 'Request for Public Records' form to print, fill out, sign and mail or deliver to the City Clerk's office. The only route is a California Public Records Act request (Gov. Code 7920.000 et seq.); nothing to pull."
   },
   "garden_grove": {
     "name": "Garden Grove",
@@ -1067,8 +1073,10 @@
     "base_url": "https://ggcity.org/buildingpermit/start/index",
     "city_page": "https://ggcity.org/development-access",
     "public_search": "yes (team: legacy PermitSoft search)",
-    "terms_checked": "unknown",
-    "inventory_notes": "Two systems; the record search is the legacy one."
+    "terms_checked": "2026-12-14 (owner)",
+    "inventory_notes": "Two systems; the record search is the legacy one.",
+    "terms_url": "https://ggcity.org/privacy",
+    "terms_notes": "Owner, 2026-12-14, from the privacy page: to use content the City holds copyright in, 'submit an inquiry to info@ggcity.org'. The owner's view: we publish only city-level medians and counts, which are facts derived from records, not the city's content (see docs/background.md, Feist v. Rural, 1991); rows stay private. No clause on automated access was reported. Still inventory only: no fetcher for its legacy PermitSoft search, and whether that search needs a login is not yet checked by us."
   },
   "placentia": {
     "name": "Placentia",
