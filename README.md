@@ -161,6 +161,7 @@ portal_link.py    portal approvals linked to housing permits by site, with a loo
 portal_master.py  one file per city: every housing record grouped by site
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
+eda_portals.py    every pulled portal city against the APR: counts, medians, matched dates, outliers
 sensitivity.py    reruns the rankings with one checklist rule off at a time and compares the city order
 sensitivity_check.ipynb  the same check (imports sensitivity.py) with its gates, results and notes; last run December 11, 2026
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)

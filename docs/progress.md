@@ -52,6 +52,10 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
   "Decisions made"): all APR parcels since 2023, about 400, roughly 2,000 requests or 5.5 hours at
   10 seconds. Not started. Details: `notes` for `huntington_beach` in `cities.json`.
 - **Brea:** recheck its dates in a few months.
+- **From the December 15 EDA (`eda_portals.py`):** a planner explains two gaps between portal and
+  APR (San Clemente's approval wait, 6.7 vs 1.5 months; Fullerton's approval → permit, 11.9 vs 3.8);
+  decide whether Westminster's 81 approvals dated before their application are dropped; check La
+  Habra's 2025 ADU count (portal 54, APR 25) and Yorba Linda's type list (half its APR permits unmatched).
 
 ## Decisions made
 
@@ -1135,6 +1139,96 @@ measured: 8 of 20 unmatched addresses, so perhaps 40% of the 476 (about 900 requ
 open them all). One new test (`tests/test_ggpermits.py`, 12); quick suite 119 passed. Since no type is shown, such a permit could count only by a new rule ("blank type,
 issued on the APR date at that address", unit type taken from the APR). **Adopted by the owner the
 same day; opening them is deferred** ("Decisions made").
+
+## December 15, 2026: every pulled city against the APR (`eda_portals.py`)
+
+`python eda_portals.py` (local files only, city-level figures only) checks the 13 cities with a
+master file on this machine: the trial cities, plus Laguna Beach, Seal Beach and Yorba Linda copied
+from the old laptop by the owner today (Yorba Linda's master file built today; Seal Beach's and
+Yorba Linda's APR checks run today on the committed sample). Mission Viejo and Huntington Beach have
+no master file. `portal_link.py` now runs on a city with no planning types (Yorba Linda failed).
+
+**Counts: the portals hold about as many housing permits as the APR reports.** Housing permits the
+portal shows issued in 2024 and 2025 (the years every pull covers; 2023 is short because the pulls
+start with applications filed in 2023) against the APR's distinct permits issued those years:
+
+| City | Portal | APR | Ratio | Note |
+|---|---|---|---|---|
+| Laguna Beach | 184 | 185 | 0.99 | |
+| Westminster | 460 | 476 | 0.97 | |
+| San Clemente | 92 | 97 | 0.95 | |
+| Seal Beach | 15 | 16 | 0.94 | small |
+| Lake Forest | 116 | 125 | 0.93 | |
+| Fullerton | 256 | 285 | 0.90 | |
+| Tustin | 101 | 116 | 0.87 | |
+| Laguna Niguel | 30 | 28 | 1.07 | |
+| Laguna Hills | 23 | 19 | 1.21 | small |
+| Aliso Viejo | 3 | 3 | 1.00 | small |
+| Garden Grove | 838 | 1,061 | 0.79 | the untyped permits (rule adopted, opening deferred) |
+| La Habra | 138 | 108 | 1.28 | 2025: 54 ADU permits at 49 sites in the portal, 25 in the APR |
+| Yorba Linda | 82 | 154 | 0.53 | its type list misses about half (146 APR permits have a portal permit on the parcel, 69 match) |
+
+- Count permits against APR **rows**, not units: a multi-family APR row holds many units, the portal
+  one permit per building (Fullerton 0.90 by rows, 0.32 by units).
+- **Tustin and Yorba Linda file ADUs under general "new" building types**, so the portal cannot split
+  ADUs from houses by name there (the APR check still matched 10 and 64 ADUs). Compare all homes.
+- **La Habra's 2025 APR looks short** (29 ADU rows against 125 in 2024), or the portal counts more
+  than one permit per ADU; not checked. Unknown which.
+
+**Matched dates:** the APR permit date equals the portal's issue date for 90% or more of matched
+permits in every city but Laguna Beach (154 of 212; for 39 the APR gives the application date, known
+since November 17) and Tustin (10 of 12). Garden Grove 956 of 958, Westminster 451 of 454, Lake
+Forest 52 of 52, Yorba Linda 62 of 69, Seal Beach 10 of 11. The worst gaps are about a year (315 to
+385 days, at most 7 a city outside Laguna Beach): probably a different permit on the same parcel; not
+checked.
+
+**Medians (months): where both sources measure the same thing since 2023, they agree.** The APR's
+like-for-like figure is one value per project with the end date in 2023 or later (not the ranking's
+batches):
+
+| City, wait | Portal | APR since 2023 | APR ranked |
+|---|---|---|---|
+| Westminster approval (application → approval) | 3.1 (713) | 3.8 (165) | 3.6 |
+| Westminster permit (approval → permit) | 0.7 (437) | 0.9 (165) | 3.1 (older years) |
+| Westminster ADU application → permit | 4.4 (675) | 4.2 (302) | 4.6 |
+| Garden Grove ADU application → permit | 5.0 (797) | 5.1 (835) | 4.3 |
+| La Habra ADU application → permit | 5.7 (140) | 5.6 (71) | 3.9 |
+| Laguna Beach permit | 8.4 (210) | 7.4 (78) | 8.1 |
+
+Where they disagree, the cause is mostly known:
+
+- **The APR's zero medians, which the ranking already labels "near-zero":** Laguna Beach approval
+  0.05 months in the APR, 2.8 in the portal (646); Tustin approval 0.0 vs 3.6 (16) and permit 0.6 vs
+  5.6 (12); Laguna Beach ADU application → permit 0.0 vs 4.0 (259). These cities report one date for
+  two steps; **the portal gives the real wait.** This is the case for the portal as the base.
+- **San Clemente approval:** portal 6.7 (25) vs APR 1.5 (48, ranked "More reliable"). The portal's
+  approvals at housing sites are mostly public hearing projects; what the APR's 48 are is not checked.
+  **Unexplained.**
+- **Fullerton permit:** portal 11.9 (61) vs APR ranked 3.8 (66, mostly before 2023; 1 since). The
+  portal links ADU permits to "Minor Site Plan Residential" approvals (ADU conversions 19.4 months).
+  Whether that site plan is the ADU's approval is a planner question. **Unexplained.**
+- **San Clemente and Seal Beach ADU application → permit:** portal 5.2 (119) and 4.7 (20), APR 7.7 (61)
+  and 12.4 (8). Not checked.
+- **Garden Grove "other homes" 0.3 months:** the "created on" artifact for multi-family (above).
+
+**Outliers in the portal waits** (Q3 + 1.5 × IQR; full table from the script):
+
+- **Westminster: 81 approvals completed before they were applied for** (80 PL Zoning Clearance; a
+  median 85 days before, at most 281). They are left in the median: 3.1 months, 3.4 without them.
+  111 of 437 approval → permit waits are 0 days (a clearance signed the day the permit is issued).
+- **Laguna Beach:** 12 approvals completed before their application date, 10 over three years (the
+  longest about 10 years); 33 permits with the placeholder application date 1901-01-01, all
+  "(IMPORT ONLY)" building, electrical and plumbing records from 2003 to 2007, not housing.
+- **Lake Forest:** non-ADU homes take 1.4 months from application to issue (270 permits, "Residential
+  Building - New"), the fastest anywhere; production tract homes with a master plan check, likely;
+  not checked.
+- The long tail is mostly ADUs (the most common type): above the fence, Garden Grove 51 of 797,
+  Westminster 43 of 670, Lake Forest 19 of 70. No negative building-permit waits anywhere.
+
+**What this changes:** before a portal median replaces an APR one, (1) drop or check negative waits
+(Westminster), (2) count by APR row, not unit, (3) for Tustin and Yorba Linda, take ADU/house from the
+APR match, not the type name, and (4) have a planner look at the two unexplained gaps (San Clemente
+approvals, Fullerton approval → permit).
 
 ## Archive: finished plan steps and checklist answers
 

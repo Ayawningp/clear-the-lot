@@ -6,6 +6,15 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 15, 2026: where the APR reports one date for two steps, the portal gives the real wait
+
+Laguna Beach and Tustin report approval and application (or approval and permit) on the same day, so
+the APR's medians are near zero (Laguna Beach approval 0.05 months; Tustin approval 0.0, approval →
+permit 0.6); their portals give 2.8, 3.6 and 5.6. Where both sources measure the same thing since
+2023 they agree within about a month (Westminster, Garden Grove, La Habra, Laguna Beach). Counts agree
+within about 10% for most cities if permits are compared with APR rows, not units. How we know:
+`eda_portals.py`, December 15 (`docs/progress.md`).
+
 ## December 15, 2026: a permit's "created on" may be its issue paperwork, not its application
 
 In Garden Grove's permit search, ADU permits are created a median 154 days before issue, but

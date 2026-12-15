@@ -89,9 +89,10 @@ def linkable(completed: list[str], cutoff: str, applied: str) -> list[str]:
 
 
 def is_entitlement(r: dict, city: dict) -> bool:
-    return (r["case_type"].startswith(tuple(city["entitlement_plan_type_prefixes"]))
-            and r["work_class"] not in city["entitlement_exclude_work_classes"]
-            and r["status"] in city["entitlement_approved_statuses"]
+    prefixes = tuple(city.get("entitlement_plan_type_prefixes", []))   # none: a permit-only city
+    return (bool(prefixes) and r["case_type"].startswith(prefixes)
+            and r["work_class"] not in city.get("entitlement_exclude_work_classes", [])
+            and r["status"] in city.get("entitlement_approved_statuses", [])
             and bool(r["completed"]))
 
 
@@ -120,7 +121,7 @@ def zpc_roles(plans: list[dict], city: dict, root: dict | None = None) -> dict:
             follow[site_of(r, root)].append(_d(r["applied"]))
     roles = {}
     for r in plans:
-        if not (is_zpc(r, city) and r["status"] in city["entitlement_approved_statuses"]
+        if not (is_zpc(r, city) and r["status"] in city.get("entitlement_approved_statuses", [])
                 and r["applied"] and site_of(r, root)):
             continue
         a = _d(r["applied"])
