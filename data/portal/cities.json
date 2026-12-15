@@ -1116,6 +1116,7 @@
       "Canceled"
     ],
     "decisions": [
+      "2026-12-15 (owner): an untyped permit (blank work type, on the list and the permit page) counts as housing when issued on the APR permit date for the address searched; unit type from the APR; counted apart from the APR check. Opening them (about 900 requests) deferred. Sample: 8 of 15 on the APR date (docs/progress.md).",
       "2026-12-14 (owner): Owner: \"I think we can do garden grove\" and gave the search address. Pull by APR address (ggpermits.py); rows kept out of git; city-level figures published (owner decision 2026-12-14)."
     ],
     "notes": [

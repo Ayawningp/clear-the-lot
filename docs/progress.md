@@ -32,9 +32,9 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 
 **Next, in order:**
 
-1. **Garden Grove, owner decision:** open the blank-type permits at the APR addresses that matched
-   nothing and count those issued on the APR date (sample: 8 of 15 were; about 900 requests), or
-   leave the gap and show it. Also decide how to treat multi-family permits, whose "created on" is not an
+1. **Garden Grove, later (owner, December 15):** open the untyped permits at the APR addresses that
+   matched nothing (about 900 requests) and count those issued on the APR date (rule in "Decisions
+   made"). Needs code first: `ggpermits.py` has only the sample mode. Also decide how to treat multi-family permits, whose "created on" is not an
    application date (December 15 entry).
 2. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
@@ -66,6 +66,7 @@ Decided, or in use in the code. Open questions are in `docs/plan.md`, "Pick up h
 | Pull public portals whose terms ask for written permission? | **Decided December 13, 2026 (owner):** yes, for portals with no login, accepting the risk | `docs/background.md`, "Pulling public permit portals: the legal footing". Not where robots.txt disallows Claude (Newport Beach), and never behind a login. |
 | What is published from city portals? | **Decided December 14, 2026 (owner):** city-level figures (medians, counts) for every pulled city; record-level rows stay out of git everywhere except Laguna Beach | Facts are not copyrightable (Feist v. Rural, 1991); rows carry hashed parcels and addresses and stay private. Yorba Linda's rows stay private too (decided December 14). |
 | Huntington Beach's "Residential Combo"? | **Decided December 14, 2026 (owner):** used only for the APR permit check, never as a housing type in the portal ranking | It holds ADUs and new houses (9 of 10 APR permits matched on 10 parcels) but also remodels. `apr_check_permit_types` in `cities.json`. |
+| Garden Grove's untyped permits (a blank work type)? | **Decided December 15, 2026 (owner):** an untyped permit counts as a housing permit when it was issued on the APR's permit date for the address it was found at; its unit type comes from the APR. Opening them is deferred (about 900 requests) | The permit page shows no type, so the date is the only evidence: 8 of 15 sampled were issued on the APR date. These permits are matched to the APR by the date, so they cannot also check the APR's dates; they are counted apart (the December 15 sample in the dated log). Not in the code yet. |
 | The planner checklist's held rows | **Decided December 11, 2026 (owner):** every recommendation adopted | See the archive below and the December 11 log entries. |
 
 ## Dated log
@@ -1130,7 +1131,8 @@ searched again; only blank-type permits opened. 15 of the 20 addresses list a bl
 APR's housing permits, typed blank. So the blank types hide part of the gap. Rough scale, not
 measured: 8 of 20 unmatched addresses, so perhaps 40% of the 476 (about 900 requests, 2.5 hours, to
 open them all). Since no type is shown, such a permit could count only by a new rule ("blank type,
-issued on the APR date at that address", unit type taken from the APR): an owner decision.
+issued on the APR date at that address", unit type taken from the APR). **Adopted by the owner the
+same day; opening them is deferred** ("Decisions made").
 
 ## Archive: finished plan steps and checklist answers
 
