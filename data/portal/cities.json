@@ -326,7 +326,55 @@
     "publish_rows": false,
     "decisions": [
       "2026-12-15 (owner): pull Costa Mesa's portal ('I think its ok to pull it'), under the 2026-12-13 rule for no-login portals; city-level figures only (2026-12-14 rule)."
-    ]
+    ],
+    "housing_permit_types": [
+      "New Single Family Dwelling",
+      "Accessory Dwelling Unit (ADU) - New Construction",
+      "Accessory Dwelling Unit (ADU) - Conversion",
+      "Junior Accessory Dwelling Unit (JADU)",
+      "Residential - New Construction",
+      "Residential-New Construction",
+      "Apartments - New Construction",
+      "Multi-Family (4 or more condos/townhomes) - New Construction"
+    ],
+    "apr_check_permit_types": [
+      "Residential Alteration/Addition - Addition/Alteration/Repair"
+    ],
+    "housing_plan_type_prefixes": [],
+    "entitlement_plan_type_prefixes": [
+      "Development Review",
+      "Minor Design Review",
+      "Design Review",
+      "Conditional Use Permit (CUP)",
+      "Minor Conditional Use Permit (MCUP)",
+      "Tentative Parcel Map",
+      "Tentative Tract Map",
+      "Ministerial Two Unit Tentative Parcel Map",
+      "Variance",
+      "Minor Modification",
+      "Administrative Adjustment",
+      "Residential - Common Interest Development",
+      "Master Plan",
+      "Housing Development Review"
+    ],
+    "entitlement_exclude_work_classes": [],
+    "entitlement_approved_statuses": [
+      "Processed",
+      "Approved",
+      "Approved subject to COAs",
+      "Approval Expired"
+    ],
+    "permit_dead_statuses": [
+      "Void",
+      "Withdrawn",
+      "Denied",
+      "Application Returned"
+    ],
+    "permit_dead_unless_issued_statuses": [
+      "Expired",
+      "Plan Check Expired"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-15, drafted by Claude for the owner, not reviewed by a planner): lists chosen from the names, statuses and dates in the first pull (January 2023 to November 2026: 21,734 permits, 1,371 plans) and from APR permit dates matched on the same parcel. Costa Mesa files most ADU building permits as 'New Single Family Dwelling' (105 APR ADU rows issued the same day as one) or, for conversions, as 'Residential Alteration/Addition - Addition/Alteration/Repair' (99 same-day; a mixed type with remodels, so used only for the APR check, as Huntington Beach's 'Residential Combo', owner decision 2026-12-14). The 'Accessory Dwelling Unit (ADU)' records are mostly the application and plan check (265 new construction, 33 issued); an issued one can sit beside an issued 'New Single Family Dwelling' for the same ADU (20 of 53 within 60 days), so counts may double. 'Accessory Dwelling Unit Design Pre-Approval' (a pre-approved plan, none issued) is left out. Entitlement approved statuses include 'Processed' (128 completed) and 'Approval Expired' (approved, then lapsed)."
   },
   "laguna_niguel": {
     "name": "Laguna Niguel",

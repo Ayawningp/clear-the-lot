@@ -6,6 +6,16 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 15, 2026: in Costa Mesa an ADU's building permit is called a house
+
+Costa Mesa issues most ADU building permits as "New Single Family Dwelling" (105 APR ADU rows issued
+the same day as one) or inside a remodel type (99), after a separate "Accessory Dwelling Unit" record
+that carries the application and plan check, and the building permit record is created only weeks
+before issue. So the type name does not say the unit type, and the permit's "applied" date is not the
+start of the wait. Garden Grove's multi-family permits behave the same way. Before a city's permit wait
+is used, check its building application → issue gap against the APR (0.7 months here is a warning).
+How we know: the December 15 Costa Mesa entry in `docs/progress.md`.
+
 ## December 15, 2026: portals change; recheck the ones that failed
 
 Two portals that failed on December 11 to 13 behaved differently four days later: Costa Mesa, which

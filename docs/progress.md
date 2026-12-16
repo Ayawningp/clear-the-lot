@@ -27,7 +27,7 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Script works, data does not | Brea (placeholder dates; recheck later) |
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
-| Pulling December 15 (owner decision) | Costa Mesa (`energov.py`; the portal answers again after refusing connections on December 11) |
+| Pulled December 15 (owner decision), type lists drafted, link, master, APR check and EDA run | Costa Mesa (`energov.py`; the portal answers again after refusing connections on December 11) |
 | Public search, needs a new fetcher | Irvine (legacy permit search, no login); Orange County unincorporated (robots.txt allows all; search without login unknown) |
 | Not pulled: robots.txt disallows | Newport Beach (Claude); Placentia (the SmartGov permit and application search, December 15) |
 | Not pulled: login, no portal, or no fetcher | Santa Ana (login), San Juan Capistrano (search now needs a login, December 15), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
@@ -43,11 +43,12 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
    a real start date.
 3. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
-   and Garden Grove (December 14).
-4. **Costa Mesa: pulling (owner decision, December 15).** The owner reported the city's records
-   site says "All rights reserved" and decided to pull. One test month (June 2025: 460 permits, 26
-   plans) printed the types; the full pull, January 2023 to November 2026, is running. Then: type
-   lists (ASSUMPTION, as for Fullerton), link, master, APR check, EDA.
+   and Garden Grove (December 14), Costa Mesa (December 15).
+4. **Costa Mesa, owner decision (pulled December 15):** its ADU building permits are filed as
+   "New Single Family Dwelling" and created about 3 weeks before issue, after a separate ADU
+   plan-check record. Measure the permit wait from that ADU record (a code change: link the two on
+   the parcel), or use Costa Mesa for the issue date and the APR check only. Same question as Garden
+   Grove's multi-family permits (item 2). Type lists drafted (ASSUMPTION); a planner reviews them.
 5. **Irvine (new fetcher):** its legacy portal has a no-login permit search (December 15 check);
    it needs a fetcher for its custom system that never reads the owner and customer name fields.
 6. **Open a pull request** for `city-trial` when the owner asks.
@@ -1173,6 +1174,7 @@ start with applications filed in 2023) against the APR's distinct permits issued
 | Laguna Niguel | 30 | 28 | 1.07 | |
 | Laguna Hills | 23 | 19 | 1.21 | small |
 | Aliso Viejo | 3 | 3 | 1.00 | small |
+| Costa Mesa (added December 15) | 172 | 229 | 0.75 | all homes; ADU conversions sit in a remodel type (below) |
 | Garden Grove | 838 | 1,061 | 0.79 | **0.94 (993) with the untyped permits**, December 15 rerun below |
 | La Habra | 138 | 108 | 1.28 | 2025: 54 ADU permits at 49 sites in the portal, 25 in the APR |
 | Yorba Linda | 82 | 154 | 0.53 | its type list misses about half (146 APR permits have a portal permit on the parcel, 69 match) |
@@ -1302,6 +1304,40 @@ One robots.txt and one search-page request per portal, 10 seconds apart (12 requ
 Still waiting from before: Anaheim (the fetcher cannot search its Building tab), Huntington Beach's
 full APR check, Brea's recheck, Mission Viejo's message. Details per city in `cities.json`
 (`robots_txt`, `public_search_recheck`).
+
+### Costa Mesa pulled (December 15, 2026)
+
+Owner decision the same day (the city's records site says "All rights reserved"; pulled under the
+December 13 rule for no-login portals). `energov.py --city costa_mesa --start 2023-01 --end 2026-11`:
+303 requests at 10 seconds, no errors; 21,734 permits and 1,371 planning cases. Type lists drafted
+(ASSUMPTION, `assumption_note` in `cities.json`), then link, master, APR check (committed sample) and
+EDA.
+
+**How Costa Mesa files an ADU.** Matching APR permit dates to the portal on the same parcel (APR
+permit rows since 2023: 325, of them 261 ADUs):
+
+- 105 APR ADU rows were issued the same day as a **"New Single Family Dwelling"** permit, and 99 the
+  same day as a **"Residential Alteration/Addition - Addition/Alteration/Repair"** permit (likely
+  conversions; a type that also holds remodels, so it is used for the APR check only, as Huntington
+  Beach's "Residential Combo").
+- The **"Accessory Dwelling Unit (ADU)"** records are mostly the application and plan check: 265 new
+  construction, 33 issued. On 90 parcels with one and an issued "New Single Family Dwelling", the
+  ADU record was applied for a median 203 days before the building permit and 251 days before issue.
+- So the building permit's own "applied" date is not the start of the wait: matched permits go from
+  building application to issue in 0.7 months. Owner decision in the Next list.
+
+| Check | Result |
+|---|---|
+| APR permit date = portal issue date | **174 of 179** matched (all on the parcel; 149 ADU, 30 SFD) |
+| APR approval date = portal completed date | 7 of 16 matched (median 41 days apart) |
+| Counts, 2024 to 2025, all homes | 172 of 229 APR rows, 0.75 (by type name ADU 20 of 179 and other 152 of 50: the ADUs are filed as houses) |
+| ADU application → permit (ADU-typed records) | portal 8.7 months (53) vs APR like-for-like 8.7 (185) |
+| Approval wait | portal 6.0 months (43) vs APR 6.7 (12) |
+| Approval → permit | portal 7.3 (30) vs APR 12.2 (7) |
+
+Also: 8 permits carry the placeholder issue date 1900-01-01; 339 sites join more than one address or
+parcel and the largest joins 45 addresses (likely a large complex or a shared parcel number; not
+checked). No other city's figures changed in the rerun.
 
 ## Archive: finished plan steps and checklist answers
 
