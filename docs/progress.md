@@ -1299,6 +1299,20 @@ One robots.txt and one search-page request per portal, 10 seconds apart (12 requ
 | Placentia | SmartGov | robots.txt disallows the permit and application search paths for all agents | Not pulled |
 | La Palma, Buena Park, Orange, Villa Park, Dana Point | OpenGov / other | Not checked: portal address not recorded | A person finds the portal link on the city's website |
 
+**Web search, December 16** (no portal requests; third-party pages unverified):
+
+- **Dana Point:** the city's site says applications go through its eTRAKiT portal and lists a "Permit
+  Database" and "Public Records Search" (<https://www.danapoint.org/Services/Permit-Center>, checked
+  December 16). `etrakit.py` exists, so this is the best lead; the address and whether search needs a
+  login are unknown, and the city site refused our fetch on December 13: a person opens it.
+- **Orange:** the city's Building and Safety page says the Civic Portal needs an account
+  (<https://www.cityoforange.org/our-city/departments/community-development/building-and-safety-services>,
+  December 16). Likely login only, like Santa Ana; not confirmed.
+- **La Palma:** OpenGov Permitting & Licensing (vendor announcement); a third-party guide says an account
+  is required. No fetcher for OpenGov. Not confirmed on the city's site.
+- **Buena Park:** ViewPoint Cloud (now OpenGov) for select residential permits, per a third-party guide;
+  no public record search found.
+
 Still waiting from before: Anaheim (the fetcher cannot search its Building tab), Huntington Beach's
 full APR check, Brea's recheck, Mission Viejo's message. Details per city in `cities.json`
 (`robots_txt`, `public_search_recheck`).
