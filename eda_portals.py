@@ -14,7 +14,7 @@ Four checks:
      types they come from.
 
 Run:  python eda_portals.py
-Needs data/portal/<city>_master.csv (portal_master.py) and data/portal/cache/<city>/apr_compare.csv
+Needs data/portal/<city>_master.csv (portal_master.py; it includes <city>_permits_untyped.csv when present) and data/portal/cache/<city>/apr_compare.csv
 (apr_compare.py) for each city; cities without them are listed and skipped.
 """
 import json
@@ -264,6 +264,27 @@ def outliers_table(cities: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(rows), pd.DataFrame(by_type)
 
 
+def untyped_effect(cities: dict) -> None:
+    """Cities whose master holds untyped permits (ggpermits.py --untyped): how many, and the ADU
+    application -> permit median with and without them. Their issue dates were matched to the APR,
+    so they add to the counts above but are kept out of the matched-pairs check."""
+    for key, c in cities.items():
+        m = portal_frame(key)
+        hp = m[m["hp"]]
+        u = hp["case_type"].eq("Untyped")
+        if not u.any():
+            continue
+        yrs = hp.loc[u, "issued"].dt.year.value_counts().sort_index()
+        adu = hp[hp["adu"]]
+        d_all = months(adu["days_apply_to_issue"])
+        d_typed = months(adu.loc[~adu["case_type"].eq("Untyped"), "days_apply_to_issue"])
+        d_un = months(adu.loc[adu["case_type"].eq("Untyped"), "days_apply_to_issue"])
+        print(f"\n{c['name']}: {int(u.sum())} untyped housing permits in the counts "
+              f"(issued by year: {', '.join(f'{int(y)} {n}' for y, n in yrs.items())}). "
+              f"ADU application -> permit median: {med(d_all):.1f} months with them ({d_all.notna().sum()}), "
+              f"{med(d_typed):.1f} typed only ({d_typed.notna().sum()}), {med(d_un):.1f} untyped only ({d_un.notna().sum()}).")
+
+
 def main() -> None:
     pd.set_option("display.width", 250, "display.max_rows", 400, "display.max_columns", 30)
     cities = load_cities()
@@ -286,6 +307,8 @@ def main() -> None:
     ok["ratio_units"] = (ok["portal_permits"] / ok["apr_units"].replace(0, np.nan)).round(2)
     print("\nYears inside the window only, summed:")
     print(ok.to_string())
+
+    untyped_effect(cities)
 
     header("2. MEDIANS (months): the APR ranking and a like-for-like APR figure vs the portal")
     s, adu_s, projects = apr_medians()

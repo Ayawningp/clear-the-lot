@@ -126,3 +126,16 @@ def test_unapproved_zpc_and_cities_without_the_rule_have_no_role():
     z = zpc("z1", "HA", "2024-01-01"); z["status"] = "Under Review"
     assert portal_link.zpc_roles([z], ZCITY) == {}
     assert portal_link.zpc_roles([zpc("z2", "HA", "2024-01-01")], CITY) == {}
+
+
+def test_master_counts_untyped_permits_as_housing_unless_dead():
+    # ggpermits --untyped rows (case "Untyped", unit type from the APR) on a permit-only city.
+    city = {"housing_permit_types": ["ADU"], "permit_dead_statuses": ["Canceled"]}
+    u = rec("permits", "u1", "HA", "", "2024-01-01", issued="2024-06-01", case="Untyped", status="Finaled")
+    u["work_class"] = "ADU"
+    dead = rec("permits", "u2", "HB", "", "2024-01-01", issued="2024-06-01", case="Untyped", status="Canceled")
+    other = rec("permits", "x1", "HC", "", "2024-01-01", issued="2024-06-01", case="Reroof")
+    rows = {r["record_key"]: r for r in portal_master.build([], [u, dead, other], city, TODAY)}
+    assert rows["u1"]["is_housing_permit"] == "yes" and rows["u1"]["days_apply_to_issue"] == 152
+    assert rows["u2"]["is_housing_permit"] == "no"      # kept on its housing site, not counted
+    assert "x1" not in rows

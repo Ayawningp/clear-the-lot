@@ -20,7 +20,7 @@ State on **December 15, 2026**, for whoever opens this next. The hackathon ended
 - **Work in progress: the city trial** (branch `city-trial`, pushed, no pull request yet): pulling
   more cities' portals. Status by city, next steps and decisions waiting: `docs/progress.md`, "Where
   the city trial stands".
-- **Tests:** the quick suite 119 passed on December 15, 2026. The full suite takes about 3 to 4 minutes because
+- **Tests:** the quick suite 121 passed on December 15, 2026. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:

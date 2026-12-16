@@ -32,10 +32,9 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 
 **Next, in order:**
 
-1. **Garden Grove: fold in the untyped permits (pulled December 15).** 188 ADU permits counted
-   (dated entry below). Next: add `garden_grove_permits_untyped.csv` to `portal_master.py` and
-   `eda_portals.py` as counts only, kept out of `apr_compare.py`; then rerun the EDA (expected about
-   0.94 of the APR, up from 0.79). A planner may decide on the 2 canceled permits.
+1. **Garden Grove: a planner looks at the untyped ADUs' wait.** They are in the master file and the
+   EDA since December 15 (count 0.94 of the APR), but take 3.7 months from "created on" to issue
+   against 5.0 for typed ADUs. Same kind of permit, or simpler work (a garage conversion, say)? Unknown.
 2. **Garden Grove, owner decision:** multi-family permits' "created on" is not an application date
    (December 15 entry). Use them for the issue date only, or pull their plan-check (PC) records for
    a real start date.
@@ -1165,7 +1164,7 @@ start with applications filed in 2023) against the APR's distinct permits issued
 | Laguna Niguel | 30 | 28 | 1.07 | |
 | Laguna Hills | 23 | 19 | 1.21 | small |
 | Aliso Viejo | 3 | 3 | 1.00 | small |
-| Garden Grove | 838 | 1,061 | 0.79 | the untyped permits: 188 ADUs found December 15, about 0.94 once added |
+| Garden Grove | 838 | 1,061 | 0.79 | **0.94 (993) with the untyped permits**, December 15 rerun below |
 | La Habra | 138 | 108 | 1.28 | 2025: 54 ADU permits at 49 sites in the portal, 25 in the APR |
 | Yorba Linda | 82 | 154 | 0.53 | its type list misses about half (146 APR permits have a portal permit on the parcel, 69 match) |
 
@@ -1192,7 +1191,7 @@ batches):
 | Westminster approval (application → approval) | 3.1 (713) | 3.8 (165) | 3.6 |
 | Westminster permit (approval → permit) | 0.7 (437) | 0.9 (165) | 3.1 (older years) |
 | Westminster ADU application → permit | 4.4 (675) | 4.2 (302) | 4.6 |
-| Garden Grove ADU application → permit | 5.0 (797) | 5.1 (835) | 4.3 |
+| Garden Grove ADU application → permit | 5.0 (797); 4.8 (983) with untyped | 5.1 (835) | 4.3 |
 | La Habra ADU application → permit | 5.7 (140) | 5.6 (71) | 3.9 |
 | Laguna Beach permit | 8.4 (210) | 7.4 (78) | 8.1 |
 
@@ -1261,8 +1260,22 @@ address (owner's rule, December 15).
 Nothing is published per address. The counted rows are in the git-ignored
 `data/portal/garden_grove_permits_untyped.csv` (case type "Untyped", unit type from the APR); every
 opened permit is logged in `cache/garden_grove/untyped_opened.csv` so the rule can be checked again.
-Not yet in `portal_master.py` or `eda_portals.py`. All 188 carry a "created on" date, so they could
-also add ADU waits; their issue dates were matched to the APR, so they cannot test the APR's dates.
+All 188 carry a "created on" date; their issue dates were matched to the APR, so they cannot test
+the APR's dates.
+
+**Added to the master file and the EDA (December 15, rerun).** `portal_master.py` now reads
+`<city>_permits_untyped.csv` when it exists and counts case type "Untyped" as a housing permit, with
+the city's dead statuses still applied; `apr_compare.py` still reads only `<city>_permits.csv`, so the
+matched-pairs check is unchanged (956 of 958). `eda_portals.py` prints the untyped effect. Quick suite
+121 passed.
+
+- 186 of the 188 count: Garden Grove lists Canceled as a dead status, so the 2 canceled drop out the
+  same way a canceled typed permit does (31 issued in 2023, 79 in 2024, 76 in 2025).
+- **Counts, 2024 to 2025: 993 of 1,061 APR rows, 0.94** (was 838, 0.79). ADUs 836 of 860 (0.97);
+  other homes 157 of 201 (0.78; unchanged, all untyped are ADUs). 2023 is outside the pull window.
+- **ADU application → permit median: 4.8 months with them (983 permits), 5.0 typed only (797), 3.7
+  untyped only (186).** APR like-for-like 5.1 (835). The untyped ADUs are faster; why is unknown.
+- No other city's figure changed.
 
 ## Archive: finished plan steps and checklist answers
 

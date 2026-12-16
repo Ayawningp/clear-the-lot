@@ -41,6 +41,12 @@ ASSUMPTION: the same team-made rules as portal_link.py, which uses the same site
 look-back limit (MAX_LOOKBACK_DAYS), so the two files give the same counts. An unrelated earlier
 approval at the same site can be picked up by mistake.
 
+Untyped permits (Garden Grove, owner's rule of December 15, 2026): when
+data/portal/<city>_permits_untyped.csv exists (ggpermits.py --untyped), its rows join the permits.
+Their case type is "Untyped" and their work class the APR's unit type; they count as housing
+permits like a listed housing type (the city's dead statuses still apply). They are matched to the
+APR by date, so apr_compare.py reads only <city>_permits.csv and never sees them.
+
 Run:  python portal_master.py --city laguna_beach
 """
 import argparse
@@ -50,6 +56,13 @@ from collections import Counter, defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
 from portal_link import approval_keys, is_dead_permit, linkable, site_keys, zpc_roles
+
+UNTYPED_CASE = "Untyped"   # ggpermits.UNTYPED_CASE: an untyped permit on the APR date
+
+
+def is_housing_type(case_type: str, city: dict) -> bool:
+    return case_type in city["housing_permit_types"] or case_type == UNTYPED_CASE
+
 
 FIELDS = ["site_key", "site_seq", "site_records", "site_addresses", "site_parcels", "addr_key",
           "apn_key", "module", "case_type", "work_class", "status", "applied", "completed",
@@ -97,7 +110,7 @@ def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
             r["approval_wait_start"] = r["applied"]
             r["days_start_to_approval"] = _days(r["applied"], r["completed"])
         r["days_apply_to_issue"] = "" if plan else _days(r["applied"], r["issued"])
-        housing = not plan and r["case_type"] in city["housing_permit_types"] and not is_dead_permit(r, city)
+        housing = not plan and is_housing_type(r["case_type"], city) and not is_dead_permit(r, city)
         r["is_housing_permit"] = "" if plan else ("yes" if housing else "no")
         if ent and r["site_key"]:
             approvals[r["site_key"]].append(r["completed"])
@@ -113,19 +126,18 @@ def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
 
 def housing_only(rows: list[dict], city: dict) -> list[dict]:
     """Keep housing permits and entitlement-type plans at sites that have a housing record."""
-    permit_types = set(city["housing_permit_types"])
     plan_housing = tuple(city.get("housing_plan_type_prefixes", []))
     ent_prefixes = tuple(city.get("entitlement_plan_type_prefixes", []))  # none: a permit-only city
     skip_classes = set(city.get("entitlement_exclude_work_classes", []))
 
     def housing_record(r):
         if r["module"] == "permits":
-            return r["case_type"] in permit_types
+            return is_housing_type(r["case_type"], city)
         return bool(plan_housing) and r["case_type"].startswith(plan_housing)
 
     def keep(r):
         if r["module"] == "permits":
-            return r["case_type"] in permit_types
+            return is_housing_type(r["case_type"], city)
         if r.get("zpc_role"):   # a ZPC that is an approval or a start (rows 23, 27)
             return True
         return r["case_type"].startswith(ent_prefixes) and r["work_class"] not in skip_classes
@@ -164,8 +176,14 @@ if __name__ == "__main__":
     ap.add_argument("--city", required=True)
     a = ap.parse_args()
     city = load_city(a.city)
-    rows = build(read_csv(PORTAL / f"{a.city}_plans.csv"), read_csv(PORTAL / f"{a.city}_permits.csv"),
-                 city, dt.date.today())
+    permits = read_csv(PORTAL / f"{a.city}_permits.csv")
+    untyped = PORTAL / f"{a.city}_permits_untyped.csv"
+    if untyped.exists():
+        extra = read_csv(untyped)
+        print(f"Adding {len(extra)} untyped permits counted on the APR date ({untyped.name}).")
+        permits += extra
+    plans_f = PORTAL / f"{a.city}_plans.csv"
+    rows = build(read_csv(plans_f) if plans_f.exists() else [], permits, city, dt.date.today())
     out = PORTAL / f"{a.city}_master.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
