@@ -1311,6 +1311,13 @@ One robots.txt and one search-page request per portal, 10 seconds apart (12 requ
   downloading without written consent. Waiting on an owner decision: the repository holds scanned
   permit documents, which can carry names and plans, so a pull would read search-result fields only and
   never open a document. Details in `cities.json` (`dana_point`).
+- **Dana Point test search, December 16 (owner decision; 18 requests, nothing saved):** the archive
+  searches only by permit number, parcel and street, with no date filter. Two APR parcels with a 2024
+  permit found nothing (by parcel, with and without dashes, and by street). The owner's example address
+  lists many permits finaled from 2009 to August 2026, so the search works. Results show only document
+  type, status and finaled date; issue date and type need one more request per document, and no
+  application date was seen. **It is an archive of finished permits, not a permit register: no permit
+  wait, and the 2024 APR permits tried are not in it. Not pulled.** Better route: a records request.
 - **Orange:** the city's Building and Safety page says the Civic Portal needs an account
   (<https://www.cityoforange.org/our-city/departments/community-development/building-and-safety-services>,
   December 16). Likely login only, like Santa Ana; not confirmed.
