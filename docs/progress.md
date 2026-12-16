@@ -44,11 +44,9 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 3. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
    and Garden Grove (December 14), Costa Mesa (December 15).
-4. **Costa Mesa, owner decision (pulled December 15):** its ADU building permits are filed as
-   "New Single Family Dwelling" and created about 3 weeks before issue, after a separate ADU
-   plan-check record. Measure the permit wait from that ADU record (a code change: link the two on
-   the parcel), or use Costa Mesa for the issue date and the APR check only. Same question as Garden
-   Grove's multi-family permits (item 2). Type lists drafted (ASSUMPTION); a planner reviews them.
+4. **Costa Mesa: a planner checks the permit-start link** (owner decision December 15, in the code
+   December 16: `permit_start_rule`). 124 issued "New Single Family Dwelling" permits found their
+   application record; 81 did not and have no permit wait. Type lists drafted (ASSUMPTION).
 5. **Irvine (new fetcher):** its legacy portal has a no-login permit search (December 15 check);
    it needs a fetcher for its custom system that never reads the owner and customer name fields.
 6. **Open a pull request** for `city-trial` when the owner asks.
@@ -1174,7 +1172,7 @@ start with applications filed in 2023) against the APR's distinct permits issued
 | Laguna Niguel | 30 | 28 | 1.07 | |
 | Laguna Hills | 23 | 19 | 1.21 | small |
 | Aliso Viejo | 3 | 3 | 1.00 | small |
-| Costa Mesa (added December 15) | 172 | 229 | 0.75 | all homes; ADU conversions sit in a remodel type (below) |
+| Costa Mesa (added December 15) | 155 | 229 | 0.68 | all homes; ADU conversions sit in a remodel type (below); 0.75 before the double count was removed December 16 |
 | Garden Grove | 838 | 1,061 | 0.79 | **0.94 (993) with the untyped permits**, December 15 rerun below |
 | La Habra | 138 | 108 | 1.28 | 2025: 54 ADU permits at 49 sites in the portal, 25 in the APR |
 | Yorba Linda | 82 | 154 | 0.53 | its type list misses about half (146 APR permits have a portal permit on the parcel, 69 match) |
@@ -1338,6 +1336,35 @@ permit rows since 2023: 325, of them 261 ADUs):
 Also: 8 permits carry the placeholder issue date 1900-01-01; 339 sites join more than one address or
 parcel and the largest joins 45 addresses (likely a large complex or a shared parcel number; not
 checked). No other city's figures changed in the rerun.
+
+### Costa Mesa: permit wait measured from the application record (December 16, 2026)
+
+Owner decision (December 15): measure the wait from the ADU application record, not from the
+"New Single Family Dwelling" permit created near issue. New `portal_link.permit_starts`, used by both
+`portal_link.py` and `portal_master.py`, driven by `permit_start_rule` in `cities.json`:
+
+- For each live permit of the rule's types, the start is the **latest live application record at the
+  same site** (ADU new construction or conversion, JADU, or residential new construction) applied on
+  or before the permit, at most 1,096 days earlier (ASSUMPTION: the same limit as the approval link;
+  the longest gap found was 943 days). Each application record is used once.
+- The application record used is **not counted again** as a housing permit (it was a double count).
+- A permit with no application record found gets **no permit wait** (unknown), not its own 3 weeks.
+- New master columns `permit_wait_start` and `permit_start_type`; `eda_portals.py` counts a permit as
+  an ADU when its start record is an ADU type. Cities without the rule are unchanged (test added).
+
+| Costa Mesa | Before | After |
+|---|---|---|
+| Building application → issue, housing permits | 2.5 months (269) | **9.2 months (157)** |
+| ADU application → permit | 8.7 (53, ADU-typed only) | **8.7 (121)**; APR like-for-like 8.7 (185) |
+| Other homes application → issue | 1.4 (216) | 10.0 (36) |
+| Counts 2024 to 2025, all homes | 172 of 229 (0.75) | 155 of 229 (0.68): the double count removed; ADUs 70 of 179 (0.39) by start type |
+| APR date check | 174 of 179 | unchanged |
+
+124 of the 205 live issued "New Single Family Dwelling" permits found an application record (by
+type: ADU records 90, residential new construction 34; medians 8.4 to 13.5 months). The other 81 have
+none: the application may predate the January 2023 pull, or a second home on the same site took the
+record. Counts stay low because ADU conversions are filed in a remodel type that is used for the APR
+check only. Quick suite 122 passed. Not yet checked by a planner.
 
 ## Archive: finished plan steps and checklist answers
 

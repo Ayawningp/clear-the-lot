@@ -166,7 +166,7 @@ sensitivity.py    reruns the rankings with one checklist rule off at a time and 
 sensitivity_check.ipynb  the same check (imports sensitivity.py) with its gates, results and notes; last run December 11, 2026
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)
 same_day_check.py APR same-day rows checked against the portals (checklist row 14)
-tests/            offline tests with hand-made fixtures (quick suite: 121, December 15, 2026)
+tests/            offline tests with hand-made fixtures (quick suite: 122, December 16, 2026)
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
 data/portal/verification.csv   APR vs portal checks per city (aggregates only)

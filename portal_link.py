@@ -149,6 +149,44 @@ def is_dead_permit(r: dict, city: dict) -> bool:
     return r["status"] in city.get("permit_dead_unless_issued_statuses", []) and not r["issued"]
 
 
+def permit_starts(permits: list[dict], city: dict, root: dict | None = None) -> tuple[dict, set]:
+    """Where a city files the application for a home in one record and creates the building
+    permit only near issue (Costa Mesa: an "Accessory Dwelling Unit (ADU)" record, then a "New
+    Single Family Dwelling" permit), the permit's wait starts at that application record.
+
+    `permit_start_rule` in cities.json: `permit_types` (the permits that take a start),
+    `start_type_prefixes` (the application records) and `lookback_days`. For each live permit of
+    those types, the start is the LATEST live application record at the same site applied on or
+    before the permit, at most `lookback_days` earlier. Returns ({permit key: (start date, start
+    type)}, {keys of the application records used}). A used record is the same home's
+    application, so it is not counted again as a housing permit. A permit with no start found
+    gets no permit wait (unknown), since its own applied date is near its issue date.
+    ASSUMPTION (owner decision 2026-12-15 to measure from the application record; the matching
+    rule is Claude's draft, not a city definition): one earlier application at the same site
+    belongs to the permit; on a lot with several homes the wrong one can be picked."""
+    rule = city.get("permit_start_rule")
+    if not rule:
+        return {}, set()
+    root = root if root is not None else site_keys(permits)
+    prefixes, window = tuple(rule["start_type_prefixes"]), int(rule["lookback_days"])
+    by_site = defaultdict(list)
+    for r in permits:
+        if r["case_type"].startswith(prefixes) and r["applied"] and not is_dead_permit(r, city) and site_of(r, root):
+            by_site[site_of(r, root)].append(r)
+    starts, used = {}, set()
+    for p in sorted(permits, key=lambda r: r["applied"]):
+        if p["case_type"] not in rule["permit_types"] or is_dead_permit(p, city) or not p["applied"]:
+            continue
+        a = _d(p["applied"])
+        cands = [r for r in by_site.get(site_of(p, root), []) if r["record_key"] not in used
+                 and 0 <= (a - _d(r["applied"])).days <= window]
+        if cands:
+            best = max(cands, key=lambda r: r["applied"])
+            starts[p["record_key"]] = (best["applied"], best["case_type"])
+            used.add(best["record_key"])
+    return starts, used
+
+
 def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> list[dict]:
     root = site_keys(plans + permits)
     approved = approval_keys(plans, city, root)
@@ -156,9 +194,10 @@ def link(plans: list[dict], permits: list[dict], city: dict, today: dt.date) -> 
     for r in plans:
         if r["record_key"] in approved and site_of(r, root):
             ents[site_of(r, root)].append(r["completed"])
+    _, used = permit_starts(permits, city, root)
     out = []
     for p in permits:
-        if p["case_type"] not in city["housing_permit_types"] or is_dead_permit(p, city):
+        if p["case_type"] not in city["housing_permit_types"] or is_dead_permit(p, city) or p["record_key"] in used:
             continue
         issued = _d(p["issued"])
         site = site_of(p, root)

@@ -139,3 +139,26 @@ def test_master_counts_untyped_permits_as_housing_unless_dead():
     assert rows["u1"]["is_housing_permit"] == "yes" and rows["u1"]["days_apply_to_issue"] == 152
     assert rows["u2"]["is_housing_permit"] == "no"      # kept on its housing site, not counted
     assert "x1" not in rows
+
+
+SCITY = {"housing_permit_types": ["New Home", "ADU App"], "permit_dead_statuses": ["Void"],
+         "entitlement_plan_type_prefixes": ["Planning"], "entitlement_approved_statuses": ["Approved"],
+         "permit_start_rule": {"permit_types": ["New Home"], "start_type_prefixes": ["ADU App"],
+                               "lookback_days": 365}}
+
+
+def test_permit_wait_starts_at_the_application_record_on_the_site():
+    app = rec("permits", "a1", "HA", "1", "2024-01-01", case="ADU App", status="Plan Check Complete")
+    old = rec("permits", "a0", "HA", "1", "2022-01-01", case="ADU App", status="Plan Check Complete")
+    void = rec("permits", "a2", "HA", "1", "2024-03-01", case="ADU App", status="Void")
+    permit = rec("permits", "b1", "HA", "1", "2024-08-01", issued="2024-08-21")
+    alone = rec("permits", "b2", "HB", "2", "2024-08-01", issued="2024-08-21")
+    starts, used = portal_link.permit_starts([app, old, void, permit, alone], SCITY)
+    assert starts == {"b1": ("2024-01-01", "ADU App")} and used == {"a1"}   # latest live, within a year
+    rows = {r["record_key"]: r for r in portal_master.build([], [app, old, void, permit, alone], SCITY, TODAY)}
+    assert rows["b1"]["days_apply_to_issue"] == 233 and rows["b1"]["permit_start_type"] == "ADU App"
+    assert rows["b2"]["days_apply_to_issue"] == ""                 # no application found: unknown
+    assert rows["a1"]["is_housing_permit"] == "no"                 # the same home, not counted twice
+    assert rows["a0"]["is_housing_permit"] == "yes"                # an unused application stays
+    linked = {r["permit_key"] for r in portal_link.link([], [app, old, void, permit, alone], SCITY, TODAY)}
+    assert "a1" not in linked and {"b1", "b2", "a0"} <= linked

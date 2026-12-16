@@ -325,7 +325,8 @@
     "delay_seconds": 10,
     "publish_rows": false,
     "decisions": [
-      "2026-12-15 (owner): pull Costa Mesa's portal ('I think its ok to pull it'), under the 2026-12-13 rule for no-login portals; city-level figures only (2026-12-14 rule)."
+      "2026-12-15 (owner): pull Costa Mesa's portal ('I think its ok to pull it'), under the 2026-12-13 rule for no-login portals; city-level figures only (2026-12-14 rule).",
+      "2026-12-15 (owner): measure Costa Mesa's permit wait from the ADU application record, linked to the building permit on the same site (permit_start_rule)."
     ],
     "housing_permit_types": [
       "New Single Family Dwelling",
@@ -374,7 +375,21 @@
       "Expired",
       "Plan Check Expired"
     ],
-    "assumption_note": "ASSUMPTION (2026-12-15, drafted by Claude for the owner, not reviewed by a planner): lists chosen from the names, statuses and dates in the first pull (January 2023 to November 2026: 21,734 permits, 1,371 plans) and from APR permit dates matched on the same parcel. Costa Mesa files most ADU building permits as 'New Single Family Dwelling' (105 APR ADU rows issued the same day as one) or, for conversions, as 'Residential Alteration/Addition - Addition/Alteration/Repair' (99 same-day; a mixed type with remodels, so used only for the APR check, as Huntington Beach's 'Residential Combo', owner decision 2026-12-14). The 'Accessory Dwelling Unit (ADU)' records are mostly the application and plan check (265 new construction, 33 issued); an issued one can sit beside an issued 'New Single Family Dwelling' for the same ADU (20 of 53 within 60 days), so counts may double. 'Accessory Dwelling Unit Design Pre-Approval' (a pre-approved plan, none issued) is left out. Entitlement approved statuses include 'Processed' (128 completed) and 'Approval Expired' (approved, then lapsed)."
+    "assumption_note": "ASSUMPTION (2026-12-15, drafted by Claude for the owner, not reviewed by a planner): lists chosen from the names, statuses and dates in the first pull (January 2023 to November 2026: 21,734 permits, 1,371 plans) and from APR permit dates matched on the same parcel. Costa Mesa files most ADU building permits as 'New Single Family Dwelling' (105 APR ADU rows issued the same day as one) or, for conversions, as 'Residential Alteration/Addition - Addition/Alteration/Repair' (99 same-day; a mixed type with remodels, so used only for the APR check, as Huntington Beach's 'Residential Combo', owner decision 2026-12-14). The 'Accessory Dwelling Unit (ADU)' records are mostly the application and plan check (265 new construction, 33 issued); an issued one can sit beside an issued 'New Single Family Dwelling' for the same ADU (20 of 53 within 60 days), so counts may double. 'Accessory Dwelling Unit Design Pre-Approval' (a pre-approved plan, none issued) is left out. Entitlement approved statuses include 'Processed' (128 completed) and 'Approval Expired' (approved, then lapsed).",
+    "permit_start_rule": {
+      "permit_types": [
+        "New Single Family Dwelling"
+      ],
+      "start_type_prefixes": [
+        "Accessory Dwelling Unit (ADU) - New Construction",
+        "Accessory Dwelling Unit (ADU) - Conversion",
+        "Junior Accessory Dwelling Unit (JADU)",
+        "Residential - New Construction",
+        "Residential-New Construction"
+      ],
+      "lookback_days": 1096,
+      "note": "Owner decision 2026-12-15: measure Costa Mesa's permit wait from the ADU (or new-home) application record, not from the 'New Single Family Dwelling' permit, which is created near issue (matched permits: building application -> issue 0.7 months). Matching rule ASSUMPTION (Claude's draft): the latest live application record at the same site applied on or before the permit, at most 1,096 days earlier (the same limit as portal_link.MAX_LOOKBACK_DAYS; the longest gap found was 943 days). First run: 164 of 209 issued permits found one (ADU records a median 202 days before the permit's own application, new-construction records 219 and 364). Permits with none get no permit wait (unknown). See portal_link.permit_starts."
+    }
   },
   "laguna_niguel": {
     "name": "Laguna Niguel",

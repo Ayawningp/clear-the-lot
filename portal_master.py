@@ -33,7 +33,11 @@ Durations (days; blank when a date is missing or the row is the wrong kind):
   * `days_start_to_approval`: approved entitlements only, `approval_wait_start` -> completed. The
     start is the latest ZPC "start" on the site applied for at most the rule's window before the
     case, else the case's own application date.
-  * `days_apply_to_issue`: permits only, applied -> issued.
+  * `days_apply_to_issue`: permits only, applied -> issued; where the city has a
+    `permit_start_rule` (portal_link.permit_starts; Costa Mesa), from `permit_wait_start`, the
+    application record's date, to issued, and blank when no application record is found.
+    `permit_start_type` names that record's type. The application record itself is then not a
+    housing permit (`is_housing_permit` "no"), so a home is not counted twice.
   * `days_approval_to_permit`: housing permits only (`is_housing_permit`), from
     `approval_date` -> issued. `approval_date` is the LAST approved entitlement completed at
     the same site on or before the permit was issued (or before today if not yet issued).
@@ -55,7 +59,7 @@ import datetime as dt
 from collections import Counter, defaultdict
 
 from energov import PORTAL, ROOT, load_city, read_csv
-from portal_link import approval_keys, is_dead_permit, linkable, site_keys, zpc_roles
+from portal_link import approval_keys, is_dead_permit, linkable, permit_starts, site_keys, zpc_roles
 
 UNTYPED_CASE = "Untyped"   # ggpermits.UNTYPED_CASE: an untyped permit on the APR date
 
@@ -68,7 +72,7 @@ FIELDS = ["site_key", "site_seq", "site_records", "site_addresses", "site_parcel
           "apn_key", "module", "case_type", "work_class", "status", "applied", "completed",
           "issued", "finaled", "expires", "is_entitlement", "days_apply_to_approval",
           "zpc_role", "approval_wait_start", "days_start_to_approval",
-          "is_housing_permit", "days_apply_to_issue", "approval_date",
+          "is_housing_permit", "permit_wait_start", "permit_start_type", "days_apply_to_issue", "approval_date",
           "days_approval_to_permit", "record_key"]
 
 
@@ -84,6 +88,8 @@ def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
     plans = [r for r in rows if r["module"] == "plans"]
     root = site_keys(rows)
     roles = zpc_roles(plans, city, root)
+    pstarts, pused = permit_starts([r for r in rows if r["module"] == "permits"], city, root)
+    rule_types = set(city.get("permit_start_rule", {}).get("permit_types", []))
     approved = approval_keys(plans, city, root)
     # ZPC starts by site, for the approval wait of the discretionary case that follows (rows 23, 27)
     starts = defaultdict(list)
@@ -109,8 +115,16 @@ def add_durations(rows: list[dict], city: dict, today: dt.date) -> None:
         elif ent:
             r["approval_wait_start"] = r["applied"]
             r["days_start_to_approval"] = _days(r["applied"], r["completed"])
-        r["days_apply_to_issue"] = "" if plan else _days(r["applied"], r["issued"])
-        housing = not plan and is_housing_type(r["case_type"], city) and not is_dead_permit(r, city)
+        start, stype = pstarts.get(r["record_key"], ("", ""))
+        r["permit_wait_start"], r["permit_start_type"] = start, stype
+        if plan:
+            r["days_apply_to_issue"] = ""
+        elif r["case_type"] in rule_types:
+            r["days_apply_to_issue"] = _days(start, r["issued"]) if start else ""
+        else:
+            r["days_apply_to_issue"] = _days(r["applied"], r["issued"])
+        housing = (not plan and is_housing_type(r["case_type"], city) and not is_dead_permit(r, city)
+                   and r["record_key"] not in pused)
         r["is_housing_permit"] = "" if plan else ("yes" if housing else "no")
         if ent and r["site_key"]:
             approvals[r["site_key"]].append(r["completed"])

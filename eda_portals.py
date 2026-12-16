@@ -66,7 +66,9 @@ def portal_frame(key: str) -> pd.DataFrame:
     m = pd.read_csv(PORTAL / f"{key}_master.csv", dtype=str).fillna("")
     for col in ("applied", "issued", "completed"):
         m[col] = pd.to_datetime(m[col], errors="coerce")
-    m["adu"] = [is_adu(t, w) for t, w in zip(m["case_type"], m["work_class"])]
+    # A permit whose wait starts at an ADU application record (permit_start_rule, Costa Mesa) is an ADU.
+    start = m["permit_start_type"] if "permit_start_type" in m else pd.Series("", index=m.index)
+    m["adu"] = [is_adu(t, f"{w} {st}") for t, w, st in zip(m["case_type"], m["work_class"], start)]
     m["hp"] = m["is_housing_permit"].eq("yes")
     m["ent"] = m["is_entitlement"].eq("yes")
     return m
