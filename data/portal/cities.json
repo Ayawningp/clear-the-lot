@@ -1255,7 +1255,10 @@
     "terms_checked": "unknown",
     "inventory_notes": "No-plan-check applications moved to Symbium on 2026-09-14 (team), so the legacy portal may stop getting new permits of that kind.",
     "robots_txt": "2026-12-15: none (/robots.txt redirects to /irvinepermits).",
-    "public_search_recheck": "2026-12-15: the legacy portal's permit search form (Default.asp?Build=PM.pmPermit.SearchForm) loads without login. Its fields include application date, issue date, permit type, permit number, address and APN; it also has owner and customer name fields, which a fetcher must never read or save. No fetcher yet (custom system); terms unread. 3 requests."
+    "public_search_recheck": "2026-12-15: the legacy portal's permit search form (Default.asp?Build=PM.pmPermit.SearchForm) loads without login. Its fields include application date, issue date, permit type, permit number, address and APN; it also has owner and customer name fields, which a fetcher must never read or save. No fetcher yet (custom system); terms unread. 3 requests.",
+    "terms_url": "https://cityofirvine.gov/sites/default/files/legacy-documents/city-of-irvine-full-website-and-app-policy-2026.pdf",
+    "terms_notes": "2026-12-16: the city site (cityofirvine.org redirects to cityofirvine.gov) links 'city-of-irvine-full-website-and-app-policy-2026.pdf' (686 KB) from its homepage. Downloaded but not read: no PDF text tool on this machine. A person reads it for anything on automated access, copying or re-use before any search request is sent. cityofirvine.gov/robots.txt has a 'User-agent: *' group with no rule naming Claude and no 'Disallow: /'.",
+    "search_form": "2026-12-16, from the page fetched 2026-12-15 (no new requests): POST to Default.asp?Build=PM.pmPermit.ResultsList with Mode=OpenByQBE, BOName=pmPermit, fields pmPermit..APPLICATION_DATE, pmPermit..ISSUE_DATE, pmPermit..PERMIT_TYPE_CODE (free text, no list), permit number, address and APN; a 'Mine' Y/N choice (Y checked by default). Date syntax for a range and the result page layout are unknown until a test search. Owner and customer name fields exist: never read or saved."
   },
   "orange_county": {
     "name": "Orange County (unincorporated)",

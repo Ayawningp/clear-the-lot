@@ -341,7 +341,9 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
     todo = [(h, apn) for h, apn in sorted(parcels.items()) if h not in done][:max_parcels]
     print(f"{len(parcels)} parcels since {min_year}; {len(todo)} to look up now.")
     client, fetched, far = Accela(city), 0, dt.date(1970, 1, 1)
-    wanted = set(city.get("housing_permit_types", []))
+    # Housing types, plus types used only for the APR check (Huntington Beach's "Residential
+    # Combo", owner decision 2026-12-14); apr_compare.py keeps the two uses apart.
+    wanted = set(city.get("housing_permit_types", [])) | set(city.get("apr_check_permit_types", []))
     for n, (h, apn) in enumerate(todo, 1):
         found = 0
         # No type filter here. On Yorba Linda (2026-11-15) a parcel search filtered to
