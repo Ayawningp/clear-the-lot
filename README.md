@@ -290,7 +290,8 @@ Every city follows the same five steps. Only step 3 depends on the portal system
      pull, `etrakit_plans_types` and `etrakit_permits_types`. `--test-sample` allows a test of at
      most 10 records on an `inventory_only` city that sets `test_sample_allowed`.
    - `ggcity` (Garden Grove's own search): `ggpermits.py`, by APR address, `--list-types` first;
-     `--blank-sample N` tests whether permits with no work type are the APR's housing permits.
+     `--blank-sample N` tests whether permits with no work type are the APR's housing permits;
+     `--untyped` opens them all at unmatched APR addresses and counts those issued on the APR date.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.

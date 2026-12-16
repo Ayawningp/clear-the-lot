@@ -32,9 +32,11 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 
 **Next, in order:**
 
-1. **Garden Grove, later (owner, December 15):** open the untyped permits at the APR addresses that
-   matched nothing (about 900 requests) and count those issued on the APR date (rule in "Decisions
-   made"). Needs code first: `ggpermits.py` has only the sample mode.
+1. **Garden Grove: untyped permits, running (December 15).** `ggpermits.py --untyped` searches the
+   522 APR addresses that matched no typed housing permit and opens only the untyped permits (rule
+   in "Decisions made"). Counted permits go to `garden_grove_permits_untyped.csv`, apart from the
+   APR check. Status at 490 of 522 addresses in the dated entry below. After it: decide how they
+   join the master file and the EDA counts (not in `portal_master.py` or `eda_portals.py` yet).
 2. **Garden Grove, owner decision:** multi-family permits' "created on" is not an application date
    (December 15 entry). Use them for the issue date only, or pull their plan-check (PC) records for
    a real start date.
@@ -72,7 +74,7 @@ Decided, or in use in the code. Open questions are in `docs/plan.md`, "Pick up h
 | Pull public portals whose terms ask for written permission? | **Decided December 13, 2026 (owner):** yes, for portals with no login, accepting the risk | `docs/background.md`, "Pulling public permit portals: the legal footing". Not where robots.txt disallows Claude (Newport Beach), and never behind a login. |
 | What is published from city portals? | **Decided December 14, 2026 (owner):** city-level figures (medians, counts) for every pulled city; record-level rows stay out of git everywhere except Laguna Beach | Facts are not copyrightable (Feist v. Rural, 1991); rows carry hashed parcels and addresses and stay private. Yorba Linda's rows stay private too (decided December 14). |
 | Huntington Beach's "Residential Combo"? | **Decided December 14, 2026 (owner):** used only for the APR permit check, never as a housing type in the portal ranking | It holds ADUs and new houses (9 of 10 APR permits matched on 10 parcels) but also remodels. `apr_check_permit_types` in `cities.json`. |
-| Garden Grove's untyped permits (a blank work type)? | **Decided December 15, 2026 (owner):** an untyped permit counts as a housing permit when it was issued on the APR's permit date for the address it was found at; its unit type comes from the APR. Opening them is deferred (about 900 requests) | The permit page shows no type, so the date is the only evidence: 8 of 15 sampled were issued on the APR date. These permits are matched to the APR by the date, so they cannot also check the APR's dates; they are counted apart (the December 15 sample in the dated log). Not in the code yet. |
+| Garden Grove's untyped permits (a blank work type)? | **Decided December 15, 2026 (owner):** an untyped permit counts as a housing permit when it was issued on the APR's permit date for the address it was found at; its unit type comes from the APR. Opening them was first deferred; the owner asked for the full pull later the same day (`ggpermits.py --untyped`, December 15) | The permit page shows no type, so the date is the only evidence: 8 of 15 sampled were issued on the APR date. These permits are matched to the APR by the date, so they cannot also check the APR's dates; they are counted apart (the December 15 sample and pull in the dated log). In `ggpermits.py --untyped`; not yet in the master file. |
 | The planner checklist's held rows | **Decided December 11, 2026 (owner):** every recommendation adopted | See the archive below and the December 11 log entries. |
 
 ## Dated log
@@ -1164,7 +1166,7 @@ start with applications filed in 2023) against the APR's distinct permits issued
 | Laguna Niguel | 30 | 28 | 1.07 | |
 | Laguna Hills | 23 | 19 | 1.21 | small |
 | Aliso Viejo | 3 | 3 | 1.00 | small |
-| Garden Grove | 838 | 1,061 | 0.79 | the untyped permits (rule adopted, opening deferred) |
+| Garden Grove | 838 | 1,061 | 0.79 | the untyped permits (rule adopted; pulled December 15, see below) |
 | La Habra | 138 | 108 | 1.28 | 2025: 54 ADU permits at 49 sites in the portal, 25 in the APR |
 | Yorba Linda | 82 | 154 | 0.53 | its type list misses about half (146 APR permits have a portal permit on the parcel, 69 match) |
 
@@ -1229,6 +1231,26 @@ Where they disagree, the cause is mostly known:
 (Westminster), (2) count by APR row, not unit, (3) for Tustin and Yorba Linda, take ADU/house from the
 APR match, not the type name, and (4) have a planner look at the two unexplained gaps (San Clemente
 approvals, Fullerton approval → permit).
+
+### Garden Grove untyped permits pulled (December 15, 2026, in progress)
+
+`ggpermits.py --city garden_grove --untyped`, one request every 10 seconds. It searches each APR
+address with no typed housing permit, opens only the permits with a blank work type, and counts one
+as housing when it was issued on the APR permit date for that address (owner's rule, December 15).
+
+Status at 4:13 pm, 490 of 522 addresses searched (final counts to follow when it ends):
+
+| Measure | So far |
+|---|---|
+| Permits listed at those addresses | 1,119 |
+| Untyped (blank work type) | 437 |
+| Untyped permits opened | 351 |
+| Issued on the APR date, so counted | 176 (50% of opened; the sample gave 8 of 15) |
+
+Nothing is published per address. The counted rows are in the git-ignored
+`data/portal/garden_grove_permits_untyped.csv` (case type "Untyped", unit type from the APR), and
+every opened permit is logged in `cache/garden_grove/untyped_opened.csv` so the rule can be checked
+again. Not yet in `portal_master.py` or `eda_portals.py`; the EDA's 838 of 1,061 still excludes them.
 
 ## Archive: finished plan steps and checklist answers
 
