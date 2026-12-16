@@ -27,8 +27,11 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Script works, data does not | Brea (placeholder dates; recheck later) |
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
-| Not pulled: login, no portal, or no fetcher | Santa Ana (login), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
-| Not reached | Costa Mesa (portal refused the connection), San Juan Capistrano (host did not answer), Dana Point (portal address unknown) |
+| **Can be pulled with `energov.py` (checked December 15)** | **Costa Mesa:** the portal answers again and its API serves anonymous searches; terms still to be read |
+| Public search, needs a new fetcher | Irvine (legacy permit search, no login); Orange County unincorporated (robots.txt allows all; search without login unknown) |
+| Not pulled: robots.txt disallows | Newport Beach (Claude); Placentia (the SmartGov permit and application search, December 15) |
+| Not pulled: login, no portal, or no fetcher | Santa Ana (login), San Juan Capistrano (search now needs a login, December 15), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
+| Portal address unknown | Dana Point, La Palma and Buena Park (OpenGov), Orange (Civic Portal), Villa Park |
 
 **Next, in order:**
 
@@ -41,7 +44,12 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 3. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
    and Garden Grove (December 14).
-4. **Open a pull request** for `city-trial` when the owner asks.
+4. **Costa Mesa (ready):** a person reads its terms (the city site refused our fetch on
+   December 11), then `energov.py --list-types` on one month, type lists, remove `inventory_only`
+   and pull. Same fetcher and steps as Fullerton.
+5. **Irvine (new fetcher):** its legacy portal has a no-login permit search (December 15 check);
+   it needs a fetcher for its custom system that never reads the owner and customer name fields.
+6. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
 
@@ -72,7 +80,7 @@ Decided, or in use in the code. Open questions are in `docs/plan.md`, "Pick up h
 | Pull public portals whose terms ask for written permission? | **Decided December 13, 2026 (owner):** yes, for portals with no login, accepting the risk | `docs/background.md`, "Pulling public permit portals: the legal footing". Not where robots.txt disallows Claude (Newport Beach), and never behind a login. |
 | What is published from city portals? | **Decided December 14, 2026 (owner):** city-level figures (medians, counts) for every pulled city; record-level rows stay out of git everywhere except Laguna Beach | Facts are not copyrightable (Feist v. Rural, 1991); rows carry hashed parcels and addresses and stay private. Yorba Linda's rows stay private too (decided December 14). |
 | Huntington Beach's "Residential Combo"? | **Decided December 14, 2026 (owner):** used only for the APR permit check, never as a housing type in the portal ranking | It holds ADUs and new houses (9 of 10 APR permits matched on 10 parcels) but also remodels. `apr_check_permit_types` in `cities.json`. |
-| Garden Grove's untyped permits (a blank work type)? | **Decided December 15, 2026 (owner):** an untyped permit counts as a housing permit when it was issued on the APR's permit date for the address it was found at; its unit type comes from the APR. Opening them was first deferred; the owner asked for the full pull later the same day (`ggpermits.py --untyped`, December 15) | The permit page shows no type, so the date is the only evidence: 8 of 15 sampled were issued on the APR date. These permits are matched to the APR by the date, so they cannot also check the APR's dates; they are counted apart (the December 15 sample and pull in the dated log). In `ggpermits.py --untyped`; not yet in the master file. |
+| Garden Grove's untyped permits (a blank work type)? | **Decided December 15, 2026 (owner):** an untyped permit counts as a housing permit when it was issued on the APR's permit date for the address it was found at; its unit type comes from the APR. Opening them was first deferred; the owner asked for the full pull later the same day (`ggpermits.py --untyped`, December 15) | The permit page shows no type, so the date is the only evidence: 8 of 15 sampled were issued on the APR date. These permits are matched to the APR by the date, so they cannot also check the APR's dates; they are counted apart (the December 15 sample and pull in the dated log). In `ggpermits.py --untyped`; in the master file and the EDA since December 15 (Garden Grove 0.94 of the APR). |
 | The planner checklist's held rows | **Decided December 11, 2026 (owner):** every recommendation adopted | See the archive below and the December 11 log entries. |
 
 ## Dated log
@@ -1276,6 +1284,23 @@ matched-pairs check is unchanged (956 of 958). `eda_portals.py` prints the untyp
 - **ADU application → permit median: 4.8 months with them (983 permits), 5.0 typed only (797), 3.7
   untyped only (186).** APR like-for-like 5.1 (835). The untyped ADUs are faster; why is unknown.
 - No other city's figure changed.
+
+### Which other cities can be pulled (December 15, 2026)
+
+One robots.txt and one search-page request per portal, 10 seconds apart (12 requests in all).
+
+| City | Platform | Today | What it needs |
+|---|---|---|---|
+| Costa Mesa | EnerGov | **Answers.** Self Service loads; the API's tenant list answers without login (one tenant, "CostaMesaCAProd"); no robots.txt on the portal host | A person reads the terms; then the usual steps with `energov.py`. Refused every connection on December 11 |
+| Irvine | custom (legacy) | The permit search form loads without login; fields include application and issue dates, permit type, address and APN; no robots.txt | A new fetcher, which must never read its owner and customer name fields; terms unread |
+| Orange County (unincorporated) | Salesforce (myOCeServices) | robots.txt allows all | Whether records can be searched without login: unknown |
+| San Juan Capistrano | eTRAKiT | The host answers now, but the permit search redirects to a login page | Not pulled (no login-only portals) |
+| Placentia | SmartGov | robots.txt disallows the permit and application search paths for all agents | Not pulled |
+| La Palma, Buena Park, Orange, Villa Park, Dana Point | OpenGov / other | Not checked: portal address not recorded | A person finds the portal link on the city's website |
+
+Still waiting from before: Anaheim (the fetcher cannot search its Building tab), Huntington Beach's
+full APR check, Brea's recheck, Mission Viejo's message. Details per city in `cities.json`
+(`robots_txt`, `public_search_recheck`).
 
 ## Archive: finished plan steps and checklist answers
 

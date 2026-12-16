@@ -6,6 +6,21 @@ it produced goes in `docs/progress.md`, and ideas we dropped go in `docs/closed-
 
 > Prototype, not legal or financial advice.
 
+## December 15, 2026: portals change; recheck the ones that failed
+
+Two portals that failed on December 11 to 13 behaved differently four days later: Costa Mesa, which
+refused every connection, now answers and serves anonymous searches; San Juan Capistrano, whose host
+did not answer, now answers but asks for a login. A "not reached" city is a recheck, not a verdict,
+and a pulled one can close. How we know: one request per portal on December 15 (`docs/progress.md`,
+"Which other cities can be pulled").
+
+## December 15, 2026: Garden Grove's untyped ADU permits are faster than its typed ones
+
+The 186 untyped permits counted under the owner's rule are all ADUs by the APR, and take a median 3.7
+months from "created on" to issue, against 5.0 for the 797 typed ADU permits. Adding them moves the
+city's ADU median from 5.0 to 4.8 (APR like-for-like 5.1). Why they are faster is not known; they may
+be simpler work. A planner should look before the figure is published.
+
 ## December 15, 2026: where the APR reports one date for two steps, the portal gives the real wait
 
 Laguna Beach and Tustin report approval and application (or approval and permit) on the same day, so

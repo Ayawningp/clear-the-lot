@@ -269,9 +269,10 @@ In short (December 11, 2026, for the quarterly, portal-based goal):
   fetchers: `etrakit.py` (CentralSquare eTRAKiT; San Clemente) and `ggpermits.py` (Garden Grove's own
   permit search, looked up by APR address), besides `energov.py` and `accela.py`. Sixteen cities
   pulled. In San Clemente 78 of 79 matched APR permit dates equal the portal's issue date, in Garden
-  Grove 956 of 958 (December 15). Rows stay on the machine that pulled them, and only city-level figures are
+  Grove 956 of 958 (December 15); with its untyped permits added, Garden Grove holds 0.94 of the
+  APR's 2024–25 permits. Rows stay on the machine that pulled them, and only city-level figures are
   published (owner decision, December 14, 2026). Status by city: `docs/progress.md`, "Where the city
-  trial stands"; the legal footing for pulling public portals: `docs/background.md`.
+  trial stands" (which cities can still be pulled: the December 15 check there); the legal footing for pulling public portals: `docs/background.md`.
 - **Team knowledge lives in `docs/`:** `plan.md` (what is next and the open decisions), `progress.md` (what was built), `discoveries.md` (what we learned) and `closed-ideas.md` (what we dropped and why).
 
 ### Adding another city
