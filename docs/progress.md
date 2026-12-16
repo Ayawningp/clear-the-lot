@@ -28,7 +28,8 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
 | Pulled December 15 (owner decision), type lists drafted, link, master, APR check and EDA run | Costa Mesa (`energov.py`; the portal answers again after refusing connections on December 11) |
-| Public search, needs a new fetcher | Irvine (legacy permit search, no login); Orange County unincorporated (robots.txt allows all; search without login unknown) |
+| Pulling December 16 | Irvine (`irvine.py`, new); Huntington Beach's full APR check |
+| Public search, needs a new fetcher | Orange County unincorporated (robots.txt allows all; search without login unknown) |
 | Not pulled: robots.txt disallows | Newport Beach (Claude); Placentia (the SmartGov permit and application search, December 15) |
 | Not pulled: login, no portal, or no fetcher | Santa Ana (login), San Juan Capistrano (search now needs a login, December 15), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
 | Portal address unknown | Dana Point, La Palma and Buena Park (OpenGov), Orange (Civic Portal), Villa Park |
@@ -47,8 +48,9 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 4. **Costa Mesa: a planner checks the permit-start link** (owner decision December 15, in the code
    December 16: `permit_start_rule`). 124 issued "New Single Family Dwelling" permits found their
    application record; 81 did not and have no permit wait. Type lists drafted (ASSUMPTION).
-5. **Irvine (new fetcher):** its legacy portal has a no-login permit search (December 15 check);
-   it needs a fetcher for its custom system that never reads the owner and customer name fields.
+5. **Irvine and Huntington Beach: pulls running (December 16).** Irvine with the new `irvine.py`
+   (owner: the city's policy permits non-commercial downloading); Huntington Beach's full APR check
+   by parcel (`accela.py --parcels-from`, 367 parcels). Then APR check, EDA, docs.
 6. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
@@ -1392,6 +1394,32 @@ type: ADU records 90, residential new construction 34; medians 8.4 to 13.5 month
 none: the application may predate the January 2023 pull, or a second home on the same site took the
 record. Counts stay low because ADU conversions are filed in a remodel type that is used for the APR
 check only. Quick suite 122 passed. Not yet checked by a planner.
+
+### Irvine fetcher and Huntington Beach full check started (December 16, 2026)
+
+**Irvine.** Owner, December 16: the city's website and app policy says "Permission is granted to
+download information from the website, so long as such information is not used for commercial
+purposes" (wording and link in `cities.json`, `terms_notes`). About 25 requests worked out the legacy
+search (`permits.cityofirvine.org/irvinepermits`, no login):
+
+- Search by permit type code and application or issue date range (`MM/DD/YYYY..MM/DD/YYYY`). The
+  portal returns at most 25 records per search (its help page), so `irvine.py` cuts a window in two
+  until it fits. A hidden field arrives HTML-escaped and must be sent unescaped, or the portal answers
+  "Invalid Search criteria".
+- The results list has no issue date; each permit is opened once for Applied, Approved, Issued,
+  Final, Expires, status, type and parcel ("APN: " followed by eight digits, not on every permit).
+  Applicant, owner and description are never read into a row.
+- Nine housing type codes (ASSUMPTION, `assumption_note`): ADU, duplex, new house plan checks
+  (production, model, custom), new condo and apartment plan checks, and the two new residential
+  construction permits. Whether a plan check and a building permit can be the same home (as in Costa
+  Mesa) is unknown until the pull.
+- Live test (June 2025, "New Residential Construction Permit", 13 requests): 10 permits, all with
+  application, issue and expiry dates and status; 2 of 10 with a parcel number.
+- Tests: `tests/test_irvine.py` (made-up pages). Quick suite 124 passed.
+
+**Huntington Beach.** `accela.py`'s parcel lookup kept only `housing_permit_types`, which is empty
+here by the December 14 decision; it now also keeps `apr_check_permit_types` ("Residential Combo").
+Full run over the 367 APR parcels with a permit since 2023 not yet searched.
 
 ## Archive: finished plan steps and checklist answers
 

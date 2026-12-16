@@ -166,7 +166,7 @@ sensitivity.py    reruns the rankings with one checklist rule off at a time and 
 sensitivity_check.ipynb  the same check (imports sensitivity.py) with its gates, results and notes; last run December 11, 2026
 pending_check.py  APR Pending applications checked against the portals (checklist row 16)
 same_day_check.py APR same-day rows checked against the portals (checklist row 14)
-tests/            offline tests with hand-made fixtures (quick suite: 122, December 16, 2026)
+tests/            offline tests with hand-made fixtures (quick suite: 124, December 16, 2026)
 data/sample/      OC rows from APR Tables A and A2 (hashed, committed)
 data/portal/cities.json   every OC jurisdiction's permit portal, terms notes and type lists
 data/portal/verification.csv   APR vs portal checks per city (aggregates only)
@@ -294,6 +294,8 @@ Every city follows the same five steps. Only step 3 depends on the portal system
      `--blank-sample N` tests whether permits with no work type are the APR's housing permits;
      `--untyped` opens them all at unmatched APR addresses and counts those issued on the APR date
      (`garden_grove_permits_untyped.csv`; `portal_master.py` adds it, `apr_compare.py` does not).
+   - Irvine's legacy permit search: `irvine.py`, by type code and application-date window (the
+     portal caps a search at 25 records, so windows are split); `irvine_type_codes` in `cities.json`.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.
