@@ -27,7 +27,7 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Script works, data does not | Brea (placeholder dates; recheck later) |
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
-| **Can be pulled with `energov.py` (checked December 15)** | **Costa Mesa:** the portal answers again and its API serves anonymous searches; terms still to be read |
+| Pulling December 15 (owner decision) | Costa Mesa (`energov.py`; the portal answers again after refusing connections on December 11) |
 | Public search, needs a new fetcher | Irvine (legacy permit search, no login); Orange County unincorporated (robots.txt allows all; search without login unknown) |
 | Not pulled: robots.txt disallows | Newport Beach (Claude); Placentia (the SmartGov permit and application search, December 15) |
 | Not pulled: login, no portal, or no fetcher | Santa Ana (login), San Juan Capistrano (search now needs a login, December 15), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
@@ -44,9 +44,10 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 3. **A planner reviews the type lists** of the ten trial cities with lists (`assumption_note` in
    `cities.json`): the six from December 12, Westminster and Fullerton (December 13), San Clemente
    and Garden Grove (December 14).
-4. **Costa Mesa (ready):** a person reads its terms (the city site refused our fetch on
-   December 11), then `energov.py --list-types` on one month, type lists, remove `inventory_only`
-   and pull. Same fetcher and steps as Fullerton.
+4. **Costa Mesa: pulling (owner decision, December 15).** The owner reported the city's records
+   site says "All rights reserved" and decided to pull. One test month (June 2025: 460 permits, 26
+   plans) printed the types; the full pull, January 2023 to November 2026, is running. Then: type
+   lists (ASSUMPTION, as for Fullerton), link, master, APR check, EDA.
 5. **Irvine (new fetcher):** its legacy portal has a no-login permit search (December 15 check);
    it needs a fetcher for its custom system that never reads the owner and customer name fields.
 6. **Open a pull request** for `city-trial` when the owner asks.

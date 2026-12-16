@@ -311,18 +311,22 @@
     "name": "Costa Mesa",
     "platform": "energov",
     "platform_confirmed": true,
-    "inventory_only": true,
     "inventory_checked": "2026-11-20",
     "inventory_source": "Reported by a team member on 2026-11-20, checked on the city's own website unless the status says otherwise. Not yet checked by us.",
     "inventory_status": "Confirmed on costamesaca.gov ('TESSA')",
     "base_url": "https://permits.costamesaca.gov/energov_prod/selfservice",
     "city_page": "https://www.costamesaca.gov/government/departments-and-divisions/community-development/building-safety/permit-types-submittal-requirements/building-permits",
     "public_search": "Owner, 2026-12-11: https://permits.costamesaca.gov/energov_prod/selfservice cannot be reached in a browser either; our fetch was refused (connection refused). Not usable today.",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-15",
     "inventory_notes": "Path is /energov_prod/selfservice: check energov.py headers as for Fullerton.",
-    "terms_notes": "Not read: the city's website refused our automated fetch (HTTP 403) on 2026-12-11, and the portal refused the connection. A person needs to open the city's website in a browser, confirm the portal link and read its terms before any pull. Still inventory only.",
+    "terms_notes": "Owner, 2026-12-15: the city's document repository page https://weblink.costamesaca.gov/WebLink/About.aspx?dbid=0&repo=CityofCostaMesa says 'All rights reserved' (owner's report; that page is the Laserfiche WebLink records site, not the permit portal; no terms of the permit portal itself were reported). Earlier: not read, the city's website refused our automated fetch (HTTP 403) on 2026-12-11.",
     "robots_txt": "2026-12-15: none on the portal host (/robots.txt redirects to the portal; /energov_prod/robots.txt is 404).",
-    "public_search_recheck": "2026-12-15: the portal now answers. The Self Service page loads (HTTP 200) and the EnerGov API's tenant list answers without login: one active tenant, 'CostaMesaCAProd'. 3 requests. Next: a person reads the city's terms (its website refused our fetch on 2026-12-11), then energov.py --list-types on one month, type lists, and remove inventory_only."
+    "public_search_recheck": "2026-12-15: the portal now answers. The Self Service page loads (HTTP 200) and the EnerGov API's tenant list answers without login: one active tenant, 'CostaMesaCAProd'. 3 requests. Next: a person reads the city's terms (its website refused our fetch on 2026-12-11), then energov.py --list-types on one month, type lists, and remove inventory_only.",
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "decisions": [
+      "2026-12-15 (owner): pull Costa Mesa's portal ('I think its ok to pull it'), under the 2026-12-13 rule for no-login portals; city-level figures only (2026-12-14 rule)."
+    ]
   },
   "laguna_niguel": {
     "name": "Laguna Niguel",
