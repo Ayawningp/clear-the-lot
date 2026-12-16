@@ -1244,7 +1244,7 @@
   },
   "irvine": {
     "name": "Irvine",
-    "platform": "other",
+    "platform": "irvine",
     "platform_confirmed": true,
     "inventory_only": true,
     "inventory_checked": "2026-11-20",
@@ -1252,13 +1252,30 @@
     "inventory_status": "Confirmed on permits.cityofirvine.org: legacy custom system plus Symbium",
     "base_url": "https://permits.cityofirvine.org",
     "public_search": "yes (team: legacy portal)",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-16",
     "inventory_notes": "No-plan-check applications moved to Symbium on 2026-09-14 (team), so the legacy portal may stop getting new permits of that kind.",
     "robots_txt": "2026-12-15: none (/robots.txt redirects to /irvinepermits).",
     "public_search_recheck": "2026-12-15: the legacy portal's permit search form (Default.asp?Build=PM.pmPermit.SearchForm) loads without login. Its fields include application date, issue date, permit type, permit number, address and APN; it also has owner and customer name fields, which a fetcher must never read or save. No fetcher yet (custom system); terms unread. 3 requests.",
     "terms_url": "https://cityofirvine.gov/sites/default/files/legacy-documents/city-of-irvine-full-website-and-app-policy-2026.pdf",
-    "terms_notes": "2026-12-16: the city site (cityofirvine.org redirects to cityofirvine.gov) links 'city-of-irvine-full-website-and-app-policy-2026.pdf' (686 KB) from its homepage. Downloaded but not read: no PDF text tool on this machine. A person reads it for anything on automated access, copying or re-use before any search request is sent. cityofirvine.gov/robots.txt has a 'User-agent: *' group with no rule naming Claude and no 'Disallow: /'.",
-    "search_form": "2026-12-16, from the page fetched 2026-12-15 (no new requests): POST to Default.asp?Build=PM.pmPermit.ResultsList with Mode=OpenByQBE, BOName=pmPermit, fields pmPermit..APPLICATION_DATE, pmPermit..ISSUE_DATE, pmPermit..PERMIT_TYPE_CODE (free text, no list), permit number, address and APN; a 'Mine' Y/N choice (Y checked by default). Date syntax for a range and the result page layout are unknown until a test search. Owner and customer name fields exist: never read or saved."
+    "terms_notes": "Owner, 2026-12-16, from the city's website and app policy (https://cityofirvine.gov/sites/default/files/legacy-documents/city-of-irvine-full-website-and-app-policy-2026.pdf, about page 3): 'COPYRIGHT All City of Irvine website content is copyrighted by the City of Irvine, California, 2004. All rights reserved. Permission is granted to download information from the website, so long as such information is not used for commercial purposes.' This project is non-commercial, so downloading is permitted. cityofirvine.gov/robots.txt names no rule for Claude and has no 'Disallow: /'.",
+    "search_form": "2026-12-16, from the page fetched 2026-12-15 (no new requests): POST to Default.asp?Build=PM.pmPermit.ResultsList with Mode=OpenByQBE, BOName=pmPermit, fields pmPermit..APPLICATION_DATE, pmPermit..ISSUE_DATE, pmPermit..PERMIT_TYPE_CODE (free text, no list), permit number, address and APN; a 'Mine' Y/N choice (Y checked by default). Date syntax for a range and the result page layout are unknown until a test search. Owner and customer name fields exist: never read or saved.",
+    "decisions": [
+      "2026-12-16 (owner): start on Irvine; its policy permits non-commercial downloading. Test search first; owner and customer name fields are never read or saved."
+    ],
+    "delay_seconds": 10,
+    "publish_rows": false,
+    "irvine_type_codes": [
+      "radu",
+      "RDPx",
+      "rnew",
+      "rnp",
+      "rnm",
+      "rnc",
+      "rna",
+      "rbp",
+      "rbpd"
+    ],
+    "assumption_note": "ASSUMPTION (2026-12-16, drafted by Claude, not reviewed by a planner): housing type codes chosen from the names on the search form's type list: radu Residential Accessory Dwelling Unit; RDPx Residential Duplex Unit; rnew, rnp, rnm Residential New SFD PC (production and model); rnc Residential New Condominium PC; rna Residential New Apartment PC; rbp New Residential Construction Permit; rbpd New Residential Const Permit W/ Def Impact Fees. Whether a plan-check (PC) record and a building permit (rbp/rbpd) can be the same home, as in Costa Mesa, is unknown until the first pull."
   },
   "orange_county": {
     "name": "Orange County (unincorporated)",
