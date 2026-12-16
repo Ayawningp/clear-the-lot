@@ -1305,6 +1305,12 @@ One robots.txt and one search-page request per portal, 10 seconds apart (12 requ
   Database" and "Public Records Search" (<https://www.danapoint.org/Services/Permit-Center>, checked
   December 16). `etrakit.py` exists, so this is the best lead; the address and whether search needs a
   login are unknown, and the city site refused our fetch on December 13: a person opens it.
+- **Dana Point, update December 16 (owner):** the eTRAKiT portal needs a login (not pulled). The owner
+  found a Laserfiche document-repository search for building permits that loads without login; its
+  fields load by script and were not seen (2 requests). The city's terms forbid electronic copying or
+  downloading without written consent. Waiting on an owner decision: the repository holds scanned
+  permit documents, which can carry names and plans, so a pull would read search-result fields only and
+  never open a document. Details in `cities.json` (`dana_point`).
 - **Orange:** the city's Building and Safety page says the Civic Portal needs an account
   (<https://www.cityoforange.org/our-city/departments/community-development/building-and-safety-services>,
   December 16). Likely login only, like Santa Ana; not confirmed.

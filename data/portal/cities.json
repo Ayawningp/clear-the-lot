@@ -1060,7 +1060,7 @@
     "inventory_status": "Confirmed on danapoint.org",
     "city_page": "https://www.danapoint.org/Services/Permit-Center",
     "public_search": "unknown",
-    "terms_checked": "unknown",
+    "terms_checked": "2026-12-16",
     "inventory_notes": "Exact eTRAKiT subdomain not recorded. Not looked up on 2026-12-13 because the city site refused our first request (see robots_txt).",
     "delay_seconds": 10,
     "test_sample_allowed": true,
@@ -1069,7 +1069,9 @@
     "fetch_blocked": "www.danapoint.org answered HTTP 403 to our robots.txt request (2026-12-13). A person should find the eTRAKiT address in a browser, read robots.txt and the terms, and record base_url before any automated request.",
     "notes": [
       "etrakit_checked: 2026-12-13"
-    ]
+    ],
+    "public_search_recheck": "2026-12-16 (owner): the eTRAKiT portal requires a login, so it is not pulled. Owner found a Laserfiche document-repository search for building permits: https://portal.laserfiche.com/Portal/CustomSearch.aspx?SearchName=BuildingPermitsSearch&repo=r-0ead2617 (the link given carried '&preview=...&ref=designer', a form-designer preview). 2026-12-16 check, 2 requests: the search page loads without login (HTTP 200, 'Custom Search'); its fields load by script and were not seen; portal.laserfiche.com/robots.txt redirects (no robots.txt served). Not pulled: waiting on an owner decision (see docs/progress.md, December 16).",
+    "terms_notes": "Owner, 2026-12-16, from https://www.danapoint.org/Site-Footer/Sub-Footer-Links/Terms-of-Use/Terms-of-Use: 'Permission is granted to view and print Contents from the Website for the non-commercial purpose of viewing, reading and retaining Contents for reference only. Except as expressly noted herein, you may not reproduce, publish, transmit, distribute, display, modify, create derivative works from, sell or participate in any sale of, or exploit in any way, any of the Contents or the Website. Unauthorized use or copying (including electronic copying or downloading) of the Website and Contents without Dana Point's express prior written consent is expressly prohibited by law, and may result in severe civil and criminal penalties.' Whether these terms cover the Laserfiche-hosted repository (portal.laserfiche.com) is unknown."
   },
   "fountain_valley": {
     "name": "Fountain Valley",
