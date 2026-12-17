@@ -12,15 +12,16 @@ and checklist answers"; decisions already made are in `docs/progress.md`, "Decis
 
 ## Pick up here
 
-State on **December 15, 2026**, for whoever opens this next. The hackathon ended on November 7,
+State on **December 16, 2026**, for whoever opens this next. The hackathon ended on November 7,
 2026: there is no deadline, and work continues at the owner's pace.
 
 - **Code:** `main` has everything up to pull request #5. Change `main` only by pull request: work on
   a branch, push it, open a pull request; the owner or a reviewer merges.
 - **Work in progress: the city trial** (branch `city-trial`, pushed, no pull request yet): pulling
   more cities' portals. Status by city, next steps and decisions waiting: `docs/progress.md`, "Where
-  the city trial stands".
-- **Tests:** the quick suite 124 passed on December 16, 2026. The full suite takes about 3 to 4 minutes because
+  the city trial stands". Stopped December 16 with the Irvine pull paused part-way (its cache is on
+  the owner's laptop only); the resume commands are there.
+- **Tests:** the quick suite 125 passed on December 16, 2026. The full suite takes about 3 to 4 minutes because
   `tests/test_sensitivity.py` reruns the pipeline; `pytest tests --ignore=tests/test_sensitivity.py`
   takes under a minute.
 - **Setup:** `python -m venv .venv` and `pip install -r requirements.txt`. A venv cannot be moved:

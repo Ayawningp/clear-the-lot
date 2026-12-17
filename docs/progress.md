@@ -8,14 +8,27 @@ snapshots were condensed; the full earlier text is in git (`git show 14b047b:doc
 > Prototype, not legal or financial advice. A long wait in this data does not prove the city caused
 > it: neither the portals nor the APR can separate city delay from applicant delay.
 
-**Contents:** [Where the city trial stands](#where-the-city-trial-stands-december-15-2026-pick-up-here) ·
+**Contents:** [Where the city trial stands](#where-the-city-trial-stands-december-16-2026-pick-up-here) ·
 [Decisions made](#decisions-made) · [Dated log](#dated-log) ·
 [Archive: finished plan steps and checklist answers](#archive-finished-plan-steps-and-checklist-answers)
 
-## Where the city trial stands (December 15, 2026): pick up here
+## Where the city trial stands (December 16, 2026): pick up here
 
 Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this machine only
 (`.gitignore`); `cities.json` and these notes are committed.
+
+**Stopped on the night of December 16, 2026. To resume:**
+
+- **Nothing is running.** The Huntington Beach full check finished (results in the December 16
+  entry). The Irvine pull is paused part-way; its cache is on the owner's laptop only, in
+  `data/portal/cache/irvine/` (`windows_done.txt`, `records.csv`). Without that folder the pull
+  starts again from scratch (about 10 hours at 10 seconds a request).
+- **First job: finish Irvine** (Next, step 5, has the commands).
+- **Then:** owner decision on Huntington Beach (below, "Decisions and checks waiting on a person");
+  update the brief (Claude Doc "Delay Receipt brief", https://claude.ai/artifact/UJFE5o4Tsemo6g7aq7ianG)
+  with Huntington Beach and Irvine together; it does not have the December 16 results yet.
+- **Tests:** quick suite 125 passed December 16 (night):
+  `pytest -q tests --ignore=tests/test_sensitivity.py`.
 
 | Result | Cities |
 |---|---|
@@ -49,9 +62,22 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
    December 16: `permit_start_rule`). 124 issued "New Single Family Dwelling" permits found their
    application record; 81 did not and have no permit wait. Type lists drafted (ASSUMPTION).
 5. **Irvine: finish the pull (paused December 16).** 1,404 permits cached; 7 of 9 types done, building
-   permits ("rbp") through April 21, 2024; "rbpd" not started. The week after April 21, 2024 timed out
-   three times in two runs: search it one day at a time (`--window-days 1`), then the rest in weeks
-   (`--types rbp rbpd --window-days 7`). Then type lists, master, APR check, EDA, docs.
+   permits ("rbp") through April 21, 2024; "rbpd" (new construction with demolition) not started. The
+   week April 22 to 28, 2024 timed out three times in two runs. Run these in order (each resumes from
+   the cache; a window already done is skipped only if it has the same dates, so keep these ranges):
+   1. April 2024, one day at a time (about 30 searches; the days already fetched are not reopened):
+      `python -u irvine.py --city irvine --start 2024-04 --end 2024-04 --types rbp --window-days 1 --max-records 6000`
+   2. The rest of "rbp" in weeks:
+      `python -u irvine.py --city irvine --start 2024-05 --end 2026-11 --types rbp --window-days 7 --max-records 6000`
+   3. "rbpd" in weeks:
+      `python -u irvine.py --city irvine --start 2023-01 --end 2026-11 --types rbpd --window-days 7 --max-records 6000`
+
+   About 6 hours or more in all. If a run stops on three timeouts, check that the home page answers;
+   rerun once; if the same window fails again, wait a day or cut it smaller. Never rerun step 2 with
+   `--start 2023-01`: April 2024's weekly windows are not marked done and would hit the slow week again.
+   Then: draft Irvine's type lists from what printed (does a plan check and a building permit describe
+   the same home, as in Costa Mesa?), `portal_master.py`, `apr_compare.py --city irvine`,
+   `eda_portals.py`, docs and brief.
 6. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
