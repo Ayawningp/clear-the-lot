@@ -42,3 +42,12 @@ def test_page_kinds_and_windows():
     a, b = dt.date(2025, 1, 1), dt.date(2025, 1, 31)
     assert irvine.halves(a, b) == [(a, dt.date(2025, 1, 16)), (dt.date(2025, 1, 17), b)]
     assert irvine.months("2024-12", "2025-01") == [(dt.date(2024, 12, 1), dt.date(2024, 12, 31)), (a, b)]
+
+
+def test_chunks_cover_the_month_without_gaps_or_overlap():
+    import datetime as dt
+    from irvine import chunks
+    w = chunks(dt.date(2023, 2, 1), dt.date(2023, 2, 28), 7)
+    assert w[0] == (dt.date(2023, 2, 1), dt.date(2023, 2, 7))
+    assert w[-1] == (dt.date(2023, 2, 22), dt.date(2023, 2, 28))
+    assert all(b + dt.timedelta(days=1) == c for (_, b), (c, _) in zip(w, w[1:]))

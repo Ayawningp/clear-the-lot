@@ -20,7 +20,7 @@ How it works:
     stops the run. Resumable: windows searched and permits opened are cached under
     data/portal/cache/irvine/ (git-ignored), and the CSV is rebuilt from the cache.
 
-Run:  python irvine.py --city irvine --start 2023-01 --end 2026-11 [--types radu rbp] [--max-records N]
+Run:  python irvine.py --city irvine --start 2023-01 --end 2026-11 [--types radu rbp] [--max-records N] [--window-days 7]
       python irvine.py --city irvine --build-only
 """
 import argparse
@@ -158,6 +158,16 @@ def months(start: str, end: str) -> list[tuple[dt.date, dt.date]]:
     return out
 
 
+def chunks(a: dt.date, b: dt.date, days: int) -> list[tuple[dt.date, dt.date]]:
+    """Split a..b into windows of at most `days` days (the last may be shorter)."""
+    out = []
+    while a <= b:
+        e = min(a + dt.timedelta(days=days - 1), b)
+        out.append((a, e))
+        a = e + dt.timedelta(days=1)
+    return out
+
+
 # ---------------------------------------------------------------- the client
 
 class Irvine:
@@ -241,7 +251,8 @@ def load_city(key: str) -> dict:
     return c
 
 
-def run(city_key: str, start: str, end: str, codes: list[str], max_records: int) -> None:
+def run(city_key: str, start: str, end: str, codes: list[str], max_records: int,
+        window_days: int = 0) -> None:
     city = load_city(city_key)
     cache = PORTAL / "cache" / city_key
     cache.mkdir(parents=True, exist_ok=True)
@@ -251,6 +262,10 @@ def run(city_key: str, start: str, end: str, codes: list[str], max_records: int)
     client, opened, split = Irvine(city), 0, 0
     for code in codes:
         todo = list(months(start, end))
+        if window_days:
+            # A month-wide search for a busy type can take the portal longer than our
+            # 90 s timeout (Irvine building permits, December 16, 2026); start smaller.
+            todo = [w for a, b in todo for w in chunks(a, b, window_days)]
         listed = 0
         while todo:
             a, b = todo.pop(0)
@@ -304,6 +319,8 @@ def main() -> None:
     p.add_argument("--end", help="last application month, YYYY-MM")
     p.add_argument("--types", nargs="+", help="type codes (default: irvine_type_codes in cities.json)")
     p.add_argument("--max-records", type=int, default=500, help="most permits to open in one run")
+    p.add_argument("--window-days", type=int, default=0,
+                   help="search in windows of this many days instead of whole months")
     p.add_argument("--build-only", action="store_true", help="rebuild the CSV from the cache; no requests")
     a = p.parse_args()
     if a.build_only:
@@ -314,7 +331,7 @@ def main() -> None:
     codes = a.types or load_city(a.city).get("irvine_type_codes", [])
     if not codes:
         sys.exit("No type codes: set irvine_type_codes in cities.json or pass --types.")
-    run(a.city, a.start, a.end, codes, a.max_records)
+    run(a.city, a.start, a.end, codes, a.max_records, a.window_days)
 
 
 if __name__ == "__main__":
