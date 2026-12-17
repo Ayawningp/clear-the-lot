@@ -22,13 +22,13 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 | Works end to end (types filled, link, master and APR check run) | Aliso Viejo; since December 12 La Habra, Laguna Hills, Laguna Niguel, Lake Forest, Tustin (only La Habra and Tustin link any approval) |
 | Pulled December 13 (owner decision), type lists drafted | Fullerton, Westminster |
 | Pulled December 13; public portal holds only legacy records to September 2023 | Mission Viejo |
-| APR check only: "Residential Combo" (decided December 14) | Huntington Beach (9 of 10 APR permits matched on 10 parcels) |
+| APR check only: "Residential Combo" (decided December 14) | Huntington Beach (full check December 16: 325 of 437 APR permit dates matched, 311 on the same issue date) |
 | Pulled December 14 to 15, link, master and APR check run | San Clemente (eTRAKiT, complete against the portal's totals), Garden Grove (`ggpermits.py`, by APR address; permit wait and APR check only) |
 | Script works, data does not | Brea (placeholder dates; recheck later) |
 | Script cannot search the Building tab | Anaheim (Building search has no record-type list; address search returns nothing) |
 | Not pulled: robots.txt disallows Claude | Newport Beach |
 | Pulled December 15 (owner decision), type lists drafted, link, master, APR check and EDA run | Costa Mesa (`energov.py`; the portal answers again after refusing connections on December 11) |
-| Pulling December 16 | Irvine (`irvine.py`, new); Huntington Beach's full APR check |
+| Pulling December 16 to 17 | Irvine (`irvine.py`, new; 7 of 9 types done, paused on server timeouts) |
 | Public search, needs a new fetcher | Orange County unincorporated (robots.txt allows all; search without login unknown) |
 | Not pulled: robots.txt disallows | Newport Beach (Claude); Placentia (the SmartGov permit and application search, December 15) |
 | Not pulled: login, no portal, or no fetcher | Santa Ana (login), San Juan Capistrano (search now needs a login, December 15), Cypress (records only by mailed request), the 4 CityTech cities (no fetcher; likely login only) |
@@ -48,9 +48,10 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 4. **Costa Mesa: a planner checks the permit-start link** (owner decision December 15, in the code
    December 16: `permit_start_rule`). 124 issued "New Single Family Dwelling" permits found their
    application record; 81 did not and have no permit wait. Type lists drafted (ASSUMPTION).
-5. **Irvine and Huntington Beach: pulls running (December 16).** Irvine with the new `irvine.py`
-   (owner: the city's policy permits non-commercial downloading); Huntington Beach's full APR check
-   by parcel (`accela.py --parcels-from`, 367 parcels). Then APR check, EDA, docs.
+5. **Irvine: finish the pull (paused December 16).** 1,404 permits cached; 7 of 9 types done, building
+   permits ("rbp") through April 21, 2024; "rbpd" not started. The week after April 21, 2024 timed out
+   three times in two runs: search it one day at a time (`--window-days 1`), then the rest in weeks
+   (`--types rbp rbpd --window-days 7`). Then type lists, master, APR check, EDA, docs.
 6. **Open a pull request** for `city-trial` when the owner asks.
 
 **Decisions and checks waiting on a person:**
@@ -58,9 +59,8 @@ Branch `city-trial`, pushed to GitHub (no pull request yet). Rows are on this ma
 - **Mission Viejo:** ask the City where its building permits and planning cases since September 2023
   are published (a draft message; a person sends it).
 - **Anaheim:** change `accela.py` to search the Building tab by date or by APR parcel, or leave it out.
-- **Huntington Beach:** run the full APR check with "Residential Combo" (decided December 14; see
-  "Decisions made"): all APR parcels since 2023, about 400, roughly 2,000 requests or 5.5 hours at
-  10 seconds. Not started. Details: `notes` for `huntington_beach` in `cities.json`.
+- **Huntington Beach:** full APR check done December 16 (entry below). Open: is a permit-only figure
+  from "Residential Combo" matched to APR parcels worth showing, or does the city stay APR-only?
 - **Brea:** recheck its dates in a few months.
 - **From the December 15 EDA (`eda_portals.py`):** a planner explains two gaps between portal and
   APR (San Clemente's approval wait, 6.7 vs 1.5 months; Fullerton's approval → permit, 11.9 vs 3.8);
@@ -1419,7 +1419,34 @@ search (`permits.cityofirvine.org/irvinepermits`, no login):
 
 **Huntington Beach.** `accela.py`'s parcel lookup kept only `housing_permit_types`, which is empty
 here by the December 14 decision; it now also keeps `apr_check_permit_types` ("Residential Combo").
-Full run over the 367 APR parcels with a permit since 2023 not yet searched.
+**Huntington Beach full check, done December 16 (12:17 to 10:05 pm, 3,224 requests, no errors).** All
+367 APR parcels with a permit date since 2023 not searched before (`accela.py --parcels-from
+data/raw/huntington_beach_tablea2.csv --min-year 2023`): 1,368 permits and 5 plans on those parcels
+(rows not committed). `apr_compare.py --source raw`:
+
+- APR permit dates since 2023: 437. A portal permit on the parcel: 379. Matched: 325, all
+  "Residential Combo" (ADU 249, single-family 63, 2 to 4 units 6, 5+ 6, single-family attached 1).
+- Same issue date in both: 311 of 325 (within 30 days: 312). The APR permit date is the portal's
+  issue date, never its application date.
+- Application to issue for the matched Combo permits: median 6.8 months (322); ADUs 6.6 (247);
+  single-family 7.4 (62). Small groups: 2 to 4 units 24.6 months (6), 5+ 1.1 (6), so not used.
+- 58 APR permit dates had no portal permit on their parcel, and 54 more had permits but none matched. Why
+  (a parcel number changed, a permit under another parcel, a type other than Combo) is unknown.
+- Approvals: not checked; Huntington Beach has no entitlement types in `cities.json`.
+
+"Residential Combo" stays an APR-check type (December 14 decision): it also holds remodels, so the
+portal ranking does not use it. These figures come only from Combo permits on APR parcels.
+
+**Irvine pull (December 16, 12:40 to 7:50 pm).** Seven of nine types done: ADU 174, duplex 0, new
+house plan checks 15 (production), 74 (model), 12 (custom), condo 289, apartment 22. Building
+permits ("rbp") are the busy type (tract homes):
+
+- Month-wide "rbp" searches timed out (90 s, three tries) while the home page answered in 0.3 s, so
+  `irvine.py` got `--window-days`: search busy types a week at a time. Weeks then ran three hours.
+- April 17, 2024 alone had 25 or more "rbp" records; a day cannot be split, so some from that day
+  may be missing (ASSUMPTION: few).
+- The week after April 21, 2024 timed out in two runs; the pull was stopped for the night rather
+  than retried. 1,404 permits cached; "rbpd" not started. Next step 5 above.
 
 ## Archive: finished plan steps and checklist answers
 

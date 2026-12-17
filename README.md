@@ -295,7 +295,8 @@ Every city follows the same five steps. Only step 3 depends on the portal system
      `--untyped` opens them all at unmatched APR addresses and counts those issued on the APR date
      (`garden_grove_permits_untyped.csv`; `portal_master.py` adds it, `apr_compare.py` does not).
    - Irvine's legacy permit search: `irvine.py`, by type code and application-date window (the
-     portal caps a search at 25 records, so windows are split); `irvine_type_codes` in `cities.json`.
+     portal caps a search at 25 records, so windows are split; `--window-days 7` for busy types whose
+     month-wide search times out); `irvine_type_codes` in `cities.json`.
    - Anything else needs a new fetcher that writes the same CSV columns (`FIELDS` in `energov.py`).
 4. **Fill the type, status and step lists** from what prints, mark them `ASSUMPTION`, and write down
    why. Check that the planning records are kept current before counting on an approval wait.
