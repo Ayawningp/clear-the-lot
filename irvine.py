@@ -14,8 +14,8 @@ How it works:
     and lot, but no issue date. Each permit is then opened once for its dates (Applied, Approved,
     Issued, Final, Expires), status, type and parcel.
   * Only the fields named in FIELDS are kept. Applicant, owner, customer and description are never
-    read into a row, printed or saved; permit numbers, addresses and parcels are stored as one-way
-    hashes (the same functions as the other fetchers, so apr_compare.py can join on them).
+    read into a row, printed or saved; permit numbers, addresses and parcels are stored as reversible
+    codes (the same functions as the other fetchers, so apr_compare.py can join on them).
   * One request every `delay_seconds` (10); robots.txt is checked first; HTTP 403/429 or a CAPTCHA
     stops the run. Resumable: windows searched and permits opened are cached under
     data/portal/cache/irvine/ (git-ignored), and the CSV is rebuilt from the cache.

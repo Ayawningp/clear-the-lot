@@ -64,7 +64,7 @@ def is_adu_type(case_type: str) -> bool:
 
 def mark_portal_contradicted(pending: pd.DataFrame, cities: dict | None = None) -> pd.DataFrame:
     """A Pending application is "portal_contradicted" when the city's portal shows, on the same
-    parcel (one-way hash) and on or after the application date, a housing record of the same kind
+    parcel (reversible code) and on or after the application date, a housing record of the same kind
     (ADU or not): an issued housing permit, or an approved housing planning case
     (`housing_plan_type_prefixes`). A general approval such as a Design Review does not count: it
     may be for another project on the parcel, such as a remodel (planner checklist row 17, adopted

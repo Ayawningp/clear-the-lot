@@ -9,9 +9,9 @@ Polite by design (ground rules: no scraping at volume):
   * each finished month is cached, so a re-run never re-requests it (use --refresh to force)
   * stops on the first block-like response (403/429) instead of retrying
 
-Privacy: addresses and parcel numbers are replaced by the same one-way hashes extract.py
-uses, so rows can be stitched (and joined to the APR sample) without storing either. Permit
-numbers, project names and descriptions are never written to disk.
+Privacy: addresses and parcel numbers are replaced by the same codes extract.py
+uses, so rows can be stitched (and joined to the APR sample) without storing either. The codes
+can be reversed, so the rows stay git-ignored. Permit numbers, project names and descriptions are never written to disk.
 
 Two ways in (plan step 12):
   * by month: every record applied in a month. Finds NEW records; use it for recent months.

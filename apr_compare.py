@@ -5,8 +5,8 @@ city's APR Table A2 rows from one of two places:
   * --source raw (default): data/raw/<city>_tablea2.csv, un-hashed, from --download. Ignored
     by git. Needed for the Yorba Linda address search.
   * --source sample: the committed data/sample/oc_tablea2.csv, where APN and STREET_ADDRESS are
-    already one-way hashes. Nothing to download (plan step 6, Laguna Beach).
-Either way the join runs on one-way hashes, so nothing un-hashed is written out: on the street
+    already reversible codes. Nothing to download (plan step 6, Laguna Beach).
+Either way the join runs on reversible codes, so nothing un-hashed is written out: on the street
 address when `accela.py --addresses-from` searched that address (cache/<city>/address_hits.csv),
 otherwise on the parcel hash both pipelines use. Address first, because new tract homes sit in
 the APR under a parcel number from before the lots were split (plan step 10).
@@ -74,7 +74,7 @@ def download(city_key: str, city: dict) -> None:
 
 
 def load_apr(city_key: str, source: str) -> pd.DataFrame:
-    """The city's APR rows with apn_key and addr_key (one-way hashes) and parsed dates."""
+    """The city's APR rows with apn_key and addr_key (reversible codes) and parsed dates."""
     if source == "sample":
         apr = pd.read_csv(SAMPLE, dtype=str, keep_default_na=False)
         apr = apr[apr.JURIS_NAME.str.strip().str.upper() == load_city(city_key)["name"].upper()].copy()

@@ -35,7 +35,7 @@ labels "Permit#", "status:", "created on:", "issued on:", "expiration:" and "wor
 plus "address:", read only to hash it with extract._hash. Permit numbers are hashed
 (record_key). The cache and the output hold the columns of FIELDS (energov.py) and hashes only.
 The APR addresses searched are public (data.ca.gov) and are never written here: the done list
-and the hit list hold one-way keys (accela.addr_search_key).
+and the hit list hold reversible codes (accela.addr_search_key).
 
 Run:
   python ggpermits.py --city garden_grove --min-year 2023 --max-addresses 20 --list-types

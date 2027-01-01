@@ -17,7 +17,7 @@ Polite by design (ground rules: no scraping at volume):
 
 Privacy: the portal shows owner names, staff names and free-text comments. None is read into a
 row. We keep type, status, dates and the history's step and result names only. Addresses and
-parcel numbers are replaced by the same one-way hashes extract.py uses. Record numbers and
+parcel numbers are replaced by the same reversible codes extract.py uses. Record numbers and
 project names (which can be a person's surname) are never written to disk.
 
 Add a city in data/portal/cities.json with "platform": "accela". Run:
@@ -332,7 +332,7 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
 
     `source` is a CSV with APN, YEAR and BP_ISSUE_DT1 columns (the public APR download, kept
     in the ignored data/raw/ folder). Parcel numbers are used as search terms only: the done
-    list and every saved row hold the one-way hash."""
+    list and every saved row hold the reversible code."""
     city = load_city(city_key)
     cache, records, steps = _open_cache(city_key, refresh=False)
     done_f = cache / "parcels_done.txt"
@@ -368,7 +368,7 @@ def run_parcels(city_key: str, source: Path, min_year: int, max_parcels: int,
 
 
 def addr_search_key(addr: str) -> str:
-    """One-way key for an APR street address, the same in accela.py and apr_compare.py."""
+    """Matching code (reversible) for an APR street address, the same in accela.py and apr_compare.py."""
     return _hash(norm_address(addr), digits_only=False)
 
 
@@ -380,7 +380,7 @@ def run_addresses(city_key: str, source: Path, min_year: int, max_addresses: int
 
     Rows whose parcel already has a match in cache/<city>/apr_compare.csv are skipped unless
     `include_matched`. No record type filter (see run_parcels); housing types are kept by name.
-    Addresses are search terms only: the done list and the hit list hold one-way hashes."""
+    Addresses are search terms only: the done list and the hit list hold reversible codes."""
     city = load_city(city_key)
     cache, records, steps = _open_cache(city_key, refresh=False)
     done_f, hits_f = cache / "addresses_done.txt", cache / "address_hits.csv"

@@ -200,7 +200,7 @@ risk is low for the way we work, not proof that it is zero.
 - **Logins.** A portal that needs an account (Santa Ana; likely the CityTech cities) is not pulled.
 - **Publishing rows.** **Owner decision, December 14, 2026:** we publish city-level figures
   (medians, counts) for every pulled city, and keep record-level rows private: they stay out of git
-  everywhere except Laguna Beach (`publish_rows` in `data/portal/cities.json`).
+  everywhere, Laguna Beach included since December 31, 2026 (owner; the parcel codes can be reversed).
 
 ## The closing question
 
