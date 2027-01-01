@@ -31,8 +31,8 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data" / "sample"
 
 # Columns we keep. Income-band columns are dropped to keep the committed files small.
-# APN, PRIOR_APN and STREET_ADDRESS are replaced by one-way hashes (pseudonymize) so the
-# public repo carries no addresses or parcel numbers; NOTES, PROJECT_NAME, STD_ADDRESS and
+# APN, PRIOR_APN and STREET_ADDRESS are replaced by codes (pseudonymize) so the
+# public repo shows no addresses or parcel numbers; the codes can be reversed (see _hash); NOTES, PROJECT_NAME, STD_ADDRESS and
 # JURS_TRACKING_ID (a city permit number that can be looked up to find the address) dropped.
 KEEP_A = [
     "JURIS_NAME", "CNTY_NAME", "YEAR", "PRIOR_APN", "APN", "STREET_ADDRESS",
@@ -55,7 +55,8 @@ KEEP_A2 = [
 
 
 def _hash(s: str, digits_only: bool) -> str:
-    """One-way key so the public sample carries no addresses or parcel numbers.
+    """Matching key, so the sample does not show addresses or parcel numbers. NOT anonymous: trying all
+    8-digit parcel numbers reverses every key in seconds. Never publish it with city portal rows.
     Equal inputs give equal keys, which is all stitching needs."""
     if not s:
         return ""

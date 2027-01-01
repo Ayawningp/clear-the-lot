@@ -94,9 +94,10 @@ def test_portal_with_no_housing_records_leaves_pending_unchanged(tmp_path, monke
     assert list(out["pending_status"]) == ["waiting"]
 
 
-def test_only_cities_with_published_rows_feed_the_pipeline():
+def test_no_city_rows_feed_the_pipeline():
+    """No city's rows are published, so a clone and the owner's machine give the same ranking."""
     from pipeline import portal_cities
-    assert set(portal_cities()) == {"laguna_beach"}
+    assert portal_cities() == {}
 
 
 def _portal(tmp_path, permits=(), plans=()):

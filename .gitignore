@@ -1,3 +1,11 @@
+# city portal records, every city: local only (owner, December 31, 2026). City-level files are listed here to stay.
+# The per-city lines further down are older and now redundant.
+data/portal/*
+!data/portal/cities.json
+!data/portal/pending_check.csv
+!data/portal/same_day_check.csv
+!data/portal/verification.csv
+
 # secrets
 .env
 .env.*
