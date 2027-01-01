@@ -22,7 +22,7 @@ unfiltered records stay in the plans and permits CSVs.
 
 One row per portal record. Rows are sorted by site, then by applied date. `site_seq` numbers
 the records at a site in that order and `site_records` is how many it has in this file. All keys are
-one-way hashes; no address or parcel number is stored. Records the portal lists with neither
+reversible codes (extract._hash), so the file stays git-ignored; no address or parcel number is stored. Records the portal lists with neither
 an address nor a parcel keep a blank site key and sort last.
 
 Durations (days; blank when a date is missing or the row is the wrong kind):
