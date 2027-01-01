@@ -44,7 +44,7 @@ the checklist's 38 rows) applies to the APR rules and to the three portal cities
   permit, with Gov. Code § 66317's 60 days as a reference.
 - **Pending applications:** 730 waiting, 949 status unknown (stale), 1 contradicted by a portal.
 - **Portals:** all 34 jurisdictions inventoried in `cities.json` (13 EnerGov, 5 Accela, 3 eTRAKiT, 4
-  CityTech, 3 OpenGov, 6 other, 1 unknown). Three pulled: Laguna Beach (rows committed), Yorba Linda
+  CityTech, 3 OpenGov, 6 other, 1 unknown). Three pulled: Laguna Beach (rows git-ignored since December 31), Yorba Linda
   and Seal Beach (rows local only). APR permit dates match the cities' own records in all three
   (`data/portal/verification.csv`).
 - **Our rules for every city** (step 1): credit the city, no overload, no restricted assets. They are
@@ -84,7 +84,7 @@ started):
 |---|---|
 | **Cities with no usable portal** (no public search, login-only, or no dated approvals): show the APR figure labelled `APR`, or "unknown"? Today 4 CityTech portals look login-only, 6 "other" and 1 unknown are not checked, and Yorba Linda's portal has no dated approvals. | The portal-based ranking; `README.md` |
 | **Which records count as an approval and as a housing permit in each new city?** The type lists so far are the team's choices for 3 cities, reviewed by the checklist; each new city needs its own and a review. | `cities.json`; a planner |
-| **Publishing:** only Laguna Beach's rows may be committed. A portal-based ranking would publish city-level figures only (our rule since November 20). Whether each city's terms allow even that is a person's call, city by city (Yorba Linda's prohibit re-using web content without written permission). | `terms_notes` in `cities.json` |
+| **Publishing:** no city's rows are committed (owner, December 31; Laguna Beach's were until then). A portal-based ranking would publish city-level figures only (our rule since November 20). Whether each city's terms allow even that is a person's call, city by city (Yorba Linda's prohibit re-using web content without written permission). | `terms_notes` in `cities.json` |
 | Abandoned but never closed: 599 APR projects approved with no permit (244 approved more than 36 months before the data end) and old unissued portal permits count as still waiting with no age limit. Add a stale rule like the Pending one (step 4)? Needed before counting open applications. See `docs/discoveries.md`, December 8. | `timelines.durations`; `portal_link.py` |
 | Which demo version the pitch leads with: counting ADUs (Yorba Linda 6.6 vs Laguna Beach 8.1 months, about $12.5k per home, 1.9×) or full homes only (7.9 vs 12.4 months, about $32k, 3.4×). | `README.md` "The demo"; the app's "Count ADUs" switch default |
 | Westminster and Santa Ana are 91% and 92% ADUs, and their permit waits change most without them (3.1 to 7.7 and 1.0 to 15.2 months). Owner reports both are tough on ADUs (ADUs removing parking); not confirmed. Show the without-ADU figure first for such cities, or rank ADUs apart? The ADU application → permit figure (December 11) is shown, not ranked. See `docs/discoveries.md`, December 8. | The app's ranking; `README.md` |
@@ -374,7 +374,7 @@ whatever each city's terms say. They are not the city's terms; do not cite them 
 |---|---|
 | Attribution: credit the municipality as the source of public data. | `attribution` in `cities.json`; every portal figure in this file and `docs/progress.md` names the city portal and the date pulled. |
 | Automated access: no server overload or bot-driven traffic spikes. | One request every 8 seconds, every finished month cached, stop on HTTP 403 or 429 (`energov.py`). |
-| Restricted assets: no copyrighted logos, official seals, proprietary GIS mapping software or personal records. | We store no images or map layers. Addresses and parcel numbers are one-way hashes; permit numbers, names and descriptions are never saved. |
+| Restricted assets: no copyrighted logos, official seals, proprietary GIS mapping software or personal records. | We store no images or map layers. Addresses and parcel numbers are codes, which can be reversed, so rows are git-ignored; permit numbers, names and descriptions are never saved. |
 
 **History.** The three conditions were reported by a team member on November 15, 2026, with no source
 page; `www.lagunabeachcity.net` answered HTTP 403 to our automated requests, so we could not check

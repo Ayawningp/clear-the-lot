@@ -51,8 +51,8 @@ The portal reports 57,839 permits in total, so its history goes back well before
 pulled the earlier years.
 
 We keep type, work class, status and the applied, issued, finaled, completed and expiry dates.
-Addresses and parcel numbers are replaced with the same one-way hashes `extract.py` uses for the APR
-sample. Permit numbers, project names and descriptions are never saved.
+Addresses and parcel numbers are replaced with the same codes `extract.py` uses for the APR
+sample (they can be reversed, so since December 31, 2026 the rows are git-ignored). Permit numbers, project names and descriptions are never saved.
 
 ## What we learned about scraping
 
