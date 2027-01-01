@@ -159,6 +159,8 @@ etrakit.py        CentralSquare eTRAKiT fetcher (San Clemente): planning by date
 ggpermits.py      Garden Grove's own permit search, looked up by APR address
 portal_link.py    portal approvals linked to housing permits by site, with a look-back limit
 portal_master.py  one file per city: every housing record grouped by site
+city_waits.py     city-level waits from those files, overall and by housing type (counts and medians, never a record)
+public_download.py the public download: waits by city and the state's permit records, allow-listed columns only
 apr_compare.py    APR dates checked against a city's own portal (--pipeline: the ranked wait)
 eda.py            Yorba Linda vs Laguna Beach exploratory analysis, outliers
 eda_portals.py    every pulled portal city against the APR: counts, medians, matched dates, outliers
